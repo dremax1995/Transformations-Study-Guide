@@ -33,6 +33,8 @@ export const InteractiveLab: React.FC = () => {
   // Translation vector
   const [vecX, setVecX] = useState<number>(3);
   const [vecY, setVecY] = useState<number>(2);
+  const [vecXDraft, setVecXDraft] = useState('3');
+  const [vecYDraft, setVecYDraft] = useState('2');
 
   // Reflection line
   const [reflectionMode, setReflectionMode] = useState<'x-axis' | 'y-axis' | 'y=x' | 'y=-x' | 'horizontal' | 'vertical'>('y-axis');
@@ -93,6 +95,8 @@ export const InteractiveLab: React.FC = () => {
     handlePresetChange(shapePreset);
     setVecX(3);
     setVecY(2);
+    setVecXDraft('3');
+    setVecYDraft('2');
     setReflectionMode('y-axis');
     setRefValue(0);
     setRotAngle(90);
@@ -342,10 +346,10 @@ export const InteractiveLab: React.FC = () => {
                     <span aria-hidden="true" className="text-4xl leading-none text-[var(--muted)]">[</span>
                     <div className="flex flex-col gap-1">
                       <label className="sr-only" htmlFor="translation-vector-x">Top value: horizontal x movement</label>
-                      <input id="translation-vector-x" type="number" step="1" value={vecX} onChange={e => setVecX(Number(e.target.value) || 0)} aria-label="Horizontal x value of translation vector" className="w-20 rounded-lg border border-[var(--border)] bg-[var(--surface-hover)] px-2 py-1.5 text-center font-mono font-bold text-[var(--text)]" />
+                      <input id="translation-vector-x" type="text" inputMode="decimal" value={vecXDraft} onChange={e => { const value = e.target.value; setVecXDraft(value); if (value !== '' && value !== '-' && Number.isFinite(Number(value))) setVecX(Number(value)); }} onBlur={() => { if (vecXDraft === '' || vecXDraft === '-') setVecXDraft(String(vecX)); }} aria-label="Horizontal x value of translation vector" className="w-20 rounded-lg border border-[var(--border)] bg-[var(--surface-hover)] px-2 py-1.5 text-center font-mono font-bold text-[var(--text)]" />
                       <span aria-hidden="true" className="border-t border-[var(--muted)] opacity-60" />
                       <label className="sr-only" htmlFor="translation-vector-y">Bottom value: vertical y movement</label>
-                      <input id="translation-vector-y" type="number" step="1" value={vecY} onChange={e => setVecY(Number(e.target.value) || 0)} aria-label="Vertical y value of translation vector" className="w-20 rounded-lg border border-[var(--border)] bg-[var(--surface-hover)] px-2 py-1.5 text-center font-mono font-bold text-[var(--text)]" />
+                      <input id="translation-vector-y" type="text" inputMode="decimal" value={vecYDraft} onChange={e => { const value = e.target.value; setVecYDraft(value); if (value !== '' && value !== '-' && Number.isFinite(Number(value))) setVecY(Number(value)); }} onBlur={() => { if (vecYDraft === '' || vecYDraft === '-') setVecYDraft(String(vecY)); }} aria-label="Vertical y value of translation vector" className="w-20 rounded-lg border border-[var(--border)] bg-[var(--surface-hover)] px-2 py-1.5 text-center font-mono font-bold text-[var(--text)]" />
                     </div>
                     <span aria-hidden="true" className="text-4xl leading-none text-[var(--muted)]">]</span>
                   </div>
