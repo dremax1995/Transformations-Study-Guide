@@ -15,6 +15,7 @@ import { TransformationIdentification } from './components/tools/TransformationI
 import { ObjectVsImageChallenge } from './components/tools/ObjectVsImageChallenge';
 import { ReferenceTable } from './components/tools/ReferenceTable';
 import { QuickRevision } from './components/tools/QuickRevision';
+import { DictionaryPage } from './components/tools/DictionaryPage';
 import { FinalAssessment } from './components/assessment/FinalAssessment';
 import { SettingsPage } from './components/settings/SettingsPage';
 import { ProgressDashboard } from './components/progress/ProgressDashboard';
@@ -77,6 +78,9 @@ export default function App() {
     }
     if (currentPath === '/revision') {
       return <QuickRevision />;
+    }
+    if (currentPath === '/dictionary') {
+      return <DictionaryPage />;
     }
     if (currentPath === '/assessment') {
       return <FinalAssessment />;
