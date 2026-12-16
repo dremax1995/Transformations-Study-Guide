@@ -51,7 +51,7 @@ export const QuickRevision: React.FC = () => {
             </div>
             <div className="p-3.5 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)]">
               <strong className="text-[var(--text)] font-black">Image:</strong>
-              <p className="text-[var(--muted)] mt-0.5">The resulting figure after transformation, denoted with prime notation (<MathText math="A', B', C'" />).</p>
+              <p className="text-[var(--muted)] mt-0.5">The new shape after a move. Some questions use prime marks (<MathText math="A', B', C'" />); others use new labels, such as P for the object and Q for the image.</p>
             </div>
             <div className="p-3.5 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)]">
               <strong className="text-[var(--text)] font-black">Same size and shape:</strong>
