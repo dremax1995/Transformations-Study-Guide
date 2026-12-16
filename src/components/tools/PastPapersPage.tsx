@@ -173,7 +173,7 @@ const JAN_2016_COORDINATES: Array<[string, number]> = [
 
 const samePointSet = (actual: Polygon, expected: Polygon) =>
   actual.length === expected.length &&
-  expected.every(point => actual.some(candidate => candidate.x === point.x && candidate.y === point.y));
+  expected.every((point, index) => actual[index]?.x === point.x && actual[index]?.y === point.y);
 
 export const PastPapersPage: React.FC = () => {
   const { celebrate } = useCelebration();
@@ -390,8 +390,8 @@ export const PastPapersPage: React.FC = () => {
                     {paperId === 'jan-2007' && 'Triangle A′B′C′ is mapped by a 180° rotation about (5, 4). Plot A″B″C″, then state the transformation that maps ABC onto A″B″C″.'}
                     {paperId === 'jan-2009-matrix' && 'Using the combined transformation, determine the coordinates of the image triangle. Plot its three vertices on the grid.'}
                   </p>
-                  {paperId === 'may-2004' && <p className="mt-3 text-xs text-[var(--muted)]">Q is supplied as the starting image for the digital version. Plot the requested image points; they snap to grid intersections.</p>}
-                  {paperId !== 'may-2004' && <p className="mt-3 text-xs text-[var(--muted)]">Plot each image corner on the grid. Each point snaps to a grid intersection.</p>}
+                  <p className="mt-3 text-xs text-[var(--muted)]">Plot the corners in this order: {imageLabels.join(', ')}. Each point snaps to a grid intersection.</p>
+                  {paperId === 'may-2004' && <p className="mt-2 text-xs text-[var(--muted)]">Q is supplied as the starting image for this digital version.</p>}
                   {paperId === 'jan-2016' && (
                     <label htmlFor="paper-2016-line" className="mt-4 block text-xs font-bold text-[var(--muted)]">Draw the vertical line x =
                       <input id="paper-2016-line" type="number" value={answerLineX} onChange={event => { setAnswerLineX(event.target.value); setFeedback(null); }} className="ml-2 w-20 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text)]" />
