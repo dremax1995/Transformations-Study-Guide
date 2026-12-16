@@ -81,12 +81,12 @@ export const SettingsPage: React.FC = () => {
         const registration = await navigator.serviceWorker.getRegistration();
         if (registration) {
           await registration.update();
-          setAppStatusMessage('CSEC Transformations Studio is running the latest syllabus build.');
+          setAppStatusMessage('You have the latest version.');
         } else {
-          setAppStatusMessage('Application is up to date.');
+          setAppStatusMessage('You have the latest version.');
         }
       } catch {
-        setAppStatusMessage('Application is up to date.');
+        setAppStatusMessage('You have the latest version.');
       }
     } else {
       setAppStatusMessage('Application is up to date.');
@@ -94,14 +94,14 @@ export const SettingsPage: React.FC = () => {
   };
 
   const handleClearAppCache = async () => {
-    if (window.confirm('Clear cached offline assets? Note: Your student learning progress and scores will NOT be deleted.')) {
+    if (window.confirm('Clear saved offline files? Your progress and scores will stay saved.')) {
       if ('caches' in window) {
         try {
           const keys = await caches.keys();
           await Promise.all(keys.map(k => caches.delete(k)));
-          setAppStatusMessage('Offline asset cache cleared. Learning progress remains preserved.');
+          setAppStatusMessage('Offline files cleared. Your progress is still saved.');
         } catch {
-          setAppStatusMessage('Cache reset completed.');
+          setAppStatusMessage('Offline files cleared.');
         }
       } else {
         setAppStatusMessage('Cache reset completed.');
@@ -387,12 +387,12 @@ export const SettingsPage: React.FC = () => {
                   {isOnline ? 'Connected (Online)' : 'Offline Mode Active'}
                 </span>
                 <span className="text-[11px] text-[var(--muted)] block">
-                  {isOnline ? 'Syllabus content and math formulas cached for offline study' : 'Running entirely from local cache'}
+                  {isOnline ? 'Lessons saved for offline study' : 'Using saved lessons'}
                 </span>
               </div>
             </div>
             <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-[var(--surface-hover)] text-[var(--primary)]">
-              PWA v1.0
+              Version 1.0
             </span>
           </div>
 
@@ -410,7 +410,7 @@ export const SettingsPage: React.FC = () => {
               className="flex items-center space-x-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--surface-hover)] border border-[var(--border)] hover:bg-[var(--border)] text-[var(--text)] transition-colors cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5 text-amber-500" />
-              <span>Clear Cached Application Files</span>
+              <span>Clear offline files</span>
             </button>
           </div>
 
