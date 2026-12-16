@@ -125,10 +125,10 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     ],
     quizQuestions: [
       {
-        question: 'Which of the following transformations reverses the orientation of a figure?',
+        question: 'Which move flips the shape?',
         options: ['Translation', 'Rotation', 'Reflection', 'Positive Enlargement'],
         correctIndex: 2,
-        explanation: 'A reflection creates a mirror image, reversing the circular order of the vertices.'
+        explanation: 'A reflection makes a mirror image, so the order of the corners goes the other way.'
       }
     ],
     prevPath: '/intro/plane',
@@ -138,7 +138,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
   '/intro/congruency': {
     id: 'intro-congruency',
     title: 'Same Size or Similar Shape',
-    subtitle: 'What changes and what stays the same',
+    subtitle: 'What stays the same and what can change',
     whatYouWillLearn: [
       'Learn that congruent shapes have the same size and shape.',
       'Learn that similar shapes look the same but can be different sizes.',
@@ -164,7 +164,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
       problemStatement: 'Triangle T has side lengths 3 cm, 4 cm, 5 cm. Its image T\' has side lengths 6 cm, 8 cm, 10 cm. Are the triangles congruent or similar? State the scale factor.',
       steps: [
         { title: 'Compare side ratios', explanation: '6/3 = 8/4 = 10/5 = 2. Sides are in a constant ratio of 2.' },
-        { title: 'Check congruency vs similarity', explanation: 'Sides are not equal, so not congruent. Because angles are equal and sides proportional, they are similar.' },
+        { title: 'Compare the sizes', explanation: 'The side lengths differ, but they all grow by the same factor. The shapes are similar, but not the same size.' },
         { title: 'State scale factor', explanation: 'Scale factor k = 2.' }
       ]
     },
@@ -191,9 +191,9 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     whatYouWillLearn: [
       'Use the three-step guide to name a transformation.',
       'State the information needed for each transformation: vector, mirror line, centre and angle, or centre and scale factor.',
-      'Avoid common fatal examination errors.'
+      'Avoid common exam mistakes.'
     ],
-    conceptExplanation: 'A complete transformation description identifies the transformation and gives its defining information. The exact mark allocation depends on the question. Use the checklist below to make your answer clear and complete.',
+    conceptExplanation: 'A full answer names the move and gives the details needed for that move. Use the checklist below to make your answer clear.',
     conceptMath:'\\text{Translation: Vector } \\begin{pmatrix} a \\\\ b \\end{pmatrix}; \\quad \\text{Reflection: Mirror Line } L; \\quad \\text{Rotation: Centre, Angle, Direction}',
     properties: [
       'Translation: name it and give the vector in column notation.',
@@ -212,8 +212,8 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     guidedExample: {
       problemStatement: 'Describe fully the single transformation that maps T onto T\'.',
       steps: [
-        { title: 'Check congruency and orientation', explanation: 'T and T\' are congruent and orientation is preserved without turning. It is a translation.' },
-        { title: 'Calculate displacement vector', explanation: 'Corresponding vertex (1, 1) -> (4, 2). Change in x = 4 - 1 = 3; change in y = 2 - 1 = 1.' },
+        { title: 'Check size and whether the shape flipped', explanation: 'T and T\' are congruent and orientation is preserved without turning. It is a translation.' },
+        { title: 'Find the translation vector', explanation: 'Corresponding vertex (1, 1) -> (4, 2). Change in x = 4 - 1 = 3; change in y = 2 - 1 = 1.' },
         { title: 'Write complete description', explanation: 'Translation by vector (3, 1)ᵀ.', math: '\\text{Translation by vector } \\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix}' }
       ]
     },
@@ -344,8 +344,8 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
       problemStatement: 'Shape A has vertices (2, -3), (5, -3), and (4, -1). It is translated to A\' with vertices (-2, 2), (1, 2), and (0, 4). Write down the vector that translates A to A\'.',
       steps: [
         { title: 'Pick corresponding vertex', explanation: '(2, -3) maps to (-2, 2).' },
-        { title: 'Compute x displacement', explanation: '-2 - 2 = -4.' },
-        { title: 'Compute y displacement', explanation: '2 - (-3) = 5.' },
+        { title: 'Find horizontal change', explanation: '-2 - 2 = -4.' },
+        { title: 'Find vertical change', explanation: '2 - (-3) = 5.' },
         { title: 'Write column vector', explanation: 'Vector is (-4, 5)ᵀ.', math: '\\begin{pmatrix} -4 \\\\ 5 \\end{pmatrix}' }
       ]
     },
@@ -558,7 +558,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     guidedExample: {
       problemStatement: 'Describe fully the single transformation that maps T onto T\'.',
       steps: [
-        { title: 'Observe congruency and orientation', explanation: 'Side lengths are identical, but orientation is laterally inverted. It is a reflection.' },
+        { title: 'Check size and whether the shape flipped', explanation: 'The side lengths are the same, but the shape has flipped. It is a reflection.' },
         { title: 'Find mirror line', explanation: 'Midpoint of (-2, 5) and (2, 5) is (0, 5). The mirror line is the y-axis (x = 0).' },
         { title: 'Write full description', explanation: 'Reflection in the y-axis (or line x = 0).' }
       ]
@@ -690,7 +690,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     guidedExample: {
       problemStatement: 'Describe fully the transformation mapping Triangle P onto Triangle Q.',
       steps: [
-        { title: 'Check shape and orientation', explanation: 'Both triangles are congruent. Orientation is preserved, but sides are rotated. It is a rotation.' },
+        { title: 'Check size and whether the shape turned', explanation: 'The triangles are the same size and have not flipped. The shape has turned, so it is a rotation.' },
         { title: 'Find centre of rotation', explanation: 'The two halfway lines meet at (0, 0), so that is the rotation centre.' },
         { title: 'Determine angle and direction', explanation: 'Vector (1, 2) maps to (-2, 1). This is 90° anticlockwise.' },
         { title: 'Write complete description', explanation: 'Rotation of 90° anticlockwise about the centre (0, 0).' }
