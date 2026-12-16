@@ -503,7 +503,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
       'Recognise that a reflection flips the order of the vertices.'
     ],
     conceptExplanation: 'In a reflection, the mirror line is halfway between each point and its image. The line joining matching points meets the mirror line at a right angle. Reflections keep lengths the same and flip the shape.',
-    conceptMath: '\\text{Mirror line is the halfway between matching points at a right angle}',
+    conceptMath: '\\text{The mirror line sits halfway between matching points, at a right angle}',
     gridConfig: {
       objectPolygon: [{ x: 0, y: 1 }, { x: 3, y: 1 }, { x: 0, y: 4 }],
       imagePolygon: [{ x: 0, y: 1 }, { x: -3, y: 1 }, { x: 0, y: 4 }],
@@ -677,7 +677,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
       'State the centre, angle and direction.'
     ],
     conceptExplanation: 'Join two corners to their matching image corners. For each pair, draw a line halfway between them at a right angle. Where the two lines cross is the centre of rotation. The angle from the centre to a corner and its image gives the turn angle.',
-    conceptMath:'C = \\text{Perpendicular Bisector}(AA\') \\cap \\text{Perpendicular Bisector}(BB\')',
+    conceptMath:'C = \\text{where the two halfway lines meet}',
     gridConfig: {
       objectPolygon: [{ x: 1, y: 2 }, { x: 3, y: 2 }, { x: 1, y: 4 }],
       imagePolygon: [{ x: -2, y: 1 }, { x: -2, y: 3 }, { x: -4, y: 1 }],
