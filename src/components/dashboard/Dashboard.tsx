@@ -5,6 +5,7 @@
 
 import React, { useState } from 'react';
 import { useProgress } from '../../context/ProgressContext';
+import { useCelebration } from '../common/CelebrationContext';
 import { 
   Move, FlipHorizontal, RotateCw, Maximize, Layers, Cpu, Award, 
   ArrowRight, BookOpen, CheckCircle2, Zap, BarChart2, Sparkles, Check,
@@ -17,6 +18,7 @@ interface DashboardProps {
 
 export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
   const { overallProgressPercentage, completedLessons, isLessonComplete, quizScores } = useProgress();
+  const { celebrate } = useCelebration();
 
   // Daily challenge state
   const [dailyAnswer, setDailyAnswer] = useState<string | null>(null);
@@ -30,7 +32,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
       path: '/translations/understanding',
       icon: Move,
       color: '#2563EB',
-      description: 'Displacements across the coordinate plane specified by column vectors.',
+      description: 'Slide shapes across the grid using a column vector.',
       lessonCount: 5,
       subtopicIds: ['trans-understand', 'trans-vectors', 'trans-points', 'trans-properties', 'trans-practice'],
     },
@@ -40,7 +42,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
       path: '/reflections/understanding',
       icon: FlipHorizontal,
       color: '#047857',
-      description: 'Mirror transformations across standard axes, parallel, and diagonal lines.',
+      description: 'Flip shapes across horizontal, vertical or diagonal mirror lines.',
       lessonCount: 6,
       subtopicIds: ['ref-understand', 'ref-axes', 'ref-diagonal', 'ref-images', 'ref-properties', 'ref-practice'],
     },
@@ -50,7 +52,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
       path: '/rotations/understanding',
       icon: RotateCw,
       color: '#6D28D9',
-      description: 'Turns through specified angles about the origin or arbitrary centres (h, k).',
+      description: 'Turn shapes around a centre point by a chosen angle.',
       lessonCount: 6,
       subtopicIds: ['rot-understand', 'rot-origin', 'rot-centres', 'rot-identify', 'rot-properties', 'rot-practice'],
     },
@@ -60,7 +62,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
       path: '/enlargements/understanding',
       icon: Maximize,
       color: '#B45309',
-      description: 'Size scaling from a centre with positive, fractional, and negative factors.',
+      description: 'Make shapes larger or smaller from a centre point.',
       lessonCount: 7,
       subtopicIds: ['enl-understand', 'enl-greater', 'enl-fractional', 'enl-negative', 'enl-centre', 'enl-properties', 'enl-practice'],
     },
@@ -96,13 +98,13 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
         <div className="lg:col-span-7 space-y-4">
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full text-xs font-bold bg-[var(--primary)]/10 text-[var(--primary)]">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>CSEC Mathematics 2027 Syllabus</span>
+            <span>CSEC Mathematics</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
             Welcome to <span className="bg-gradient-to-r from-[var(--primary)] to-[var(--secondary)] bg-clip-text text-transparent">Transformations Studio</span>
           </h1>
           <p className="text-sm sm:text-base text-[var(--muted)] font-medium leading-relaxed">
-            Your interactive study guide and laboratory for mastering coordinate geometry transformations. Explore concepts visually, manipulate shapes on the coordinate grid, and excel in CSEC examinations.
+            Learn how shapes move, flip, turn and change size. Explore each move on an interactive coordinate grid.
           </p>
           <div className="pt-2 flex flex-wrap items-center gap-3">
             <button
@@ -192,7 +194,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
             {continueInfo.topicTitle} · <span className="text-[var(--primary)] font-extrabold">{continueInfo.lessonTitle}</span>
           </h2>
           <p className="text-xs sm:text-sm text-[var(--muted)] font-medium">
-            Continue working through your curriculum milestones with step-by-step guidance.
+            Keep learning with step-by-step help.
           </p>
         </div>
         <div className="flex items-center space-x-4 shrink-0 w-full md:w-auto justify-between md:justify-end">
@@ -214,7 +216,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-xl font-black text-[var(--text)]">Core Transformations</h2>
-          <span className="text-xs font-semibold text-[var(--muted)]">4 Syllabus Domains</span>
+          <span className="text-xs font-semibold text-[var(--muted)]">4 main topics</span>
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -262,7 +264,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
       {/* 4. Interactive Examination & Laboratory Tools */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-xl font-black text-[var(--text)]">Interactive Examination Tools</h2>
+          <h2 className="text-xl font-black text-[var(--text)]">Practice and graph tools</h2>
           <span className="text-xs font-semibold text-[var(--muted)]">Exam Practice & Labs</span>
         </div>
 
@@ -278,7 +280,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
               <h3 className="font-bold text-sm text-[var(--text)]">Transformation Identification</h3>
             </div>
             <p className="text-xs text-[var(--muted)] leading-relaxed">
-              Diagnostic coordinate tool to classify types and deduce exact parameters for full marks.
+              Use the grid to name the move and work out its details.
             </p>
           </div>
 
@@ -293,7 +295,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
               <h3 className="font-bold text-sm text-[var(--text)]">Object vs. Image Challenge</h3>
             </div>
             <p className="text-xs text-[var(--muted)] leading-relaxed">
-              Master prime notation, forward vs reverse vectors, and inverted scale factors.
+              Match the object and image, find translation vectors, and use negative scale factors.
             </p>
           </div>
 
@@ -308,7 +310,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
               <h3 className="font-bold text-sm text-[var(--text)]">Describe Fully Builder</h3>
             </div>
             <p className="text-xs text-[var(--muted)] leading-relaxed">
-              Step-by-step description wizard that validates all CSEC criteria before submission.
+              Build a full answer by naming the object, image and move details.
             </p>
           </div>
 
@@ -323,7 +325,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
               <h3 className="font-bold text-sm text-[var(--text)]">Interactive Laboratory</h3>
             </div>
             <p className="text-xs text-[var(--muted)] leading-relaxed">
-              Freeform coordinate workspace with draggable polygons and live transformation chains.
+              Move shapes on the grid and try more than one move.
             </p>
           </div>
         </div>
@@ -344,11 +346,11 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             <div className="p-4 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)] text-center">
               <span className="text-2xl font-black text-[var(--primary)]">{overallProgressPercentage}%</span>
-              <span className="text-[11px] text-[var(--muted)] block font-semibold mt-1">Syllabus Done</span>
+              <span className="text-[11px] text-[var(--muted)] block font-semibold mt-1">Lessons Complete</span>
             </div>
             <div className="p-4 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)] text-center">
               <span className="text-2xl font-black text-[var(--text)]">{completedLessons.length}</span>
-              <span className="text-[11px] text-[var(--muted)] block font-semibold mt-1">Lessons Mastered</span>
+              <span className="text-[11px] text-[var(--muted)] block font-semibold mt-1">Lessons Completed</span>
             </div>
             <div className="p-4 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)] text-center">
               <span className="text-2xl font-black text-[var(--text)]">{quizCount}</span>
@@ -356,9 +358,9 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
             </div>
             <div className="p-4 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)] text-center">
               <span className="text-2xl font-black text-emerald-600">
-                {quizScores['final_assessment'] ? `${quizScores['final_assessment']}%` : '—'}
+                {quizScores['final_assessment'] !== undefined ? `${quizScores['final_assessment']}%` : '—'}
               </span>
-              <span className="text-[11px] text-[var(--muted)] block font-semibold mt-1">Exam Score</span>
+              <span className="text-[11px] text-[var(--muted)] block font-semibold mt-1">Best Practice Score</span>
             </div>
           </div>
         </div>
@@ -367,7 +369,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
         <div className="lg:col-span-5 p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[var(--surface)] to-[var(--surface-hover)] border border-[var(--border)] shadow-sm space-y-4">
           <div className="flex items-center space-x-2 text-xs font-black uppercase tracking-wider text-amber-500">
             <Zap className="w-4 h-4 fill-amber-500" />
-            <span>Daily Examination Challenge</span>
+            <span>Daily Practice Challenge</span>
           </div>
 
           <h3 className="font-extrabold text-base">
@@ -385,6 +387,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
                   key={opt.val}
                   onClick={() => {
                     setDailyAnswer(opt.val);
+                    if (opt.correct) celebrate();
                     setDailySubmitted(true);
                   }}
                   className="w-full text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-xs font-semibold flex items-center justify-between transition-all"
@@ -411,7 +414,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
             <Compass className="w-5 h-5 text-[var(--primary)]" />
             <h3 className="font-black text-base text-[var(--text)]">Recommended Next Study Modules</h3>
           </div>
-          <span className="text-xs text-[var(--muted)] font-semibold">Active Syllabus Trail</span>
+          <span className="text-xs text-[var(--muted)] font-semibold">Your learning path</span>
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">

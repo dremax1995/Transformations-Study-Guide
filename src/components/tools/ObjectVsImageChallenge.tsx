@@ -11,6 +11,7 @@ import {
 import { InteractiveCoordinateGrid } from '../math/InteractiveCoordinateGrid';
 import { MathText } from '../math/MathText';
 import { useProgress } from '../../context/ProgressContext';
+import { useCelebration } from '../common/CelebrationContext';
 import { Point } from '../../engine/mathEngine';
 
 interface ChallengeItem {
@@ -20,38 +21,47 @@ interface ChallengeItem {
   imagePolygon?: Point[];
   objectLabel?: string;
   imageLabel?: string;
+  objectVertexLabels?: string[];
+  imageVertexLabels?: string[];
   question: string;
   options: { text: string; math?: string; isCorrect: boolean }[];
   explanation: string;
+  explanationMath?: string;
+  scenarioMath?: string;
   goldenRule: string;
 }
 
 const CHALLENGES: ChallengeItem[] = [
   {
     id: 'ovi-1',
-    scenario: 'Triangle P with vertex A(2, 3) is mapped to Triangle P\' with vertex A\'(7, -1).',
+    scenario: 'Triangle P with vertex A(1, 2) maps to Triangle Q with matching point D(6, -2).',
     objectPolygon: [{ x: 1, y: 2 }, { x: 3, y: 2 }, { x: 2, y: 4 }],
     imagePolygon: [{ x: 6, y: -2 }, { x: 8, y: -2 }, { x: 7, y: 0 }],
     objectLabel: 'P (Object)',
-    imageLabel: "P' (Image)",
-    question: 'What is the correct translation vector mapping the Object onto the Image?',
+    imageLabel: "Q (Image)",
+    objectVertexLabels: ['A', 'B', 'C'],
+    imageVertexLabels: ['D', 'E', 'F'],
+    question: 'What is the translation vector from shape P to shape Q?',
     options: [
       { text: 'Vector', math: '\\begin{pmatrix} 5 \\\\ -4 \\end{pmatrix}', isCorrect: true },
       { text: 'Vector', math: '\\begin{pmatrix} -5 \\\\ 4 \\end{pmatrix}', isCorrect: false },
       { text: 'Vector', math: '\\begin{pmatrix} 9 \\\\ 2 \\end{pmatrix}', isCorrect: false },
       { text: 'Vector', math: '\\begin{pmatrix} -4 \\\\ 5 \\end{pmatrix}', isCorrect: false },
     ],
-    explanation: 'Displacement = Image - Object. Horizontal: 7 - 2 = 5. Vertical: -1 - 3 = -4. The vector is (5, -4)ᵀ.',
+    explanation: 'Subtract the object coordinates from the image coordinates. The forward translation vector is:',
+    explanationMath: '\\begin{pmatrix} 5 \\\\ -4 \\end{pmatrix}',
     goldenRule: '\\text{Vector} = \\text{Image} - \\text{Object}',
   },
   {
     id: 'ovi-2',
-    scenario: 'A student looks at two triangles on a grid: Triangle ABC has a base of 6 cm and Triangle A\'B\'C\' has a base of 3 cm.',
+    scenario: 'Two triangles are on a grid: ABC has a base of 6 cm, and DEF has a base of 3 cm. DEF is the image of ABC.',
     objectPolygon: [{ x: -3, y: -1 }, { x: 3, y: -1 }, { x: 0, y: 3 }],
     imagePolygon: [{ x: 1, y: 1 }, { x: 4, y: 1 }, { x: 2.5, y: 3 }],
     objectLabel: 'ABC (Base 6)',
-    imageLabel: "A'B'C' (Base 3)",
-    question: 'What is the scale factor k of the enlargement mapping ABC onto A\'B\'C\'?',
+    imageLabel: "DEF (Base 3)",
+    objectVertexLabels: ['A', 'B', 'C'],
+    imageVertexLabels: ['D', 'E', 'F'],
+    question: 'What is the scale factor k from ABC to DEF?',
     options: [
       { text: 'Scale factor', math: 'k = \\frac{1}{2} \\text{ (or } 0.5)', isCorrect: true },
       { text: 'Scale factor', math: 'k = 2', isCorrect: false },
@@ -63,25 +73,29 @@ const CHALLENGES: ChallengeItem[] = [
   },
   {
     id: 'ovi-3',
-    scenario: 'A candidate writes that a shape is translated by (-3, 4)ᵀ. When checking their work, you see they subtracted the Image coordinates from the Object coordinates.',
+    scenario: 'A student wrote the translation vector shown below, but subtracted the image coordinates from the object coordinates.',
+    scenarioMath: '\\begin{pmatrix} -3 \\\\ 4 \\end{pmatrix}',
     question: 'What error did the student commit, and what is the true vector from Object to Image?',
     options: [
       { text: 'They calculated Object - Image; the true vector is', math: '\\begin{pmatrix} 3 \\\\ -4 \\end{pmatrix}', isCorrect: true },
-      { text: 'They calculated correctly; the true vector is (-3, 4)ᵀ', isCorrect: false },
+      { text: 'They calculated correctly; the true vector is', math: '\\begin{pmatrix} -3 \\\\ 4 \\end{pmatrix}', isCorrect: false },
       { text: 'They forgot the scale factor', isCorrect: false },
       { text: 'They calculated Image + Object', isCorrect: false },
     ],
-    explanation: 'Subtracting Object - Image gives the reverse vector from image back to object. The true forward vector is (3, -4)ᵀ.',
+    explanation: 'Subtracting Object − Image gives the reverse vector from image back to object. The true forward vector is:',
+    explanationMath: '\\begin{pmatrix} 3 \\\\ -4 \\end{pmatrix}',
     goldenRule: '\\text{Forward Vector} = -\\text{Reverse Vector}',
   },
   {
     id: 'ovi-4',
-    scenario: 'Triangle K is rotated 90° clockwise about the origin to produce Triangle K\'.',
+    scenario: 'Triangle K turns 90° clockwise about the origin to make Triangle L.',
     objectPolygon: [{ x: 1, y: 1 }, { x: 3, y: 1 }, { x: 1, y: 4 }],
     imagePolygon: [{ x: 1, y: -1 }, { x: 1, y: -3 }, { x: 4, y: -1 }],
     objectLabel: 'K (Object)',
-    imageLabel: "K' (Image)",
-    question: 'What single transformation returns Image K\' back to Object K?',
+    imageLabel: "L (Image)",
+    objectVertexLabels: ['A', 'B', 'C'],
+    imageVertexLabels: ['D', 'E', 'F'],
+    question: 'What move returns image L back to shape K?',
     options: [
       { text: 'Rotation of 90° anticlockwise about the origin', isCorrect: true },
       { text: 'Rotation of 90° clockwise about the origin', isCorrect: false },
@@ -93,8 +107,8 @@ const CHALLENGES: ChallengeItem[] = [
   },
   {
     id: 'ovi-5',
-    scenario: 'In an exam question, you are given Object T with area 8 cm² and Image T\' with area 32 cm².',
-    question: 'Assuming a positive enlargement, what is the linear scale factor k from T to T\'?',
+    scenario: 'An exam question gives original shape T an area of 8 cm² and its image M an area of 32 cm².',
+    question: 'Assuming a positive enlargement, what is the scale factor k from T to M?',
     options: [
       { text: 'Scale factor', math: 'k = 2', isCorrect: true },
       { text: 'Scale factor', math: 'k = 4', isCorrect: false },
@@ -106,20 +120,22 @@ const CHALLENGES: ChallengeItem[] = [
   },
   {
     id: 'ovi-6',
-    scenario: 'Look at the prime notation on a diagram: Figure XYZ and Figure X\'Y\'Z\'. Point X is at (3, 2) and X\' is at (3, -2).',
+    scenario: 'The diagram shows original shape XYZ and image KLM. Point X is at (1, 2), and the matching point K is at (1, -2).',
     objectPolygon: [{ x: 1, y: 2 }, { x: 4, y: 2 }, { x: 3, y: 5 }],
     imagePolygon: [{ x: 1, y: -2 }, { x: 4, y: -2 }, { x: 3, y: -5 }],
     objectLabel: 'XYZ (Object)',
-    imageLabel: "X'Y'Z' (Image)",
+    imageLabel: "KLM (Image)",
+    objectVertexLabels: ['X', 'Y', 'Z'],
+    imageVertexLabels: ['K', 'L', 'M'],
     question: 'Which figure is the original Object, and across which line was it reflected to form the Image?',
     options: [
       { text: 'XYZ is the Object; reflected in the x-axis (line y = 0)', isCorrect: true },
-      { text: 'X\'Y\'Z\' is the Object; reflected in the y-axis', isCorrect: false },
+      { text: 'KLM is the Object; reflected in the y-axis', isCorrect: false },
       { text: 'XYZ is the Object; reflected in the line y = 2', isCorrect: false },
-      { text: 'X\'Y\'Z\' is the Object; reflected in the x-axis', isCorrect: false },
+      { text: 'KLM is the Object; reflected in the x-axis', isCorrect: false },
     ],
-    explanation: 'The unprimed label XYZ is the Object. Negating y-coordinates while preserving x corresponds to reflection across the x-axis (y = 0).',
-    goldenRule: '\\text{Unprimed = Object, Primed (\') = Image}',
+    explanation: 'Shape XYZ is the original. The x-coordinate stays the same while the y-coordinate changes from 2 to -2, so it is reflected in the x-axis (y = 0).',
+    goldenRule: '\\text{Object = original shape, Image = result}',
   },
 ];
 
@@ -131,6 +147,7 @@ export const ObjectVsImageChallenge: React.FC = () => {
   const [streak, setStreak] = useState(0);
 
   const { saveQuizScore } = useProgress();
+  const { celebrate } = useCelebration();
   const current = CHALLENGES[currentIndex];
 
   const handleSelect = (index: number) => {
@@ -140,6 +157,7 @@ export const ObjectVsImageChallenge: React.FC = () => {
 
     const isCorrect = current.options[index].isCorrect;
     if (isCorrect) {
+      celebrate();
       setScore(prev => prev + 1);
       setStreak(prev => prev + 1);
     } else {
@@ -172,13 +190,13 @@ export const ObjectVsImageChallenge: React.FC = () => {
         <div>
           <div className="flex items-center space-x-2 text-[var(--primary)] text-xs font-bold uppercase tracking-wider mb-1">
             <Eye className="w-4 h-4" />
-            <span>High-Yield CSEC Drill</span>
+            <span>Transformation Practice</span>
           </div>
           <h1 className="text-xl sm:text-2xl font-black text-[var(--text)] tracking-tight">
             Object vs. Image Challenge
           </h1>
           <p className="text-xs sm:text-sm text-[var(--muted)] mt-1">
-            Eliminate the #1 cause of lost marks on CSEC transformation questions: backwards vectors, inverted scale factors, and prime notation confusion.
+            Practise avoiding common mix-ups with vector direction, scale factors and image notation.
           </p>
         </div>
 
@@ -217,6 +235,7 @@ export const ObjectVsImageChallenge: React.FC = () => {
         <div className="space-y-4">
           <div className="p-4 rounded-xl bg-[var(--surface-hover)] border border-[var(--border)] text-xs sm:text-sm font-medium text-[var(--text)] leading-relaxed">
             {current.scenario}
+            {current.scenarioMath && <MathText math={current.scenarioMath} />}
           </div>
 
           {current.objectPolygon && current.imagePolygon && (
@@ -226,6 +245,8 @@ export const ObjectVsImageChallenge: React.FC = () => {
                 imagePolygon={current.imagePolygon}
                 objectLabel={current.objectLabel || 'Object'}
                 imageLabel={current.imageLabel || 'Image'}
+                objectVertexLabels={current.objectVertexLabels}
+                imageVertexLabels={current.imageVertexLabels}
                 width={380}
                 height={340}
               />
@@ -291,6 +312,7 @@ export const ObjectVsImageChallenge: React.FC = () => {
                 <span>{isCurrentCorrect ? 'Correct!' : 'Incorrect'}</span>
               </div>
               <p className="mt-1">{current.explanation}</p>
+              {current.explanationMath && <MathText math={current.explanationMath} />}
             </div>
 
             {/* Golden Rule Card */}

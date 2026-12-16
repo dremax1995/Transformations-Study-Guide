@@ -8,6 +8,7 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 interface ProgressContextType {
   completedLessons: string[];
   markLessonComplete: (id: string) => void;
+  toggleLessonComplete: (id: string) => void;
   isLessonComplete: (id: string) => boolean;
   quizScores: Record<string, number>;
   saveQuizScore: (quizId: string, score: number) => void;
@@ -87,6 +88,10 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const isLessonComplete = (id: string) => completedLessons.includes(id);
 
+  const toggleLessonComplete = (id: string) => {
+    setCompletedLessons(prev => prev.includes(id) ? prev.filter(lessonId => lessonId !== id) : [...prev, id]);
+  };
+
   const saveQuizScore = (quizId: string, score: number) => {
     setQuizScores(prev => ({ ...prev, [quizId]: Math.max(prev[quizId] || 0, score) }));
   };
@@ -143,8 +148,8 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     }
   };
 
-  // Total lessons estimate ~ 30 subtopics
-  const totalEstimatedLessons = 28;
+  // Thirty lesson pages can be marked complete; the two combined-transformation activities are practice tools.
+  const totalEstimatedLessons = 30;
   const overallProgressPercentage = Math.min(
     100,
     Math.round((completedLessons.length / totalEstimatedLessons) * 100)
@@ -155,6 +160,7 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       value={{
         completedLessons,
         markLessonComplete,
+        toggleLessonComplete,
         isLessonComplete,
         quizScores,
         saveQuizScore,

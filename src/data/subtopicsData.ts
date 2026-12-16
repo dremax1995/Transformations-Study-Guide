@@ -40,15 +40,15 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
   // 1. Introduction Subtopics
   '/intro/plane': {
     id: 'intro-plane',
-    title: 'The Coordinate Plane',
-    subtitle: 'Navigating Cartesian axes, four quadrants, and ordered pairs (x, y)',
+    title: 'The Coordinate Grid',
+    subtitle: 'Read x, then y, to find a point',
     whatYouWillLearn: [
       'Plot and read points in all four quadrants.',
-      'Understand origin (0, 0) as the reference datum.',
-      'Interpret positive and negative displacements on the x and y axes.'
+      'Know that the axes meet at the origin (0, 0).',
+      'Use positive and negative numbers to move along the axes.'
     ],
-    conceptExplanation: 'In CSEC Mathematics, all transformations occur on a Cartesian coordinate plane defined by two perpendicular axes intersecting at the origin (0, 0). Points are located by ordered pairs (x, y) where x measures horizontal displacement and y measures vertical displacement.',
-    conceptMath:'P(x, y): \\quad x \\text{ (abscissa)}, \\quad y \\text{ (ordinate)}',
+    conceptExplanation: 'A coordinate grid has a horizontal x-axis and a vertical y-axis. They meet at the origin (0, 0). Write a point as (x, y): move across by x, then up or down by y.',
+    conceptMath:'P(x, y): \\quad x \\text{ across}, \\quad y \\text{ up or down}',
     properties: [
       'Quadrant I: x > 0, y > 0 (Top-right)',
       'Quadrant II: x < 0, y > 0 (Top-left)',
@@ -88,35 +88,35 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
 
   '/intro/orientation': {
     id: 'intro-orientation',
-    title: 'Orientation in Transformations',
-    subtitle: 'Understanding direct isometries vs. opposite isometries',
+    title: 'Which Way a Shape Faces',
+    subtitle: 'Spot when a shape has flipped',
     whatYouWillLearn: [
-      'Recognise the cyclic reading order of polygon vertices.',
-      'Distinguish between transformations that preserve orientation and those that reverse it.',
-      'Use orientation reversal as the immediate identifier for reflections.'
+      'Follow the corners in the order they are labelled.',
+      'Tell whether a move keeps the shape facing the same way or flips it.',
+      'Use a flip to help spot a reflection.'
     ],
-    conceptExplanation: 'Orientation refers to the rotational sense (clockwise or anticlockwise) in which the vertices of a shape are labelled. Translations and rotations maintain orientation (direct isometries), while reflections reverse orientation (opposite isometry).',
+    conceptExplanation: 'To check whether a shape has flipped, trace its corners in order. A translation, turn, or enlargement keeps the corner order. A reflection flips it. A scale factor of 0 shrinks the shape to a point.',
     conceptMath:'\\text{Direct: } A \\to B \\to C \\text{ is ACW} \\implies A\' \\to B\' \\to C\' \\text{ is ACW}',
     properties: [
-      'Translations: Orientation is strictly PRESERVED',
-      'Rotations: Orientation is strictly PRESERVED',
-      'Reflections: Orientation is strictly REVERSED (lateral inversion)',
-      'Enlargements (k > 0): Orientation is PRESERVED'
+      'Translations: the shape slides without flipping',
+      'Rotations: the shape turns without flipping',
+      'Reflections: the shape flips over the mirror line',
+      'Enlargements change size. A negative scale factor puts the image on the other side of the centre.'
     ],
     gridConfig: {
       objectPolygon: [{ x: 1, y: 1 }, { x: 4, y: 1 }, { x: 2, y: 4 }],
       imagePolygon: [{ x: -1, y: 1 }, { x: -4, y: 1 }, { x: -2, y: 4 }],
-      objectLabel: 'ACW (Object)',
-      imageLabel: 'CW (Reversed)',
+      objectLabel: 'Object ABC',
+      imageLabel: 'Flipped image PQR',
       mirrorLine: { type: 'axis', name: 'y-axis' },
       showConstructionRays: true
     },
     guidedExample: {
       problemStatement: 'Triangle ABC is mapped onto Triangle A\'B\'C\'. Vertices A, B, C are ordered clockwise, but A\', B\', C\' are ordered anticlockwise. Side lengths are unchanged. What type of transformation has taken place?',
       steps: [
-        { title: 'Check congruency', explanation: 'Since side lengths are unchanged, it is an isometry.' },
-        { title: 'Check orientation', explanation: 'The orientation flipped from clockwise to anticlockwise.' },
-        { title: 'Deduce transformation', explanation: 'The only single isometry that reverses orientation is a reflection.' }
+        { title: 'Check the size', explanation: 'The side lengths stay the same.' },
+        { title: 'Check if it flipped', explanation: 'The corners now go anticlockwise instead of clockwise.' },
+        { title: 'Name the move', explanation: 'A reflection flips a shape and keeps its size the same.' }
       ]
     },
     examApproach: [
@@ -125,10 +125,10 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     ],
     quizQuestions: [
       {
-        question: 'Which of the following transformations reverses the orientation of a figure?',
+        question: 'Which move flips the shape?',
         options: ['Translation', 'Rotation', 'Reflection', 'Positive Enlargement'],
         correctIndex: 2,
-        explanation: 'A reflection creates a mirror image, reversing the circular order of the vertices.'
+        explanation: 'A reflection makes a mirror image, so the order of the corners goes the other way.'
       }
     ],
     prevPath: '/intro/plane',
@@ -137,19 +137,19 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
 
   '/intro/congruency': {
     id: 'intro-congruency',
-    title: 'Congruency and Similarity',
-    subtitle: 'Isometries, shape preservation, and scale factors',
+    title: 'Same Size or Similar Shape',
+    subtitle: 'What stays the same and what can change',
     whatYouWillLearn: [
-      'Define congruent figures (identical size and shape).',
-      'Define similar figures (identical shape, proportional sides).',
-      'Classify translations, reflections, and rotations as isometries.'
+      'Learn that “congruent” means the same size and the same shape.',
+      'Learn that similar shapes look the same but can be different sizes.',
+      'See which moves keep the same size.'
     ],
-    conceptExplanation: 'Two figures are congruent (≅) if all corresponding sides are equal in length and all corresponding angles are equal. Two figures are similar (∼) if corresponding angles are equal and corresponding sides are in the same constant ratio.',
-    conceptMath:'\\text{Isometry: } AB = A\'B\', \\quad \\text{Similarity: } \\frac{A\'B\'}{AB} = k',
+    conceptExplanation: '“Congruent” means same size and same shape. “Similar” means same shape, but the sizes may differ. Slides, flips and turns keep the size the same.',
+    conceptMath:'\\text{Same size and shape: } AB = A\'B\', \\quad \\text{Similarity: } \\frac{A\'B\'}{AB} = |k|',
     properties: [
-      'Translations, reflections, and rotations are ISOMETRIES (Congruent)',
-      'Enlargements produce SIMILAR figures (Unless k = ±1)',
-      'Area ratio of similar figures is k²'
+      'Translations, reflections, and rotations keep the same size and shape.',
+      'An enlargement keeps the same shape. If |k| = 1, the image is the same size too.',
+      'The area changes by the scale factor squared (k²).'
     ],
     gridConfig: {
       objectPolygon: [{ x: 1, y: 1 }, { x: 3, y: 1 }, { x: 1, y: 3 }],
@@ -161,23 +161,23 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
       showConstructionRays: true
     },
     guidedExample: {
-      problemStatement: 'Triangle T has side lengths 3 cm, 4 cm, 5 cm. Its image T\' has side lengths 6 cm, 8 cm, 10 cm. Are the triangles congruent or similar? State the scale factor.',
+      problemStatement: 'Triangle T has side lengths 3 cm, 4 cm and 5 cm. Its image T\' has side lengths 6 cm, 8 cm and 10 cm. Are they the same size, or the same shape but a different size? Use the words congruent or similar, and find the scale factor.',
       steps: [
         { title: 'Compare side ratios', explanation: '6/3 = 8/4 = 10/5 = 2. Sides are in a constant ratio of 2.' },
-        { title: 'Check congruency vs similarity', explanation: 'Sides are not equal, so not congruent. Because angles are equal and sides proportional, they are similar.' },
+        { title: 'Compare the sizes', explanation: 'The side lengths differ, but they all grow by the same factor. The shapes are similar, but not the same size.' },
         { title: 'State scale factor', explanation: 'Scale factor k = 2.' }
       ]
     },
     examApproach: [
-      'If side lengths are identical, it CANNOT be an enlargement (unless k = 1).',
-      'If side lengths differ, it MUST be an enlargement.'
+      'An enlargement preserves lengths only when |k| = 1; k = 1 leaves the figure unchanged and k = -1 gives a half-turn about the centre.',
+      'When corresponding lengths differ by a common positive ratio, check whether a single centre and signed scale factor map the object to the image.'
     ],
     quizQuestions: [
       {
-        question: 'Which of the following is NOT an isometry?',
+        question: 'Which move changes the side lengths of the shape?',
         options: ['Translation by (3, 2)ᵀ', 'Reflection in y = x', 'Enlargement by scale factor 3', 'Rotation 180°'],
         correctIndex: 2,
-        explanation: 'Enlargement multiplies side lengths by 3, so distances are not preserved.'
+        explanation: 'An enlargement with scale factor 3 makes each side three times as long.'
       }
     ],
     prevPath: '/intro/orientation',
@@ -187,19 +187,19 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
   '/intro/approach': {
     id: 'intro-approach',
     title: 'How to Approach CSEC Questions',
-    subtitle: 'Systematic flowchart and marking criteria for full marks',
+    subtitle: 'A clear checklist for complete transformation descriptions',
     whatYouWillLearn: [
-      'Follow the CSEC 3-step transformation identification flowchart.',
-      'State all required parameters for each transformation type.',
-      'Avoid common fatal examination errors.'
+      'Use the three-step guide to name a transformation.',
+      'State the information needed for each transformation: vector, mirror line, centre and angle, or centre and scale factor.',
+      'Avoid common exam mistakes.'
     ],
-    conceptExplanation: 'CSEC Mathematics transformation questions in Paper 02 are worth 2 to 3 marks each. CXC marks are awarded strictly: 1 mark for naming the transformation, and 1 to 2 marks for stating the exact geometric parameters.',
+    conceptExplanation: 'A full answer names the move and gives the details needed for that move. Use the checklist below to make your answer clear.',
     conceptMath:'\\text{Translation: Vector } \\begin{pmatrix} a \\\\ b \\end{pmatrix}; \\quad \\text{Reflection: Mirror Line } L; \\quad \\text{Rotation: Centre, Angle, Direction}',
     properties: [
-      'Translations require: Name + Column Vector (2 marks)',
-      'Reflections require: Name + Line Equation (2 marks)',
-      'Rotations require: Name + Centre + Angle + Direction (3 marks)',
-      'Enlargements require: Name + Centre + Scale Factor k (3 marks)'
+      'Translation: name it and give the vector in column notation.',
+      'Reflection: name it and state the mirror line.',
+      'Rotation: give the centre, angle and direction.',
+      'Enlargement: give the centre and signed scale factor k.'
     ],
     gridConfig: {
       objectPolygon: [{ x: 1, y: 1 }, { x: 4, y: 1 }, { x: 1, y: 3 }],
@@ -212,8 +212,8 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     guidedExample: {
       problemStatement: 'Describe fully the single transformation that maps T onto T\'.',
       steps: [
-        { title: 'Check congruency and orientation', explanation: 'T and T\' are congruent and orientation is preserved without turning. It is a translation.' },
-        { title: 'Calculate displacement vector', explanation: 'Corresponding vertex (1, 1) -> (4, 2). Change in x = 4 - 1 = 3; change in y = 2 - 1 = 1.' },
+        { title: 'Check size and whether the shape flipped', explanation: 'T and T\' are the same size. The shape has not flipped or turned, so the move is a translation.' },
+        { title: 'Find the translation vector', explanation: 'Corresponding vertex (1, 1) -> (4, 2). Change in x = 4 - 1 = 3; change in y = 2 - 1 = 1.' },
         { title: 'Write complete description', explanation: 'Translation by vector (3, 1)ᵀ.', math: '\\text{Translation by vector } \\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix}' }
       ]
     },
@@ -223,10 +223,10 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     ],
     quizQuestions: [
       {
-        question: 'A student writes: "The shape was shifted 3 units right and 2 units down". Why will they lose marks in CSEC?',
+        question: 'A student writes: "The shape was shifted 3 units right and 2 units down." What would make this a clearer formal description?',
         options: ['Shift is not accepted; they must write Translation and use column vector notation', 'The math was incorrect', 'They needed to draw a ray', 'They needed to provide a matrix'],
         correctIndex: 0,
-        explanation: 'CSEC requires formal terminology ("Translation") and column vector notation.'
+        explanation: 'Name the translation and write its x-move above its y-move in a column.'
       }
     ],
     prevPath: '/intro/congruency',
@@ -237,10 +237,10 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
   '/translations/points': {
     id: 'trans-points',
     title: 'Translating Points and Shapes',
-    subtitle: 'Forward mapping and finding original pre-images',
+    subtitle: 'Move points to their images, or work backwards',
     whatYouWillLearn: [
       'Translate individual coordinate points using vector addition.',
-      'Reverse a translation to find the original pre-image: Object = Image - Vector.',
+      'Work backwards from the image to find the original point: object = image − vector.',
       'Map multi-vertex polygons onto the coordinate plane.'
     ],
     conceptExplanation: 'To translate any point P(x, y) by vector (a, b)ᵀ, add a to x and add b to y. To reverse the process when given the image P\'(x\', y\') and vector (a, b)ᵀ, subtract the vector from the image.',
@@ -248,8 +248,8 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     gridConfig: {
       objectPolygon: [{ x: -3, y: 1 }, { x: -1, y: 1 }, { x: -3, y: 4 }],
       imagePolygon: [{ x: 1, y: -2 }, { x: 3, y: -2 }, { x: 1, y: 1 }],
-      objectLabel: 'Pre-image P',
-      imageLabel: "Image P'",
+      objectLabel: 'Object P',
+      imageLabel: "Image Q",
       vector: [4, -3],
       showConstructionRays: true
     },
@@ -280,40 +280,41 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
 
   '/translations/properties': {
     id: 'trans-properties',
-    title: 'Properties of Translations',
-    subtitle: 'Isometry, parallel vectors, and absence of invariant points',
+    title: 'Checking a Translation',
+    subtitle: 'Every point moves by the same vector',
     whatYouWillLearn: [
-      'Understand why translation is a rigid motion (isometry).',
-      'Explain why corresponding line segments are equal and parallel.',
-      'Identify invariant points under translation (none for non-zero vectors).'
+      'Check that matching points move the same number of units.',
+      'Use the translation vector to check each vertex.',
+      'Recognise that a translation keeps the shape the same size.'
     ],
-    conceptExplanation: 'Under translation, every point moves the same distance in the same direction. Consequently, every line segment AB is parallel and equal in length to its image A\'B\'. Because every point moves, there are NO invariant points unless the translation vector is the zero vector (0, 0)ᵀ.',
-    conceptMath:'AB \\parallel A\'B\', \\quad AB = A\'B\', \\quad \\angle ABC = \\angle A\'B\'C\'',
+    conceptExplanation: 'A translation moves every point by the same vector. If one vertex moves 5 units right and 3 units up, every other vertex must move 5 units right and 3 units up too.',
+    conceptMath: '\\begin{pmatrix} x\' \\\\ y\' \\end{pmatrix} = \\begin{pmatrix} x \\\\ y \\end{pmatrix} + \\begin{pmatrix} a \\\\ b \\end{pmatrix}',
     gridConfig: {
       objectPolygon: [{ x: -4, y: -2 }, { x: -1, y: -2 }, { x: -3, y: 1 }],
       imagePolygon: [{ x: 1, y: 1 }, { x: 4, y: 1 }, { x: 2, y: 4 }],
-      objectLabel: 'Original',
-      imageLabel: 'Parallel Image',
+      objectLabel: 'Object',
+      imageLabel: 'Image',
       vector: [5, 3],
       showConstructionRays: true
     },
     guidedExample: {
-      problemStatement: 'Does the line 2x + y = 5 contain any invariant points under translation by vector (2, -1)?',
+      problemStatement: 'Point A(-4, -2) moves to A(1, 1). Check whether point B(-1, -2) moves to B(4, 1) under the same translation.',
       steps: [
-        { title: 'Examine translation vector', explanation: 'The vector is non-zero (2, -1).' },
-        { title: 'Apply invariant point property', explanation: 'A point is invariant if and only if it maps to itself.' },
-        { title: 'Conclude', explanation: 'Since every point moves by (2, -1), there are NO invariant points.' }
+        { title: 'Find the vector from A', explanation: 'The x-value changes by 1 - (-4) = 5. The y-value changes by 1 - (-2) = 3.' },
+        { title: 'Check point B', explanation: 'B(-1, -2) + (5, 3) = (4, 1), so it matches the given image point.' },
+        { title: 'Conclude', explanation: 'Both points move by the same vector, so the translation is consistent.' }
       ]
     },
     examApproach: [
-      'If an exam question asks: "State the number of invariant points under translation by (a, b)", write "None" if (a, b) is non-zero.'
+      'Compare the x-change and y-change for matching points.',
+      'Check that every matching pair has the same translation vector.'
     ],
     quizQuestions: [
       {
-        question: 'Under a non-zero translation, how many invariant points exist?',
-        options: ['None', 'Exactly one', 'Two points', 'Infinitely many'],
+        question: 'A(1, 2) maps to A(4, 0), and B(3, 2) maps to B(6, 0). What translation vector moves both points?',
+        options: ['(3, -2)', '(-3, 2)', '(4, 0)', '(2, 3)'],
         correctIndex: 0,
-        explanation: 'Every point on the Cartesian plane is displaced, so zero invariant points exist.'
+        explanation: 'Both points move 3 units right and 2 units down, so write 3 above -2 in the translation vector.'
       }
     ],
     prevPath: '/translations/points',
@@ -326,10 +327,10 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     subtitle: 'Comprehensive CSEC exam problems on translations',
     whatYouWillLearn: [
       'Solve multi-part CSEC translation questions.',
-      'Graph translated figures on Cartesian grids.',
-      'Express displacement accurately using column vectors.'
+      'Graph translated figures on coordinate grids.',
+      'Write the translation vector as a vertical column.'
     ],
-    conceptExplanation: 'Review all skills: translating vertices, determining displacement vectors from coordinates, reversing transformations, and stating the formal 2-mark CSEC description.',
+    conceptExplanation: 'Review how to move vertices, find translation vectors, work backwards and describe each move clearly.',
     conceptMath:'\\begin{pmatrix} x\' \\\\ y\' \\end{pmatrix} = \\begin{pmatrix} x \\\\ y \\end{pmatrix} + \\begin{pmatrix} a \\\\ b \\end{pmatrix}',
     gridConfig: {
       objectPolygon: [{ x: 2, y: -3 }, { x: 5, y: -3 }, { x: 4, y: -1 }],
@@ -343,8 +344,8 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
       problemStatement: 'Shape A has vertices (2, -3), (5, -3), and (4, -1). It is translated to A\' with vertices (-2, 2), (1, 2), and (0, 4). Write down the vector that translates A to A\'.',
       steps: [
         { title: 'Pick corresponding vertex', explanation: '(2, -3) maps to (-2, 2).' },
-        { title: 'Compute x displacement', explanation: '-2 - 2 = -4.' },
-        { title: 'Compute y displacement', explanation: '2 - (-3) = 5.' },
+        { title: 'Find horizontal change', explanation: '-2 - 2 = -4.' },
+        { title: 'Find vertical change', explanation: '2 - (-3) = 5.' },
         { title: 'Write column vector', explanation: 'Vector is (-4, 5)ᵀ.', math: '\\begin{pmatrix} -4 \\\\ 5 \\end{pmatrix}' }
       ]
     },
@@ -371,7 +372,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     whatYouWillLearn: [
       'Reflect across the x-axis (line y = 0): (x, y) -> (x, -y).',
       'Reflect across the y-axis (line x = 0): (x, y) -> (-x, y).',
-      'Reflect across arbitrary vertical line x = a and horizontal line y = b.'
+      'Reflect across any vertical mirror line x = a or horizontal mirror line y = b.'
     ],
     conceptExplanation: 'When reflecting in the x-axis, the x-coordinate stays unchanged and the y-coordinate changes sign. In the y-axis, the y-coordinate stays unchanged and x changes sign. For line x = a, the distance from x to a is reflected on the opposite side: x\' = 2a - x.',
     conceptMath:'\\text{x-axis: } (x, -y); \\quad \\text{y-axis: } (-x, y); \\quad x=a: (2a - x, y); \\quad y=b: (x, 2b - y)',
@@ -413,7 +414,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     whatYouWillLearn: [
       'Reflect across the line y = x using the swap rule (x, y) -> (y, x).',
       'Reflect across the line y = -x using the rule (x, y) -> (-y, -x).',
-      'Verify that the mirror line is the perpendicular bisector of AA\'.'
+      'Check that the mirror line is halfway between A and A′ and meets the line between them at a right angle.'
     ],
     conceptExplanation: 'The diagonal lines y = x and y = -x pass through the origin at 45°. Reflecting in y = x interchanges the coordinates: (x, y) becomes (y, x). Reflecting in y = -x interchanges and negates both coordinates: (x, y) becomes (-y, -x).',
     conceptMath:'(x, y) \\xrightarrow{\\text{in } y = x} (y, x), \\qquad (x, y) \\xrightarrow{\\text{in } y = -x} (-y, -x)',
@@ -451,14 +452,14 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
 
   '/reflections/images': {
     id: 'ref-images',
-    title: 'Finding Images and Mirror Lines',
-    subtitle: 'Constructing perpendicular bisectors between corresponding points',
+    title: 'Finding a Mirror Line',
+    subtitle: 'Find the line halfway between matching points',
     whatYouWillLearn: [
-      'Find the equation of a mirror line given object and image.',
+      'Find the mirror line from the object and its image.',
       'Use the midpoint formula to locate points on the mirror line.',
-      'Verify that the mirror line is perpendicular to AA\'.'
+      'Check that the mirror line meets the line between matching points at a right angle.'
     ],
-    conceptExplanation: 'When asked to find the mirror line between an object and its image, join any vertex A to its image A\'. The mirror line is the perpendicular bisector of segment AA\'. Its midpoint lies on the mirror line, and its gradient is the negative reciprocal of the gradient of AA\'.',
+    conceptExplanation: 'Join a corner to its matching image corner. The mirror line sits halfway between them and meets the line between them at a right angle. Use two matching pairs to check the line.',
     conceptMath:'\\text{Midpoint } M = \\left( \\frac{x_1 + x_2}{2}, \\frac{y_1 + y_2}{2} \\right), \\quad m_{\\text{mirror}} = -\\frac{1}{m_{AA\'}}',
     gridConfig: {
       objectPolygon: [{ x: 1, y: 2 }, { x: 4, y: 2 }, { x: 2, y: 5 }],
@@ -494,40 +495,41 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
 
   '/reflections/properties': {
     id: 'ref-properties',
-    title: 'Properties of Reflections',
-    subtitle: 'Perpendicular bisectors, invariant lines, and lateral inversion',
+    title: 'How Reflections Work',
+    subtitle: 'The mirror line sits halfway between matching points',
     whatYouWillLearn: [
-      'Identify invariant points (any point on the mirror line is invariant).',
-      'Explain why reflections reverse orientation.',
-      'Prove congruency between object and image.'
+      'Check that matching points are the same distance from the mirror line.',
+      'Use a right angle to check the distance to the mirror line.',
+      'Recognise that a reflection flips the order of the vertices.'
     ],
-    conceptExplanation: 'Reflections preserve side lengths, angles, and area. However, they reverse orientation (clockwise becomes anticlockwise). Every point lying on the mirror line is invariant (maps onto itself). Lines perpendicular to the mirror line are invariant lines.',
-    conceptMath:'P \\in L \\implies P\' = P \\quad (\\text{Invariant})',
+    conceptExplanation: 'In a reflection, the mirror line is halfway between each point and its image. The line joining matching points meets the mirror line at a right angle. Reflections keep lengths the same and flip the shape.',
+    conceptMath: '\\text{The mirror line sits halfway between matching points, at a right angle}',
     gridConfig: {
       objectPolygon: [{ x: 0, y: 1 }, { x: 3, y: 1 }, { x: 0, y: 4 }],
       imagePolygon: [{ x: 0, y: 1 }, { x: -3, y: 1 }, { x: 0, y: 4 }],
       objectLabel: 'Object',
-      imageLabel: 'Reflected',
+      imageLabel: 'Reflected image',
       mirrorLine: { type: 'axis', name: 'y-axis (x = 0)' },
       showConstructionRays: true
     },
     guidedExample: {
-      problemStatement: 'Which vertices of triangle ABC with A(0, 2), B(4, 2), C(0, 5) are invariant under reflection in the y-axis?',
+      problemStatement: 'Point A(3, 5) is reflected in the line x = 1. Find the image point.',
       steps: [
-        { title: 'Equation of y-axis', explanation: 'The y-axis is the line x = 0.' },
-        { title: 'Check x-coordinates', explanation: 'A has x = 0 and C has x = 0. Both lie on the mirror line.' },
-        { title: 'State invariant vertices', explanation: 'Vertices A and C are invariant.' }
+        { title: 'Measure to the mirror line', explanation: 'A is 2 units to the right of x = 1.' },
+        { title: 'Move the same distance across', explanation: 'The image is 2 units to the left of x = 1, so its x-coordinate is -1.' },
+        { title: 'Keep the other coordinate', explanation: 'The y-coordinate stays 5. The image is (-1, 5).' }
       ]
     },
     examApproach: [
-      'In CSEC questions asking: "State any invariant point(s)", look for vertices that lie directly on the mirror line.'
+      'Find the distance from a point to the mirror line.',
+      'Place its image the same distance on the other side.'
     ],
     quizQuestions: [
       {
-        question: 'Under reflection in the line x = 4, which point is invariant?',
-        options: ['(4, -2)', '(0, 4)', '(-4, 2)', '(2, 4)'],
+        question: 'Point (5, 1) is reflected in the line y = 3. What is its image?',
+        options: ['(5, 5)', '(1, 5)', '(5, -1)', '(3, 1)'],
         correctIndex: 0,
-        explanation: 'Any point whose x-coordinate is 4 lies on the mirror line and is invariant.'
+        explanation: 'The point is 2 units below y = 3, so its image is 2 units above the line: (5, 5).'
       }
     ],
     prevPath: '/reflections/images',
@@ -537,13 +539,13 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
   '/reflections/practice': {
     id: 'ref-practice',
     title: 'Reflection Examination Practice',
-    subtitle: 'Past CXC question patterns and full description practice',
+    subtitle: 'Complete description practice',
     whatYouWillLearn: [
-      'Solve full 2-mark reflection exam questions.',
+      'Practise complete reflection descriptions.',
       'Plot reflected images on graph paper accurately.',
       'State mirror lines using correct algebraic equations.'
     ],
-    conceptExplanation: 'To gain full 2 marks for reflection questions on CSEC Paper 02: (1) State the word "Reflection", (2) State the exact equation of the mirror line (e.g. "in the line x = 2" or "in the y-axis").',
+    conceptExplanation: 'A complete reflection description names the reflection and identifies its mirror line (for example, the line x = 2 or the y-axis). Follow the mark allocation given in each question.',
     conceptMath:'\\text{Reflection in the line } y = mx + c',
     gridConfig: {
       objectPolygon: [{ x: -3, y: 2 }, { x: -1, y: 2 }, { x: -2, y: 5 }],
@@ -556,7 +558,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     guidedExample: {
       problemStatement: 'Describe fully the single transformation that maps T onto T\'.',
       steps: [
-        { title: 'Observe congruency and orientation', explanation: 'Side lengths are identical, but orientation is laterally inverted. It is a reflection.' },
+        { title: 'Check size and whether the shape flipped', explanation: 'The side lengths are the same, but the shape has flipped. It is a reflection.' },
         { title: 'Find mirror line', explanation: 'Midpoint of (-2, 5) and (2, 5) is (0, 5). The mirror line is the y-axis (x = 0).' },
         { title: 'Write full description', explanation: 'Reflection in the y-axis (or line x = 0).' }
       ]
@@ -624,11 +626,11 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
   '/rotations/centres': {
     id: 'rot-centres',
     title: 'Rotations About Other Centres (h, k)',
-    subtitle: 'Pivoting shapes about non-origin points on the coordinate plane',
+    subtitle: 'Turn a shape around a point other than (0, 0)',
     whatYouWillLearn: [
-      'Rotate shapes about arbitrary coordinate centres (h, k).',
-      'Use the translate-rotate-translate method.',
-      'Use tracing paper or perpendicular vector methods.'
+      'Turn shapes around a chosen point, such as (h, k).',
+      'Move the shape to the origin, turn it, then move it back.',
+      'Use tracing paper or follow the coordinate steps.'
     ],
     conceptExplanation: 'When the centre of rotation is not the origin but (h, k), shift the coordinate system so (h, k) acts as the origin: (1) Subtract centre: (x - h, y - k), (2) Apply rotation rule, (3) Add centre back: (x\' + h, y\' + k).',
     conceptMath:'(x, y) \\xrightarrow{-(h, k)} (x-h, y-k) \\xrightarrow{\\text{rotate}} (X\', Y\') \\xrightarrow{+(h, k)} (X\'+h, Y\'+k)',
@@ -651,14 +653,14 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
       ]
     },
     examApproach: [
-      'In CSEC exams, tracing paper is provided! Place tracing paper over the grid, trace the shape, pin your pencil at (h, k), and turn.'
+      'If tracing paper is available and permitted, place it over the grid, trace the shape, keep the centre (h, k) fixed, and turn. Otherwise, use the coordinate rules or draw lines halfway between matching points at right angles.'
     ],
     quizQuestions: [
       {
-        question: 'If a point is rotated about itself as the centre of rotation, what are the image coordinates?',
-        options: ['The exact same coordinates (it is invariant)', '(0, 0)', 'Opposite coordinates', 'Undefined'],
+        question: 'Point A(3, 2) is rotated 90° anticlockwise about C(1, 1). What are the image coordinates?',
+        options: ['(0, 3)', '(3, 0)', '(2, 1)', '(-1, 2)'],
         correctIndex: 0,
-        explanation: 'The centre of rotation is always an invariant point.'
+        explanation: 'From C(1, 1), the point is (2, 1). A 90° anticlockwise turn gives (-1, 2); add the centre back to get (0, 3).'
       }
     ],
     prevPath: '/rotations/origin',
@@ -668,14 +670,14 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
   '/rotations/identify': {
     id: 'rot-identify',
     title: 'Identifying & Describing Rotations',
-    subtitle: 'Finding the centre, angle, and direction for full 3 CSEC marks',
+    subtitle: 'Finding the centre, angle and direction of a rotation',
     whatYouWillLearn: [
-      'Locate the centre of rotation using intersecting perpendicular bisectors.',
+      'Draw lines halfway between two pairs of matching corners. Where they cross is the centre of rotation.',
       'Measure the angle of rotation between ray CA and ray CA\'.',
-      'State all 3 required CSEC parameters.'
+      'State the centre, angle and direction.'
     ],
-    conceptExplanation: 'To find the centre of rotation C: (1) Join A to A\' and draw its perpendicular bisector, (2) Join B to B\' and draw its perpendicular bisector. The intersection point of the two bisectors is the centre of rotation C. The angle between CA and CA\' is the rotation angle.',
-    conceptMath:'C = \\text{Perpendicular Bisector}(AA\') \\cap \\text{Perpendicular Bisector}(BB\')',
+    conceptExplanation: 'Join two corners to their matching image corners. For each pair, draw a line halfway between them at a right angle. Where the two lines cross is the centre of rotation. The angle from the centre to a corner and its image gives the turn angle.',
+    conceptMath:'C = \\text{where the two halfway lines meet}',
     gridConfig: {
       objectPolygon: [{ x: 1, y: 2 }, { x: 3, y: 2 }, { x: 1, y: 4 }],
       imagePolygon: [{ x: -2, y: 1 }, { x: -2, y: 3 }, { x: -4, y: 1 }],
@@ -688,18 +690,18 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     guidedExample: {
       problemStatement: 'Describe fully the transformation mapping Triangle P onto Triangle Q.',
       steps: [
-        { title: 'Check shape and orientation', explanation: 'Both triangles are congruent. Orientation is preserved, but sides are rotated. It is a rotation.' },
-        { title: 'Find centre of rotation', explanation: 'Bisectors of AA\' and BB\' intersect at (0, 0).' },
-        { title: 'Determine angle and direction', explanation: 'Vector (1, 2) maps to (-2, 1). This is 90° anticlockwise.' },
+        { title: 'Check size and whether the shape turned', explanation: 'The triangles are the same size and have not flipped. The shape has turned, so it is a rotation.' },
+        { title: 'Find centre of rotation', explanation: 'The two halfway lines meet at (0, 0), so that is the rotation centre.' },
+        { title: 'Determine angle and direction', explanation: 'Point (1, 2) maps to point (-2, 1). This is a 90° anticlockwise turn.' },
         { title: 'Write complete description', explanation: 'Rotation of 90° anticlockwise about the centre (0, 0).' }
       ]
     },
     examApproach: [
-      'Full 3 marks breakdown: 1 mark for "Rotation", 1 mark for "90° anticlockwise", 1 mark for "centre (0, 0)".'
+      'A complete description names the rotation, gives its centre, and states its angle and direction. Marks depend on the question.'
     ],
     quizQuestions: [
       {
-        question: 'Which of the following descriptions would earn full marks on a CSEC exam?',
+        question: 'Which of the following is a complete description of this rotation?',
         options: ['Rotation of 90° anticlockwise about centre (2, 1)', 'Rotated by 90°', 'Turned about (2, 1)', 'Rotation about (0,0)'],
         correctIndex: 0,
         explanation: 'Must include all three: transformation type, angle & direction, and centre coordinates.'
@@ -711,44 +713,45 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
 
   '/rotations/properties': {
     id: 'rot-properties',
-    title: 'Properties of Rotations',
-    subtitle: 'Isometry, circular symmetry, and invariant centres',
+    title: 'How Rotations Work',
+    subtitle: 'A turn keeps every point the same distance from the centre',
     whatYouWillLearn: [
-      'Explain why rotations preserve side lengths and angles (isometry).',
-      'Identify the unique invariant point of a rotation.',
-      'Understand why distance from centre to vertex is constant.'
+      'Check that a rotation keeps the shape the same size.',
+      'Measure distances from the centre before and after a turn.',
+      'Recognise that a rotation does not flip the shape.'
     ],
-    conceptExplanation: 'Under rotation, every point moves along a circular arc centred at the centre of rotation. The distance from the centre to any object point P equals the distance from the centre to its image point P\'. The centre of rotation itself is the ONLY invariant point.',
-    conceptMath:'CP = CP\', \\quad \\angle PCP\' = \\theta',
+    conceptExplanation: 'A rotation turns a shape around a centre. Each point and its image stay the same distance from that centre. The side lengths and angles stay the same too.',
+    conceptMath: 'OP = OP\'',
     gridConfig: {
       objectPolygon: [{ x: 2, y: 1 }, { x: 4, y: 1 }, { x: 3, y: 3 }],
       imagePolygon: [{ x: -1, y: 2 }, { x: -1, y: 4 }, { x: -3, y: 3 }],
       objectLabel: 'Object',
       imageLabel: 'Image',
       centrePoint: { x: 0, y: 0 },
-      centreLabel: 'Invariant Centre (0,0)',
+      centreLabel: 'Centre',
       showConstructionRays: true
     },
     guidedExample: {
-      problemStatement: 'Point A(3, 4) is rotated about origin O(0, 0) to A\'. Find the distance OA\'.',
+      problemStatement: 'Point A(3, 4) is rotated about the origin. How far is its image from the origin?',
       steps: [
-        { title: 'Calculate distance OA', explanation: 'OA = √(3² + 4²) = √(9 + 16) = √25 = 5 units.' },
-        { title: 'Apply rotation distance property', explanation: 'Rotations preserve distances from the centre.' },
-        { title: 'State OA\'', explanation: 'OA\' = OA = 5 units.' }
+        { title: 'Find the distance to the centre', explanation: 'OA = √(3² + 4²) = √25 = 5 units.' },
+        { title: 'Use the rotation rule', explanation: 'Turning the point does not change its distance from the centre.' },
+        { title: 'Answer', explanation: 'The image is 5 units from the origin.' }
       ]
     },
     examApproach: [
-      'If given a rotation, check that distance from centre to A equals distance from centre to A\'.'
+      'Check that matching points are the same distance from the rotation centre.',
+      'Check that side lengths stay the same.'
     ],
     quizQuestions: [
       {
-        question: 'How many invariant points exist under a non-trivial rotation (angle not a multiple of 360°)?',
-        options: ['Exactly 1 (the centre)', '0', '2', 'Infinitely many'],
+        question: 'Point A is 5 units from the centre of a rotation. How far is its image from the centre?',
+        options: ['5 units', '10 units', 'It depends on the angle', '0 units'],
         correctIndex: 0,
-        explanation: 'The centre of rotation is the only point that does not change position.'
+        explanation: 'A rotation keeps each point the same distance from its centre.'
       }
     ],
-    prevPath: '/rotations/identify',
+    prevPath: '/rotations/centres',
     nextPath: '/rotations/practice'
   },
 
@@ -761,7 +764,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
       'Identify centres from coordinate diagrams.',
       'Distinguish 90° clockwise vs. 90° anticlockwise.'
     ],
-    conceptExplanation: 'Practise determining centres, calculating angles, and stating full descriptions under timed exam conditions.',
+    conceptExplanation: 'Practise finding centres and angles, then writing complete rotation descriptions.',
     conceptMath:'(x, y) \\longrightarrow (x\', y\')',
     gridConfig: {
       objectPolygon: [{ x: 1, y: 1 }, { x: 3, y: 1 }, { x: 2, y: 3 }],
@@ -784,10 +787,10 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     ],
     quizQuestions: [
       {
-        question: 'Which transformation maps point (4, -1) to (1, 4)?',
+        question: 'Which transformation maps both (4, -1) to (1, 4) and (2, 1) to (-1, 2)?',
         options: ['Rotation 90° anticlockwise about (0,0)', 'Rotation 90° clockwise about (0,0)', 'Reflection in y = -x', 'Translation by (-3, 5)ᵀ'],
         correctIndex: 0,
-        explanation: '(-y, x) = (-(-1), 4) = (1, 4), which is 90° anticlockwise about the origin.'
+        explanation: 'A 90° anticlockwise rotation maps (x, y) to (-y, x), giving (1, 4) and (-1, 2). The second point rules out the translation that would also map the first point.'
       }
     ],
     prevPath: '/rotations/properties',
@@ -864,7 +867,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
       ]
     },
     examApproach: [
-      'Do NOT write "Reduction" as the transformation name in CSEC. You MUST write "Enlargement with scale factor 1/2".'
+      'For a reduction, describe an enlargement with a scale factor between 0 and 1; for example, k = 1/2.'
     ],
     quizQuestions: [
       {
@@ -884,10 +887,10 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     subtitle: 'Inverted figures located on the opposite side of the centre',
     whatYouWillLearn: [
       'Understand negative scale factors: the image is inverted and on the opposite side of the centre.',
-      'Multiply displacement vectors by negative numbers: Vector(C -> A\') = k * Vector(C -> A).',
+      'A negative scale factor puts the image on the opposite side of the centre.',
       'Compare negative enlargement with combinations of enlargement and 180° rotation.'
     ],
-    conceptExplanation: 'When the scale factor k is negative, the image appears on the opposite side of the centre of enlargement and is inverted (upside down). If k = -1, the enlargement is identical to a 180° rotation about the centre.',
+    conceptExplanation: 'When k is negative, each image point lies on the opposite ray from the centre and its distance from the centre is multiplied by |k|. This is equivalent to a 180° rotation followed by an enlargement of scale factor |k|. For k = -1, it is exactly a 180° rotation about the centre.',
     conceptMath:'k < 0 \\implies \\vec{CA\'} = -|k| \\cdot \\vec{CA} \\quad (\\text{Opposite side})',
     gridConfig: {
       objectPolygon: [{ x: 1, y: 1 }, { x: 3, y: 1 }, { x: 1, y: 3 }],
@@ -949,7 +952,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
       ]
     },
     examApproach: [
-      'State: (1) "Enlargement", (2) "Scale factor k = ...", (3) "Centre (...)" for all 3 marks.'
+      'For a complete enlargement description, state the centre and signed scale factor. Marks depend on the question.'
     ],
     quizQuestions: [
       {
@@ -970,7 +973,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     whatYouWillLearn: [
       'Distinguish linear scale factor k from area scale factor k².',
       'Calculate the area of an image given the object area and scale factor.',
-      'Identify invariant points under enlargement (the centre is the only invariant point).'
+      'Compare the area before and after an enlargement.'
     ],
     conceptExplanation: 'Under enlargement by scale factor k, all side lengths are multiplied by |k|. However, the area of the figure is multiplied by k²! This is one of CXC\'s favorite examination topics.',
     conceptMath:'\\text{Area of Image} = k^2 \\times \\text{Area of Object}',
@@ -1008,9 +1011,9 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
   '/enlargements/practice': {
     id: 'enl-practice',
     title: 'Enlargement Examination Practice',
-    subtitle: 'Past CXC question patterns and full description practice',
+    subtitle: 'Complete enlargement description practice',
     whatYouWillLearn: [
-      'Solve full 3-mark CSEC enlargement problems.',
+      'Practise enlargement calculations and complete descriptions.',
       'Calculate scale factors for reductions and negative enlargements.',
       'Determine missing coordinates using vector scale ratios.'
     ],

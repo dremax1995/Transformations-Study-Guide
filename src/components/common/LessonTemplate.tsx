@@ -6,10 +6,41 @@
 import React, { useState } from 'react';
 import { 
   CheckCircle2, ChevronLeft, ChevronRight, HelpCircle, AlertTriangle, 
-  Lightbulb, Check, ArrowRight, Eye, ShieldCheck, Sparkles 
+  Lightbulb, Check, ArrowRight, Eye, ShieldCheck, Sparkles, Volume2, Youtube 
 } from 'lucide-react';
 import { useProgress } from '../../context/ProgressContext';
+import { useCelebration } from './CelebrationContext';
 import { MathText } from '../math/MathText';
+
+const renderVectorNotation = (text: string, formatBarePairs = false): React.ReactNode => {
+  const pattern = formatBarePairs
+    ? /\(?(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)\)?(?:ᵀ)?/g
+    : /\b((?:(?:translation|inverse|forward|reverse|column)\s+)?vector)\s*(?:(?:is|=|by|of|:)\s*)?\(?(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)\)?(?:ᵀ)?/gi;
+  const pieces: React.ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  let key = 0;
+  while ((match = pattern.exec(text)) !== null) {
+    pieces.push(text.slice(lastIndex, match.index));
+    const x = match[formatBarePairs ? 1 : 2];
+    const y = match[formatBarePairs ? 2 : 3];
+    const vectorMath = "\\begin{pmatrix} " + x + " \\\\ " + y + " \\end{pmatrix}";
+    if (!formatBarePairs) pieces.push(match[1] + " ");
+    pieces.push(<MathText key={key++} math={vectorMath} />);
+    lastIndex = match.index + match[0].length;
+  }
+  if (!key) return text;
+  pieces.push(text.slice(lastIndex));
+  return <>{pieces}</>;
+};
+
+const lessonVideoFor = (lessonId: string) => {
+  if (lessonId.startsWith('trans-')) return { title: 'Translations', url: 'https://www.youtube.com/watch?v=KBsM2nLChrk' };
+  if (lessonId.startsWith('ref-')) return { title: 'Reflections', url: 'https://www.youtube.com/watch?v=GOR--JqCRA0' };
+  if (lessonId.startsWith('rot-')) return { title: 'Rotations', url: 'https://www.youtube.com/watch?v=Fs4Cr5JRT04' };
+  if (lessonId.startsWith('enl-')) return { title: 'Enlargements', url: 'https://www.youtube.com/watch?v=0JLw4dOlvHg' };
+  return { title: 'All four transformations', url: 'https://www.youtube.com/watch?v=qMuc-nWCVaI' };
+};
 
 export interface QuizQuestion {
   question: string;
@@ -28,6 +59,7 @@ interface LessonTemplateProps {
   conceptMath?: string;
   properties?: string[];
   interactiveComponent?: React.ReactNode;
+  graphCanDrag?: boolean;
   guidedExample?: {
     problemStatement: string;
     steps: { title: string; explanation: string; math?: string }[];
@@ -49,6 +81,7 @@ export const LessonTemplate: React.FC<LessonTemplateProps> = ({
   conceptMath,
   properties,
   interactiveComponent,
+  graphCanDrag = false,
   guidedExample,
   examApproach,
   commonMistakes,
@@ -58,6 +91,7 @@ export const LessonTemplate: React.FC<LessonTemplateProps> = ({
   onNavigate,
 }) => {
   const { isLessonComplete, markLessonComplete, saveQuizScore } = useProgress();
+  const { celebrate } = useCelebration();
 
   const [revealedSteps, setRevealedSteps] = useState<number>(-1);
   const [quizAnswers, setQuizAnswers] = useState<Record<number, number>>({});
@@ -65,6 +99,7 @@ export const LessonTemplate: React.FC<LessonTemplateProps> = ({
   const [quizScore, setQuizScore] = useState<number>(0);
 
   const completed = isLessonComplete(lessonId);
+  const lessonVideo = lessonVideoFor(lessonId);
 
   const handleQuizSubmit = () => {
     if (!quizQuestions) return;
@@ -78,6 +113,7 @@ export const LessonTemplate: React.FC<LessonTemplateProps> = ({
     setQuizScore(percentage);
     setQuizSubmitted(true);
     saveQuizScore(lessonId, percentage);
+    if (correctCount > 0) celebrate();
     if (percentage >= 70) {
       markLessonComplete(lessonId);
     }
@@ -90,7 +126,7 @@ export const LessonTemplate: React.FC<LessonTemplateProps> = ({
         <div className="space-y-2 max-w-3xl">
           <div className="flex items-center space-x-2">
             <span className="px-3 py-1 rounded-full text-xs font-bold bg-[var(--primary)]/10 text-[var(--primary)]">
-              CSEC Lesson Module
+              CSEC maths lesson
             </span>
             {completed && (
               <span className="flex items-center space-x-1 text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full">
@@ -107,24 +143,31 @@ export const LessonTemplate: React.FC<LessonTemplateProps> = ({
           </p>
         </div>
 
-        <button
-          onClick={() => markLessonComplete(lessonId)}
-          className={`px-5 py-2.5 rounded-2xl text-xs font-bold transition-all shadow-md flex items-center space-x-2 shrink-0 ${
-            completed
-              ? 'bg-gradient-to-r from-[var(--primary)] to-[var(--secondary)] text-white'
-              : 'bg-[var(--surface-hover)] border border-[var(--border)] text-[var(--text)] hover:border-[var(--primary)]'
-          }`}
-        >
-          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-          <span>{completed ? 'Marked Completed' : 'Mark as Completed'}</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button type="button" disabled title="Audio guide coming soon" className="px-4 py-2.5 rounded-2xl text-xs font-bold border border-[var(--border)] bg-[var(--surface-hover)] text-[var(--muted)] opacity-75 flex items-center gap-2 cursor-not-allowed">
+            <Volume2 className="h-4 w-4" />
+            <span>Listen</span>
+            <span className="text-[10px] font-medium">Coming soon</span>
+          </button>
+          <button
+            onClick={() => markLessonComplete(lessonId)}
+            className={`px-5 py-2.5 rounded-2xl text-xs font-bold transition-all shadow-md flex items-center space-x-2 shrink-0 ${
+              completed
+                ? 'bg-gradient-to-r from-[var(--primary)] to-[var(--secondary)] text-white'
+                : 'bg-[var(--surface-hover)] border border-[var(--border)] text-[var(--text)] hover:border-[var(--primary)]'
+            }`}
+          >
+            <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+            <span>{completed ? 'Marked Completed' : 'Mark as Completed'}</span>
+          </button>
+        </div>
       </div>
 
       {/* 2. Responsive Two-Column Layout (58% Theory/Examples, 42% Interactive Visual) */}
       <div className="grid lg:grid-cols-12 gap-8 items-start">
         {/* Left Column (58%): Learning Content, Examples, Strategy, Mistakes */}
         <div className="lg:col-span-7 space-y-8">
-          {/* A. Learning Objectives */}
+          {/* A. By the end, you can */}
           <div className="p-6 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs space-y-3">
             <h2 className="text-base font-black flex items-center space-x-2 text-[var(--text)]">
               <Lightbulb className="w-4 h-4 text-amber-500 shrink-0" />
@@ -140,7 +183,7 @@ export const LessonTemplate: React.FC<LessonTemplateProps> = ({
             </ul>
           </div>
 
-          {/* B. Understanding the Concept */}
+          {/* B. Key idea */}
           <div className="p-6 sm:p-8 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs space-y-4">
             <h2 className="text-lg font-black flex items-center space-x-2 text-[var(--text)]">
               <HelpCircle className="w-5 h-5 text-[var(--primary)] shrink-0" />
@@ -156,7 +199,7 @@ export const LessonTemplate: React.FC<LessonTemplateProps> = ({
             )}
           </div>
 
-          {/* C. Important Properties (if provided) */}
+          {/* C. What to remember (if provided) */}
           {properties && properties.length > 0 && (
             <div className="p-6 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs space-y-3">
               <h2 className="text-base font-black flex items-center space-x-2 text-[var(--text)]">
@@ -179,16 +222,16 @@ export const LessonTemplate: React.FC<LessonTemplateProps> = ({
             <div className="p-6 sm:p-8 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs space-y-6">
               <div className="space-y-1">
                 <span className="text-[10px] font-black uppercase tracking-wider text-[var(--primary)]">
-                  CSEC Examination Problem
+                  Exam-style question
                 </span>
                 <h2 className="text-lg font-black text-[var(--text)]">
-                  Guided Example & Solution
+                  Example question and answer
                 </h2>
               </div>
 
               <div className="p-5 rounded-2xl bg-amber-500/10 border-l-4 border-amber-500 text-xs sm:text-sm">
                 <strong className="block font-bold text-amber-700 dark:text-amber-400 mb-1">Problem Statement:</strong>
-                <span className="text-[var(--text)] font-medium">{guidedExample.problemStatement}</span>
+                <span className="text-[var(--text)] font-medium">{renderVectorNotation(guidedExample.problemStatement)}</span>
               </div>
 
               <div className="space-y-3">
@@ -202,7 +245,7 @@ export const LessonTemplate: React.FC<LessonTemplateProps> = ({
                         Step {idx + 1}: {step.title}
                       </span>
                       <p className="text-xs sm:text-sm text-[var(--text)] font-medium leading-relaxed">
-                        {step.explanation}
+                        {renderVectorNotation(step.explanation)}
                       </p>
                       {step.math && (
                         <div className="pt-1.5 font-mono text-xs sm:text-sm font-bold text-[var(--primary)]">
@@ -231,7 +274,7 @@ export const LessonTemplate: React.FC<LessonTemplateProps> = ({
           <div className="grid sm:grid-cols-2 gap-6">
             {examApproach && (
               <div className="p-6 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs space-y-3">
-                <h3 className="text-sm font-black text-[var(--text)]">Exam Approach</h3>
+                <h3 className="text-sm font-black text-[var(--text)]">How to solve it</h3>
                 <ol className="space-y-2 text-xs font-medium text-[var(--text)]">
                   {examApproach.map((item, idx) => (
                     <li key={idx} className="flex items-start space-x-2">
@@ -249,7 +292,7 @@ export const LessonTemplate: React.FC<LessonTemplateProps> = ({
               <div className="p-6 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs space-y-3">
                 <h3 className="text-sm font-black text-rose-600 dark:text-rose-400 flex items-center space-x-1.5">
                   <AlertTriangle className="w-4 h-4" />
-                  <span>Common Pitfalls</span>
+                  <span>Common mistakes</span>
                 </h3>
                 <div className="space-y-2">
                   {commonMistakes.map((item, idx) => (
@@ -265,24 +308,44 @@ export const LessonTemplate: React.FC<LessonTemplateProps> = ({
         </div>
 
         {/* Right Column (42%): Prominent Interactive Coordinate Plane & Practice */}
-        <div className="lg:col-span-5 space-y-8 sticky top-24">
+        <div className="lg:col-span-5 space-y-8 lg:sticky lg:top-24">
+          <a
+            href={lessonVideo.url}
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 text-left transition-colors hover:border-[var(--primary)]"
+          >
+            <span className="flex items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-500/10 text-red-600 dark:text-red-400">
+                <Youtube className="h-5 w-5" />
+              </span>
+              <span>
+                <span className="block text-xs font-bold text-[var(--muted)]">Watch a short video</span>
+                <span className="mt-0.5 block text-sm font-black text-[var(--text)]">{lessonVideo.title}</span>
+              </span>
+            </span>
+            <ArrowRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
+          </a>
+
           {/* Prominent Visual Exploration / Coordinate Workspace */}
           {interactiveComponent && (
             <div className="p-6 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-sm space-y-4">
               <div className="flex items-center justify-between">
                 <h2 className="text-base font-black flex items-center space-x-2">
                   <Eye className="w-4 h-4 text-[var(--primary)]" />
-                  <span>Visual Exploration</span>
+                  <span>{graphCanDrag ? 'Visual Exploration' : 'Graph Example'}</span>
                 </h2>
-                <span className="text-xs font-bold text-[var(--muted)]">Interactive Plane</span>
+                <span className="text-xs font-bold text-[var(--muted)]">{graphCanDrag ? 'Interactive Plane' : 'Diagram'}</span>
               </div>
               <div className="flex justify-center">
-                {interactiveComponent}
+                {React.isValidElement(interactiveComponent)
+                  ? React.cloneElement(interactiveComponent as React.ReactElement<{ interactive?: boolean }>, { interactive: graphCanDrag })
+                  : interactiveComponent}
               </div>
             </div>
           )}
 
-          {/* Test Your Understanding (Quiz Section) */}
+          {/* Try it (Quiz Section) */}
           {quizQuestions && quizQuestions.length > 0 && (
             <div className="p-6 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-sm space-y-6">
               <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
@@ -298,7 +361,7 @@ export const LessonTemplate: React.FC<LessonTemplateProps> = ({
                   return (
                     <div key={qIdx} className="space-y-3">
                       <p className="font-bold text-xs sm:text-sm text-[var(--text)]">
-                        Q{qIdx + 1}. {q.question} {q.math && <MathText math={q.math} />}
+                        Q{qIdx + 1}. {renderVectorNotation(q.question)} {q.math && <MathText math={q.math} />}
                       </p>
                       <div className="space-y-2">
                         {q.options.map((opt, optIdx) => (
@@ -317,7 +380,7 @@ export const LessonTemplate: React.FC<LessonTemplateProps> = ({
                               onChange={() => setQuizAnswers(prev => ({ ...prev, [qIdx]: optIdx }))}
                               className="accent-[var(--primary)]"
                             />
-                            <span>{opt}</span>
+                            <span>{renderVectorNotation(opt, /\b(?:which|what)(?:\s+is)?\s+(?:the\s+)?(?:translation\s+)?vector\b|vector notation|translation vector/i.test(q.question))}</span>
                           </label>
                         ))}
                       </div>
@@ -327,7 +390,7 @@ export const LessonTemplate: React.FC<LessonTemplateProps> = ({
                           isCorrect ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-700 dark:text-rose-300'
                         }`}>
                           {isCorrect ? '✅ Correct! ' : '❌ Incorrect. '}
-                          {q.explanation}
+                          {renderVectorNotation(q.explanation)}
                         </div>
                       )}
                     </div>
@@ -345,7 +408,7 @@ export const LessonTemplate: React.FC<LessonTemplateProps> = ({
                   ) : (
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-xs">
-                        Score: <span className={quizScore >= 70 ? 'text-emerald-600' : 'text-rose-600'}>{quizScore}%</span>
+                        Your score: <span className={quizScore >= 70 ? 'text-emerald-600' : 'text-rose-600'}>{quizScore}%</span>
                       </span>
                       <button
                         onClick={() => setQuizSubmitted(false)}

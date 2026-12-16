@@ -19,13 +19,13 @@ export const QuickRevision: React.FC = () => {
         <div>
           <div className="inline-flex items-center space-x-1.5 text-xs font-bold text-[var(--primary)] uppercase tracking-wider mb-1">
             <Zap className="w-4 h-4 fill-[var(--primary)]" />
-            <span>High-Yield CSEC Revision</span>
+            <span>Quick CSEC Revision</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-black tracking-tight">
             Quick Revision Guide
           </h1>
           <p className="text-xs sm:text-sm text-[var(--muted)] font-medium mt-1">
-            High-yield definitions, essential coordinate mapping rules, and vital distinctions for CSEC Mathematics.
+            Key definitions, coordinate mapping rules and distinctions for CSEC Mathematics.
           </p>
         </div>
         <button
@@ -51,15 +51,11 @@ export const QuickRevision: React.FC = () => {
             </div>
             <div className="p-3.5 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)]">
               <strong className="text-[var(--text)] font-black">Image:</strong>
-              <p className="text-[var(--muted)] mt-0.5">The resulting figure after transformation, denoted with prime notation (<MathText math="A', B', C'" />).</p>
+              <p className="text-[var(--muted)] mt-0.5">The new shape after a move. Some questions use prime marks (<MathText math="A', B', C'" />); others use new labels, such as P for the object and Q for the image.</p>
             </div>
             <div className="p-3.5 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)]">
-              <strong className="text-[var(--text)] font-black">Invariant Point:</strong>
-              <p className="text-[var(--muted)] mt-0.5">A point that maps directly to itself under a transformation (e.g. any point on a mirror line, or the centre of rotation/enlargement).</p>
-            </div>
-            <div className="p-3.5 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)]">
-              <strong className="text-[var(--text)] font-black">Isometry (Congruency):</strong>
-              <p className="text-[var(--muted)] mt-0.5">Transformations that preserve side lengths and angles: Translations, Reflections, and Rotations.</p>
+              <strong className="text-[var(--text)] font-black">Same size and shape:</strong>
+              <p className="text-[var(--muted)] mt-0.5">Translations, reflections and rotations keep side lengths the same. An enlargement with scale factor 1 or -1 does too.</p>
             </div>
           </div>
         </div>
@@ -103,29 +99,29 @@ export const QuickRevision: React.FC = () => {
         </div>
       </div>
 
-      {/* High-Yield CSEC Exam Distinctions */}
+      {/* CSEC Exam Distinctions */}
       <div className="p-6 sm:p-8 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs space-y-4">
         <h2 className="text-base font-black text-[var(--primary)] flex items-center space-x-2">
           <Sparkles className="w-4 h-4 text-amber-500" />
-          <span>Vital CSEC Examination Distinctions</span>
+          <span>Quick reminders for CSEC</span>
         </h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs leading-relaxed">
           <div className="p-4 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)] space-y-1">
-            <span className="font-bold text-[var(--text)] block">Congruent vs Similar</span>
+            <span className="font-bold text-[var(--text)] block">Same size or same shape?</span>
             <p className="text-[var(--muted)]">
-              Translations, reflections, and rotations produce <strong>congruent</strong> shapes (identical lengths). Enlargements produce <strong>similar</strong> shapes (proportional lengths).
+              Translations, reflections, rotations, and enlargements with |k| = 1 keep the same size and shape (<strong>congruent</strong>). Other enlargements keep the same shape but change size (<strong>similar</strong>).
             </p>
           </div>
           <div className="p-4 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)] space-y-1">
-            <span className="font-bold text-[var(--text)] block">Direct vs Opposite Orientation</span>
+            <span className="font-bold text-[var(--text)] block">Did the shape flip?</span>
             <p className="text-[var(--muted)]">
-              Translations and rotations preserve circular vertex order. Only reflections reverse orientation (clockwise becomes anticlockwise).
+              Slides, turns, and enlargements keep the corner order. A reflection flips the shape, so the corner order changes.
             </p>
           </div>
           <div className="p-4 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)] space-y-1">
-            <span className="font-bold text-[var(--text)] block">Linear k vs Area Scale k²</span>
+            <span className="font-bold text-[var(--text)] block">Side length and area</span>
             <p className="text-[var(--muted)]">
-              Perimeters and side lengths scale by <MathText math="|k|" />. Area of the image always scales by <MathText math="k^2" />. Area scale factor is never negative.
+              Multiply side lengths by <MathText math="|k|" />. The image area changes by <MathText math="k^2" />. Area cannot be negative.
             </p>
           </div>
         </div>

@@ -5,6 +5,7 @@
 
 import React, { useState } from 'react';
 import { useProgress } from '../../context/ProgressContext';
+import { useCelebration } from '../common/CelebrationContext';
 import { MathText } from '../math/MathText';
 import { 
   Award, CheckCircle2, AlertCircle, RotateCcw, ChevronLeft, ChevronRight, 
@@ -30,7 +31,7 @@ const assessmentQuestions: Question[] = [
   {
     id: 'q1',
     topic: 'Translations',
-    marks: 2,
+    marks: 1,
     question: 'A triangle with vertices A(1, 1), B(4, 1), and C(1, 4) is translated by column vector',
     math: '\\begin{pmatrix} -3 \\\\ 4 \\end{pmatrix}',
     hint: 'Add the horizontal component -3 to every x-coordinate and vertical component 4 to every y-coordinate.',
@@ -48,7 +49,7 @@ const assessmentQuestions: Question[] = [
   {
     id: 'q2',
     topic: 'Reflections',
-    marks: 2,
+    marks: 1,
     question: 'The point Q(-4, 3) is reflected in the line y = x. What are the coordinates of its image Q\'?',
     math: '(x, y) \\longrightarrow (y, x)',
     hint: 'Reflecting in the diagonal line y = x swaps the x and y coordinates of any point.',
@@ -59,7 +60,7 @@ const assessmentQuestions: Question[] = [
   {
     id: 'q3',
     topic: 'Rotations',
-    marks: 3,
+    marks: 1,
     question: 'Triangle T is rotated 90° anticlockwise about the origin (0, 0). Which single coordinate rule defines this transformation?',
     math: '(x, y) \\longrightarrow ?',
     hint: 'In a 90° anticlockwise turn about the origin, the x and y values swap, and the new x-coordinate takes the negative of the original y.',
@@ -75,7 +76,7 @@ const assessmentQuestions: Question[] = [
   {
     id: 'q4',
     topic: 'Enlargements',
-    marks: 3,
+    marks: 1,
     question: 'A polygon with an area of 14 cm² is enlarged with a scale factor of k = -2 about the origin. What is the area of the transformed image?',
     math: '\\text{Area of Image} = k^2 \\times \\text{Area of Object}',
     hint: 'Area scales by the square of the scale factor: k². Note that (-2)² is positive 4.',
@@ -86,9 +87,9 @@ const assessmentQuestions: Question[] = [
   {
     id: 'q5',
     topic: 'Combined Transformations',
-    marks: 4,
-    question: 'Which of the following transformation pairs is commutative (produces the exact same final image regardless of order)?',
-    hint: 'Think about whether reversing the order of two translations or two concentric rotations changes the final position.',
+    marks: 1,
+    question: 'Which pair of transformations always produces the same final image when its order is reversed?',
+    hint: 'Vector addition is commutative, so two translations commute for any pair of vectors. Check whether the other listed pairs commute in general.',
     options: [
       'A translation followed by a reflection',
       'Two successive translations with different vectors',
@@ -102,6 +103,7 @@ const assessmentQuestions: Question[] = [
 
 export const FinalAssessment: React.FC = () => {
   const { saveQuizScore, toggleBookmark, isBookmarked, addIncorrectQuestion } = useProgress();
+  const { celebrate } = useCelebration();
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
@@ -127,6 +129,7 @@ export const FinalAssessment: React.FC = () => {
         addIncorrectQuestion(q.id);
       }
     });
+    if (earnedMarks > 0) celebrate();
     const percentage = Math.round((earnedMarks / totalMarks) * 100);
     setScore(percentage);
     setSubmitted(true);
@@ -150,13 +153,13 @@ export const FinalAssessment: React.FC = () => {
         <div>
           <div className="flex items-center space-x-2 text-xs font-bold text-[var(--primary)] uppercase tracking-wider mb-1">
             <Award className="w-4 h-4" />
-            <span>CSEC Paper 01 & 02 Mixed Exam Simulation</span>
+            <span>CSEC Transformations Practice · 5 Questions</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-black tracking-tight">
             Final Mixed Assessment
           </h1>
           <p className="text-xs sm:text-sm text-[var(--muted)] font-medium mt-1">
-            Syllabus effective May/June 2027 · Total Marks: {totalMarks}
+            Practice points: {totalMarks}
           </p>
         </div>
 
@@ -193,7 +196,7 @@ export const FinalAssessment: React.FC = () => {
               </div>
               <div className="flex items-center space-x-3">
                 <span className="text-xs font-bold text-[var(--primary)] bg-[var(--surface-hover)] px-2.5 py-1 rounded-lg">
-                  [{currentQ.marks} Marks]
+                  [{currentQ.marks} Point]
                 </span>
                 <button
                   onClick={() => toggleBookmark(currentQ.id)}
@@ -307,7 +310,7 @@ export const FinalAssessment: React.FC = () => {
                     onClick={handleSubmitPaper}
                     className="px-6 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-[var(--primary)] to-[var(--secondary)] text-white shadow-lg hover:opacity-95"
                   >
-                    Submit Paper
+                    Finish Practice
                   </button>
                 )}
               </div>
@@ -322,9 +325,9 @@ export const FinalAssessment: React.FC = () => {
           </div>
 
           <div className="space-y-2">
-            <h2 className="text-3xl font-black">Examination Assessment Completed</h2>
+            <h2 className="text-3xl font-black">Practice Complete</h2>
             <p className="text-sm text-[var(--muted)]">
-              Your responses have been formally evaluated against CSEC syllabus criteria.
+              Your score reflects these five multiple-choice practice questions. It is not an official CXC mark or exam-readiness prediction.
             </p>
           </div>
 
@@ -334,7 +337,7 @@ export const FinalAssessment: React.FC = () => {
 
           <div className="max-w-md mx-auto p-4 rounded-2xl bg-[var(--surface-hover)] text-xs font-medium text-[var(--text)]">
             {score >= 70 
-              ? '🎉 Outstanding mastery! You have demonstrated comprehensive readiness for CSEC Paper 01 & Paper 02 transformation questions.' 
+              ? '🎉 Strong result on this practice set. Keep practising with a wider range of transformation questions.' 
               : '📚 Review the explanations below and revisit your weaker transformation subtopics before retaking the assessment.'}
           </div>
 
@@ -350,7 +353,7 @@ export const FinalAssessment: React.FC = () => {
                   <div className="flex justify-between items-center text-xs font-bold">
                     <span className="text-[var(--text)]">Q{idx + 1}. {q.topic}</span>
                     <span className={isCorrect ? 'text-emerald-600 font-bold' : 'text-rose-600 font-bold'}>
-                      {isCorrect ? `+${q.marks} Marks` : '0 Marks'}
+                      {isCorrect ? `+${q.marks} Point` : '0 Points'}
                     </span>
                   </div>
                   <p className="text-xs text-[var(--text)] font-semibold">{q.question}</p>
@@ -370,7 +373,7 @@ export const FinalAssessment: React.FC = () => {
             className="px-8 py-3 rounded-2xl font-bold text-xs bg-[var(--primary)] text-white shadow-md hover:opacity-90 inline-flex items-center space-x-2"
           >
             <RotateCcw className="w-4 h-4" />
-            <span>Retake Examination Paper</span>
+            <span>Try Practice Again</span>
           </button>
         </div>
       )}
