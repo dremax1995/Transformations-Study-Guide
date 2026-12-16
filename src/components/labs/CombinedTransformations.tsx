@@ -273,7 +273,7 @@ export const CombinedTransformations: React.FC = () => {
       {mode === 'sequence' ? (
         <div className="grid lg:grid-cols-12 gap-8 items-start">
           {/* Coordinate Workspace (65% width) */}
-          <div className="lg:col-span-8 space-y-4">
+          <div className="order-2 space-y-4 lg:order-1 lg:col-span-8">
             <div className="p-6 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs flex flex-col items-center">
               <InteractiveCoordinateGrid
                 objectPolygon={objectPoly}
@@ -325,7 +325,7 @@ export const CombinedTransformations: React.FC = () => {
           </div>
 
           {/* Transformation Controls Panel (35% width) */}
-          <div className="lg:col-span-4 space-y-6">
+          <div className="order-1 space-y-6 lg:order-2 lg:col-span-4">
             {/* Step 1 Control Card */}
             <div className="p-5 sm:p-6 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs space-y-4">
               <div className="flex items-center justify-between">
