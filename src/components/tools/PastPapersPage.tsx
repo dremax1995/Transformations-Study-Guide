@@ -251,7 +251,7 @@ export const PastPapersPage: React.FC = () => {
                 <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-hover)] p-4">
                   <p className="text-sm font-semibold leading-relaxed">
                     Translate shape T by the vector
-                    <span className="mx-2 inline-flex flex-col align-middle text-center font-mono leading-none"><span>−1</span><span className="my-0.5 border-t border-current" /><span>6</span></span>
+                    <span aria-hidden="true" className="mx-1 text-2xl align-middle">[</span><span className="inline-flex flex-col align-middle text-center font-mono leading-none"><span>−1</span><span className="my-0.5 border-t border-current" /><span>6</span></span><span aria-hidden="true" className="mx-1 text-2xl align-middle">]</span>
                     and label the image M.
                   </p>
                   <p className="mt-3 text-xs text-[var(--muted)]">Plot each corner of M on the grid. Each point snaps to a grid intersection.</p>
