@@ -49,7 +49,7 @@ const PROBLEMS: IdentificationProblem[] = [
       { label: 'Rotation of 90° anticlockwise about (0,0)', isCorrect: false },
     ],
     hint: 'Look at corresponding vertices: (1, 1) to (-3, 3). Calculate change in x and change in y.',
-    csecRubric: '2 marks: 1 mark for stating "Translation", 1 mark for stating the correct column vector.',
+    csecRubric: 'Checklist: name the translation and give the correct vector in column notation.',
   },
   {
     id: 'ident-2',
@@ -67,7 +67,7 @@ const PROBLEMS: IdentificationProblem[] = [
       { label: 'Rotation of 180° about (0, 0)', isCorrect: false },
     ],
     hint: 'Notice that orientation has reversed (flipped). The y-values are unchanged while x-values are negated.',
-    csecRubric: '2 marks: 1 mark for "Reflection", 1 mark for identifying the mirror line equation x = 0.',
+    csecRubric: 'Checklist: name the reflection and identify its mirror line.',
   },
   {
     id: 'ident-3',
@@ -86,7 +86,7 @@ const PROBLEMS: IdentificationProblem[] = [
       { label: 'Translation by vector', math: '\\begin{pmatrix} -3 \\\\ -1 \\end{pmatrix}', isCorrect: false },
     ],
     hint: 'Check mapping of vertex (1, 2) to (-2, 1). Standard rule (x, y) -> (-y, x) is 90° anticlockwise about (0,0).',
-    csecRubric: '3 marks: 1 mark for "Rotation", 1 mark for "90° anticlockwise", 1 mark for centre "(0, 0)".',
+    csecRubric: 'Checklist: state the rotation centre, angle and direction.',
   },
   {
     id: 'ident-4',
@@ -105,7 +105,7 @@ const PROBLEMS: IdentificationProblem[] = [
       { label: 'Reflection in the line y = x', isCorrect: false },
     ],
     hint: 'Compare side lengths: object base is 2 units, image base is 4 units. Rays from (0,0) pass through corresponding vertices.',
-    csecRubric: '3 marks: 1 mark for "Enlargement", 1 mark for scale factor "2", 1 mark for centre "(0, 0)".',
+    csecRubric: 'Checklist: state the enlargement centre and signed scale factor.',
   },
   {
     id: 'ident-5',
@@ -123,7 +123,7 @@ const PROBLEMS: IdentificationProblem[] = [
       { label: 'Rotation 180° about (0, 1)', isCorrect: false },
     ],
     hint: 'Object points at y = 3 map to y = -1. Midpoint is y = (3 + -1) / 2 = 1. The mirror line is y = 1.',
-    csecRubric: '2 marks: 1 mark for "Reflection", 1 mark for "line y = 1".',
+    csecRubric: 'Checklist: name the reflection and identify its mirror line.',
   },
   {
     id: 'ident-6',
@@ -142,7 +142,7 @@ const PROBLEMS: IdentificationProblem[] = [
       { label: 'Rotation of 90° clockwise about (0, 0)', isCorrect: false },
     ],
     hint: 'Notice (x, y) -> (-x, -y). The triangle is upside down. Side lengths are preserved, so it is a 180° rotation about (0,0).',
-    csecRubric: '2 to 3 marks: "Rotation", "180°", centre "(0, 0)". Note: 180° clockwise and anticlockwise are identical.',
+    csecRubric: 'Checklist: state the rotation centre and angle. For a half-turn, clockwise and anticlockwise describe the same rotation.',
   },
 ];
 
@@ -173,7 +173,7 @@ export const TransformationIdentification: React.FC = () => {
   const handleSubmit = () => {
     if (selectedDetailIndex === null || isSubmitted) return;
     setIsSubmitted(true);
-    const isCorrect = current.optionsDetails[selectedDetailIndex].isCorrect;
+    const isCorrect = selectedType === current.type && current.optionsDetails[selectedDetailIndex].isCorrect;
 
     if (isCorrect) {
       setScore(prev => prev + 1);
@@ -208,7 +208,7 @@ export const TransformationIdentification: React.FC = () => {
             Transformation Identification Laboratory
           </h1>
           <p className="text-xs sm:text-sm text-[var(--muted)] mt-1">
-            Analyse Cartesian coordinate planes to identify the transformation type and exact parameters required for full CSEC marks.
+            Use coordinate diagrams to identify the transformation and check whether its description is complete.
           </p>
         </div>
 
@@ -344,10 +344,10 @@ export const TransformationIdentification: React.FC = () => {
           <div className="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-5 shadow-xs">
             <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--muted)] mb-2 flex items-center gap-2">
               <span className="w-5 h-5 rounded-full bg-[var(--primary)] text-white flex items-center justify-center text-[10px]">2</span>
-              Choose the Complete CSEC Description
+              Choose the Complete Description
             </h3>
             <p className="text-xs text-[var(--text)] mb-3">
-              Select the fully described single transformation for full marks:
+              Select the complete single transformation description:
             </p>
             <div className="space-y-2">
               {current.optionsDetails.map((opt, idx) => {
@@ -402,7 +402,7 @@ export const TransformationIdentification: React.FC = () => {
               {!isSubmitted ? (
                 <button
                   onClick={handleSubmit}
-                  disabled={selectedDetailIndex === null}
+                  disabled={selectedDetailIndex === null || selectedType === null}
                   className="px-4 py-2 rounded-xl bg-[var(--primary)] text-white text-xs font-bold shadow-md shadow-[var(--primary)]/20 hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer"
                 >
                   Submit Description
@@ -426,7 +426,7 @@ export const TransformationIdentification: React.FC = () => {
             )}
           </div>
 
-          {/* Feedback & CSEC Marking Rubric */}
+          {/* Feedback and answer checklist */}
           {isSubmitted && (
             <div className={`p-4 rounded-2xl border text-xs leading-relaxed animate-in fade-in duration-200 ${
               isCurrentCorrect
@@ -437,7 +437,7 @@ export const TransformationIdentification: React.FC = () => {
                 {isCurrentCorrect ? (
                   <>
                     <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                    <span>Full CSEC Marks Awarded!</span>
+                    <span>Complete Description</span>
                   </>
                 ) : (
                   <>
@@ -451,7 +451,7 @@ export const TransformationIdentification: React.FC = () => {
                   <strong>Correct Statement:</strong> <MathText math={current.descriptionAnswer} />
                 </p>
                 <p className="text-[11px] opacity-90 border-t border-current/10 pt-1.5 mt-1.5">
-                  <strong>CSEC Marking Breakdown:</strong> {current.csecRubric}
+                  <strong>Answer checklist:</strong> {current.csecRubric}
                 </p>
               </div>
             </div>
