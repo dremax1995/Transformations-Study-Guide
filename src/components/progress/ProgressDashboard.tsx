@@ -33,7 +33,7 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({ onNavigate
         <div>
           <div className="flex items-center space-x-2 text-xs font-bold text-[var(--primary)] uppercase tracking-wider mb-1">
             <BarChart2 className="w-4 h-4" />
-            <span>Student Analytics & Records</span>
+            <span>Your learning</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-black tracking-tight">
             {view === 'mistakes' ? 'My Mistakes' : view === 'saved' ? 'Saved Questions' : 'My Progress'}
@@ -64,16 +64,25 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({ onNavigate
           {/* Progress Cards */}
           <div className="grid sm:grid-cols-3 gap-6">
             <div className="p-6 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs">
-              <span className="text-xs font-bold text-[var(--muted)] uppercase tracking-wider block mb-2">Overall Syllabus</span>
-              <div className="flex items-baseline space-x-2 mb-3">
+              <span className="text-xs font-bold text-[var(--muted)] uppercase tracking-wider block mb-2">All topics</span>
+              <div className="mb-3 flex items-baseline gap-2">
                 <span className="text-4xl font-black text-[var(--primary)]">{overallProgressPercentage}%</span>
-                <span className="text-xs text-[var(--muted)] font-semibold">Complete</span>
+                <span className="text-xs font-semibold text-[var(--muted)]">Complete</span>
+                <span aria-hidden="true" className="text-xl">🏆</span>
               </div>
-              <div className="w-full bg-[var(--surface-hover)] h-2.5 rounded-full overflow-hidden">
-                <div 
-                  className="bg-gradient-to-r from-[var(--primary)] to-[var(--secondary)] h-full rounded-full transition-all duration-500" 
-                  style={{ width: `${overallProgressPercentage}%` }} 
+              <div
+                role="progressbar"
+                aria-label="Overall lesson progress"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={overallProgressPercentage}
+                className="relative h-4 w-full rounded-full border border-[var(--border)] bg-[var(--surface-hover)]"
+              >
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-[var(--primary)] to-[var(--secondary)] transition-all duration-500"
+                  style={{ width: String(overallProgressPercentage) + '%' }}
                 />
+                <span aria-hidden="true" className="absolute -right-1 -top-1 text-lg leading-none">🏁</span>
               </div>
             </div>
 
@@ -89,7 +98,7 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({ onNavigate
             </div>
 
             <div className="p-6 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs">
-              <span className="text-xs font-bold text-[var(--muted)] uppercase tracking-wider block mb-2">Best Practice Score</span>
+              <span className="text-xs font-bold text-[var(--muted)] uppercase tracking-wider block mb-2">Best practice score</span>
               <div className="flex items-baseline space-x-2 mb-3">
                 <span className="text-4xl font-black text-amber-500">
                   {quizScores['final_assessment'] !== undefined ? `${quizScores['final_assessment']}%` : '—'}
@@ -105,7 +114,7 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({ onNavigate
           {/* Lesson checklist */}
           <div className="p-6 sm:p-8 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs space-y-4">
             <h2 className="text-lg font-black">Lesson checklist</h2>
-            <p className="text-xs text-[var(--muted)]">Open a topic to mark lessons complete or change your mind later.</p>
+            <p className="text-xs text-[var(--muted)]">Open a topic to check or uncheck lessons as you finish them.</p>
             <div className="divide-y divide-[var(--border)]">
               {trackedSections.map(section => {
                 const lessons = section.subtopics ?? [];
