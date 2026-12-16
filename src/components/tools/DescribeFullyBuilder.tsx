@@ -70,7 +70,7 @@ export const DescribeFullyBuilder: React.FC = () => {
     if (current.type === 'translation') {
       if (selectedType === 'translation' && ansVecX === 3 && ansVecY === 2) {
         isCorrect = true;
-        msg = 'Full CSEC Marks! Translation by column vector:';
+        msg = 'Complete description. Translation by column vector:';
         mathAnswer = '\\begin{pmatrix} 3 \\\\ 2 \\end{pmatrix}';
       } else {
         msg = 'Incomplete or incorrect. Horizontal displacement is 3 units right, vertical is 2 units up.';
@@ -78,21 +78,21 @@ export const DescribeFullyBuilder: React.FC = () => {
     } else if (current.type === 'reflection') {
       if (selectedType === 'reflection' && ansAxis === 'y-axis') {
         isCorrect = true;
-        msg = 'Full CSEC Marks! Reflection in the y-axis (line x = 0).';
+        msg = 'Complete description. Reflection in the y-axis (line x = 0).';
       } else {
         msg = 'Incorrect. Notice that every x-coordinate is negated while y remains the same. Mirror line is the y-axis.';
       }
     } else if (current.type === 'rotation') {
       if (selectedType === 'rotation' && ansAngle === '90' && ansDir === 'anticlockwise') {
         isCorrect = true;
-        msg = 'Full CSEC Marks! Rotation of 90° anticlockwise about the origin (0, 0).';
+        msg = 'Complete description. Rotation of 90° anticlockwise about the origin (0, 0).';
       } else {
         msg = 'Incorrect. Verify the angle of turn (90°) and direction (anticlockwise about origin).';
       }
     } else if (current.type === 'enlargement') {
       if (selectedType === 'enlargement' && ansScaleFactor === 2) {
         isCorrect = true;
-        msg = 'Full CSEC Marks! Enlargement with scale factor 2 and centre of enlargement (0, 0).';
+        msg = 'Complete description. Enlargement with scale factor 2 and centre of enlargement (0, 0).';
       } else {
         msg = 'Incorrect. Side lengths doubled from 2 units to 4 units, so the scale factor k = 2.';
       }
@@ -119,7 +119,7 @@ export const DescribeFullyBuilder: React.FC = () => {
           </div>
           <h1 className="text-2xl sm:text-3xl font-black tracking-tight">Describe Fully Builder</h1>
           <p className="text-xs sm:text-sm text-[var(--muted)] font-medium">
-            Practise CXC Paper 02 questions where you must state the transformation and all compulsory parameters for full marks.
+            Practise giving the transformation and its defining information. The mark allocation depends on the question.
           </p>
         </div>
         <span className="text-xs font-bold px-3 py-1 rounded-xl bg-[var(--primary)]/10 text-[var(--primary)]">
