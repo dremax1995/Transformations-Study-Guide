@@ -5,6 +5,7 @@
 
 import React, { useState } from 'react';
 import { useProgress } from '../../context/ProgressContext';
+import { useCelebration } from '../common/CelebrationContext';
 import { MathText } from '../math/MathText';
 import { 
   Award, CheckCircle2, AlertCircle, RotateCcw, ChevronLeft, ChevronRight, 
@@ -102,6 +103,7 @@ const assessmentQuestions: Question[] = [
 
 export const FinalAssessment: React.FC = () => {
   const { saveQuizScore, toggleBookmark, isBookmarked, addIncorrectQuestion } = useProgress();
+  const { celebrate } = useCelebration();
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
@@ -127,6 +129,7 @@ export const FinalAssessment: React.FC = () => {
         addIncorrectQuestion(q.id);
       }
     });
+    if (earnedMarks > 0) celebrate();
     const percentage = Math.round((earnedMarks / totalMarks) * 100);
     setScore(percentage);
     setSubmitted(true);
