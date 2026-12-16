@@ -63,14 +63,14 @@ export const DescribeFullyBuilder: React.FC = () => {
   const [selectedImageName, setSelectedImageName] = useState('');
   const [ansVecXDraft, setAnsVecXDraft] = useState('');
   const [ansVecYDraft, setAnsVecYDraft] = useState('');
-  const [ansAxis, setAnsAxis] = useState<string>('y-axis');
-  const [ansAngle, setAnsAngle] = useState<string>('90');
-  const [ansDir, setAnsDir] = useState<string>('anticlockwise');
-  const [ansScaleFactor, setAnsScaleFactor] = useState<number>(1);
-  const [ansCentreX, setAnsCentreX] = useState('0');
-  const [ansCentreY, setAnsCentreY] = useState('0');
-  const [ansEnlargementCentreX, setAnsEnlargementCentreX] = useState('0');
-  const [ansEnlargementCentreY, setAnsEnlargementCentreY] = useState('0');
+  const [ansAxis, setAnsAxis] = useState<string>('');
+  const [ansAngle, setAnsAngle] = useState<string>('');
+  const [ansDir, setAnsDir] = useState<string>('');
+  const [ansScaleFactor, setAnsScaleFactor] = useState<string>('');
+  const [ansCentreX, setAnsCentreX] = useState('');
+  const [ansCentreY, setAnsCentreY] = useState('');
+  const [ansEnlargementCentreX, setAnsEnlargementCentreX] = useState('');
+  const [ansEnlargementCentreY, setAnsEnlargementCentreY] = useState('');
   const [submitted, setSubmitted] = useState<boolean>(false);
   const [feedback, setFeedback] = useState<{ correct: boolean; message: string; math?: string } | null>(null);
 
@@ -105,7 +105,7 @@ export const DescribeFullyBuilder: React.FC = () => {
         msg = 'Incorrect. Verify the angle of turn (90°) and direction (anticlockwise about origin).';
       }
     } else if (current.type === 'enlargement') {
-      if (labelsMatch && selectedType === 'enlargement' && ansScaleFactor === 2 && Number(ansEnlargementCentreX) === 0 && Number(ansEnlargementCentreY) === 0) {
+      if (labelsMatch && selectedType === 'enlargement' && Number(ansScaleFactor) === 2 && Number(ansEnlargementCentreX) === 0 && Number(ansEnlargementCentreY) === 0) {
         isCorrect = true;
         msg = 'Complete description. Enlargement with scale factor 2 and centre of enlargement (0, 0).';
       } else {
@@ -125,14 +125,14 @@ export const DescribeFullyBuilder: React.FC = () => {
     setSelectedType('');
     setAnsVecXDraft('');
     setAnsVecYDraft('');
-    setAnsAxis('y-axis');
-    setAnsAngle('90');
-    setAnsDir('anticlockwise');
-    setAnsScaleFactor(1);
-    setAnsCentreX('0');
-    setAnsCentreY('0');
-    setAnsEnlargementCentreX('0');
-    setAnsEnlargementCentreY('0');
+    setAnsAxis('');
+    setAnsAngle('');
+    setAnsDir('');
+    setAnsScaleFactor('');
+    setAnsCentreX('');
+    setAnsCentreY('');
+    setAnsEnlargementCentreX('');
+    setAnsEnlargementCentreY('');
     setSubmitted(false);
     setFeedback(null);
   };
@@ -236,6 +236,7 @@ export const DescribeFullyBuilder: React.FC = () => {
                   onChange={e => setAnsAxis(e.target.value)}
                   className="w-full p-2.5 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--surface-hover)] text-[var(--text)] outline-none"
                 >
+                  <option value="">Choose a mirror line…</option>
                   <option value="x-axis">x-axis (line y = 0)</option>
                   <option value="y-axis">y-axis (line x = 0)</option>
                   <option value="y=x">Line y = x</option>
@@ -257,6 +258,7 @@ export const DescribeFullyBuilder: React.FC = () => {
                   <div>
                     <label className="text-xs text-[var(--muted)] font-semibold mb-1 block">Angle</label>
                     <select value={ansAngle} disabled={submitted} onChange={e => setAnsAngle(e.target.value)} className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-hover)] p-2.5 text-xs font-bold text-[var(--text)]">
+                      <option value="">Choose an angle…</option>
                       <option value="90">90°</option>
                       <option value="180">180°</option>
                       <option value="270">270°</option>
@@ -265,6 +267,7 @@ export const DescribeFullyBuilder: React.FC = () => {
                   <div>
                     <label className="text-xs text-[var(--muted)] font-semibold mb-1 block">Direction</label>
                     <select value={ansDir} disabled={submitted} onChange={e => setAnsDir(e.target.value)} className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-hover)] p-2.5 text-xs font-bold text-[var(--text)]">
+                      <option value="">Choose a direction…</option>
                       <option value="anticlockwise">Anticlockwise</option>
                       <option value="clockwise">Clockwise</option>
                     </select>
@@ -284,7 +287,7 @@ export const DescribeFullyBuilder: React.FC = () => {
                 </div>
                 <div>
                   <label className="text-xs text-[var(--muted)] font-semibold mb-1 block">Scale factor (k)</label>
-                  <input type="number" step="0.5" disabled={submitted} value={ansScaleFactor} onChange={e => setAnsScaleFactor(parseFloat(e.target.value) || 1)} className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-hover)] p-2.5 text-center text-xs font-bold text-[var(--text)]" />
+                  <input type="number" step="0.5" disabled={submitted} value={ansScaleFactor} onChange={e => setAnsScaleFactor(e.target.value)} className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-hover)] p-2.5 text-center text-xs font-bold text-[var(--text)]" />
                 </div>
               </div>
             )}
