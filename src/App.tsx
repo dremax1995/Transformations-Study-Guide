@@ -17,6 +17,7 @@ import { ObjectVsImageChallenge } from './components/tools/ObjectVsImageChalleng
 import { ReferenceTable } from './components/tools/ReferenceTable';
 import { QuickRevision } from './components/tools/QuickRevision';
 import { DictionaryPage } from './components/tools/DictionaryPage';
+import { PastPapersPage } from './components/tools/PastPapersPage';
 import { FinalAssessment } from './components/assessment/FinalAssessment';
 import { SettingsPage } from './components/settings/SettingsPage';
 import { ProgressDashboard } from './components/progress/ProgressDashboard';
@@ -83,6 +84,9 @@ export default function App() {
     if (currentPath === '/dictionary') {
       return <DictionaryPage />;
     }
+    if (currentPath === '/past-papers') {
+      return <PastPapersPage />;
+    }
     if (currentPath === '/assessment') {
       return <FinalAssessment />;
     }
@@ -96,18 +100,18 @@ export default function App() {
         <LessonTemplate
           lessonId="intro-what"
           title="Understanding Transformations"
-          subtitle="Introduction to geometric movements in CSEC Mathematics"
+          subtitle="Learn how shapes move, flip, turn and change size"
           whatYouWillLearn={[
-            'Define what a mathematical transformation is.',
+            'Explain how shapes can move, flip, turn or change size.',
             'Distinguish between original objects and transformed images.',
             'Identify the four core transformations: Translation, Reflection, Rotation, and Enlargement.'
           ]}
-          conceptExplanation="In CSEC Mathematics, a transformation is an operation that maps an original geometric figure (the object) to a new position, orientation, or size (the image) on the Cartesian coordinate plane."
+          conceptExplanation="A transformation moves, flips, turns or resizes a shape. The original shape is the object; the new shape is the image. We can show both on a coordinate grid."
           conceptMath="\text{Object } (x, y) \longrightarrow \text{Image } (x', y')"
           properties={[
             'Original shapes are denoted ABC',
             'Image vertices use prime notation A\'B\'C\'',
-            'Translations, reflections, and rotations are isometries',
+            'Translations, reflections, and rotations keep the same size and shape',
             'Enlargements produce similar figures'
           ]}
           interactiveComponent={
@@ -115,7 +119,7 @@ export default function App() {
               objectPolygon={[{ x: 1, y: 1 }, { x: 4, y: 1 }, { x: 1, y: 3 }]}
               imagePolygon={[{ x: 3, y: 3 }, { x: 6, y: 3 }, { x: 3, y: 5 }]}
               objectLabel="Object ABC"
-              imageLabel="Image A'B'C'"
+              imageLabel="Image PQR"
               vector={[2, 2]}
               showConstructionRays={true}
               width={420}
@@ -123,11 +127,11 @@ export default function App() {
             />
           }
           guidedExample={{
-            problemStatement: 'A shape is moved 3 units right and 2 units up. Describe the transformation and state whether it is an isometry.',
+            problemStatement: 'A shape moves 3 units right and 2 units up. Describe the move and say what stays the same.',
             steps: [
               { title: 'Check shape and size', explanation: 'The shape and size remain unchanged.' },
               { title: 'Identify transformation', explanation: 'Since every point moves by the same displacement, it is a translation.', math: '\\text{Vector } \\begin{pmatrix} 3 \\\\ 2 \\end{pmatrix}' },
-              { title: 'Isometry classification', explanation: 'Because lengths and angles are strictly preserved, it is an isometry.' }
+              { title: 'State what stays the same', explanation: 'The shape keeps the same size while every point moves the same way.' }
             ]
           }}
           examApproach={[
@@ -158,25 +162,25 @@ export default function App() {
         <LessonTemplate
           lessonId="intro-object"
           title="Object and Image"
-          subtitle="Understanding pre-images, prime notation, and corresponding vertices"
+          subtitle="Match corners on the original shape and its image"
           whatYouWillLearn={[
-            'Identify corresponding vertices between an object and its image.',
-            'Use prime notation (A\', A\'\') accurately.',
-            'Calculate displacement vectors from object to image.'
+            'Match corners with the same label on a shape and its image.',
+            'Read prime marks, such as A′ and A′′, when a question uses them.'
+            'Find the translation vector from a point to its image.'
           ]}
-          conceptExplanation="The original shape is called the object. The resulting shape after a transformation is called the image. Vertices of the image are labelled with prime symbols: vertex A maps to A', B maps to B', and C maps to C'."
+          conceptExplanation="The original shape is called the object. The new shape is the image. Some questions use prime marks to match corners, such as A to A′. Other questions use different labels, such as shape P and shape Q. Follow the labels in the question."
           conceptMath="A(x, y) \longrightarrow A'(x', y')"
           properties={[
-            'Single prime denotes first transformation: A\'',
-            'Double prime denotes second transformation in a combination: A\'\'',
-            'Order of letters matters when matching corresponding sides'
+            'A prime mark can label the first image, such as A′.'
+            'A double prime can label a second image, such as A′′.'
+            'Match the corners in the order shown by their labels.'
           ]}
           interactiveComponent={
             <InteractiveCoordinateGrid
               objectPolygon={[{ x: -3, y: 1 }, { x: -1, y: 1 }, { x: -3, y: 4 }]}
               imagePolygon={[{ x: 1, y: 1 }, { x: 3, y: 1 }, { x: 1, y: 4 }]}
-              objectLabel="Object P"
-              imageLabel="Image P'"
+              objectLabel="Shape P"
+              imageLabel="Image Q"
               width={420}
               height={420}
             />
@@ -186,11 +190,11 @@ export default function App() {
             steps: [
               { title: 'Calculate horizontal change', explanation: '7 - 3 = 4 units in the positive x direction.' },
               { title: 'Calculate vertical change', explanation: '-1 - 4 = -5 units in the negative y direction.' },
-              { title: 'State column vector', explanation: 'Displacement is given by column vector (4, -5)ᵀ.', math: '\\begin{pmatrix} 4 \\\\ -5 \\end{pmatrix}' }
+              { title: 'State column vector', explanation: 'The translation vector is (4, -5)ᵀ.', math: '\\begin{pmatrix} 4 \\\\ -5 \\end{pmatrix}' }
             ]
           }}
           examApproach={[
-            'Always subtract object coordinates from image coordinates (Image - Object).',
+            'Subtract the original coordinates from the image coordinates (image − object).',
             'Write vectors as vertical column vectors, not horizontal coordinate pairs.'
           ]}
           quizQuestions={[
@@ -322,16 +326,16 @@ export default function App() {
           subtitle="Mirror transformations across lines of symmetry"
           whatYouWillLearn={[
             'Define reflection as a flip over a mirror line.',
-            'Understand perpendicular bisector geometry.',
-            'Recognize reversal of orientation.'
+            'See why matching points sit the same distance from the mirror line.',
+            'Notice that a reflection flips the shape.'
           ]}
           conceptExplanation="A reflection flips an object across a mirror line. Every point on the object and its corresponding image point are equidistant from the mirror line, and the segment connecting them is perpendicular to the mirror line."
           conceptMath="A \text{ and } A' \text{ are equidistant from mirror line } L"
           properties={[
-            'Preserves lengths and angles (congruent)',
-            'Flips the order of the vertices',
+            'Keeps the same size and shape',
+            'Flips the shape over the mirror line',
             'The mirror line is the perpendicular bisector of AA\'',
-            'The mirror line is halfway between matching points'
+            'Matching points are the same distance from the mirror line.'
           ]}
           interactiveComponent={
             <InteractiveCoordinateGrid
@@ -376,13 +380,13 @@ export default function App() {
           whatYouWillLearn={[
             'Identify the three requirements to describe a rotation: centre, angle, direction.',
             'Apply standard quarter-turn (90°) and half-turn (180°) rules.',
-            'Preserve orientation under rotational symmetry.'
+            'The shape keeps the same direction as it turns.'
           ]}
           conceptExplanation="A rotation turns an object about a fixed pivot point called the centre of rotation. To describe a rotation fully in CSEC Mathematics, you must state: (1) The centre (h, k), (2) The angle of rotation, and (3) The direction (clockwise or anticlockwise)."
           conceptMath="(x, y) \xrightarrow{90^\circ \text{ ACW about } (0,0)} (-y, x)"
           properties={[
             'Preserves lengths and angles (congruent)',
-            'Preserves orientation (does not flip)',
+            'Turns without flipping the shape',
             'Points stay the same distance from the centre during a turn',
             'Distance from centre to object equals distance from centre to image'
           ]}
@@ -429,13 +433,13 @@ export default function App() {
           whatYouWillLearn={[
             'Define enlargement using centre and scale factor k.',
             'Differentiate between enlargements (k > 1) and reductions (0 < k < 1).',
-            'Understand negative scale factors and inverted images.'
+            'See what happens when the scale factor is negative.'
           ]}
           conceptExplanation="An enlargement changes the size of a shape while preserving its angles and shape. The ratio of any image length to its corresponding object length is the scale factor k. Construction rays drawn from the centre pass through corresponding vertices."
           conceptMath="\text{Scale factor } k = \frac{\text{Image length}}{\text{Object length}}"
           properties={[
-            'Preserves angles and shape (similar)',
-            'Side lengths multiplied by |k|',
+            'Keeps the same shape and angles, but may change size',
+            'Every side is multiplied by the scale factor size |k|',
             'Area of image multiplied by k²',
             'A negative scale factor places the image on the opposite side of the centre'
           ]}
