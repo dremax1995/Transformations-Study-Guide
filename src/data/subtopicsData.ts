@@ -537,7 +537,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
   '/reflections/practice': {
     id: 'ref-practice',
     title: 'Reflection Examination Practice',
-    subtitle: 'Past CXC question patterns and full description practice',
+    subtitle: 'Complete description practice',
     whatYouWillLearn: [
       'Practise complete reflection descriptions.',
       'Plot reflected images on graph paper accurately.',
@@ -761,7 +761,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
       'Identify centres from coordinate diagrams.',
       'Distinguish 90° clockwise vs. 90° anticlockwise.'
     ],
-    conceptExplanation: 'Practise determining centres, calculating angles, and stating full descriptions under timed exam conditions.',
+    conceptExplanation: 'Practise finding centres and angles, then writing complete rotation descriptions.',
     conceptMath:'(x, y) \\longrightarrow (x\', y\')',
     gridConfig: {
       objectPolygon: [{ x: 1, y: 1 }, { x: 3, y: 1 }, { x: 2, y: 3 }],
@@ -864,7 +864,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
       ]
     },
     examApproach: [
-      'Do NOT write "Reduction" as the transformation name in CSEC. You MUST write "Enlargement with scale factor 1/2".'
+      'For a reduction, describe an enlargement with a scale factor between 0 and 1; for example, k = 1/2.'
     ],
     quizQuestions: [
       {
