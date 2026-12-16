@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useId } from 'react';
 import { Point, Polygon } from '../../engine/mathEngine';
 import { useTheme } from '../../context/ThemeContext';
 
@@ -61,6 +61,9 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
 }) => {
   const { colorMode } = useTheme();
   const [activeVertexIndex, setActiveVertexIndex] = useState<number | null>(null);
+  const [zoom, setZoom] = useState(1);
+  const [showVector, setShowVector] = useState(false);
+  const arrowId = useId().replace(/:/g, '');
   const svgRef = useRef<SVGSVGElement>(null);
 
   const dragRef = useRef<DragState | null>(null);
@@ -83,13 +86,21 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
   }, []);
 
   // Coordinate conversion helpers
-  const range = gridMax - gridMin;
+  const baseCentre = (gridMin + gridMax) / 2;
+  const range = (gridMax - gridMin) / zoom;
+  const viewMin = baseCentre - range / 2;
+  const viewMax = baseCentre + range / 2;
+  const gridStep = Math.pow(2, Math.floor(Math.log2(Math.max(range / 12, 0.125))));
+  const firstGridValue = Math.ceil(viewMin / gridStep - 1e-9) * gridStep;
+  const gridLineCount = Math.floor((viewMax - firstGridValue) / gridStep + 1e-9) + 1;
   const padding = 36;
   const effectiveWidth = width - 2 * padding;
   const effectiveHeight = height - 2 * padding;
+  const axisX = toScreenX(0);
+  const axisY = toScreenY(0);
 
-  const toScreenX = (x: number) => padding + ((x - gridMin) / range) * effectiveWidth;
-  const toScreenY = (y: number) => height - (padding + ((y - gridMin) / range) * effectiveHeight);
+  const toScreenX = (x: number) => padding + ((x - viewMin) / range) * effectiveWidth;
+  const toScreenY = (y: number) => height - (padding + ((y - viewMin) / range) * effectiveHeight);
 
   const getLocalPoint = (clientX: number, clientY: number) => {
     const svg = svgRef.current;
@@ -161,10 +172,10 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
 
     const adjustedX = localPt.x - offsetX;
     const adjustedY = localPt.y - offsetY;
-    const rawMathX = gridMin + ((adjustedX - padding) / effectiveWidth) * range;
-    const rawMathY = gridMin + ((height - adjustedY - padding) / effectiveHeight) * range;
-    const mathX = Math.max(gridMin, Math.min(gridMax, gridSnap ? Math.round(rawMathX) : Math.round(rawMathX * 100) / 100));
-    const mathY = Math.max(gridMin, Math.min(gridMax, gridSnap ? Math.round(rawMathY) : Math.round(rawMathY * 100) / 100));
+    const rawMathX = viewMin + ((adjustedX - padding) / effectiveWidth) * range;
+    const rawMathY = viewMin + ((height - adjustedY - padding) / effectiveHeight) * range;
+    const mathX = Math.max(viewMin, Math.min(viewMax, gridSnap ? Math.round(rawMathX) : Math.round(rawMathX * 100) / 100));
+    const mathY = Math.max(viewMin, Math.min(viewMax, gridSnap ? Math.round(rawMathY) : Math.round(rawMathY * 100) / 100));
 
     const currentPoly = polygonRef.current;
     if (currentPoly[vertexIndex].x !== mathX || currentPoly[vertexIndex].y !== mathY) {
@@ -238,7 +249,19 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
             </span>
           )}
         </div>
-        <span className="text-[var(--muted)] text-[11px] font-mono">Grid: [{gridMin}, {gridMax}]</span>
+        <div className="flex items-center gap-2" aria-label="Graph controls">
+          {vector && showVector && (
+            <button type="button" onClick={() => setShowVector(value => !value)} aria-pressed={showVector} className="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--surface-hover)] text-[var(--text)] text-[11px] font-semibold hover:border-[var(--primary)]">
+              {showVector ? 'Hide vector' : 'Show vector'}
+            </button>
+          )}
+          <div className="flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface-hover)] p-0.5">
+            <button type="button" onClick={() => setZoom(value => Math.max(0.5, Math.round((value - 0.25) * 100) / 100))} disabled={zoom <= 0.5} aria-label="Zoom out" className="w-7 h-7 rounded-md text-[var(--text)] disabled:opacity-40 hover:bg-[var(--surface)]">−</button>
+            <span className="min-w-10 text-center text-[10px] text-[var(--muted)]" aria-live="polite">{Math.round(zoom * 100)}%</span>
+            <button type="button" onClick={() => setZoom(value => Math.min(4, Math.round((value + 0.25) * 100) / 100))} disabled={zoom >= 4} aria-label="Zoom in" className="w-7 h-7 rounded-md text-[var(--text)] disabled:opacity-40 hover:bg-[var(--surface)]">+</button>
+            <button type="button" onClick={() => setZoom(1)} disabled={zoom === 1} aria-label="Reset zoom" className="px-2 h-7 rounded-md text-[10px] text-[var(--muted)] disabled:opacity-40 hover:bg-[var(--surface)]">Reset</button>
+          </div>
+        </div>
       </div>
 
       {/* SVG Canvas with viewBox for fluid responsiveness */}
@@ -253,8 +276,8 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
           className="w-full h-full touch-none cursor-crosshair"
         >
           {/* Grid lines */}
-          {Array.from({ length: range + 1 }).map((_, i) => {
-            const val = gridMin + i;
+          {Array.from({ length: gridLineCount }).map((_, i) => {
+            const val = firstGridValue + i * gridStep;
             const sx = toScreenX(val);
             const sy = toScreenY(val);
             const isOrigin = val === 0;
@@ -267,8 +290,8 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
                   y1={padding}
                   x2={sx}
                   y2={height - padding}
-                  stroke={isOrigin ? (colorMode === 'dark' ? '#94a3b8' : '#334155') : (colorMode === 'dark' ? '#1e293b' : '#e2e8f0')}
-                  strokeWidth={isOrigin ? 2.5 : 1}
+                  stroke={isOrigin ? (colorMode === 'dark' ? '#cbd5e1' : '#334155') : (colorMode === 'dark' ? '#475569' : '#cbd5e1')}
+                  strokeWidth={isOrigin ? 2.5 : 1.25}
                 />
                 {/* Horizontal line */}
                 <line
@@ -280,10 +303,10 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
                   strokeWidth={isOrigin ? 2.5 : 1}
                 />
                 {/* Axis Coordinate Numbers */}
-                {!isOrigin && val % 2 === 0 && (
+                {!isOrigin && Math.abs(val / Math.max(2, gridStep * 2) - Math.round(val / Math.max(2, gridStep * 2))) < 1e-7 && (
                   <>
-                    <text x={sx} y={height - padding + 16} textAnchor="middle" className="text-[11px] fill-[var(--muted)] font-mono font-bold">{val}</text>
-                    <text x={padding - 14} y={sy + 4} textAnchor="middle" className="text-[11px] fill-[var(--muted)] font-mono font-bold">{val}</text>
+                    {axisY >= padding && axisY <= height - padding && <text x={sx} y={axisY + 4} textAnchor="middle" dominantBaseline="middle" paintOrder="stroke" stroke="var(--surface)" strokeWidth="4" className="text-[10px] fill-[var(--muted)] font-mono font-bold pointer-events-none">{Number(val.toFixed(2))}</text>}
+                    {axisX >= padding && axisX <= width - padding && <text x={axisX - 3} y={sy + 4} textAnchor="end" dominantBaseline="middle" paintOrder="stroke" stroke="var(--surface)" strokeWidth="4" className="text-[10px] fill-[var(--muted)] font-mono font-bold pointer-events-none">{Number(val.toFixed(2))}</text>}
                   </>
                 )}
               </g>
@@ -291,7 +314,7 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
           })}
 
           {/* Origin Indicator */}
-          <text x={toScreenX(0) - 12} y={toScreenY(0) + 16} className="text-[11px] fill-[var(--muted)] font-mono font-bold">0</text>
+          {axisX >= padding && axisX <= width - padding && axisY >= padding && axisY <= height - padding && <text x={axisX - 5} y={axisY + 12} className="text-[10px] fill-[var(--muted)] font-mono font-bold" paintOrder="stroke" stroke="var(--surface)" strokeWidth="4">0</text>}
 
           {/* Construction rays between corresponding vertices */}
           {showConstructionRays && imagePolygon && objectPolygon.map((objPt, idx) => {
@@ -370,10 +393,10 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
                 const isNeg = mirrorLine.name?.includes('-x');
                 return (
                   <line
-                    x1={toScreenX(isNeg ? gridMin : gridMin)}
-                    y1={toScreenY(isNeg ? gridMax : gridMin)}
-                    x2={toScreenX(isNeg ? gridMax : gridMax)}
-                    y2={toScreenY(isNeg ? gridMin : gridMax)}
+                    x1={toScreenX(viewMin)}
+                    y1={toScreenY(isNeg ? viewMax : viewMin)}
+                    x2={toScreenX(viewMax)}
+                    y2={toScreenY(isNeg ? viewMin : viewMax)}
                     stroke="#f59e0b"
                     strokeWidth="3"
                     strokeDasharray="6 4"
@@ -423,7 +446,7 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
           {vector && (
             <g>
               <defs>
-                <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <marker id={`arrow-${arrowId}`} viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                   <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
                 </marker>
               </defs>
@@ -434,7 +457,7 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
                 y2={toScreenY(vector[1])}
                 stroke="#10b981"
                 strokeWidth="3.5"
-                markerEnd="url(#arrow)"
+                markerEnd={`url(#arrow-${arrowId})`}
               />
             </g>
           )}
