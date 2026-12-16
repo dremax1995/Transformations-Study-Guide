@@ -29,7 +29,7 @@ export const CombinedTransformations: React.FC = () => {
   // Mode: 'sequence' (single detailed chain) vs 'compare' (side-by-side order commutativity)
   const [mode, setMode] = useState<'sequence' | 'compare'>('sequence');
 
-  // Step 1 parameters
+  // Step 1 details
   const [type1, setType1] = useState<TransformCategory>('translate');
   const [vec1, setVec1] = useState<[number, number]>([2, 1]);
   const [ref1, setRef1] = useState<'x-axis' | 'y-axis' | 'y=x' | 'y=-x' | 'horizontal' | 'vertical'>('y-axis');
@@ -39,7 +39,7 @@ export const CombinedTransformations: React.FC = () => {
   const [enlK1, setEnlK1] = useState<number>(2);
   const [enlCentre1, setEnlCentre1] = useState<Point>({ x: 0, y: 0 });
 
-  // Step 2 parameters
+  // Step 2 details
   const [type2, setType2] = useState<TransformCategory>('reflect');
   const [vec2, setVec2] = useState<[number, number]>([-1, 3]);
   const [ref2, setRef2] = useState<'x-axis' | 'y-axis' | 'y=x' | 'y=-x' | 'horizontal' | 'vertical'>('x-axis');
@@ -154,7 +154,7 @@ export const CombinedTransformations: React.FC = () => {
             Combined Transformations Studio
           </h1>
           <p className="text-xs sm:text-sm text-[var(--muted)] font-medium leading-relaxed">
-            Investigate chains of two transformations: Object → First Image (P') → Final Image (P''). Study commutativity and understand why order matters in CSEC examinations.
+            Try two moves in a row. Compare the result when you change the order.
           </p>
         </div>
 
@@ -168,7 +168,7 @@ export const CombinedTransformations: React.FC = () => {
                 : 'text-[var(--muted)] hover:text-[var(--text)]'
             }`}
           >
-            Sequence View (T₁ → T₂)
+            Apply moves in order (1 → 2)
           </button>
           <button
             onClick={() => setMode('compare')}
@@ -179,7 +179,7 @@ export const CombinedTransformations: React.FC = () => {
             }`}
           >
             <GitCompare className="w-3.5 h-3.5" />
-            <span>Order Commutativity</span>
+            <span>Try both orders</span>
           </button>
         </div>
       </div>
@@ -188,11 +188,11 @@ export const CombinedTransformations: React.FC = () => {
       <div className="p-4 sm:p-5 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center space-x-2">
           <span className="text-xs font-bold text-[var(--muted)] uppercase tracking-wider mr-1">
-            Exam Presets:
+            Try an example:
           </span>
           {[
             { id: 'trans_ref', label: 'Translation + Reflection' },
-            { id: 'two_trans', label: 'Two Translations (Commutes)' },
+            { id: 'two_trans', label: 'Two Translations' },
             { id: 'rot_trans', label: 'Rotation + Translation' },
             { id: 'ref_diag', label: 'Reflections in Diagonals' },
           ].map(p => (
@@ -269,7 +269,7 @@ export const CombinedTransformations: React.FC = () => {
         </div>
       </div>
 
-      {/* 4. Main Body: Single Sequence View OR Side-by-Side Commutativity Compare */}
+      {/* 4. Main Body: Apply in order or compare both orders */}
       {mode === 'sequence' ? (
         <div className="grid lg:grid-cols-12 gap-8 items-start">
           {/* Coordinate Workspace (65% width) */}
@@ -358,7 +358,7 @@ export const CombinedTransformations: React.FC = () => {
                 ))}
               </div>
 
-              {/* Parameters for T1 */}
+              {/* Step 1 details */}
               {type1 === 'translate' && (
                 <div className="space-y-3 pt-2">
                   <div className="flex items-center justify-between text-xs">
@@ -461,7 +461,7 @@ export const CombinedTransformations: React.FC = () => {
                 ))}
               </div>
 
-              {/* Parameters for T2 */}
+              {/* Step 2 details */}
               {type2 === 'translate' && (
                 <div className="space-y-3 pt-2">
                   <div className="flex items-center justify-between text-xs">
@@ -534,9 +534,9 @@ export const CombinedTransformations: React.FC = () => {
           </div>
         </div>
       ) : (
-        /* Side-by-Side Commutativity Order Investigation */
+        /* Compare both orders */
         <div className="space-y-6">
-          {/* Commutativity Verdict Banner */}
+          {/* Show whether the order changed the result */}
           <div className={`p-6 rounded-3xl border flex items-center space-x-4 ${
             isCommutative
               ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-900 dark:text-emerald-100'
@@ -549,12 +549,12 @@ export const CombinedTransformations: React.FC = () => {
             )}
             <div>
               <h3 className="font-black text-base">
-                {isCommutative ? 'Same final image in either order for this object' : 'Different final images for this object'}
+                {isCommutative ? 'Same final image for this shape' : 'Changing the order changed the final image'}
               </h3>
               <p className="text-xs mt-1 leading-relaxed opacity-90">
                 {isCommutative
-                  ? 'For this object, applying T₁ then T₂ gives the same final coordinates as applying T₂ then T₁. This comparison alone does not show that the transformations commute for every possible object.'
-                  : 'The final images differ for this object when the order is reversed. In CSEC examination questions, always apply transformations in the exact sequence requested.'}
+                  ? 'For this shape, both orders give the same final coordinates. Try another shape to see if it stays the same.'
+                  : 'Changing the order gave a different result. In an exam, follow the order in the question.'}
               </p>
             </div>
           </div>
