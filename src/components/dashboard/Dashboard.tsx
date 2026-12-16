@@ -344,7 +344,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             <div className="p-4 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)] text-center">
               <span className="text-2xl font-black text-[var(--primary)]">{overallProgressPercentage}%</span>
-              <span className="text-[11px] text-[var(--muted)] block font-semibold mt-1">Syllabus Done</span>
+              <span className="text-[11px] text-[var(--muted)] block font-semibold mt-1">Lessons Complete</span>
             </div>
             <div className="p-4 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)] text-center">
               <span className="text-2xl font-black text-[var(--text)]">{completedLessons.length}</span>
