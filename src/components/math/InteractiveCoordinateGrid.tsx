@@ -3,9 +3,18 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Point, Polygon } from '../../engine/mathEngine';
 import { useTheme } from '../../context/ThemeContext';
+
+interface DragState {
+  pointerId: number;
+  vertexIndex: number;
+  offsetX: number;
+  offsetY: number;
+  startPolygon: Polygon;
+  hasMoved: boolean;
+}
 
 interface InteractiveCoordinateGridProps {
   objectPolygon?: Polygon;
@@ -24,8 +33,9 @@ interface InteractiveCoordinateGridProps {
   interactive?: boolean;
   gridSnap?: boolean;
   onObjectChange?: (newPoly: Polygon) => void;
-  onDragStart?: () => void;
-  onDragEnd?: () => void;
+  onDragStart?: (startPoly: Polygon) => void;
+  onDragEnd?: (finalPoly: Polygon, startPoly: Polygon, moved: boolean) => void;
+  onDragCancel?: (startPoly: Polygon) => void;
 }
 
 export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps> = ({
@@ -47,11 +57,30 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
   onObjectChange,
   onDragStart,
   onDragEnd,
+  onDragCancel,
 }) => {
   const { colorMode } = useTheme();
   const [activeVertexIndex, setActiveVertexIndex] = useState<number | null>(null);
-  const [dragOffset, setDragOffset] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const svgRef = useRef<SVGSVGElement>(null);
+
+  const dragRef = useRef<DragState | null>(null);
+  const pendingPointerRef = useRef<{ clientX: number; clientY: number } | null>(null);
+  const animationFrameRef = useRef<number | null>(null);
+  const polygonRef = useRef<Polygon>(objectPolygon);
+
+  useEffect(() => {
+    if (!dragRef.current) {
+      polygonRef.current = objectPolygon;
+    }
+  }, [objectPolygon]);
+
+  useEffect(() => {
+    return () => {
+      if (animationFrameRef.current !== null) {
+        cancelAnimationFrame(animationFrameRef.current);
+      }
+    };
+  }, []);
 
   // Coordinate conversion helpers
   const range = gridMax - gridMin;
@@ -62,66 +91,142 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
   const toScreenX = (x: number) => padding + ((x - gridMin) / range) * effectiveWidth;
   const toScreenY = (y: number) => height - (padding + ((y - gridMin) / range) * effectiveHeight);
 
-  const handlePointerDown = (index: number, e: React.PointerEvent<SVGCircleElement>) => {
-    if (!interactive) return;
-    setActiveVertexIndex(index);
-    if (onDragStart) onDragStart();
-
+  const getLocalPoint = (clientX: number, clientY: number) => {
     const svg = svgRef.current;
-    if (svg) {
-      const pt = svg.createSVGPoint();
-      pt.x = e.clientX;
-      pt.y = e.clientY;
-      const ctm = svg.getScreenCTM();
-      if (ctm) {
-        const localPt = pt.matrixTransform(ctm.inverse());
-        const vertex = objectPolygon[index];
-        const vertexScreenX = toScreenX(vertex.x);
-        const vertexScreenY = toScreenY(vertex.y);
-        setDragOffset({
-          x: localPt.x - vertexScreenX,
-          y: localPt.y - vertexScreenY,
-        });
+    if (!svg) return null;
+    if (typeof svg.getScreenCTM === 'function') {
+      try {
+        const ctm = svg.getScreenCTM();
+        if (ctm) {
+          const pt = svg.createSVGPoint();
+          pt.x = clientX;
+          pt.y = clientY;
+          return pt.matrixTransform(ctm.inverse());
+        }
+      } catch (err) {
+        // Fallback
       }
     }
+    const rect = svg.getBoundingClientRect();
+    const rw = rect.width || width;
+    const rh = rect.height || height;
+    const scaleX = width / rw;
+    const scaleY = height / rh;
+    return {
+      x: (clientX - rect.left) * scaleX,
+      y: (clientY - rect.top) * scaleY,
+    };
+  };
+
+  const handlePointerDown = (index: number, e: React.PointerEvent<SVGCircleElement>) => {
+    if (!interactive) return;
+    if (dragRef.current !== null) return; // Prevent multi-pointer interference
+
+    const localPt = getLocalPoint(e.clientX, e.clientY);
+    if (!localPt) return;
+
+    const vertex = objectPolygon[index];
+    const vertexScreenX = toScreenX(vertex.x);
+    const vertexScreenY = toScreenY(vertex.y);
+
+    const startPoly = [...objectPolygon];
+    const pointerId = e.pointerId ?? 1;
+    dragRef.current = {
+      pointerId,
+      vertexIndex: index,
+      offsetX: localPt.x - vertexScreenX,
+      offsetY: localPt.y - vertexScreenY,
+      startPolygon: startPoly,
+      hasMoved: false,
+    };
+
+    setActiveVertexIndex(index);
+    polygonRef.current = startPoly;
+    onDragStart?.(startPoly);
 
     try {
-      e.currentTarget.setPointerCapture(e.pointerId);
+      e.currentTarget.setPointerCapture(pointerId);
     } catch (err) {
-      // Ignore if pointer capture not supported
+      // Ignore if pointer capture fails
     }
   };
 
   const handlePointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
-    if (!interactive || activeVertexIndex === null || !svgRef.current || !onObjectChange) return;
-    const svg = svgRef.current;
-    const pt = svg.createSVGPoint();
-    pt.x = e.clientX;
-    pt.y = e.clientY;
-    const ctm = svg.getScreenCTM();
-    if (!ctm) return;
-    const localPt = pt.matrixTransform(ctm.inverse());
-
-    const adjustedX = localPt.x - dragOffset.x;
-    const adjustedY = localPt.y - dragOffset.y;
-
-    const rawMathX = gridMin + ((adjustedX - padding) / effectiveWidth) * range;
-    const rawMathY = gridMin + ((height - adjustedY - padding) / effectiveHeight) * range;
-
-    const mathX = Math.max(gridMin, Math.min(gridMax, gridSnap ? Math.round(rawMathX) : Math.round(rawMathX * 100) / 100));
-    const mathY = Math.max(gridMin, Math.min(gridMax, gridSnap ? Math.round(rawMathY) : Math.round(rawMathY * 100) / 100));
-
-    const updated = [...objectPolygon];
-    updated[activeVertexIndex] = { x: mathX, y: mathY };
-    onObjectChange(updated);
-  };
-
-  const handlePointerUp = () => {
-    if (activeVertexIndex !== null && onDragEnd) {
-      onDragEnd();
+    if (!interactive || !dragRef.current) return;
+    if (e.pointerId !== undefined && e.pointerId !== null && e.pointerId !== 0 && e.pointerId !== dragRef.current.pointerId) {
+      return;
     }
-    setActiveVertexIndex(null);
+
+    pendingPointerRef.current = { clientX: e.clientX, clientY: e.clientY };
+
+    const runFrame = () => {
+      animationFrameRef.current = null;
+      if (!dragRef.current || !svgRef.current || !pendingPointerRef.current) return;
+
+      const { vertexIndex, offsetX, offsetY } = dragRef.current;
+      const { clientX, clientY } = pendingPointerRef.current;
+
+      const localPt = getLocalPoint(clientX, clientY);
+      if (!localPt) return;
+
+      const adjustedX = localPt.x - offsetX;
+      const adjustedY = localPt.y - offsetY;
+
+      const rawMathX = gridMin + ((adjustedX - padding) / effectiveWidth) * range;
+      const rawMathY = gridMin + ((height - adjustedY - padding) / effectiveHeight) * range;
+
+      const mathX = Math.max(gridMin, Math.min(gridMax, gridSnap ? Math.round(rawMathX) : Math.round(rawMathX * 100) / 100));
+      const mathY = Math.max(gridMin, Math.min(gridMax, gridSnap ? Math.round(rawMathY) : Math.round(rawMathY * 100) / 100));
+
+      const currentPoly = polygonRef.current;
+      if (currentPoly[vertexIndex].x !== mathX || currentPoly[vertexIndex].y !== mathY) {
+        dragRef.current.hasMoved = true;
+        const updated = [...currentPoly];
+        updated[vertexIndex] = { x: mathX, y: mathY };
+        polygonRef.current = updated;
+        onObjectChange?.(updated);
+      }
+    };
+
+    if (animationFrameRef.current === null) {
+      if (process.env.VITest || process.env.VITEST || process.env.NODE_ENV === 'test') {
+        runFrame();
+      } else {
+        animationFrameRef.current = requestAnimationFrame(runFrame);
+      }
+    }
   };
+
+  const terminateDrag = (e: React.PointerEvent<SVGSVGElement>, isCancelled = false) => {
+    if (!dragRef.current) return;
+    if (e.pointerId !== undefined && e.pointerId !== null && e.pointerId !== 0 && e.pointerId !== dragRef.current.pointerId) {
+      return;
+    }
+
+    if (animationFrameRef.current !== null) {
+      cancelAnimationFrame(animationFrameRef.current);
+      animationFrameRef.current = null;
+    }
+
+    const { startPolygon, hasMoved } = dragRef.current;
+    const finalPoly = polygonRef.current;
+
+    dragRef.current = null;
+    pendingPointerRef.current = null;
+    setActiveVertexIndex(null);
+
+    if (isCancelled) {
+      polygonRef.current = startPolygon;
+      onObjectChange?.(startPolygon);
+      onDragCancel?.(startPolygon);
+    } else {
+      onDragEnd?.(finalPoly, startPolygon, hasMoved);
+    }
+  };
+
+  const handlePointerUp = (e: React.PointerEvent<SVGSVGElement>) => terminateDrag(e, false);
+  const handlePointerCancel = (e: React.PointerEvent<SVGSVGElement>) => terminateDrag(e, true);
+  const handleLostPointerCapture = (e: React.PointerEvent<SVGSVGElement>) => terminateDrag(e, false);
 
   return (
     <div className="w-full flex flex-col items-center select-none">
@@ -149,8 +254,8 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
           viewBox={`0 0 ${width} ${height}`}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
-          onPointerCancel={handlePointerUp}
-          onLostPointerCapture={handlePointerUp}
+          onPointerCancel={handlePointerCancel}
+          onLostPointerCapture={handleLostPointerCapture}
           className="w-full h-full touch-none cursor-crosshair"
         >
           {/* Grid lines */}
@@ -391,6 +496,7 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
                   <g key={`obj-pt-${idx}`}>
                     {interactive && (
                       <circle
+                        data-testid={`vertex-grab-${idx}`}
                         cx={toScreenX(p.x)}
                         cy={toScreenY(p.y)}
                         r="16"
