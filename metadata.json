@@ -1,0 +1,6 @@
+{
+  "name": "CSEC Transformations Studio",
+  "description": "Interactive study guide and mathematics laboratory for CSEC Mathematics transformations (syllabus effective May/June 2027).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

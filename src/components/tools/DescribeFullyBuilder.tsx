@@ -1,0 +1,295 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import React, { useState } from 'react';
+import { InteractiveCoordinateGrid } from '../math/InteractiveCoordinateGrid';
+import { MathText } from '../math/MathText';
+import { CheckCircle2, AlertCircle, RefreshCw, Send, FileText, Sparkles, ArrowRight } from 'lucide-react';
+
+export const DescribeFullyBuilder: React.FC = () => {
+  // Challenge problems covering all four transformations
+  const challenges = [
+    {
+      id: 1,
+      type: 'translation',
+      title: 'Challenge 1: Translation',
+      description: 'Describe fully the single transformation that maps Object A to Image A\'.',
+      object: [{ x: 1, y: 1 }, { x: 3, y: 1 }, { x: 1, y: 3 }],
+      image: [{ x: 4, y: 3 }, { x: 6, y: 3 }, { x: 4, y: 5 }],
+      correctAnswer: { type: 'translation', vectorX: 3, vectorY: 2 },
+    },
+    {
+      id: 2,
+      type: 'reflection',
+      title: 'Challenge 2: Reflection',
+      description: 'Describe fully the single transformation that maps Object B to Image B\'.',
+      object: [{ x: 1, y: 1 }, { x: 4, y: 1 }, { x: 1, y: 3 }],
+      image: [{ x: -1, y: 1 }, { x: -4, y: 1 }, { x: -1, y: 3 }],
+      correctAnswer: { type: 'reflection', axis: 'y-axis' },
+    },
+    {
+      id: 3,
+      type: 'rotation',
+      title: 'Challenge 3: Rotation',
+      description: 'Describe fully the single transformation that maps Object C to Image C\'.',
+      object: [{ x: 1, y: 1 }, { x: 3, y: 1 }, { x: 1, y: 3 }],
+      image: [{ x: -1, y: 1 }, { x: -1, y: 3 }, { x: -3, y: 1 }],
+      correctAnswer: { type: 'rotation', angle: '90', dir: 'anticlockwise' },
+    },
+    {
+      id: 4,
+      type: 'enlargement',
+      title: 'Challenge 4: Enlargement',
+      description: 'Describe fully the single transformation that maps Object D to Image D\'.',
+      object: [{ x: 1, y: 1 }, { x: 3, y: 1 }, { x: 1, y: 3 }],
+      image: [{ x: 2, y: 2 }, { x: 6, y: 2 }, { x: 2, y: 6 }],
+      correctAnswer: { type: 'enlargement', scaleFactor: 2 },
+    },
+  ];
+
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [selectedType, setSelectedType] = useState<string>('translation');
+  const [ansVecX, setAnsVecX] = useState<number>(0);
+  const [ansVecY, setAnsVecY] = useState<number>(0);
+  const [ansAxis, setAnsAxis] = useState<string>('y-axis');
+  const [ansAngle, setAnsAngle] = useState<string>('90');
+  const [ansDir, setAnsDir] = useState<string>('anticlockwise');
+  const [ansScaleFactor, setAnsScaleFactor] = useState<number>(1);
+  const [submitted, setSubmitted] = useState<boolean>(false);
+  const [feedback, setFeedback] = useState<{ correct: boolean; message: string; math?: string } | null>(null);
+
+  const current = challenges[currentIndex];
+
+  const handleSubmit = () => {
+    let isCorrect = false;
+    let msg = '';
+    let mathAnswer: string | undefined = undefined;
+
+    if (current.type === 'translation') {
+      if (selectedType === 'translation' && ansVecX === 3 && ansVecY === 2) {
+        isCorrect = true;
+        msg = 'Full CSEC Marks! Translation by column vector:';
+        mathAnswer = '\\begin{pmatrix} 3 \\\\ 2 \\end{pmatrix}';
+      } else {
+        msg = 'Incomplete or incorrect. Horizontal displacement is 3 units right, vertical is 2 units up.';
+      }
+    } else if (current.type === 'reflection') {
+      if (selectedType === 'reflection' && ansAxis === 'y-axis') {
+        isCorrect = true;
+        msg = 'Full CSEC Marks! Reflection in the y-axis (line x = 0).';
+      } else {
+        msg = 'Incorrect. Notice that every x-coordinate is negated while y remains the same. Mirror line is the y-axis.';
+      }
+    } else if (current.type === 'rotation') {
+      if (selectedType === 'rotation' && ansAngle === '90' && ansDir === 'anticlockwise') {
+        isCorrect = true;
+        msg = 'Full CSEC Marks! Rotation of 90° anticlockwise about the origin (0, 0).';
+      } else {
+        msg = 'Incorrect. Verify the angle of turn (90°) and direction (anticlockwise about origin).';
+      }
+    } else if (current.type === 'enlargement') {
+      if (selectedType === 'enlargement' && ansScaleFactor === 2) {
+        isCorrect = true;
+        msg = 'Full CSEC Marks! Enlargement with scale factor 2 and centre of enlargement (0, 0).';
+      } else {
+        msg = 'Incorrect. Side lengths doubled from 2 units to 4 units, so the scale factor k = 2.';
+      }
+    }
+
+    setSubmitted(true);
+    setFeedback({ correct: isCorrect, message: msg, math: mathAnswer });
+  };
+
+  const handleNext = () => {
+    setCurrentIndex((currentIndex + 1) % challenges.length);
+    setSubmitted(false);
+    setFeedback(null);
+  };
+
+  return (
+    <div className="space-y-6 max-w-6xl mx-auto pb-24 text-[var(--text)]">
+      {/* Header */}
+      <div className="p-6 sm:p-8 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <div className="inline-flex items-center space-x-1.5 text-xs font-bold text-[var(--primary)] uppercase tracking-wider mb-1">
+            <FileText className="w-4 h-4" />
+            <span>Interactive Description Wizard</span>
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-black tracking-tight">Describe Fully Builder</h1>
+          <p className="text-xs sm:text-sm text-[var(--muted)] font-medium">
+            Practise CXC Paper 02 questions where you must state the transformation and all compulsory parameters for full marks.
+          </p>
+        </div>
+        <span className="text-xs font-bold px-3 py-1 rounded-xl bg-[var(--primary)]/10 text-[var(--primary)]">
+          Challenge {currentIndex + 1} of {challenges.length}
+        </span>
+      </div>
+
+      <div className="grid lg:grid-cols-12 gap-8 items-start">
+        {/* Interactive Grid */}
+        <div className="lg:col-span-7 p-6 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs flex justify-center">
+          <InteractiveCoordinateGrid
+            objectPolygon={current.object}
+            imagePolygon={current.image}
+            objectLabel="Object"
+            imageLabel="Image"
+            width={460}
+            height={440}
+          />
+        </div>
+
+        {/* Question & Answer Form */}
+        <div className="lg:col-span-5 p-6 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs space-y-6">
+          <div>
+            <span className="text-xs font-black text-[var(--primary)] uppercase tracking-wider block">
+              {current.title}
+            </span>
+            <p className="text-sm mt-1 font-bold text-[var(--text)]">{current.description}</p>
+          </div>
+
+          <div className="space-y-4">
+            <div>
+              <label className="text-xs font-bold uppercase tracking-wider text-[var(--muted)] mb-2 block">
+                1. Select Transformation Type
+              </label>
+              <select
+                value={selectedType}
+                disabled={submitted}
+                onChange={e => setSelectedType(e.target.value)}
+                className="w-full p-2.5 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--surface-hover)] text-[var(--text)] outline-none"
+              >
+                <option value="translation">Translation</option>
+                <option value="reflection">Reflection</option>
+                <option value="rotation">Rotation</option>
+                <option value="enlargement">Enlargement</option>
+              </select>
+            </div>
+
+            {selectedType === 'translation' && (
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="text-xs text-[var(--muted)] font-semibold mb-1 block">Vector X (a)</label>
+                  <input
+                    type="number"
+                    disabled={submitted}
+                    value={ansVecX}
+                    onChange={e => setAnsVecX(parseInt(e.target.value) || 0)}
+                    className="w-full p-2.5 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--surface-hover)] text-[var(--text)] text-center outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs text-[var(--muted)] font-semibold mb-1 block">Vector Y (b)</label>
+                  <input
+                    type="number"
+                    disabled={submitted}
+                    value={ansVecY}
+                    onChange={e => setAnsVecY(parseInt(e.target.value) || 0)}
+                    className="w-full p-2.5 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--surface-hover)] text-[var(--text)] text-center outline-none"
+                  />
+                </div>
+              </div>
+            )}
+
+            {selectedType === 'reflection' && (
+              <div>
+                <label className="text-xs text-[var(--muted)] font-semibold mb-1 block">Mirror Line</label>
+                <select
+                  value={ansAxis}
+                  disabled={submitted}
+                  onChange={e => setAnsAxis(e.target.value)}
+                  className="w-full p-2.5 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--surface-hover)] text-[var(--text)] outline-none"
+                >
+                  <option value="x-axis">x-axis (line y = 0)</option>
+                  <option value="y-axis">y-axis (line x = 0)</option>
+                  <option value="y=x">Line y = x</option>
+                  <option value="y=-x">Line y = -x</option>
+                </select>
+              </div>
+            )}
+
+            {selectedType === 'rotation' && (
+              <div className="space-y-3">
+                <div>
+                  <label className="text-xs text-[var(--muted)] font-semibold mb-1 block">Angle</label>
+                  <select
+                    value={ansAngle}
+                    disabled={submitted}
+                    onChange={e => setAnsAngle(e.target.value)}
+                    className="w-full p-2.5 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--surface-hover)] text-[var(--text)] outline-none"
+                  >
+                    <option value="90">90°</option>
+                    <option value="180">180°</option>
+                    <option value="270">270°</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="text-xs text-[var(--muted)] font-semibold mb-1 block">Direction</label>
+                  <select
+                    value={ansDir}
+                    disabled={submitted}
+                    onChange={e => setAnsDir(e.target.value)}
+                    className="w-full p-2.5 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--surface-hover)] text-[var(--text)] outline-none"
+                  >
+                    <option value="anticlockwise">Anticlockwise</option>
+                    <option value="clockwise">Clockwise</option>
+                  </select>
+                </div>
+              </div>
+            )}
+
+            {selectedType === 'enlargement' && (
+              <div>
+                <label className="text-xs text-[var(--muted)] font-semibold mb-1 block">Scale Factor (k)</label>
+                <input
+                  type="number"
+                  step="0.5"
+                  disabled={submitted}
+                  value={ansScaleFactor}
+                  onChange={e => setAnsScaleFactor(parseFloat(e.target.value) || 1)}
+                  className="w-full p-2.5 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--surface-hover)] text-[var(--text)] text-center outline-none"
+                />
+              </div>
+            )}
+
+            {!submitted ? (
+              <button
+                onClick={handleSubmit}
+                className="w-full py-3 rounded-2xl font-bold text-xs bg-[var(--primary)] hover:opacity-95 text-white shadow-md flex items-center justify-center space-x-2 transition-all cursor-pointer"
+              >
+                <Send className="w-4 h-4" />
+                <span>Submit Description</span>
+              </button>
+            ) : (
+              <div className="space-y-4">
+                <div className={`p-4 rounded-2xl text-xs font-medium space-y-1.5 ${
+                  feedback?.correct 
+                    ? 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 border border-emerald-500/30' 
+                    : 'bg-rose-500/15 text-rose-800 dark:text-rose-200 border border-rose-500/30'
+                }`}>
+                  <div className="flex items-center space-x-2 font-bold">
+                    {feedback?.correct ? <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" /> : <AlertCircle className="w-4 h-4 text-rose-500 shrink-0" />}
+                    <span>{feedback?.message}</span>
+                  </div>
+                  {feedback?.math && (
+                    <div className="pt-1 font-bold">
+                      <MathText math={feedback.math} />
+                    </div>
+                  )}
+                </div>
+                <button
+                  onClick={handleNext}
+                  className="w-full py-3 rounded-2xl font-bold text-xs bg-[var(--primary)] hover:opacity-95 text-white shadow-md flex items-center justify-center space-x-2 transition-all cursor-pointer"
+                >
+                  <RefreshCw className="w-4 h-4" />
+                  <span>Next Challenge</span>
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};

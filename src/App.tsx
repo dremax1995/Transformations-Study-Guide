@@ -1,0 +1,564 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import React, { useState, useEffect } from 'react';
+import { ThemeProvider } from './context/ThemeContext';
+import { ProgressProvider } from './context/ProgressContext';
+import { AppShell } from './components/layout/AppShell';
+import { Dashboard } from './components/dashboard/Dashboard';
+import { InteractiveLab } from './components/labs/InteractiveLab';
+import { CombinedTransformations } from './components/labs/CombinedTransformations';
+import { DescribeFullyBuilder } from './components/tools/DescribeFullyBuilder';
+import { TransformationIdentification } from './components/tools/TransformationIdentification';
+import { ObjectVsImageChallenge } from './components/tools/ObjectVsImageChallenge';
+import { ReferenceTable } from './components/tools/ReferenceTable';
+import { QuickRevision } from './components/tools/QuickRevision';
+import { FinalAssessment } from './components/assessment/FinalAssessment';
+import { SettingsPage } from './components/settings/SettingsPage';
+import { ProgressDashboard } from './components/progress/ProgressDashboard';
+import { LessonTemplate } from './components/common/LessonTemplate';
+import { InteractiveCoordinateGrid } from './components/math/InteractiveCoordinateGrid';
+import { subtopicsData } from './data/subtopicsData';
+
+export default function App() {
+  const [currentPath, setCurrentPath] = useState<string>(() => {
+    const hash = window.location.hash.replace('#', '');
+    return hash || '/';
+  });
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash.replace('#', '');
+      setCurrentPath(hash || '/');
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    if (!window.location.hash) {
+      window.location.hash = '#/';
+    }
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  const navigateTo = (path: string) => {
+    window.location.hash = '#' + path;
+    setCurrentPath(path);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // Render correct page content based on currentPath
+  const renderPageContent = () => {
+    if (currentPath === '/') {
+      return <Dashboard onNavigate={navigateTo} />;
+    }
+    if (currentPath === '/progress') {
+      return <ProgressDashboard onNavigate={navigateTo} view="overview" />;
+    }
+    if (currentPath === '/mistakes') {
+      return <ProgressDashboard onNavigate={navigateTo} view="mistakes" />;
+    }
+    if (currentPath === '/saved') {
+      return <ProgressDashboard onNavigate={navigateTo} view="saved" />;
+    }
+    if (currentPath === '/lab') {
+      return <InteractiveLab />;
+    }
+    if (currentPath === '/describe-builder') {
+      return <DescribeFullyBuilder />;
+    }
+    if (currentPath === '/identification') {
+      return <TransformationIdentification />;
+    }
+    if (currentPath === '/object-vs-image') {
+      return <ObjectVsImageChallenge />;
+    }
+    if (currentPath === '/reference') {
+      return <ReferenceTable />;
+    }
+    if (currentPath === '/revision') {
+      return <QuickRevision />;
+    }
+    if (currentPath === '/assessment') {
+      return <FinalAssessment />;
+    }
+    if (currentPath === '/settings') {
+      return <SettingsPage />;
+    }
+
+    // 1. Introduction Subtopics
+    if (currentPath === '/intro' || currentPath === '/intro/what') {
+      return (
+        <LessonTemplate
+          lessonId="intro-what"
+          title="Understanding Transformations"
+          subtitle="Introduction to geometric movements in CSEC Mathematics"
+          whatYouWillLearn={[
+            'Define what a mathematical transformation is.',
+            'Distinguish between original objects and transformed images.',
+            'Identify the four core transformations: Translation, Reflection, Rotation, and Enlargement.'
+          ]}
+          conceptExplanation="In CSEC Mathematics, a transformation is an operation that maps an original geometric figure (the object) to a new position, orientation, or size (the image) on the Cartesian coordinate plane."
+          conceptMath="\text{Object } (x, y) \longrightarrow \text{Image } (x', y')"
+          properties={[
+            'Original shapes are denoted ABC',
+            'Image vertices use prime notation A\'B\'C\'',
+            'Translations, reflections, and rotations are isometries',
+            'Enlargements produce similar figures'
+          ]}
+          interactiveComponent={
+            <InteractiveCoordinateGrid
+              objectPolygon={[{ x: 1, y: 1 }, { x: 4, y: 1 }, { x: 1, y: 3 }]}
+              imagePolygon={[{ x: 3, y: 3 }, { x: 6, y: 3 }, { x: 3, y: 5 }]}
+              objectLabel="Object ABC"
+              imageLabel="Image A'B'C'"
+              vector={[2, 2]}
+              showConstructionRays={true}
+              width={420}
+              height={420}
+            />
+          }
+          guidedExample={{
+            problemStatement: 'A shape is moved 3 units right and 2 units up. Describe the transformation and state whether it is an isometry.',
+            steps: [
+              { title: 'Check shape and size', explanation: 'The shape and size remain unchanged.' },
+              { title: 'Identify transformation', explanation: 'Since every point moves by the same displacement, it is a translation.', math: '\\text{Vector } \\begin{pmatrix} 3 \\\\ 2 \\end{pmatrix}' },
+              { title: 'Isometry classification', explanation: 'Because lengths and angles are strictly preserved, it is an isometry.' }
+            ]
+          }}
+          examApproach={[
+            'Match corresponding vertices (A to A\', B to B\').',
+            'Compare the size, shape, and orientation of object and image.',
+            'State the required parameters completely for full marks.'
+          ]}
+          commonMistakes={[
+            { mistake: 'Confusing object ABC with image A\'B\'C\'.', correction: 'Always check prime notation carefully before calculating displacement.' }
+          ]}
+          quizQuestions={[
+            {
+              question: 'Which of the following transformations does not preserve side lengths?',
+              options: ['Translation', 'Reflection', 'Enlargement', 'Rotation'],
+              correctIndex: 2,
+              explanation: 'Enlargement changes side lengths by the absolute scale factor |k|.'
+            }
+          ]}
+          prevPath="/"
+          nextPath="/intro/object"
+          onNavigate={navigateTo}
+        />
+      );
+    }
+
+    if (currentPath === '/intro/object') {
+      return (
+        <LessonTemplate
+          lessonId="intro-object"
+          title="Object and Image"
+          subtitle="Understanding pre-images, prime notation, and corresponding vertices"
+          whatYouWillLearn={[
+            'Identify corresponding vertices between an object and its image.',
+            'Use prime notation (A\', A\'\') accurately.',
+            'Calculate displacement vectors from object to image.'
+          ]}
+          conceptExplanation="The original shape is called the object. The resulting shape after a transformation is called the image. Vertices of the image are labelled with prime symbols: vertex A maps to A', B maps to B', and C maps to C'."
+          conceptMath="A(x, y) \longrightarrow A'(x', y')"
+          properties={[
+            'Single prime denotes first transformation: A\'',
+            'Double prime denotes second transformation in a combination: A\'\'',
+            'Order of letters matters when matching corresponding sides'
+          ]}
+          interactiveComponent={
+            <InteractiveCoordinateGrid
+              objectPolygon={[{ x: -3, y: 1 }, { x: -1, y: 1 }, { x: -3, y: 4 }]}
+              imagePolygon={[{ x: 1, y: 1 }, { x: 3, y: 1 }, { x: 1, y: 4 }]}
+              objectLabel="Object P"
+              imageLabel="Image P'"
+              width={420}
+              height={420}
+            />
+          }
+          guidedExample={{
+            problemStatement: 'Point A(3, 4) maps to A\'(7, -1). Find the displacement of point A.',
+            steps: [
+              { title: 'Calculate horizontal change', explanation: '7 - 3 = 4 units in the positive x direction.' },
+              { title: 'Calculate vertical change', explanation: '-1 - 4 = -5 units in the negative y direction.' },
+              { title: 'State column vector', explanation: 'Displacement is given by column vector (4, -5)ᵀ.', math: '\\begin{pmatrix} 4 \\\\ -5 \\end{pmatrix}' }
+            ]
+          }}
+          examApproach={[
+            'Always subtract object coordinates from image coordinates (Image - Object).',
+            'Write vectors as vertical column vectors, not horizontal coordinate pairs.'
+          ]}
+          quizQuestions={[
+            {
+              question: 'If vertex P(2, -4) maps to P\'(-1, 3), what is the horizontal change?',
+              options: ['-3 units', '+3 units', '+1 unit', '-1 unit'],
+              correctIndex: 0,
+              explanation: 'Horizontal change = -1 - 2 = -3 units.'
+            }
+          ]}
+          prevPath="/intro/what"
+          nextPath="/intro/plane"
+          onNavigate={navigateTo}
+        />
+      );
+    }
+
+    // 2. Translations Subtopics
+    if (currentPath === '/translations' || currentPath === '/translations/understanding') {
+      return (
+        <LessonTemplate
+          lessonId="trans-understand"
+          title="Understanding Translations"
+          subtitle="Sliding figures across the plane by fixed horizontal and vertical displacements"
+          whatYouWillLearn={[
+            'Understand translation as a rigid slide of a figure.',
+            'Express translations using column vector notation.',
+            'Apply vector addition to translate vertices.'
+          ]}
+          conceptExplanation="A translation moves every point of a figure by the exact same distance and in the exact same direction. The shape retains its size, side lengths, angles, and orientation."
+          conceptMath="\begin{pmatrix} x' \\ y' \end{pmatrix} = \begin{pmatrix} x \\ y \end{pmatrix} + \begin{pmatrix} a \\ b \end{pmatrix}"
+          properties={[
+            'Preserves lengths (isometry)',
+            'Preserves angles and shape',
+            'Preserves orientation (vertices read in same circular order)',
+            'No invariant points unless vector is (0, 0)'
+          ]}
+          interactiveComponent={
+            <InteractiveCoordinateGrid
+              objectPolygon={[{ x: -4, y: -2 }, { x: -1, y: -2 }, { x: -3, y: 1 }]}
+              imagePolygon={[{ x: 0, y: 1 }, { x: 3, y: 1 }, { x: 1, y: 4 }]}
+              objectLabel="Object T"
+              imageLabel="Image T'"
+              vector={[4, 3]}
+              showConstructionRays={true}
+              interactive={true}
+              width={420}
+              height={420}
+            />
+          }
+          guidedExample={{
+            problemStatement: 'Triangle ABC with vertices A(1, 2), B(3, 1), and C(2, 4) is translated by vector (-3, 2). Find the coordinates of A\', B\', and C\'.',
+            steps: [
+              { title: 'Translate vertex A', explanation: 'A\' = (1 + (-3), 2 + 2) = (-2, 4).' },
+              { title: 'Translate vertex B', explanation: 'B\' = (3 + (-3), 1 + 2) = (0, 3).' },
+              { title: 'Translate vertex C', explanation: 'C\' = (2 + (-3), 4 + 2) = (-1, 6).' }
+            ]
+          }}
+          examApproach={[
+            'Add the top number of the vector to x.',
+            'Add the bottom number of the vector to y.',
+            'State both the word "Translation" and the column vector for full CSEC marks.'
+          ]}
+          quizQuestions={[
+            {
+              question: 'What is the image of point (4, -1) translated by vector (-2, 5)?',
+              options: ['(2, 4)', '(6, -6)', '(-8, -5)', '(2, -6)'],
+              correctIndex: 0,
+              explanation: '4 + (-2) = 2 and -1 + 5 = 4, giving (2, 4).'
+            }
+          ]}
+          prevPath="/intro/approach"
+          nextPath="/translations/vectors"
+          onNavigate={navigateTo}
+        />
+      );
+    }
+
+    if (currentPath === '/translations/vectors') {
+      return (
+        <LessonTemplate
+          lessonId="trans-vectors"
+          title="Translation Vectors"
+          subtitle="Column vector notation and directional components"
+          whatYouWillLearn={[
+            'Interpret column vectors with positive and negative components.',
+            'Reverse a translation using the inverse vector.',
+            'Calculate the vector joining any two corresponding points.'
+          ]}
+          conceptExplanation="In CSEC Mathematics, translations are described by column vectors. The top component 'a' represents horizontal movement (positive = right, negative = left). The bottom component 'b' represents vertical movement (positive = up, negative = down)."
+          conceptMath="\vec{v} = \begin{pmatrix} a \\ b \end{pmatrix}, \quad \vec{v}^{-1} = \begin{pmatrix} -a \\ -b \end{pmatrix}"
+          interactiveComponent={
+            <InteractiveCoordinateGrid
+              objectPolygon={[{ x: 0, y: 0 }, { x: 3, y: 0 }, { x: 0, y: 2 }]}
+              imagePolygon={[{ x: -3, y: 3 }, { x: 0, y: 3 }, { x: -3, y: 5 }]}
+              vector={[-3, 3]}
+              width={420}
+              height={420}
+            />
+          }
+          guidedExample={{
+            problemStatement: 'Find the inverse vector that returns Image (5, -2) back to Object (1, 4).',
+            steps: [
+              { title: 'Determine forward vector', explanation: 'Vector from object to image = (5 - 1, -2 - 4) = (4, -6).' },
+              { title: 'Negate components', explanation: 'Inverse vector is (-4, 6).', math: '\\begin{pmatrix} -4 \\\\ 6 \\end{pmatrix}' }
+            ]
+          }}
+          quizQuestions={[
+            {
+              question: 'If a shape moves 5 units left and 3 units up, how is this written in vector notation?',
+              options: ['( -5, 3 )ᵀ', '( 5, -3 )ᵀ', '( 3, -5 )ᵀ', '( -3, 5 )ᵀ'],
+              correctIndex: 0,
+              explanation: '5 units left = -5, 3 units up = 3.'
+            }
+          ]}
+          prevPath="/translations/understanding"
+          nextPath="/translations/points"
+          onNavigate={navigateTo}
+        />
+      );
+    }
+
+    // 3. Reflections Subtopics
+    if (currentPath === '/reflections' || currentPath === '/reflections/understanding') {
+      return (
+        <LessonTemplate
+          lessonId="ref-understand"
+          title="Understanding Reflections"
+          subtitle="Mirror transformations across lines of symmetry"
+          whatYouWillLearn={[
+            'Define reflection as a flip over a mirror line.',
+            'Understand perpendicular bisector geometry.',
+            'Recognize reversal of orientation.'
+          ]}
+          conceptExplanation="A reflection flips an object across a mirror line. Every point on the object and its corresponding image point are equidistant from the mirror line, and the segment connecting them is perpendicular to the mirror line."
+          conceptMath="A \text{ and } A' \text{ are equidistant from mirror line } L"
+          properties={[
+            'Preserves lengths and angles (congruent)',
+            'Reverses orientation (lateral inversion)',
+            'The mirror line is the perpendicular bisector of AA\'',
+            'Points lying directly on the mirror line are invariant'
+          ]}
+          interactiveComponent={
+            <InteractiveCoordinateGrid
+              objectPolygon={[{ x: 1, y: 1 }, { x: 4, y: 1 }, { x: 2, y: 4 }]}
+              imagePolygon={[{ x: -1, y: 1 }, { x: -4, y: 1 }, { x: -2, y: 4 }]}
+              mirrorLine={{ type: 'axis', name: 'y-axis' }}
+              showConstructionRays={true}
+              width={420}
+              height={420}
+            />
+          }
+          guidedExample={{
+            problemStatement: 'Point A(3, 5) is reflected in the line x = 1. Find the coordinates of A\'.',
+            steps: [
+              { title: 'Calculate distance to mirror line', explanation: 'Distance from x = 3 to x = 1 is 3 - 1 = 2 units to the left.' },
+              { title: 'Project equidistant on opposite side', explanation: 'Subtract 2 units from line x = 1: 1 - 2 = -1.' },
+              { title: 'Determine coordinates', explanation: 'The y-coordinate remains unchanged: A\' = (-1, 5).' }
+            ]
+          }}
+          quizQuestions={[
+            {
+              question: 'Which of the following points is invariant under reflection in the line y = 3?',
+              options: ['(3, 0)', '(5, 3)', '(0, -3)', '(3, 3)'],
+              correctIndex: 1,
+              explanation: 'Any point with y-coordinate 3 lies on the mirror line and is therefore invariant.'
+            }
+          ]}
+          prevPath="/translations/practice"
+          nextPath="/reflections/axes"
+          onNavigate={navigateTo}
+        />
+      );
+    }
+
+    // 4. Rotations Subtopics
+    if (currentPath === '/rotations' || currentPath === '/rotations/understanding') {
+      return (
+        <LessonTemplate
+          lessonId="rot-understand"
+          title="Understanding Rotations"
+          subtitle="Turning shapes through angles about a fixed centre"
+          whatYouWillLearn={[
+            'Identify the three requirements to describe a rotation: centre, angle, direction.',
+            'Apply standard quarter-turn (90°) and half-turn (180°) rules.',
+            'Preserve orientation under rotational symmetry.'
+          ]}
+          conceptExplanation="A rotation turns an object about a fixed pivot point called the centre of rotation. To describe a rotation fully in CSEC Mathematics, you must state: (1) The centre (h, k), (2) The angle of rotation, and (3) The direction (clockwise or anticlockwise)."
+          conceptMath="(x, y) \xrightarrow{90^\circ \text{ ACW about } (0,0)} (-y, x)"
+          properties={[
+            'Preserves lengths and angles (congruent)',
+            'Preserves orientation (does not flip)',
+            'Centre of rotation is the sole invariant point (for non-zero angle)',
+            'Distance from centre to object equals distance from centre to image'
+          ]}
+          interactiveComponent={
+            <InteractiveCoordinateGrid
+              objectPolygon={[{ x: 1, y: 1 }, { x: 3, y: 1 }, { x: 1, y: 3 }]}
+              imagePolygon={[{ x: -1, y: 1 }, { x: -1, y: 3 }, { x: -3, y: 1 }]}
+              centrePoint={{ x: 0, y: 0 }}
+              centreLabel="Origin (0,0)"
+              width={420}
+              height={420}
+            />
+          }
+          guidedExample={{
+            problemStatement: 'Describe fully the single transformation that maps A(2, 4) to A\'(-4, 2).',
+            steps: [
+              { title: 'Compare coordinates', explanation: '(x, y) = (2, 4) maps to (-y, x) = (-4, 2).' },
+              { title: 'Identify coordinate rule', explanation: 'This matches the standard rule for 90° anticlockwise rotation about origin.' },
+              { title: 'State full description', explanation: 'Rotation of 90° anticlockwise about centre (0, 0).' }
+            ]
+          }}
+          quizQuestions={[
+            {
+              question: 'How many items of information are required to describe a rotation fully?',
+              options: ['One', 'Two', 'Three (centre, angle, direction)', 'Four'],
+              correctIndex: 2,
+              explanation: 'You must state the centre, the angle, and the direction.'
+            }
+          ]}
+          prevPath="/reflections/practice"
+          nextPath="/rotations/origin"
+          onNavigate={navigateTo}
+        />
+      );
+    }
+
+    // 5. Enlargements Subtopics
+    if (currentPath === '/enlargements' || currentPath === '/enlargements/understanding') {
+      return (
+        <LessonTemplate
+          lessonId="enl-understand"
+          title="Understanding Enlargements"
+          subtitle="Scaling figures from a centre of enlargement"
+          whatYouWillLearn={[
+            'Define enlargement using centre and scale factor k.',
+            'Differentiate between enlargements (k > 1) and reductions (0 < k < 1).',
+            'Understand negative scale factors and inverted images.'
+          ]}
+          conceptExplanation="An enlargement changes the size of a shape while preserving its angles and shape. The ratio of any image length to its corresponding object length is the scale factor k. Construction rays drawn from the centre pass through corresponding vertices."
+          conceptMath="\text{Scale factor } k = \frac{\text{Image length}}{\text{Object length}}"
+          properties={[
+            'Preserves angles and shape (similar)',
+            'Side lengths multiplied by |k|',
+            'Area of image multiplied by k²',
+            'Centre of enlargement is the only invariant point'
+          ]}
+          interactiveComponent={
+            <InteractiveCoordinateGrid
+              objectPolygon={[{ x: 1, y: 1 }, { x: 3, y: 1 }, { x: 1, y: 3 }]}
+              imagePolygon={[{ x: 2, y: 2 }, { x: 6, y: 2 }, { x: 2, y: 6 }]}
+              centrePoint={{ x: 0, y: 0 }}
+              centreLabel="Centre (0,0)"
+              showConstructionRays={true}
+              width={420}
+              height={420}
+            />
+          }
+          guidedExample={{
+            problemStatement: 'A square of area 9 cm² is enlarged with scale factor k = 3. What is the area of the image?',
+            steps: [
+              { title: 'Determine area scale factor', explanation: 'Area scale factor = k² = 3² = 9.' },
+              { title: 'Multiply original area', explanation: 'Image area = 9 cm² × 9 = 81 cm².' }
+            ]
+          }}
+          quizQuestions={[
+            {
+              question: 'If scale factor k = 0.5, what happens to the shape?',
+              options: ['It doubles in size', 'It is reduced to half its side lengths', 'It flips upside down', 'It stays identical'],
+              correctIndex: 1,
+              explanation: 'Scale factors between 0 and 1 reduce the size of the shape.'
+            }
+          ]}
+          prevPath="/rotations/practice"
+          nextPath="/enlargements/greater"
+          onNavigate={navigateTo}
+        />
+      );
+    }
+
+    // 6. Combined Transformations
+    if (currentPath === '/combinations') {
+      return <CombinedTransformations />;
+    }
+
+    // Check dictionary of structured CSEC subtopic lessons
+    const subtopic = subtopicsData[currentPath];
+    if (subtopic) {
+      return (
+        <LessonTemplate
+          lessonId={subtopic.id}
+          title={subtopic.title}
+          subtitle={subtopic.subtitle}
+          whatYouWillLearn={subtopic.whatYouWillLearn}
+          conceptExplanation={subtopic.conceptExplanation}
+          conceptMath={subtopic.conceptMath}
+          properties={subtopic.properties}
+          interactiveComponent={
+            <InteractiveCoordinateGrid
+              objectPolygon={subtopic.gridConfig.objectPolygon}
+              imagePolygon={subtopic.gridConfig.imagePolygon}
+              objectLabel={subtopic.gridConfig.objectLabel || 'Object'}
+              imageLabel={subtopic.gridConfig.imageLabel || 'Image'}
+              vector={subtopic.gridConfig.vector}
+              mirrorLine={subtopic.gridConfig.mirrorLine}
+              centrePoint={subtopic.gridConfig.centrePoint}
+              centreLabel={subtopic.gridConfig.centreLabel}
+              showConstructionRays={subtopic.gridConfig.showConstructionRays ?? true}
+              width={420}
+              height={420}
+            />
+          }
+          guidedExample={subtopic.guidedExample}
+          examApproach={subtopic.examApproach}
+          commonMistakes={subtopic.commonMistakes}
+          quizQuestions={subtopic.quizQuestions}
+          prevPath={subtopic.prevPath}
+          nextPath={subtopic.nextPath}
+          onNavigate={navigateTo}
+        />
+      );
+    }
+
+    // General fallback for any other subtopic route
+    return (
+      <LessonTemplate
+        lessonId={currentPath.replace(/\//g, '_')}
+        title="CSEC Study Module"
+        subtitle="Explore mathematical concepts and interactive examples for this topic."
+        whatYouWillLearn={[
+          'Master coordinate geometry principles for this CSEC topic.',
+          'Practice forward and reverse mapping on Cartesian planes.',
+          'Apply step-by-step examination techniques.'
+        ]}
+        conceptExplanation="This module covers essential CSEC Mathematics syllabus requirements effective May/June 2027. Use the interactive grid and practice questions below to strengthen your examination skills."
+        conceptMath="(x, y) \longrightarrow (x', y')"
+        interactiveComponent={
+          <InteractiveCoordinateGrid
+            objectPolygon={[{ x: 1, y: 1 }, { x: 4, y: 1 }, { x: 1, y: 4 }]}
+            imagePolygon={[{ x: -1, y: 1 }, { x: -4, y: 1 }, { x: -1, y: 4 }]}
+            objectLabel="Object"
+            imageLabel="Image"
+            width={420}
+            height={420}
+          />
+        }
+        examApproach={[
+          'Identify corresponding vertices carefully.',
+          'Verify your answers using coordinate rules.'
+        ]}
+        quizQuestions={[
+          {
+            question: 'What is the primary objective when solving CSEC transformation questions?',
+            options: ['To provide accurate parameters and coordinates', 'To guess coordinates randomly', 'To draw freehand sketches without axes', 'To use matrices'],
+            correctIndex: 0,
+            explanation: 'Accuracy in coordinates and parameter descriptions is essential for full examination marks.'
+          }
+        ]}
+        prevPath="/"
+        nextPath="/lab"
+        onNavigate={navigateTo}
+      />
+    );
+  };
+
+  return (
+    <ThemeProvider>
+      <ProgressProvider>
+        <AppShell currentPath={currentPath} onNavigate={navigateTo}>
+          {renderPageContent()}
+        </AppShell>
+      </ProgressProvider>
+    </ThemeProvider>
+  );
+}

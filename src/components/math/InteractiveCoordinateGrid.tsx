@@ -1,0 +1,406 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import React, { useState, useRef } from 'react';
+import { Point, Polygon } from '../../engine/mathEngine';
+import { useTheme } from '../../context/ThemeContext';
+
+interface InteractiveCoordinateGridProps {
+  objectPolygon?: Polygon;
+  imagePolygon?: Polygon;
+  objectLabel?: string;
+  imageLabel?: string;
+  mirrorLine?: { type: 'axis' | 'horizontal' | 'vertical' | 'general' | 'diagonal'; value?: number; p1?: Point; p2?: Point; name?: string };
+  centrePoint?: Point;
+  centreLabel?: string;
+  vector?: [number, number];
+  showConstructionRays?: boolean;
+  width?: number;
+  height?: number;
+  gridMin?: number;
+  gridMax?: number;
+  interactive?: boolean;
+  onObjectChange?: (newPoly: Polygon) => void;
+}
+
+export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps> = ({
+  objectPolygon = [{ x: 1, y: 1 }, { x: 4, y: 1 }, { x: 1, y: 4 }],
+  imagePolygon,
+  objectLabel = 'Object (ABC)',
+  imageLabel = 'Image (A\'B\'C\')',
+  mirrorLine,
+  centrePoint,
+  centreLabel = 'Centre (h, k)',
+  vector,
+  showConstructionRays = false,
+  width = 540,
+  height = 540,
+  gridMin = -6,
+  gridMax = 6,
+  interactive = false,
+  onObjectChange,
+}) => {
+  const { colorMode } = useTheme();
+  const [activeVertexIndex, setActiveVertexIndex] = useState<number | null>(null);
+  const svgRef = useRef<SVGSVGElement>(null);
+
+  // Coordinate conversion helpers
+  const range = gridMax - gridMin;
+  const padding = 36;
+  const effectiveWidth = width - 2 * padding;
+  const effectiveHeight = height - 2 * padding;
+
+  const toScreenX = (x: number) => padding + ((x - gridMin) / range) * effectiveWidth;
+  const toScreenY = (y: number) => height - (padding + ((y - gridMin) / range) * effectiveHeight);
+
+  const toMathX = (screenX: number) => {
+    const raw = gridMin + ((screenX - padding) / effectiveWidth) * range;
+    return Math.round(raw);
+  };
+
+  const toMathY = (screenY: number) => {
+    const raw = gridMin + ((height - screenY - padding) / effectiveHeight) * range;
+    return Math.round(raw);
+  };
+
+  const handlePointerDown = (index: number, e: React.PointerEvent<SVGCircleElement>) => {
+    if (!interactive) return;
+    setActiveVertexIndex(index);
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch (err) {
+      // Ignore if pointer capture not supported
+    }
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
+    if (!interactive || activeVertexIndex === null || !svgRef.current || !onObjectChange) return;
+    const svg = svgRef.current;
+    const pt = svg.createSVGPoint();
+    pt.x = e.clientX;
+    pt.y = e.clientY;
+    const ctm = svg.getScreenCTM();
+    if (!ctm) return;
+    const localPt = pt.matrixTransform(ctm.inverse());
+
+    const mathX = Math.max(gridMin, Math.min(gridMax, Math.round(gridMin + ((localPt.x - padding) / effectiveWidth) * range)));
+    const mathY = Math.max(gridMin, Math.min(gridMax, Math.round(gridMin + ((height - localPt.y - padding) / effectiveHeight) * range)));
+
+    const updated = [...objectPolygon];
+    updated[activeVertexIndex] = { x: mathX, y: mathY };
+    onObjectChange(updated);
+  };
+
+  const handlePointerUp = () => {
+    setActiveVertexIndex(null);
+  };
+
+  return (
+    <div className="w-full flex flex-col items-center select-none">
+      {/* Legend & Grid Info */}
+      <div className="w-full flex flex-wrap justify-between items-center mb-3 text-xs font-bold px-1 gap-2">
+        <div className="flex items-center space-x-4">
+          <span className="flex items-center space-x-1.5 text-emerald-600 dark:text-emerald-400">
+            <span className="w-3 h-3 rounded-md bg-emerald-500 inline-block shadow-xs" />
+            <span>{objectLabel}</span>
+          </span>
+          {imagePolygon && (
+            <span className="flex items-center space-x-1.5 text-rose-600 dark:text-rose-400">
+              <span className="w-3 h-3 rounded-md bg-rose-500 inline-block shadow-xs" />
+              <span>{imageLabel}</span>
+            </span>
+          )}
+        </div>
+        <span className="text-[var(--muted)] text-[11px] font-mono">Grid: [{gridMin}, {gridMax}]</span>
+      </div>
+
+      {/* SVG Canvas with viewBox for fluid responsiveness */}
+      <div className="w-full aspect-square max-w-[620px] rounded-3xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] shadow-sm relative">
+        <svg
+          ref={svgRef}
+          viewBox={`0 0 ${width} ${height}`}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerLeave={handlePointerUp}
+          className="w-full h-full touch-none cursor-crosshair"
+        >
+          {/* Grid lines */}
+          {Array.from({ length: range + 1 }).map((_, i) => {
+            const val = gridMin + i;
+            const sx = toScreenX(val);
+            const sy = toScreenY(val);
+            const isOrigin = val === 0;
+
+            return (
+              <g key={i}>
+                {/* Vertical line */}
+                <line
+                  x1={sx}
+                  y1={padding}
+                  x2={sx}
+                  y2={height - padding}
+                  stroke={isOrigin ? (colorMode === 'dark' ? '#94a3b8' : '#334155') : (colorMode === 'dark' ? '#1e293b' : '#e2e8f0')}
+                  strokeWidth={isOrigin ? 2.5 : 1}
+                />
+                {/* Horizontal line */}
+                <line
+                  x1={padding}
+                  y1={sy}
+                  x2={width - padding}
+                  y2={sy}
+                  stroke={isOrigin ? (colorMode === 'dark' ? '#94a3b8' : '#334155') : (colorMode === 'dark' ? '#1e293b' : '#e2e8f0')}
+                  strokeWidth={isOrigin ? 2.5 : 1}
+                />
+                {/* Axis Coordinate Numbers */}
+                {!isOrigin && val % 2 === 0 && (
+                  <>
+                    <text x={sx} y={height - padding + 16} textAnchor="middle" className="text-[11px] fill-[var(--muted)] font-mono font-bold">{val}</text>
+                    <text x={padding - 14} y={sy + 4} textAnchor="middle" className="text-[11px] fill-[var(--muted)] font-mono font-bold">{val}</text>
+                  </>
+                )}
+              </g>
+            );
+          })}
+
+          {/* Origin Indicator */}
+          <text x={toScreenX(0) - 12} y={toScreenY(0) + 16} className="text-[11px] fill-[var(--muted)] font-mono font-bold">0</text>
+
+          {/* Construction rays between corresponding vertices */}
+          {showConstructionRays && imagePolygon && objectPolygon.map((objPt, idx) => {
+            const imgPt = imagePolygon[idx];
+            if (!imgPt) return null;
+            return (
+              <line
+                key={`ray-${idx}`}
+                x1={toScreenX(objPt.x)}
+                y1={toScreenY(objPt.y)}
+                x2={toScreenX(imgPt.x)}
+                y2={toScreenY(imgPt.y)}
+                stroke="#94a3b8"
+                strokeDasharray="4 4"
+                strokeWidth="1.5"
+              />
+            );
+          })}
+
+          {/* Mirror Line */}
+          {mirrorLine && (
+            (() => {
+              if (mirrorLine.type === 'axis' && mirrorLine.name === 'y-axis') {
+                return (
+                  <line
+                    x1={toScreenX(0)}
+                    y1={padding}
+                    x2={toScreenX(0)}
+                    y2={height - padding}
+                    stroke="#f59e0b"
+                    strokeWidth="3"
+                    strokeDasharray="6 4"
+                  />
+                );
+              }
+              if (mirrorLine.type === 'axis' && mirrorLine.name === 'x-axis') {
+                return (
+                  <line
+                    x1={padding}
+                    y1={toScreenY(0)}
+                    x2={width - padding}
+                    y2={toScreenY(0)}
+                    stroke="#f59e0b"
+                    strokeWidth="3"
+                    strokeDasharray="6 4"
+                  />
+                );
+              }
+              if (mirrorLine.type === 'horizontal' && mirrorLine.value !== undefined) {
+                return (
+                  <line
+                    x1={padding}
+                    y1={toScreenY(mirrorLine.value)}
+                    x2={width - padding}
+                    y2={toScreenY(mirrorLine.value)}
+                    stroke="#f59e0b"
+                    strokeWidth="3"
+                    strokeDasharray="6 4"
+                  />
+                );
+              }
+              if (mirrorLine.type === 'vertical' && mirrorLine.value !== undefined) {
+                return (
+                  <line
+                    x1={toScreenX(mirrorLine.value)}
+                    y1={padding}
+                    x2={toScreenX(mirrorLine.value)}
+                    y2={height - padding}
+                    stroke="#f59e0b"
+                    strokeWidth="3"
+                    strokeDasharray="6 4"
+                  />
+                );
+              }
+              if (mirrorLine.type === 'diagonal') {
+                const isNeg = mirrorLine.name?.includes('-x');
+                return (
+                  <line
+                    x1={toScreenX(isNeg ? gridMin : gridMin)}
+                    y1={toScreenY(isNeg ? gridMax : gridMin)}
+                    x2={toScreenX(isNeg ? gridMax : gridMax)}
+                    y2={toScreenY(isNeg ? gridMin : gridMax)}
+                    stroke="#f59e0b"
+                    strokeWidth="3"
+                    strokeDasharray="6 4"
+                  />
+                );
+              }
+              if (mirrorLine.type === 'general' && mirrorLine.p1 && mirrorLine.p2) {
+                return (
+                  <line
+                    x1={toScreenX(mirrorLine.p1.x)}
+                    y1={toScreenY(mirrorLine.p1.y)}
+                    x2={toScreenX(mirrorLine.p2.x)}
+                    y2={toScreenY(mirrorLine.p2.y)}
+                    stroke="#f59e0b"
+                    strokeWidth="3"
+                    strokeDasharray="6 4"
+                  />
+                );
+              }
+              return null;
+            })()
+          )}
+
+          {/* Centre Point (Rotation or Enlargement) */}
+          {centrePoint && (
+            <g>
+              <circle
+                cx={toScreenX(centrePoint.x)}
+                cy={toScreenY(centrePoint.y)}
+                r="7"
+                fill="#8b5cf6"
+                stroke="#ffffff"
+                strokeWidth="2.5"
+                className="shadow-md"
+              />
+              <text
+                x={toScreenX(centrePoint.x) + 10}
+                y={toScreenY(centrePoint.y) - 6}
+                className="text-xs fill-violet-600 dark:fill-violet-400 font-bold"
+              >
+                {centreLabel} ({centrePoint.x}, {centrePoint.y})
+              </text>
+            </g>
+          )}
+
+          {/* Translation Vector Arrow */}
+          {vector && (
+            <g>
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+                </marker>
+              </defs>
+              <line
+                x1={toScreenX(0)}
+                y1={toScreenY(0)}
+                x2={toScreenX(vector[0])}
+                y2={toScreenY(vector[1])}
+                stroke="#10b981"
+                strokeWidth="3.5"
+                markerEnd="url(#arrow)"
+              />
+            </g>
+          )}
+
+          {/* Image Polygon (Rose) */}
+          {imagePolygon && imagePolygon.length > 0 && (
+            <g>
+              <polygon
+                points={imagePolygon.map(p => `${toScreenX(p.x)},${toScreenY(p.y)}`).join(' ')}
+                fill="rgba(244, 63, 94, 0.16)"
+                stroke="#f43f5e"
+                strokeWidth="2.5"
+                strokeDasharray="5 3"
+              />
+              {imagePolygon.map((p, idx) => {
+                const labels = ['A\'', 'B\'', 'C\'', 'D\'', 'E\'', 'F\''];
+                return (
+                  <g key={`img-pt-${idx}`}>
+                    <circle
+                      cx={toScreenX(p.x)}
+                      cy={toScreenY(p.y)}
+                      r="5"
+                      fill="#f43f5e"
+                      stroke="#ffffff"
+                      strokeWidth="1.5"
+                    />
+                    <text
+                      x={toScreenX(p.x) + 8}
+                      y={toScreenY(p.y) - 8}
+                      className="text-xs font-black fill-rose-600 dark:fill-rose-400"
+                    >
+                      {labels[idx] || `P${idx}'`} ({p.x}, {p.y})
+                    </text>
+                  </g>
+                );
+              })}
+            </g>
+          )}
+
+          {/* Object Polygon (Emerald) */}
+          {objectPolygon && objectPolygon.length > 0 && (
+            <g>
+              <polygon
+                points={objectPolygon.map(p => `${toScreenX(p.x)},${toScreenY(p.y)}`).join(' ')}
+                fill="rgba(16, 185, 129, 0.2)"
+                stroke="#10b981"
+                strokeWidth="2.5"
+              />
+              {objectPolygon.map((p, idx) => {
+                const labels = ['A', 'B', 'C', 'D', 'E', 'F'];
+                const isDragging = interactive && activeVertexIndex === idx;
+                return (
+                  <g key={`obj-pt-${idx}`}>
+                    {interactive && (
+                      <circle
+                        cx={toScreenX(p.x)}
+                        cy={toScreenY(p.y)}
+                        r="16"
+                        fill="transparent"
+                        className="cursor-grab active:cursor-grabbing"
+                        onPointerDown={(e) => handlePointerDown(idx, e)}
+                      />
+                    )}
+                    <circle
+                      cx={toScreenX(p.x)}
+                      cy={toScreenY(p.y)}
+                      r={interactive ? (isDragging ? '9' : '7.5') : '5.5'}
+                      fill="#10b981"
+                      stroke="#ffffff"
+                      strokeWidth={isDragging ? '3' : '2'}
+                      className={interactive ? 'cursor-grab active:cursor-grabbing pointer-events-none' : ''}
+                    />
+                    <text
+                      x={toScreenX(p.x) + 10}
+                      y={toScreenY(p.y) - 8}
+                      className="text-xs font-black fill-emerald-600 dark:fill-emerald-400 select-none pointer-events-none"
+                    >
+                      {labels[idx] || `P${idx}`} ({p.x}, {p.y})
+                    </text>
+                  </g>
+                );
+              })}
+            </g>
+          )}
+        </svg>
+      </div>
+
+      {interactive && (
+        <span className="text-[11px] text-[var(--muted)] font-semibold mt-2.5">
+          💡 Drag vertices directly on the grid to observe live coordinate calculations.
+        </span>
+      )}
+    </div>
+  );
+};
