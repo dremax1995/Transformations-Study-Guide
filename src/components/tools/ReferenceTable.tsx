@@ -18,7 +18,7 @@ export const ReferenceTable: React.FC = () => {
       req: 'Column vector \\begin{pmatrix} a \\\\ b \\end{pmatrix}',
       cong: 'Congruent (lengths & angles preserved)',
       orient: 'Preserved',
-      invariant: 'None (unless vector is \\begin{pmatrix} 0 \\\\ 0 \\end{pmatrix})',
+      invariant: 'None if the vector is non-zero; all points if it is \\begin{pmatrix} 0 \\\\ 0 \\end{pmatrix}',
       rule: '(x + a, y + b)',
     },
     {
@@ -34,16 +34,16 @@ export const ReferenceTable: React.FC = () => {
       req: 'Centre (h, k), angle (°), direction (clockwise / anticlockwise)',
       cong: 'Congruent (isometry)',
       orient: 'Preserved',
-      invariant: 'Centre of rotation (for non-zero angle)',
+      invariant: 'Centre if the angle is not a multiple of 360°; otherwise all points',
       rule: '90° ACW: (-y, x)<br/>180°: (-x, -y)<br/>270° ACW: (y, -x)',
     },
     {
       trans: 'Enlargement',
-      req: 'Centre of enlargement (h, k), scale factor (k)',
-      cong: 'Similar (angles preserved, lengths scaled by |k|)',
-      orient: 'Preserved if k > 0<br/>Reversed if k < 0',
-      invariant: 'Centre of enlargement',
-      rule: '(h + k(x - h), k(y - k))',
+      req: 'Centre of enlargement (a, b), scale factor k',
+      cong: 'Similar for k ≠ 0; congruent when |k| = 1',
+      orient: 'Preserved if k ≠ 0<br/>Undefined if k = 0 (collapsed figure)',
+      invariant: 'Centre if k ≠ 1; all points if k = 1',
+      rule: '(a + k(x - a), b + k(y - b))',
     },
   ];
 
