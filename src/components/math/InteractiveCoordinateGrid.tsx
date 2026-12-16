@@ -145,72 +145,71 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
     onDragStart?.(startPoly);
 
     try {
-      e.currentTarget.setPointerCapture(pointerId);
+      svgRef.current?.setPointerCapture(pointerId);
     } catch (err) {
       // Ignore if pointer capture fails
     }
   };
 
-  const handlePointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
-    if (!interactive || !dragRef.current) return;
-    if (e.pointerId !== undefined && e.pointerId !== null && e.pointerId !== 0 && e.pointerId !== dragRef.current.pointerId) {
-      return;
+  const processPendingPointer = () => {
+    if (!dragRef.current || !svgRef.current || !pendingPointerRef.current) return;
+
+    const { vertexIndex, offsetX, offsetY } = dragRef.current;
+    const { clientX, clientY } = pendingPointerRef.current;
+    const localPt = getLocalPoint(clientX, clientY);
+    if (!localPt) return;
+
+    const adjustedX = localPt.x - offsetX;
+    const adjustedY = localPt.y - offsetY;
+    const rawMathX = gridMin + ((adjustedX - padding) / effectiveWidth) * range;
+    const rawMathY = gridMin + ((height - adjustedY - padding) / effectiveHeight) * range;
+    const mathX = Math.max(gridMin, Math.min(gridMax, gridSnap ? Math.round(rawMathX) : Math.round(rawMathX * 100) / 100));
+    const mathY = Math.max(gridMin, Math.min(gridMax, gridSnap ? Math.round(rawMathY) : Math.round(rawMathY * 100) / 100));
+
+    const currentPoly = polygonRef.current;
+    if (currentPoly[vertexIndex].x !== mathX || currentPoly[vertexIndex].y !== mathY) {
+      dragRef.current.hasMoved = true;
+      const updated = [...currentPoly];
+      updated[vertexIndex] = { x: mathX, y: mathY };
+      polygonRef.current = updated;
+      onObjectChange?.(updated);
     }
+  };
 
+  const handlePointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
+    if (!interactive || !dragRef.current || e.pointerId !== dragRef.current.pointerId) return;
     pendingPointerRef.current = { clientX: e.clientX, clientY: e.clientY };
-
-    const runFrame = () => {
-      animationFrameRef.current = null;
-      if (!dragRef.current || !svgRef.current || !pendingPointerRef.current) return;
-
-      const { vertexIndex, offsetX, offsetY } = dragRef.current;
-      const { clientX, clientY } = pendingPointerRef.current;
-
-      const localPt = getLocalPoint(clientX, clientY);
-      if (!localPt) return;
-
-      const adjustedX = localPt.x - offsetX;
-      const adjustedY = localPt.y - offsetY;
-
-      const rawMathX = gridMin + ((adjustedX - padding) / effectiveWidth) * range;
-      const rawMathY = gridMin + ((height - adjustedY - padding) / effectiveHeight) * range;
-
-      const mathX = Math.max(gridMin, Math.min(gridMax, gridSnap ? Math.round(rawMathX) : Math.round(rawMathX * 100) / 100));
-      const mathY = Math.max(gridMin, Math.min(gridMax, gridSnap ? Math.round(rawMathY) : Math.round(rawMathY * 100) / 100));
-
-      const currentPoly = polygonRef.current;
-      if (currentPoly[vertexIndex].x !== mathX || currentPoly[vertexIndex].y !== mathY) {
-        dragRef.current.hasMoved = true;
-        const updated = [...currentPoly];
-        updated[vertexIndex] = { x: mathX, y: mathY };
-        polygonRef.current = updated;
-        onObjectChange?.(updated);
-      }
-    };
 
     if (animationFrameRef.current === null) {
       if (process.env.VITest || process.env.VITEST || process.env.NODE_ENV === 'test') {
-        runFrame();
+        processPendingPointer();
+        pendingPointerRef.current = null;
       } else {
-        animationFrameRef.current = requestAnimationFrame(runFrame);
+        animationFrameRef.current = requestAnimationFrame(() => {
+          animationFrameRef.current = null;
+          processPendingPointer();
+          pendingPointerRef.current = null;
+        });
       }
     }
   };
 
   const terminateDrag = (e: React.PointerEvent<SVGSVGElement>, isCancelled = false) => {
-    if (!dragRef.current) return;
-    if (e.pointerId !== undefined && e.pointerId !== null && e.pointerId !== 0 && e.pointerId !== dragRef.current.pointerId) {
-      return;
-    }
+    const drag = dragRef.current;
+    if (!drag || e.pointerId !== drag.pointerId) return;
 
+    if (!isCancelled) {
+      // Pointer-up may arrive before the scheduled animation frame; commit its final position.
+      pendingPointerRef.current = { clientX: e.clientX, clientY: e.clientY };
+      processPendingPointer();
+    }
     if (animationFrameRef.current !== null) {
       cancelAnimationFrame(animationFrameRef.current);
       animationFrameRef.current = null;
     }
 
-    const { startPolygon, hasMoved } = dragRef.current;
+    const { startPolygon, hasMoved } = drag;
     const finalPoly = polygonRef.current;
-
     dragRef.current = null;
     pendingPointerRef.current = null;
     setActiveVertexIndex(null);
