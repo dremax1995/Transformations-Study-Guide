@@ -348,7 +348,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
             </div>
             <div className="p-4 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)] text-center">
               <span className="text-2xl font-black text-[var(--text)]">{completedLessons.length}</span>
-              <span className="text-[11px] text-[var(--muted)] block font-semibold mt-1">Lessons Mastered</span>
+              <span className="text-[11px] text-[var(--muted)] block font-semibold mt-1">Lessons Completed</span>
             </div>
             <div className="p-4 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)] text-center">
               <span className="text-2xl font-black text-[var(--text)]">{quizCount}</span>
@@ -356,9 +356,9 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
             </div>
             <div className="p-4 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)] text-center">
               <span className="text-2xl font-black text-emerald-600">
-                {quizScores['final_assessment'] ? `${quizScores['final_assessment']}%` : '—'}
+                {quizScores['final_assessment'] !== undefined ? `${quizScores['final_assessment']}%` : '—'}
               </span>
-              <span className="text-[11px] text-[var(--muted)] block font-semibold mt-1">Exam Score</span>
+              <span className="text-[11px] text-[var(--muted)] block font-semibold mt-1">Best Practice Score</span>
             </div>
           </div>
         </div>
@@ -367,7 +367,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
         <div className="lg:col-span-5 p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[var(--surface)] to-[var(--surface-hover)] border border-[var(--border)] shadow-sm space-y-4">
           <div className="flex items-center space-x-2 text-xs font-black uppercase tracking-wider text-amber-500">
             <Zap className="w-4 h-4 fill-amber-500" />
-            <span>Daily Examination Challenge</span>
+            <span>Daily Practice Challenge</span>
           </div>
 
           <h3 className="font-extrabold text-base">
