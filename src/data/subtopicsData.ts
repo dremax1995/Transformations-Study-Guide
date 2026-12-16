@@ -1010,7 +1010,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     title: 'Enlargement Examination Practice',
     subtitle: 'Past CXC question patterns and full description practice',
     whatYouWillLearn: [
-      'Solve full 3-mark CSEC enlargement problems.',
+      'Practise enlargement calculations and complete descriptions.',
       'Calculate scale factors for reductions and negative enlargements.',
       'Determine missing coordinates using vector scale ratios.'
     ],
