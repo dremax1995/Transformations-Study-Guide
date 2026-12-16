@@ -103,25 +103,25 @@ export const QuickRevision: React.FC = () => {
       <div className="p-6 sm:p-8 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs space-y-4">
         <h2 className="text-base font-black text-[var(--primary)] flex items-center space-x-2">
           <Sparkles className="w-4 h-4 text-amber-500" />
-          <span>Vital CSEC Examination Distinctions</span>
+          <span>Quick reminders for CSEC</span>
         </h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs leading-relaxed">
           <div className="p-4 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)] space-y-1">
-            <span className="font-bold text-[var(--text)] block">Congruent vs Similar</span>
+            <span className="font-bold text-[var(--text)] block">Same size or same shape?</span>
             <p className="text-[var(--muted)]">
-              Translations, reflections, rotations, and enlargements with |k| = 1 produce <strong>congruent</strong> shapes. Enlargements with |k| ≠ 1 produce <strong>similar but not congruent</strong> shapes.
+              Translations, reflections, rotations, and enlargements with |k| = 1 keep the same size and shape (<strong>congruent</strong>). Other enlargements keep the same shape but change size (<strong>similar</strong>).
             </p>
           </div>
           <div className="p-4 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)] space-y-1">
-            <span className="font-bold text-[var(--text)] block">Direct vs Opposite Orientation</span>
+            <span className="font-bold text-[var(--text)] block">Did the shape flip?</span>
             <p className="text-[var(--muted)]">
-              Translations, rotations, and non-zero enlargements preserve circular vertex order. Reflections reverse orientation (clockwise becomes anticlockwise).
+              Slides, turns, and enlargements keep the corner order. A reflection flips the shape, so the corner order changes.
             </p>
           </div>
           <div className="p-4 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)] space-y-1">
-            <span className="font-bold text-[var(--text)] block">Linear k vs Area Scale k²</span>
+            <span className="font-bold text-[var(--text)] block">Side length and area</span>
             <p className="text-[var(--muted)]">
-              Perimeters and side lengths scale by <MathText math="|k|" />. Area of the image always scales by <MathText math="k^2" />. Area scale factor is never negative.
+              Multiply side lengths by <MathText math="|k|" />. The image area changes by <MathText math="k^2" />. Area cannot be negative.
             </p>
           </div>
         </div>
