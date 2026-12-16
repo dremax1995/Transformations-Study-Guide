@@ -15,25 +15,25 @@ export const ReferenceTable: React.FC = () => {
       transformation: 'Translation',
       include: 'Translation vector, written as a column.',
       shape: 'Same size and shape. It slides without turning or flipping.',
-      rule: String.raw`\\begin{pmatrix}x'\\\\y'\\end{pmatrix}=\\begin{pmatrix}x+a\\\\y+b\\end{pmatrix}`,
+      rule: String.raw`\begin{pmatrix}x'\\y'\end{pmatrix}=\begin{pmatrix}x+a\\y+b\end{pmatrix}`,
     },
     {
       transformation: 'Reflection',
       include: 'Mirror line, such as x = 2 or y = -x.',
       shape: 'Same size and shape. It flips across the mirror line.',
-      rule: String.raw`\\begin{aligned}\\text{x-axis: }&(x,-y)\\\\\\text{y-axis: }&(-x,y)\\\\\\text{line }y=x:\ &(y,x)\\end{aligned}`,
+      rule: String.raw`\begin{aligned}\text{x-axis: }&(x,-y)\\\text{y-axis: }&(-x,y)\\\text{line }y=x:\ &(y,x)\end{aligned}`,
     },
     {
       transformation: 'Rotation',
       include: 'Centre, angle and direction.',
       shape: 'Same size and shape. It turns around a centre.',
-      rule: String.raw`\\begin{aligned}90^\\circ\\text{ ACW: }&(-y,x)\\\\180^\\circ:\ &(-x,-y)\\\\270^\\circ\\text{ ACW: }&(y,-x)\\end{aligned}`,
+      rule: String.raw`\begin{aligned}90^\circ\text{ ACW: }&(-y,x)\\180^\circ:\ &(-x,-y)\\270^\circ\text{ ACW: }&(y,-x)\end{aligned}`,
     },
     {
       transformation: 'Enlargement',
       include: 'Centre and signed scale factor k.',
       shape: 'Same shape. Lengths are multiplied by |k|; area is multiplied by k².',
-      rule: String.raw`\\bigl(a+k(x-a),\\ b+k(y-b)\\bigr)`,
+      rule: String.raw`\bigl(a+k(x-a),\ b+k(y-b)\bigr)`,
     },
   ];
 
