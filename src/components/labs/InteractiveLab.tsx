@@ -4,7 +4,7 @@
  */
 
 import React, { useState } from 'react';
-import { Polygon, applyPipeline, TransformationStep, polygonSideLengths, Point } from '../../engine/mathEngine';
+import { Polygon, applyPipeline, TransformationStep, Point } from '../../engine/mathEngine';
 import { InteractiveCoordinateGrid } from '../math/InteractiveCoordinateGrid';
 import { 
   RotateCcw, Undo2, Eye, EyeOff, Magnet, Layers, 
@@ -30,19 +30,19 @@ export const InteractiveLab: React.FC = () => {
   const [showGhost, setShowGhost] = useState(false);
   const [gridSnap, setGridSnap] = useState(true);
 
-  // Translation parameters
+  // Translation vector
   const [vecX, setVecX] = useState<number>(3);
   const [vecY, setVecY] = useState<number>(2);
 
-  // Reflection parameters
+  // Reflection line
   const [reflectionMode, setReflectionMode] = useState<'x-axis' | 'y-axis' | 'y=x' | 'y=-x' | 'horizontal' | 'vertical'>('y-axis');
   const [refValue, setRefValue] = useState<number>(0);
 
-  // Rotation parameters
+  // Rotation details
   const [rotAngle, setRotAngle] = useState<number>(90);
   const [rotCentre, setRotCentre] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
 
-  // Enlargement parameters
+  // Enlargement details
   const [scaleFactor, setScaleFactor] = useState<number>(2);
   const [enlCentre, setEnlCentre] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
 
@@ -118,10 +118,7 @@ export const InteractiveLab: React.FC = () => {
   };
 
   const fullImagePoly = applyPipeline(objectPoly, getActiveSteps());
-  const objLengths = polygonSideLengths(objectPoly);
-  const imgLengths = polygonSideLengths(fullImagePoly);
-
-  // Determine mirror line for grid display
+    // Determine mirror line for grid display
   const getGridMirrorLine = () => {
     if (transformType !== 'reflect') return undefined;
     if (reflectionMode === 'horizontal') return { type: 'horizontal' as const, value: refValue };
@@ -232,7 +229,7 @@ export const InteractiveLab: React.FC = () => {
           <button
             onClick={handleReset}
             className="flex items-center space-x-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[var(--surface-hover)] border border-[var(--border)] hover:bg-[var(--border)] text-[var(--text)] transition-colors"
-            title="Reset All Parameters"
+            title="Reset all transformation settings"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Reset</span>
@@ -327,11 +324,11 @@ export const InteractiveLab: React.FC = () => {
             </div>
           </div>
 
-          {/* Section 2: Transformation Parameters */}
+          {/* Transformation controls */}
           <div className="p-5 sm:p-6 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs space-y-4">
             <div className="flex items-center justify-between border-b border-[var(--border)] pb-2.5">
               <span className="text-xs font-black uppercase tracking-wider text-[var(--primary)]">
-                Parameters
+                Transformation details
               </span>
               <span className="text-[11px] text-[var(--muted)]">Adjust values</span>
             </div>
@@ -339,35 +336,19 @@ export const InteractiveLab: React.FC = () => {
             {/* Translation Controls */}
             {transformType === 'translate' && (
               <div className="space-y-4">
-                <div>
-                  <div className="flex justify-between text-xs font-bold mb-1">
-                    <span>Horizontal Component (x)</span>
-                    <span className="font-mono text-[var(--primary)]">{vecX}</span>
+                <div className="flex items-center gap-3">
+                  <span className="text-xs font-bold text-[var(--muted)]">Translation vector</span>
+                  <div className="flex items-center gap-2" role="group" aria-label="Translation vector">
+                    <span aria-hidden="true" className="text-4xl leading-none text-[var(--muted)]">[</span>
+                    <div className="flex flex-col gap-1">
+                      <label className="sr-only" htmlFor="translation-vector-x">Top value: horizontal x movement</label>
+                      <input id="translation-vector-x" type="number" step="1" value={vecX} onChange={e => setVecX(Number(e.target.value) || 0)} aria-label="Horizontal x value of translation vector" className="w-20 rounded-lg border border-[var(--border)] bg-[var(--surface-hover)] px-2 py-1.5 text-center font-mono font-bold text-[var(--text)]" />
+                      <span aria-hidden="true" className="border-t border-[var(--muted)] opacity-60" />
+                      <label className="sr-only" htmlFor="translation-vector-y">Bottom value: vertical y movement</label>
+                      <input id="translation-vector-y" type="number" step="1" value={vecY} onChange={e => setVecY(Number(e.target.value) || 0)} aria-label="Vertical y value of translation vector" className="w-20 rounded-lg border border-[var(--border)] bg-[var(--surface-hover)] px-2 py-1.5 text-center font-mono font-bold text-[var(--text)]" />
+                    </div>
+                    <span aria-hidden="true" className="text-4xl leading-none text-[var(--muted)]">]</span>
                   </div>
-                  <input
-                    type="range"
-                    min="-6"
-                    max="6"
-                    step="1"
-                    value={vecX}
-                    onChange={e => setVecX(Number(e.target.value))}
-                    className="w-full accent-[var(--primary)] cursor-pointer"
-                  />
-                </div>
-                <div>
-                  <div className="flex justify-between text-xs font-bold mb-1">
-                    <span>Vertical Component (y)</span>
-                    <span className="font-mono text-[var(--primary)]">{vecY}</span>
-                  </div>
-                  <input
-                    type="range"
-                    min="-6"
-                    max="6"
-                    step="1"
-                    value={vecY}
-                    onChange={e => setVecY(Number(e.target.value))}
-                    className="w-full accent-[var(--primary)] cursor-pointer"
-                  />
                 </div>
               </div>
             )}
@@ -522,32 +503,6 @@ export const InteractiveLab: React.FC = () => {
             )}
           </div>
 
-          {/* Section 3: Geometric Properties Analysis */}
-          <div className="p-5 sm:p-6 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs space-y-3">
-            <span className="text-xs font-black uppercase tracking-wider text-[var(--muted)] block">
-              Geometric Invariants
-            </span>
-            <div className="space-y-2 text-xs">
-              <div className="flex items-center justify-between p-2 rounded-xl bg-[var(--surface-hover)]">
-                <span className="text-[var(--muted)]">Side Lengths:</span>
-                <span className="font-bold text-[var(--text)]">
-                  {transformType === 'enlarge' && Math.abs(scaleFactor) !== 1 ? `Scaled by ×${Math.abs(scaleFactor)}` : 'Strictly Preserved (Isometry)'}
-                </span>
-              </div>
-              <div className="flex items-center justify-between p-2 rounded-xl bg-[var(--surface-hover)]">
-                <span className="text-[var(--muted)]">Orientation:</span>
-                <span className="font-bold text-[var(--text)]">
-                  {transformType === 'reflect' ? 'Reversed (Opposite)' : 'Preserved (Direct)'}
-                </span>
-              </div>
-              <div className="flex items-center justify-between p-2 rounded-xl bg-[var(--surface-hover)]">
-                <span className="text-[var(--muted)]">Area Scale:</span>
-                <span className="font-bold text-[var(--text)]">
-                  {transformType === 'enlarge' ? `k² = ${(scaleFactor * scaleFactor).toFixed(2)}` : '1 : 1 (Equal Area)'}
-                </span>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </div>
