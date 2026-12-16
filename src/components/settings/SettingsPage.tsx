@@ -12,10 +12,12 @@ import {
   Sparkles, Check, HardDrive
 } from 'lucide-react';
 import { themes, ThemeId } from '../../themes/themeConfig';
+import { useCelebration } from '../common/CelebrationContext';
 
 export const SettingsPage: React.FC = () => {
   const { themeId, setThemeId, displayPreference, setDisplayPreference, colorMode } = useTheme();
   const { clearProgress, exportProgress, importProgress, overallProgressPercentage } = useProgress();
+  const { soundEnabled, setSoundEnabled } = useCelebration();
 
   const [importJson, setImportJson] = useState('');
   const [importStatus, setImportStatus] = useState<string | null>(null);
@@ -278,17 +280,20 @@ export const SettingsPage: React.FC = () => {
           <div className="p-4 rounded-2xl bg-[var(--surface)] border border-[var(--border)] flex items-center justify-between">
             <div>
               <h4 className="text-xs font-bold text-[var(--text)]">Large Mathematical Formulas</h4>
-              <p className="text-[11px] text-[var(--muted)]">Enlarges KaTeX coordinate formulas and column vectors for easier reading.</p>
+              <p className="text-[11px] text-[var(--muted)]">Enlarges formulas and column vectors for easier reading.</p>
             </div>
-            <button
-              onClick={handleToggleLargeMath}
-              className={`w-11 h-6 rounded-full transition-colors relative cursor-pointer ${
-                largeMath ? 'bg-[var(--primary)]' : 'bg-[var(--border)]'
-              }`}
-            >
-              <span className={`w-4 h-4 rounded-full bg-white absolute top-1 transition-transform ${
-                largeMath ? 'left-6' : 'left-1'
-              }`} />
+            <button type="button" onClick={handleToggleLargeMath} aria-pressed={largeMath} aria-label="Toggle large mathematical formulas" className={`w-11 h-6 rounded-full transition-colors relative cursor-pointer ${largeMath ? 'bg-[var(--primary)]' : 'bg-[var(--border)]'}`}>
+              <span className={`w-4 h-4 rounded-full bg-white absolute top-1 transition-transform ${largeMath ? 'left-6' : 'left-1'}`} />
+            </button>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-[var(--surface)] border border-[var(--border)] flex items-center justify-between">
+            <div>
+              <h4 className="text-xs font-bold text-[var(--text)]">Celebration sounds</h4>
+              <p className="text-[11px] text-[var(--muted)]">Play a short sound when you get an answer right.</p>
+            </div>
+            <button type="button" onClick={() => setSoundEnabled(!soundEnabled)} aria-pressed={soundEnabled} aria-label="Toggle celebration sounds" className={`w-11 h-6 rounded-full transition-colors relative cursor-pointer ${soundEnabled ? 'bg-[var(--primary)]' : 'bg-[var(--border)]'}`}>
+              <span className={`w-4 h-4 rounded-full bg-white absolute top-1 transition-transform ${soundEnabled ? 'left-6' : 'left-1'}`} />
             </button>
           </div>
         </div>
