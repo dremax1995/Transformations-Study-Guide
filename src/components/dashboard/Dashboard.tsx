@@ -18,6 +18,7 @@ interface DashboardProps {
 
 export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
   const { overallProgressPercentage, completedLessons, isLessonComplete, quizScores } = useProgress();
+  const { celebrate } = useCelebration();
 
   // Daily challenge state
   const [dailyAnswer, setDailyAnswer] = useState<string | null>(null);
