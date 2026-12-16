@@ -14,7 +14,6 @@ export interface TransformationResult {
   object: Polygon;
   image: Polygon;
   details: string;
-  invariantPoints: Point[];
   preservesOrientation: boolean;
   congruent: boolean;
   similar: boolean;
