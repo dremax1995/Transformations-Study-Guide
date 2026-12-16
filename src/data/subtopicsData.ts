@@ -40,15 +40,15 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
   // 1. Introduction Subtopics
   '/intro/plane': {
     id: 'intro-plane',
-    title: 'The Coordinate Plane',
-    subtitle: 'Navigating Cartesian axes, four quadrants, and ordered pairs (x, y)',
+    title: 'The Coordinate Grid',
+    subtitle: 'Read x, then y, to find a point',
     whatYouWillLearn: [
       'Plot and read points in all four quadrants.',
-      'Understand origin (0, 0) as the reference datum.',
-      'Interpret positive and negative displacements on the x and y axes.'
+      'Know that the axes meet at the origin (0, 0).',
+      'Use positive and negative numbers to move along the axes.'
     ],
-    conceptExplanation: 'In CSEC Mathematics, all transformations occur on a Cartesian coordinate plane defined by two perpendicular axes intersecting at the origin (0, 0). Points are located by ordered pairs (x, y) where x measures horizontal displacement and y measures vertical displacement.',
-    conceptMath:'P(x, y): \\quad x \\text{ (abscissa)}, \\quad y \\text{ (ordinate)}',
+    conceptExplanation: 'A coordinate grid has a horizontal x-axis and a vertical y-axis. They meet at the origin (0, 0). Write a point as (x, y): move across by x, then up or down by y.',
+    conceptMath:'P(x, y): \\quad x \\text{ across}, \\quad y \\text{ up or down}',
     properties: [
       'Quadrant I: x > 0, y > 0 (Top-right)',
       'Quadrant II: x < 0, y > 0 (Top-left)',
@@ -88,35 +88,35 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
 
   '/intro/orientation': {
     id: 'intro-orientation',
-    title: 'Orientation in Transformations',
-    subtitle: 'Understanding direct isometries vs. opposite isometries',
+    title: 'Which Way a Shape Faces',
+    subtitle: 'Spot when a shape has flipped',
     whatYouWillLearn: [
-      'Recognise the cyclic reading order of polygon vertices.',
-      'Distinguish between transformations that preserve orientation and those that reverse it.',
-      'Use orientation reversal as the immediate identifier for reflections.'
+      'Follow the corners in the order they are labelled.',
+      'Tell whether a move keeps the shape facing the same way or flips it.',
+      'Use a flip to help spot a reflection.'
     ],
-    conceptExplanation: 'Orientation refers to the rotational sense (clockwise or anticlockwise) in which the vertices of a shape are labelled. Translations, rotations, and non-zero enlargements preserve orientation; reflections reverse it. An enlargement with scale factor 0 collapses the figure, so its orientation is undefined.',
+    conceptExplanation: 'To check whether a shape has flipped, trace its corners in order. A translation, turn, or enlargement keeps the corner order. A reflection flips it. A scale factor of 0 shrinks the shape to a point.',
     conceptMath:'\\text{Direct: } A \\to B \\to C \\text{ is ACW} \\implies A\' \\to B\' \\to C\' \\text{ is ACW}',
     properties: [
-      'Translations: Orientation is strictly PRESERVED',
-      'Rotations: Orientation is strictly PRESERVED',
-      'Reflections: Orientation is strictly REVERSED (lateral inversion)',
-      'Enlargements (k ≠ 0): Orientation is PRESERVED, including negative k; k = 0 collapses the figure.'
+      'Translations: the shape slides without flipping',
+      'Rotations: the shape turns without flipping',
+      'Reflections: the shape flips over the mirror line',
+      'Enlargements change size. A negative scale factor puts the image on the other side of the centre.'
     ],
     gridConfig: {
       objectPolygon: [{ x: 1, y: 1 }, { x: 4, y: 1 }, { x: 2, y: 4 }],
       imagePolygon: [{ x: -1, y: 1 }, { x: -4, y: 1 }, { x: -2, y: 4 }],
-      objectLabel: 'ACW (Object)',
-      imageLabel: 'CW (Reversed)',
+      objectLabel: 'Object ABC',
+      imageLabel: 'Flipped image PQR',
       mirrorLine: { type: 'axis', name: 'y-axis' },
       showConstructionRays: true
     },
     guidedExample: {
       problemStatement: 'Triangle ABC is mapped onto Triangle A\'B\'C\'. Vertices A, B, C are ordered clockwise, but A\', B\', C\' are ordered anticlockwise. Side lengths are unchanged. What type of transformation has taken place?',
       steps: [
-        { title: 'Check congruency', explanation: 'Since side lengths are unchanged, it is an isometry.' },
-        { title: 'Check orientation', explanation: 'The orientation flipped from clockwise to anticlockwise.' },
-        { title: 'Deduce transformation', explanation: 'The only single isometry that reverses orientation is a reflection.' }
+        { title: 'Check the size', explanation: 'The side lengths stay the same.' },
+        { title: 'Check if it flipped', explanation: 'The corners now go anticlockwise instead of clockwise.' },
+        { title: 'Name the move', explanation: 'A reflection flips a shape and keeps its size the same.' }
       ]
     },
     examApproach: [
@@ -137,19 +137,19 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
 
   '/intro/congruency': {
     id: 'intro-congruency',
-    title: 'Congruency and Similarity',
-    subtitle: 'Isometries, shape preservation, and scale factors',
+    title: 'Same Size or Similar Shape',
+    subtitle: 'What changes and what stays the same',
     whatYouWillLearn: [
-      'Define congruent figures (identical size and shape).',
-      'Define similar figures (identical shape, proportional sides).',
-      'Classify translations, reflections, and rotations as isometries.'
+      'Learn that congruent shapes have the same size and shape.',
+      'Learn that similar shapes look the same but can be different sizes.',
+      'See which moves keep the same size.'
     ],
-    conceptExplanation: 'Two figures are congruent (≅) if all corresponding sides are equal in length and all corresponding angles are equal. Two figures are similar (∼) if corresponding angles are equal and corresponding sides are in the same constant ratio.',
+    conceptExplanation: 'Congruent shapes have the same size and shape. Similar shapes have the same angles and proportions, but one may be larger. A translation, reflection or rotation keeps the size the same.',
     conceptMath:'\\text{Isometry: } AB = A\'B\', \\quad \\text{Similarity: } \\frac{A\'B\'}{AB} = |k|',
     properties: [
-      'Translations, reflections, and rotations are ISOMETRIES (Congruent)',
-      'Every non-zero enlargement produces a similar image; it is congruent to the object when |k| = 1.',
-      'Area ratio of similar figures is k²'
+      'Translations, reflections, and rotations keep the same size and shape.',
+      'An enlargement keeps the same shape. If |k| = 1, the image is the same size too.',
+      'The area changes by the scale factor squared (k²).'
     ],
     gridConfig: {
       objectPolygon: [{ x: 1, y: 1 }, { x: 3, y: 1 }, { x: 1, y: 3 }],
@@ -174,10 +174,10 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     ],
     quizQuestions: [
       {
-        question: 'Which of the following is NOT an isometry?',
+        question: 'Which move changes the side lengths of the shape?',
         options: ['Translation by (3, 2)ᵀ', 'Reflection in y = x', 'Enlargement by scale factor 3', 'Rotation 180°'],
         correctIndex: 2,
-        explanation: 'Enlargement multiplies side lengths by 3, so distances are not preserved.'
+        explanation: 'An enlargement with scale factor 3 makes each side three times as long.'
       }
     ],
     prevPath: '/intro/orientation',
@@ -452,14 +452,14 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
 
   '/reflections/images': {
     id: 'ref-images',
-    title: 'Finding Images and Mirror Lines',
-    subtitle: 'Constructing perpendicular bisectors between corresponding points',
+    title: 'Finding a Mirror Line',
+    subtitle: 'Find the line halfway between matching points',
     whatYouWillLearn: [
-      'Find the equation of a mirror line given object and image.',
+      'Find the mirror line from the object and its image.',
       'Use the midpoint formula to locate points on the mirror line.',
-      'Verify that the mirror line is perpendicular to AA\'.'
+      'Check that the mirror line meets the line between matching points at a right angle.'
     ],
-    conceptExplanation: 'When asked to find the mirror line between an object and its image, join any vertex A to its image A\'. The mirror line is the perpendicular bisector of segment AA\'. Its midpoint lies on the mirror line, and its gradient is the negative reciprocal of the gradient of AA\'.',
+    conceptExplanation: 'Join a corner to its matching image corner. The mirror line sits halfway between them and meets the line between them at a right angle. Use two matching pairs to check the line.',
     conceptMath:'\\text{Midpoint } M = \\left( \\frac{x_1 + x_2}{2}, \\frac{y_1 + y_2}{2} \\right), \\quad m_{\\text{mirror}} = -\\frac{1}{m_{AA\'}}',
     gridConfig: {
       objectPolygon: [{ x: 1, y: 2 }, { x: 4, y: 2 }, { x: 2, y: 5 }],
@@ -672,11 +672,11 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     title: 'Identifying & Describing Rotations',
     subtitle: 'Finding the centre, angle and direction of a rotation',
     whatYouWillLearn: [
-      'Locate the centre of rotation using intersecting perpendicular bisectors.',
+      'Draw lines halfway between two pairs of matching corners. Where they cross is the centre of rotation.',
       'Measure the angle of rotation between ray CA and ray CA\'.',
       'State the centre, angle and direction.'
     ],
-    conceptExplanation: 'To find the centre of rotation C: (1) Join A to A\' and draw its perpendicular bisector, (2) Join B to B\' and draw its perpendicular bisector. The intersection point of the two bisectors is the centre of rotation C. The angle between CA and CA\' is the rotation angle.',
+    conceptExplanation: 'Join two corners to their matching image corners. For each pair, draw a line halfway between them at a right angle. Where the two lines cross is the centre of rotation. The angle from the centre to a corner and its image gives the turn angle.',
     conceptMath:'C = \\text{Perpendicular Bisector}(AA\') \\cap \\text{Perpendicular Bisector}(BB\')',
     gridConfig: {
       objectPolygon: [{ x: 1, y: 2 }, { x: 3, y: 2 }, { x: 1, y: 4 }],
