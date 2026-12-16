@@ -85,7 +85,7 @@ export const DescribeFullyBuilder: React.FC = () => {
     if (current.type === 'translation') {
       if (labelsMatch && selectedType === 'translation' && Number(ansVecXDraft) === 3 && Number(ansVecYDraft) === 2) {
         isCorrect = true;
-        msg = 'Complete description. Translation by column vector:';
+        msg = 'Complete description. Translation by vector:';
         mathAnswer = '\\begin{pmatrix} 3 \\\\ 2 \\end{pmatrix}';
       } else {
         msg = 'Incomplete or incorrect. Horizontal displacement is 3 units right, vertical is 2 units up.';
@@ -98,20 +98,22 @@ export const DescribeFullyBuilder: React.FC = () => {
         msg = 'Incorrect. Notice that every x-coordinate is negated while y remains the same. Mirror line is the y-axis.';
       }
     } else if (current.type === 'rotation') {
-      if (labelsMatch && selectedType === 'rotation' && ansAngle === '90' && ansDir === 'anticlockwise' && Number(ansCentreX) === 0 && Number(ansCentreY) === 0) {
+      if (labelsMatch && selectedType === 'rotation' && ansAngle === '90' && ansDir === 'anticlockwise' && ansCentreX.trim() !== '' && ansCentreY.trim() !== '' && Number(ansCentreX) === 0 && Number(ansCentreY) === 0) {
         isCorrect = true;
         msg = 'Complete description. Rotation of 90° anticlockwise about the origin (0, 0).';
       } else {
         msg = 'Incorrect. Verify the angle of turn (90°) and direction (anticlockwise about origin).';
       }
     } else if (current.type === 'enlargement') {
-      if (labelsMatch && selectedType === 'enlargement' && Number(ansScaleFactor) === 2 && Number(ansEnlargementCentreX) === 0 && Number(ansEnlargementCentreY) === 0) {
+      if (labelsMatch && selectedType === 'enlargement' && Number(ansScaleFactor) === 2 && ansEnlargementCentreX.trim() !== '' && ansEnlargementCentreY.trim() !== '' && Number(ansEnlargementCentreX) === 0 && Number(ansEnlargementCentreY) === 0) {
         isCorrect = true;
         msg = 'Complete description. Enlargement with scale factor 2 and centre of enlargement (0, 0).';
       } else {
         msg = 'Incorrect. Side lengths doubled from 2 units to 4 units, so the scale factor k = 2.';
       }
     }
+
+    if (!labelsMatch) msg = 'Check that you named the object and image correctly, then check the move again.';
 
     setSubmitted(true);
     if (isCorrect) celebrate();
@@ -217,10 +219,10 @@ export const DescribeFullyBuilder: React.FC = () => {
                   <span aria-hidden="true" className="text-4xl leading-none text-[var(--muted)]">[</span>
                   <div className="flex flex-col gap-1">
                     <label className="sr-only" htmlFor="answer-vector-x">Top value: horizontal movement</label>
-                    <input id="answer-vector-x" type="text" inputMode="numeric" disabled={submitted} value={ansVecXDraft} onChange={e => setAnsVecXDraft(e.target.value)} aria-label="Top value: horizontal movement" className="w-20 rounded-lg border border-[var(--border)] bg-[var(--surface-hover)] px-2 py-2 text-center font-mono font-bold text-[var(--text)]" />
+                    <input id="answer-vector-x" type="text" inputMode="decimal" disabled={submitted} value={ansVecXDraft} onChange={e => setAnsVecXDraft(e.target.value)} aria-label="Top value: horizontal movement" className="w-20 rounded-lg border border-[var(--border)] bg-[var(--surface-hover)] px-2 py-2 text-center font-mono font-bold text-[var(--text)]" />
                     <span aria-hidden="true" className="border-t border-[var(--muted)] opacity-60" />
                     <label className="sr-only" htmlFor="answer-vector-y">Bottom value: vertical movement</label>
-                    <input id="answer-vector-y" type="text" inputMode="numeric" disabled={submitted} value={ansVecYDraft} onChange={e => setAnsVecYDraft(e.target.value)} aria-label="Bottom value: vertical movement" className="w-20 rounded-lg border border-[var(--border)] bg-[var(--surface-hover)] px-2 py-2 text-center font-mono font-bold text-[var(--text)]" />
+                    <input id="answer-vector-y" type="text" inputMode="decimal" disabled={submitted} value={ansVecYDraft} onChange={e => setAnsVecYDraft(e.target.value)} aria-label="Bottom value: vertical movement" className="w-20 rounded-lg border border-[var(--border)] bg-[var(--surface-hover)] px-2 py-2 text-center font-mono font-bold text-[var(--text)]" />
                   </div>
                   <span aria-hidden="true" className="text-4xl leading-none text-[var(--muted)]">]</span>
                 </div>
@@ -229,7 +231,7 @@ export const DescribeFullyBuilder: React.FC = () => {
 
             {selectedType === 'reflection' && (
               <div>
-                <label className="text-xs text-[var(--muted)] font-semibold mb-1 block">Mirror Line</label>
+                <label className="text-xs text-[var(--muted)] font-semibold mb-1 block">Mirror line</label>
                 <select
                   value={ansAxis}
                   disabled={submitted}
@@ -250,8 +252,8 @@ export const DescribeFullyBuilder: React.FC = () => {
                 <div>
                   <label className="text-xs text-[var(--muted)] font-semibold mb-1 block">Centre of rotation (x, y)</label>
                   <div className="grid grid-cols-2 gap-2">
-                    <input type="text" inputMode="numeric" disabled={submitted} value={ansCentreX} onChange={e => setAnsCentreX(e.target.value)} aria-label="Rotation centre x value" placeholder="x" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-hover)] p-2.5 text-center font-bold text-[var(--text)]" />
-                    <input type="text" inputMode="numeric" disabled={submitted} value={ansCentreY} onChange={e => setAnsCentreY(e.target.value)} aria-label="Rotation centre y value" placeholder="y" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-hover)] p-2.5 text-center font-bold text-[var(--text)]" />
+                    <input type="text" inputMode="decimal" disabled={submitted} value={ansCentreX} onChange={e => setAnsCentreX(e.target.value)} aria-label="Rotation centre x value" placeholder="x" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-hover)] p-2.5 text-center font-bold text-[var(--text)]" />
+                    <input type="text" inputMode="decimal" disabled={submitted} value={ansCentreY} onChange={e => setAnsCentreY(e.target.value)} aria-label="Rotation centre y value" placeholder="y" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-hover)] p-2.5 text-center font-bold text-[var(--text)]" />
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
@@ -281,8 +283,8 @@ export const DescribeFullyBuilder: React.FC = () => {
                 <div>
                   <label className="text-xs text-[var(--muted)] font-semibold mb-1 block">Centre of enlargement (x, y)</label>
                   <div className="grid grid-cols-2 gap-2">
-                    <input type="text" inputMode="numeric" disabled={submitted} value={ansEnlargementCentreX} onChange={e => setAnsEnlargementCentreX(e.target.value)} aria-label="Enlargement centre x value" placeholder="x" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-hover)] p-2.5 text-center font-bold text-[var(--text)]" />
-                    <input type="text" inputMode="numeric" disabled={submitted} value={ansEnlargementCentreY} onChange={e => setAnsEnlargementCentreY(e.target.value)} aria-label="Enlargement centre y value" placeholder="y" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-hover)] p-2.5 text-center font-bold text-[var(--text)]" />
+                    <input type="text" inputMode="decimal" disabled={submitted} value={ansEnlargementCentreX} onChange={e => setAnsEnlargementCentreX(e.target.value)} aria-label="Enlargement centre x value" placeholder="x" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-hover)] p-2.5 text-center font-bold text-[var(--text)]" />
+                    <input type="text" inputMode="decimal" disabled={submitted} value={ansEnlargementCentreY} onChange={e => setAnsEnlargementCentreY(e.target.value)} aria-label="Enlargement centre y value" placeholder="y" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-hover)] p-2.5 text-center font-bold text-[var(--text)]" />
                   </div>
                 </div>
                 <div>
