@@ -160,7 +160,7 @@ export const DescribeFullyBuilder: React.FC = () => {
 
       <div className="grid lg:grid-cols-12 gap-8 items-start">
         {/* Interactive Grid */}
-        <div className="lg:col-span-7 p-6 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs flex justify-center">
+        <div className="order-2 p-6 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs flex justify-center lg:order-1 lg:col-span-7">
           <InteractiveCoordinateGrid
             objectPolygon={current.object}
             imagePolygon={current.image}
@@ -174,7 +174,7 @@ export const DescribeFullyBuilder: React.FC = () => {
         </div>
 
         {/* Question & Answer Form */}
-        <div className="lg:col-span-5 p-6 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs space-y-6">
+        <div className="order-1 p-6 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs space-y-6 lg:order-2 lg:col-span-5">
           <div>
             <span className="text-xs font-black text-[var(--primary)] uppercase tracking-wider block">
               {current.title}
