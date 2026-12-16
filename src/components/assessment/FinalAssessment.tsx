@@ -87,8 +87,8 @@ const assessmentQuestions: Question[] = [
     id: 'q5',
     topic: 'Combined Transformations',
     marks: 4,
-    question: 'Which of the following transformation pairs is commutative (produces the exact same final image regardless of order)?',
-    hint: 'Think about whether reversing the order of two translations or two concentric rotations changes the final position.',
+    question: 'Which pair of transformations always produces the same final image when its order is reversed?',
+    hint: 'Vector addition is commutative, so two translations commute for any pair of vectors. Check whether the other listed pairs commute in general.',
     options: [
       'A translation followed by a reflection',
       'Two successive translations with different vectors',
