@@ -9,6 +9,7 @@ import {
   Lightbulb, Check, ArrowRight, Eye, ShieldCheck, Sparkles 
 } from 'lucide-react';
 import { useProgress } from '../../context/ProgressContext';
+import { useCelebration } from './CelebrationContext';
 import { MathText } from '../math/MathText';
 
 export interface QuizQuestion {
@@ -58,6 +59,7 @@ export const LessonTemplate: React.FC<LessonTemplateProps> = ({
   onNavigate,
 }) => {
   const { isLessonComplete, markLessonComplete, saveQuizScore } = useProgress();
+  const { celebrate } = useCelebration();
 
   const [revealedSteps, setRevealedSteps] = useState<number>(-1);
   const [quizAnswers, setQuizAnswers] = useState<Record<number, number>>({});
@@ -78,6 +80,7 @@ export const LessonTemplate: React.FC<LessonTemplateProps> = ({
     setQuizScore(percentage);
     setQuizSubmitted(true);
     saveQuizScore(lessonId, percentage);
+    if (correctCount > 0) celebrate();
     if (percentage >= 70) {
       markLessonComplete(lessonId);
     }
