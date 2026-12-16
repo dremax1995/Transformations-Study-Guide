@@ -61,6 +61,8 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
 }) => {
   const { colorMode } = useTheme();
   const [activeVertexIndex, setActiveVertexIndex] = useState<number | null>(null);
+  const [localObjectPolygon, setLocalObjectPolygon] = useState<Polygon>(objectPolygon);
+  const displayedObjectPolygon = onObjectChange ? objectPolygon : localObjectPolygon;
   const [zoom, setZoom] = useState(1);
   const [showVector, setShowVector] = useState(false);
   const arrowId = useId().replace(/:/g, '');
@@ -74,8 +76,9 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
   useEffect(() => {
     if (!dragRef.current) {
       polygonRef.current = objectPolygon;
+      if (!onObjectChange) setLocalObjectPolygon(objectPolygon);
     }
-  }, [objectPolygon]);
+  }, [objectPolygon, onObjectChange]);
 
   useEffect(() => {
     return () => {
@@ -136,11 +139,11 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
     const localPt = getLocalPoint(e.clientX, e.clientY);
     if (!localPt) return;
 
-    const vertex = objectPolygon[index];
+    const vertex = displayedObjectPolygon[index];
     const vertexScreenX = toScreenX(vertex.x);
     const vertexScreenY = toScreenY(vertex.y);
 
-    const startPoly = [...objectPolygon];
+    const startPoly = [...displayedObjectPolygon];
     const pointerId = e.pointerId ?? 1;
     dragRef.current = {
       pointerId,
@@ -183,7 +186,8 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
       const updated = [...currentPoly];
       updated[vertexIndex] = { x: mathX, y: mathY };
       polygonRef.current = updated;
-      onObjectChange?.(updated);
+      if (onObjectChange) onObjectChange(updated);
+      else setLocalObjectPolygon(updated);
     }
   };
 
@@ -222,7 +226,8 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
 
     if (isCancelled) {
       polygonRef.current = startPolygon;
-      onObjectChange?.(startPolygon);
+      if (onObjectChange) onObjectChange(startPolygon);
+      else setLocalObjectPolygon(startPolygon);
       onDragCancel?.(startPolygon);
     } else {
       onDragEnd?.(finalPoly, startPolygon, hasMoved);
@@ -317,7 +322,7 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
           {axisX >= padding && axisX <= width - padding && axisY >= padding && axisY <= height - padding && <text x={axisX - 5} y={axisY + 12} className="text-[10px] fill-[var(--muted)] font-mono font-bold" paintOrder="stroke" stroke="var(--surface)" strokeWidth="4">0</text>}
 
           {/* Construction rays between corresponding vertices */}
-          {showConstructionRays && imagePolygon && objectPolygon.map((objPt, idx) => {
+          {showConstructionRays && imagePolygon && displayedObjectPolygon.map((objPt, idx) => {
             const imgPt = imagePolygon[idx];
             if (!imgPt) return null;
             return (
@@ -498,15 +503,15 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
           )}
 
           {/* Object Polygon (Emerald) */}
-          {objectPolygon && objectPolygon.length > 0 && (
+          {displayedObjectPolygon && displayedObjectPolygon.length > 0 && (
             <g>
               <polygon
-                points={objectPolygon.map(p => `${toScreenX(p.x)},${toScreenY(p.y)}`).join(' ')}
+                points={displayedObjectPolygon.map(p => `${toScreenX(p.x)},${toScreenY(p.y)}`).join(' ')}
                 fill="rgba(16, 185, 129, 0.2)"
                 stroke="#10b981"
                 strokeWidth="2.5"
               />
-              {objectPolygon.map((p, idx) => {
+              {displayedObjectPolygon.map((p, idx) => {
                 const labels = ['A', 'B', 'C', 'D', 'E', 'F'];
                 const isDragging = interactive && activeVertexIndex === idx;
                 return (
