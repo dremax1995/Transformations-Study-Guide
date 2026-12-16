@@ -380,7 +380,7 @@ export const LessonTemplate: React.FC<LessonTemplateProps> = ({
                               onChange={() => setQuizAnswers(prev => ({ ...prev, [qIdx]: optIdx }))}
                               className="accent-[var(--primary)]"
                             />
-                            <span>{renderVectorNotation(opt, /(?:which|what)(?:\\s+is)?\\s+(?:the\\s+)?(?:translation\\s+)?vector\\b|vector notation|translation vector/i.test(q.question))}</span>
+                            <span>{renderVectorNotation(opt, /\b(?:which|what)(?:\s+is)?\s+(?:the\s+)?(?:translation\s+)?vector\b|vector notation|translation vector/i.test(q.question))}</span>
                           </label>
                         ))}
                       </div>
