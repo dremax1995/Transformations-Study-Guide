@@ -6,9 +6,11 @@
 import React, { useState } from 'react';
 import { InteractiveCoordinateGrid } from '../math/InteractiveCoordinateGrid';
 import { MathText } from '../math/MathText';
+import { useCelebration } from '../common/CelebrationContext';
 import { CheckCircle2, AlertCircle, RefreshCw, Send, FileText, Sparkles, ArrowRight } from 'lucide-react';
 
 export const DescribeFullyBuilder: React.FC = () => {
+  const { celebrate } = useCelebration();
   // Challenge problems covering all four transformations
   const challenges = [
     {
@@ -99,6 +101,7 @@ export const DescribeFullyBuilder: React.FC = () => {
     }
 
     setSubmitted(true);
+    if (isCorrect) celebrate();
     setFeedback({ correct: isCorrect, message: msg, math: mathAnswer });
   };
 
