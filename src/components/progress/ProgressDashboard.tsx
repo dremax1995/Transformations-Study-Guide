@@ -26,7 +26,7 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({ onNavigate
     { title: 'Reflections', count: 6, path: '/reflections/understanding' },
     { title: 'Rotations', count: 6, path: '/rotations/understanding' },
     { title: 'Enlargements', count: 7, path: '/enlargements/understanding' },
-    { title: 'Combined Transformations', count: 2, path: '/combinations' },
+    { title: 'Combined Transformations', count: 2, path: '/combinations', activityOnly: true },
   ];
 
   return (
@@ -46,7 +46,7 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({ onNavigate
               ? 'Review questions previously answered incorrectly and reinforce core concepts.' 
               : view === 'saved'
               ? 'Access bookmarked problems for targeted revision.'
-              : 'Track completion across all modules of the CSEC Mathematics transformations syllabus.'}
+              : 'Track completed lessons across the transformation topics.'}
           </p>
         </div>
 
@@ -84,10 +84,10 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({ onNavigate
               <span className="text-xs font-bold text-[var(--muted)] uppercase tracking-wider block mb-2">Lessons Completed</span>
               <div className="flex items-baseline space-x-2 mb-3">
                 <span className="text-4xl font-black text-[var(--text)]">{completedLessons.length}</span>
-                <span className="text-xs text-[var(--muted)] font-semibold">of 32 Lessons & Activities</span>
+                <span className="text-xs text-[var(--muted)] font-semibold">of 30 Lessons</span>
               </div>
               <span className="text-xs text-emerald-600 font-bold block">
-                {32 - completedLessons.length} remaining to finish curriculum
+                {30 - completedLessons.length} remaining to finish curriculum
               </span>
             </div>
 
@@ -117,7 +117,7 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({ onNavigate
                 >
                   <div className="space-y-0.5">
                     <span className="font-bold text-sm block">{sec.title}</span>
-                    <span className="text-xs text-[var(--muted)]">{sec.count} Lessons & Activities</span>
+                    <span className="text-xs text-[var(--muted)]">{sec.count} {sec.activityOnly ? 'Activities' : 'Lessons'}</span>
                   </div>
                   <div className="flex items-center space-x-3">
                     <button className="text-xs font-bold text-[var(--primary)] flex items-center space-x-1">
