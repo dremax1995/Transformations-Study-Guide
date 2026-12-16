@@ -20,7 +20,7 @@ const APP_FEATURE_REQUESTS = [
   { id: 'shape-labels', label: 'Point names, object/image labels, answer choices and graph headings match.' },
   { id: 'image-only', label: 'Image-only view hides the object, including after students move vertices.' },
   { id: 'useful-interaction', label: 'Lesson diagrams are interactive only when interaction helps explain the idea.' },
-  { id: 'plain-language', label: 'Lessons use simple language and do not use the term “geometric invariants”.' },
+  { id: 'plain-language', label: 'Lessons use simple language for students aged 12–19 and do not use the term “geometric invariants”.' },
   { id: 'latex-table', label: 'The reference table and math expressions display correctly.' },
   { id: 'settings-menu', label: 'Theme palette and light/dark controls are inside the settings menu.' },
   { id: 'progress-banner', label: 'The top banner shows the progress percentage with the trophy and checkered flag.' },
@@ -36,7 +36,10 @@ const APP_FEATURE_REQUESTS = [
   { id: 'describe-fully', label: 'Describe Fully practice asks for both object and image names, with reminders and varied point labels.' },
   { id: 'dictionary', label: 'A dictionary explains the key transformation terms.' },
   { id: 'mobile-layout', label: 'The app is usable on iPhones, tablets, laptops and desktop computers.' },
-  { id: 'pwa-install', label: 'Students can install the app as a PWA.' }
+  { id: 'pwa-install', label: 'Students can install the app as a PWA.' },
+  { id: 'dedicated-labs', label: 'A dedicated Labs section provides useful hands-on practice.' },
+  { id: 'controls-layout', label: 'Common options stay near the top; extra controls use tidy menus or drop-downs.' },
+  { id: 'feature-checklist', label: 'This review checklist is easy to find and its boxes can be checked or unchecked.' }
 ];
 
 interface ProgressDashboardProps {
