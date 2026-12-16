@@ -6,7 +6,7 @@
 import React, { useState } from 'react';
 import { 
   CheckCircle2, ChevronLeft, ChevronRight, HelpCircle, AlertTriangle, 
-  Lightbulb, Check, ArrowRight, Eye, ShieldCheck, Sparkles 
+  Lightbulb, Check, ArrowRight, Eye, ShieldCheck, Sparkles, Volume2 
 } from 'lucide-react';
 import { useProgress } from '../../context/ProgressContext';
 import { useCelebration } from './CelebrationContext';
@@ -110,17 +110,24 @@ export const LessonTemplate: React.FC<LessonTemplateProps> = ({
           </p>
         </div>
 
-        <button
-          onClick={() => markLessonComplete(lessonId)}
-          className={`px-5 py-2.5 rounded-2xl text-xs font-bold transition-all shadow-md flex items-center space-x-2 shrink-0 ${
-            completed
-              ? 'bg-gradient-to-r from-[var(--primary)] to-[var(--secondary)] text-white'
-              : 'bg-[var(--surface-hover)] border border-[var(--border)] text-[var(--text)] hover:border-[var(--primary)]'
-          }`}
-        >
-          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-          <span>{completed ? 'Marked Completed' : 'Mark as Completed'}</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button type="button" disabled title="Audio guide coming soon" className="px-4 py-2.5 rounded-2xl text-xs font-bold border border-[var(--border)] bg-[var(--surface-hover)] text-[var(--muted)] opacity-75 flex items-center gap-2 cursor-not-allowed">
+            <Volume2 className="h-4 w-4" />
+            <span>Listen</span>
+            <span className="text-[10px] font-medium">Coming soon</span>
+          </button>
+          <button
+            onClick={() => markLessonComplete(lessonId)}
+            className={`px-5 py-2.5 rounded-2xl text-xs font-bold transition-all shadow-md flex items-center space-x-2 shrink-0 ${
+              completed
+                ? 'bg-gradient-to-r from-[var(--primary)] to-[var(--secondary)] text-white'
+                : 'bg-[var(--surface-hover)] border border-[var(--border)] text-[var(--text)] hover:border-[var(--primary)]'
+            }`}
+          >
+            <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+            <span>{completed ? 'Marked Completed' : 'Mark as Completed'}</span>
+          </button>
+        </div>
       </div>
 
       {/* 2. Responsive Two-Column Layout (58% Theory/Examples, 42% Interactive Visual) */}
