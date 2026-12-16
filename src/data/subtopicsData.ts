@@ -1008,7 +1008,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
   '/enlargements/practice': {
     id: 'enl-practice',
     title: 'Enlargement Examination Practice',
-    subtitle: 'Past CXC question patterns and full description practice',
+    subtitle: 'Complete enlargement description practice',
     whatYouWillLearn: [
       'Practise enlargement calculations and complete descriptions.',
       'Calculate scale factors for reductions and negative enlargements.',
