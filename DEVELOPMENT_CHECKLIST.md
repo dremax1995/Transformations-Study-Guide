@@ -34,6 +34,7 @@ Use this list to track the changes requested for the app. Items stay unchecked u
 ## Past papers and devices
 
 - [ ] Add a dedicated CSEC past-paper section with year and exam session, redrawn diagrams and graph-editor answers where useful.
+- [ ] Add more questions from your past-paper bank after you share the PDFs or files.
 - [ ] Make the app work well on phones, iPhones, tablets, laptops and desktop computers.
 
 ## Review and acceptance
