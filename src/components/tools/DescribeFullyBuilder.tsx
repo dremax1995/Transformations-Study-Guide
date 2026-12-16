@@ -18,7 +18,7 @@ export const DescribeFullyBuilder: React.FC = () => {
     {
       id: 1,
       type: 'translation',
-      objectName: 'ABC', imageName: 'PQR',
+      objectName: 'ABC', imageName: 'PQR', objectVertexLabels: ['A', 'B', 'C'], imageVertexLabels: ['P', 'Q', 'R'],
       title: 'Challenge 1: Translation',
       description: 'Use the graph to name the object and image, then describe the move.',
       object: [{ x: 1, y: 1 }, { x: 3, y: 1 }, { x: 1, y: 3 }],
@@ -28,7 +28,7 @@ export const DescribeFullyBuilder: React.FC = () => {
     {
       id: 2,
       type: 'reflection',
-      objectName: 'KLM', imageName: 'NOP',
+      objectName: 'KLM', imageName: 'NOP', objectVertexLabels: ['K', 'L', 'M'], imageVertexLabels: ['N', 'O', 'P'],
       title: 'Challenge 2: Reflection',
       description: 'Use the graph to name the object and image, then describe the move.',
       object: [{ x: 1, y: 1 }, { x: 4, y: 1 }, { x: 1, y: 3 }],
@@ -38,7 +38,7 @@ export const DescribeFullyBuilder: React.FC = () => {
     {
       id: 3,
       type: 'rotation',
-      objectName: 'RST', imageName: 'UVW',
+      objectName: 'RST', imageName: 'UVW', objectVertexLabels: ['R', 'S', 'T'], imageVertexLabels: ['U', 'V', 'W'],
       title: 'Challenge 3: Rotation',
       description: 'Use the graph to name the object and image, then describe the move.',
       object: [{ x: 1, y: 1 }, { x: 3, y: 1 }, { x: 1, y: 3 }],
@@ -48,7 +48,7 @@ export const DescribeFullyBuilder: React.FC = () => {
     {
       id: 4,
       type: 'enlargement',
-      objectName: 'XYZ', imageName: 'DEF',
+      objectName: 'XYZ', imageName: 'DEF', objectVertexLabels: ['X', 'Y', 'Z'], imageVertexLabels: ['D', 'E', 'F'],
       title: 'Challenge 4: Enlargement',
       description: 'Use the graph to name the object and image, then describe the move.',
       object: [{ x: 1, y: 1 }, { x: 3, y: 1 }, { x: 1, y: 3 }],
@@ -166,6 +166,8 @@ export const DescribeFullyBuilder: React.FC = () => {
             imagePolygon={current.image}
             objectLabel={`Object ${current.objectName}`}
             imageLabel={`Image ${current.imageName}`}
+            objectVertexLabels={current.objectVertexLabels}
+            imageVertexLabels={current.imageVertexLabels}
             centrePoint={current.type === 'rotation' || current.type === 'enlargement' ? { x: 0, y: 0 } : undefined}
             centreLabel={current.type === 'rotation' ? 'Rotation centre' : 'Enlargement centre'}
             width={460}
