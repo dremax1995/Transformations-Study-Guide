@@ -5,7 +5,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { 
-  Menu, Search, Settings, Wifi, WifiOff, Sparkles, CheckCircle2
+  Menu, Search, Settings, Sparkles
 } from 'lucide-react';
 import { useProgress } from '../../context/ProgressContext';
 import { PWAInstallButton } from '../pwa/PWAInstallButton';
@@ -32,12 +32,12 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({ onToggleSidebar, onOpenSea
   }, []);
 
   return (
-    <header className="sticky top-0 z-30 h-16 sm:h-[68px] bg-[var(--surface)] border-b border-[var(--border)] shadow-xs flex items-center justify-between px-4 sm:px-6 transition-colors duration-200">
+    <header className="sticky top-0 z-30 h-16 sm:h-[68px] bg-[var(--surface)] border-b border-[var(--border)] shadow-xs flex items-center justify-between px-2.5 sm:px-4 lg:px-6 transition-colors duration-200">
       {/* Left: Hamburger & Brand */}
-      <div className="flex items-center space-x-3 sm:space-x-4">
+      <div className="flex min-w-0 flex-1 items-center space-x-2 sm:space-x-4">
         <button
           onClick={onToggleSidebar}
-          className="p-2 sm:p-2.5 rounded-xl hover:bg-[var(--surface-hover)] text-[var(--text)] transition-colors border border-[var(--border)]"
+          className="shrink-0 p-2 sm:p-2.5 rounded-xl hover:bg-[var(--surface-hover)] text-[var(--text)] transition-colors border border-[var(--border)]"
           aria-label="Toggle Sidebar"
           title="Toggle Navigation Sidebar"
         >
@@ -46,7 +46,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({ onToggleSidebar, onOpenSea
 
         <div 
           onClick={() => onNavigate('/')}
-          className="flex items-center space-x-2.5 cursor-pointer select-none group"
+          className="flex min-w-0 items-center space-x-2.5 cursor-pointer select-none group"
         >
           <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[var(--primary)] to-[var(--secondary)] flex items-center justify-center text-white font-black shadow-md shadow-[var(--primary)]/20">
             <Sparkles className="w-4 h-4 text-white" />
@@ -54,7 +54,8 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({ onToggleSidebar, onOpenSea
           <div>
             <div className="flex items-center space-x-2">
               <span className="font-black text-sm sm:text-base tracking-tight text-[var(--text)] leading-tight">
-                CSEC Transformations Studio
+                <span className="sm:hidden">Transformations</span>
+                <span className="hidden sm:inline">CSEC Transformations Studio</span>
               </span>
               <span className="hidden lg:inline text-[10px] font-bold px-2 py-0.5 rounded-md bg-[var(--primary)]/10 text-[var(--primary)]">
                 CSEC Mathematics 2027
@@ -67,8 +68,8 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({ onToggleSidebar, onOpenSea
         </div>
       </div>
 
-      {/* Right: Search, Status, Appearance, Progress & Settings */}
-      <div className="flex items-center space-x-2 sm:space-x-3">
+      {/* Right: Search, progress and Settings */}
+      <div className="flex shrink-0 items-center space-x-1.5 sm:space-x-3">
         {/* Search button */}
         <button
           onClick={onOpenSearch}
@@ -83,11 +84,13 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({ onToggleSidebar, onOpenSea
         </button>
 
         {/* PWA In-App Install Button */}
-        <PWAInstallButton />
+        <div className="hidden sm:block">
+          <PWAInstallButton />
+        </div>
 
         {/* Online / Offline Status Indicator */}
         <div 
-          className="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-xl bg-[var(--surface-hover)] border border-[var(--border)] text-xs font-medium"
+          className="hidden md:flex items-center space-x-1.5 px-2.5 py-1.5 rounded-xl bg-[var(--surface-hover)] border border-[var(--border)] text-xs font-medium"
           title={isOnline ? "Online: PWA cached for offline use" : "Offline Mode: Full access available"}
         >
           {isOnline ? (
@@ -119,7 +122,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({ onToggleSidebar, onOpenSea
         <button
           onClick={() => onNavigate('/settings')}
           className="p-2 sm:p-2.5 rounded-xl bg-[var(--surface-hover)] hover:bg-[var(--border)] text-[var(--text)] transition-colors border border-[var(--border)]"
-          title="Settings & Preferences"
+          title="Settings & Preferences" aria-label="Open settings"
         >
           <Settings className="w-4 h-4 text-[var(--muted)] hover:text-[var(--text)]" />
         </button>
