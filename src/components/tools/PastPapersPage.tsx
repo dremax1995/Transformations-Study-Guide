@@ -95,7 +95,7 @@ export const PastPapersPage: React.FC = () => {
           <div>
             <p className="text-xs font-black uppercase tracking-wider text-[var(--primary)]">CSEC Mathematics · May/June 2024</p>
             <h2 className="mt-1 text-lg font-black sm:text-xl">Paper 02 · Question 3(c)</h2>
-            <p className="mt-1 text-xs text-[var(--muted)]">Two short parts about shapes P, Q and R.</p>
+            <p className="mt-1 text-xs text-[var(--muted)]">Two short parts about shapes T, Q and M.</p>
           </div>
           <div className="flex flex-wrap gap-2">
             <a
@@ -152,7 +152,7 @@ export const PastPapersPage: React.FC = () => {
               <>
                 <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-hover)] p-4">
                   <p className="text-sm font-semibold leading-relaxed">
-                    Shape Q is made from shape P by one move. Choose the move and its mirror line.
+                    Shape Q is the image of shape T after one move. Choose the move and its mirror line.
                   </p>
                   <label htmlFor="paper-reflection-answer" className="mt-4 block text-xs font-bold text-[var(--muted)]">
                     The move is:
@@ -181,7 +181,7 @@ export const PastPapersPage: React.FC = () => {
               <>
                 <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-hover)] p-4">
                   <p className="text-sm font-semibold leading-relaxed">
-                    The paper asks you to move shape P by the vector shown below and label the image M. Enter the vector to see the new shape on the graph.
+                    The paper asks you to move shape T by the vector shown below and label the image M. Enter the vector to see the new shape on the graph.
                   </p>
                   <div className="mt-4">
                     <span className="mb-2 block text-xs font-bold text-[var(--muted)]">Translation vector</span>
@@ -216,7 +216,7 @@ export const PastPapersPage: React.FC = () => {
                   </div>
                 </div>
                 <p className="rounded-xl border border-[var(--primary)]/20 bg-[var(--primary)]/5 p-3 text-xs leading-relaxed">
-                  <strong>Graph tip:</strong> Drag a corner of shape P. The image M follows the same vector, so you can compare matching corners.
+                  <strong>Graph tip:</strong> Drag a corner of shape T. The image M follows the same vector, so you can compare matching corners.
                 </p>
               </>
             )}
@@ -262,7 +262,7 @@ export const PastPapersPage: React.FC = () => {
             <InteractiveCoordinateGrid
               objectPolygon={objectPolygon}
               imagePolygon={questionPart === 'describe' ? paperImage : translatedImage}
-              objectLabel="Shape P"
+              objectLabel="Shape T"
               imageLabel={questionPart === 'describe' ? 'Shape Q' : 'Image M'}
               mirrorLine={questionPart === 'describe' ? { type: 'diagonal', name: 'y = x' } : undefined}
               vector={questionPart === 'translate' && hasVector ? [Number(vectorX), Number(vectorY)] : undefined}
@@ -298,7 +298,7 @@ export const PastPapersPage: React.FC = () => {
         >
           <span className="text-xs font-black uppercase tracking-wider text-[var(--primary)]">More practice</span>
           <h2 className="mt-1 text-base font-black">Browse CSEC Maths papers</h2>
-          <p className="mt-2 text-xs leading-relaxed text-[var(--muted)]">Find papers by year and exam session, then bring a question into the graph activity.</p>
+          <p className="mt-2 text-xs leading-relaxed text-[var(--muted)]">Find papers by year and exam session, then use the graph activity above to explore the question.</p>
         </a>
       </section>
     </div>
