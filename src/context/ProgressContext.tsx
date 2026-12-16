@@ -143,8 +143,8 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     }
   };
 
-  // The six module counts in the progress dashboard total 32 lessons and activities.
-  const totalEstimatedLessons = 32;
+  // Thirty lesson pages can be marked complete; the two combined-transformation activities are practice tools.
+  const totalEstimatedLessons = 30;
   const overallProgressPercentage = Math.min(
     100,
     Math.round((completedLessons.length / totalEstimatedLessons) * 100)
