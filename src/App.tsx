@@ -304,7 +304,7 @@ export default function App() {
           guidedExample={{
             problemStatement: 'Find the inverse vector that returns Image (5, -2) back to Object (1, 4).',
             steps: [
-              { title: 'Determine forward vector', explanation: 'Vector from object to image = (5 - 1, -2 - 4) = (4, -6).' },
+              { title: 'Determine forward vector', explanation: 'Subtract the object coordinates from the image coordinates.', math: '\\begin{pmatrix} 4 \\\\ -6 \\end{pmatrix}' },
               { title: 'Negate components', explanation: 'Inverse vector is (-4, 6).', math: '\\begin{pmatrix} -4 \\\\ 6 \\end{pmatrix}' }
             ]
           }}
