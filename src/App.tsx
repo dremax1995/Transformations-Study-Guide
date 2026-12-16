@@ -109,10 +109,10 @@ export default function App() {
           conceptExplanation="A transformation moves, flips, turns or resizes a shape. The original shape is the object; the new shape is the image. We can show both on a coordinate grid."
           conceptMath="\text{Object } (x, y) \longrightarrow \text{Image } (x', y')"
           properties={[
-            'Original shapes are denoted ABC',
-            'Image vertices use prime notation A\'B\'C\'',
+            'The original shape is the object; it may be labelled ABC.',
+            'Image corners may use prime marks or new labels like PQR',
             'Translations, reflections, and rotations keep the same size and shape',
-            'Enlargements produce similar figures'
+            'Enlargements keep the same shape but can change its size.'
           ]}
           interactiveComponent={
             <InteractiveCoordinateGrid
@@ -130,7 +130,7 @@ export default function App() {
             problemStatement: 'A shape moves 3 units right and 2 units up. Describe the move and say what stays the same.',
             steps: [
               { title: 'Check shape and size', explanation: 'The shape and size remain unchanged.' },
-              { title: 'Identify transformation', explanation: 'Since every point moves by the same displacement, it is a translation.', math: '\\text{Vector } \\begin{pmatrix} 3 \\\\ 2 \\end{pmatrix}' },
+              { title: 'Identify transformation', explanation: 'Since every point moves by the same vector, it is a translation.', math: '\\text{Vector } \\begin{pmatrix} 3 \\\\ 2 \\end{pmatrix}' },
               { title: 'State what stays the same', explanation: 'The shape keeps the same size while every point moves the same way.' }
             ]
           }}
@@ -140,7 +140,7 @@ export default function App() {
             'Name the transformation and state its vector, mirror line, centre, angle or scale factor.'
           ]}
           commonMistakes={[
-            { mistake: 'Confusing object ABC with image A\'B\'C\'.', correction: 'Always check prime notation carefully before calculating displacement.' }
+            { mistake: 'Confusing object ABC with image A\'B\'C\'.', correction: 'Match the corner labels before finding the translation vector.' }
           ]}
           quizQuestions={[
             {
@@ -165,14 +165,14 @@ export default function App() {
           subtitle="Match corners on the original shape and its image"
           whatYouWillLearn={[
             'Match corners with the same label on a shape and its image.',
-            'Read prime marks, such as A′ and A′′, when a question uses them.'
-            'Find the translation vector from a point to its image.'
+            'Read prime marks, such as A′ and A′′, when a question uses them.',
+            'Find the translation vector from a point to its image.',
           ]}
           conceptExplanation="The original shape is called the object. The new shape is the image. Some questions use prime marks to match corners, such as A to A′. Other questions use different labels, such as shape P and shape Q. Follow the labels in the question."
           conceptMath="A(x, y) \longrightarrow A'(x', y')"
           properties={[
-            'A prime mark can label the first image, such as A′.'
-            'A double prime can label a second image, such as A′′.'
+            'A prime mark can label the first image, such as A′.',
+            'A double prime can label a second image, such as A′′.',
             'Match the corners in the order shown by their labels.'
           ]}
           interactiveComponent={
@@ -218,18 +218,18 @@ export default function App() {
         <LessonTemplate
           lessonId="trans-understand"
           title="Understanding Translations"
-          subtitle="Sliding figures across the plane by fixed horizontal and vertical displacements"
+          subtitle="Slide shapes across the grid using a translation vector"
           whatYouWillLearn={[
             'Understand translation as a rigid slide of a figure.',
             'Express translations using column vector notation.',
             'Apply vector addition to translate vertices.'
           ]}
-          conceptExplanation="A translation moves every point of a figure by the exact same distance and in the exact same direction. The shape retains its size, side lengths, angles, and orientation."
+          conceptExplanation="A translation moves every point of a figure by the exact same distance and in the exact same direction. The shape keeps the same size and shape, and it does not flip or turn."
           conceptMath="\begin{pmatrix} x' \\ y' \end{pmatrix} = \begin{pmatrix} x \\ y \end{pmatrix} + \begin{pmatrix} a \\ b \end{pmatrix}"
           properties={[
             'Keeps side lengths the same',
-            'Preserves angles and shape',
-            'Preserves orientation (vertices read in same circular order)',
+            'Keeps the same shape and size',
+            'Does not flip the shape',
             'Every vertex moves by the same vector'
           ]}
           interactiveComponent={
@@ -329,12 +329,12 @@ export default function App() {
             'See why matching points sit the same distance from the mirror line.',
             'Notice that a reflection flips the shape.'
           ]}
-          conceptExplanation="A reflection flips an object across a mirror line. Every point on the object and its corresponding image point are equidistant from the mirror line, and the segment connecting them is perpendicular to the mirror line."
+          conceptExplanation="A reflection flips a shape across a mirror line. Each corner and its matching image corner are the same distance from the line. The line meets the segment between them at a right angle."
           conceptMath="A \text{ and } A' \text{ are equidistant from mirror line } L"
           properties={[
             'Keeps the same size and shape',
             'Flips the shape over the mirror line',
-            'The mirror line is the perpendicular bisector of AA\'',
+            'The mirror line cuts the line between matching corners in half at a right angle.',
             'Matching points are the same distance from the mirror line.'
           ]}
           interactiveComponent={
@@ -351,7 +351,7 @@ export default function App() {
             problemStatement: 'Point A(3, 5) is reflected in the line x = 1. Find the coordinates of A\'.',
             steps: [
               { title: 'Calculate distance to mirror line', explanation: 'Distance from x = 3 to x = 1 is 3 - 1 = 2 units to the left.' },
-              { title: 'Project equidistant on opposite side', explanation: 'Subtract 2 units from line x = 1: 1 - 2 = -1.' },
+              { title: 'Place the image the same distance on the other side', explanation: 'Subtract 2 units from line x = 1: 1 - 2 = -1.' },
               { title: 'Determine coordinates', explanation: 'The y-coordinate remains unchanged: A\' = (-1, 5).' }
             ]
           }}
@@ -376,16 +376,16 @@ export default function App() {
         <LessonTemplate
           lessonId="rot-understand"
           title="Understanding Rotations"
-          subtitle="Turning shapes through angles about a fixed centre"
+          subtitle="Turn shapes around a fixed centre point"
           whatYouWillLearn={[
             'Identify the three requirements to describe a rotation: centre, angle, direction.',
             'Apply standard quarter-turn (90°) and half-turn (180°) rules.',
             'The shape keeps the same direction as it turns.'
           ]}
-          conceptExplanation="A rotation turns an object about a fixed pivot point called the centre of rotation. To describe a rotation fully in CSEC Mathematics, you must state: (1) The centre (h, k), (2) The angle of rotation, and (3) The direction (clockwise or anticlockwise)."
+          conceptExplanation="A rotation turns a shape around a fixed point called the centre. To describe it, give the centre, the angle, and whether it turns clockwise or anticlockwise."
           conceptMath="(x, y) \xrightarrow{90^\circ \text{ ACW about } (0,0)} (-y, x)"
           properties={[
-            'Preserves lengths and angles (congruent)',
+            'Keeps the same size and shape',
             'Turns without flipping the shape',
             'Points stay the same distance from the centre during a turn',
             'Distance from centre to object equals distance from centre to image'
@@ -435,7 +435,7 @@ export default function App() {
             'Differentiate between enlargements (k > 1) and reductions (0 < k < 1).',
             'See what happens when the scale factor is negative.'
           ]}
-          conceptExplanation="An enlargement changes the size of a shape while preserving its angles and shape. The ratio of any image length to its corresponding object length is the scale factor k. Construction rays drawn from the centre pass through corresponding vertices."
+          conceptExplanation="An enlargement keeps the same shape but changes its size. The scale factor tells how each side length changes. Lines from the centre pass through matching corners."
           conceptMath="\text{Scale factor } k = \frac{\text{Image length}}{\text{Object length}}"
           properties={[
             'Keeps the same shape and angles, but may change size',
