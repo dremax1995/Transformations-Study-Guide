@@ -26,7 +26,7 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({ onNavigate
     { title: 'Reflections', count: 6, path: '/reflections/understanding' },
     { title: 'Rotations', count: 6, path: '/rotations/understanding' },
     { title: 'Enlargements', count: 7, path: '/enlargements/understanding' },
-    { title: 'Combined Transformations', count: 2, path: '/combinations', activityOnly: true },
+    { title: 'Combined Transformations', count: 2, path: '/combinations' },
   ];
 
   return (
@@ -117,7 +117,7 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({ onNavigate
                 >
                   <div className="space-y-0.5">
                     <span className="font-bold text-sm block">{sec.title}</span>
-                    <span className="text-xs text-[var(--muted)]">{sec.count} {sec.activityOnly ? 'Activities' : 'Lessons'}</span>
+                    <span className="text-xs text-[var(--muted)]">{sec.count} {sec.title === 'Combined Transformations' ? 'Activities' : 'Lessons'}</span>
                   </div>
                   <div className="flex items-center space-x-3">
                     <button className="text-xs font-bold text-[var(--primary)] flex items-center space-x-1">
