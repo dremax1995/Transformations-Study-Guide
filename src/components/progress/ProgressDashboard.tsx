@@ -87,7 +87,7 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({ onNavigate
                 <span className="text-xs text-[var(--muted)] font-semibold">of 30 Lessons</span>
               </div>
               <span className="text-xs text-emerald-600 font-bold block">
-                {30 - completedLessons.length} remaining to finish curriculum
+                {Math.max(0, 30 - completedLessons.length)} lessons remaining
               </span>
             </div>
 
