@@ -120,12 +120,15 @@ export default function App() {
               imagePolygon={[{ x: 3, y: 3 }, { x: 6, y: 3 }, { x: 3, y: 5 }]}
               objectLabel="Object ABC"
               imageLabel="Image PQR"
+              objectVertexLabels={['A', 'B', 'C']}
+              imageVertexLabels={['P', 'Q', 'R']}
               vector={[2, 2]}
               showConstructionRays={true}
               width={420}
               height={420}
             />
           }
+          graphCanDrag={false}
           guidedExample={{
             problemStatement: 'A shape moves 3 units right and 2 units up. Describe the move and say what stays the same.',
             steps: [
@@ -181,16 +184,19 @@ export default function App() {
               imagePolygon={[{ x: 1, y: 1 }, { x: 3, y: 1 }, { x: 1, y: 4 }]}
               objectLabel="Shape P"
               imageLabel="Image Q"
+              objectVertexLabels={['A', 'B', 'C']}
+              imageVertexLabels={['D', 'E', 'F']}
               width={420}
               height={420}
             />
           }
+          graphCanDrag={false}
           guidedExample={{
-            problemStatement: 'Point A(3, 4) maps to A\'(7, -1). Find the displacement of point A.',
+            problemStatement: 'Point A(3, 4) maps to A\'(7, -1). Find the translation vector from A to its image.',
             steps: [
               { title: 'Calculate horizontal change', explanation: '7 - 3 = 4 units in the positive x direction.' },
               { title: 'Calculate vertical change', explanation: '-1 - 4 = -5 units in the negative y direction.' },
-              { title: 'State column vector', explanation: 'The translation vector is (4, -5)ᵀ.', math: '\\begin{pmatrix} 4 \\\\ -5 \\end{pmatrix}' }
+              { title: 'State column vector', explanation: 'Write the horizontal change above the vertical change.', math: '\\begin{pmatrix} 4 \\\\ -5 \\end{pmatrix}' }
             ]
           }}
           examApproach={[
