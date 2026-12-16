@@ -181,7 +181,7 @@ export const PastPapersPage: React.FC = () => {
               <>
                 <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-hover)] p-4">
                   <p className="text-sm font-semibold leading-relaxed">
-                    The paper asks you to move shape T by vector (−1, 6) and label the image M. Enter those two numbers below to see the new shape on the graph.
+                    The paper asks you to move shape T by vector (-1, 6) and label the image M. Enter those two numbers below to see the new shape on the graph.
                   </p>
                   <div className="mt-4">
                     <span className="mb-2 block text-xs font-bold text-[var(--muted)]">Translation vector</span>
@@ -203,7 +203,7 @@ export const PastPapersPage: React.FC = () => {
                         <input
                           id="paper-vector-y"
                           type="text"
-                          inputMode="numeric"
+                          inputMode="decimal"
                           value={vectorY}
                           onChange={event => { setVectorY(event.target.value); setFeedback(null); }}
                           aria-label="Bottom number: vertical movement"
