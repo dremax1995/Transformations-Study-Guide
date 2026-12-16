@@ -104,7 +104,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
             Welcome to <span className="bg-gradient-to-r from-[var(--primary)] to-[var(--secondary)] bg-clip-text text-transparent">Transformations Studio</span>
           </h1>
           <p className="text-sm sm:text-base text-[var(--muted)] font-medium leading-relaxed">
-            Your interactive study guide and laboratory for mastering coordinate geometry transformations. Explore concepts visually, manipulate shapes on the coordinate grid, and excel in CSEC examinations.
+            Learn how shapes move, flip, turn and change size. Explore each move on an interactive coordinate grid.
           </p>
           <div className="pt-2 flex flex-wrap items-center gap-3">
             <button
@@ -216,7 +216,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-xl font-black text-[var(--text)]">Core Transformations</h2>
-          <span className="text-xs font-semibold text-[var(--muted)]">4 Syllabus Domains</span>
+          <span className="text-xs font-semibold text-[var(--muted)]">4 main topics</span>
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -280,7 +280,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
               <h3 className="font-bold text-sm text-[var(--text)]">Transformation Identification</h3>
             </div>
             <p className="text-xs text-[var(--muted)] leading-relaxed">
-              Diagnostic coordinate tool to classify types and deduce exact parameters for full marks.
+              Use the coordinate grid to spot the move and work out the details for full marks.
             </p>
           </div>
 
@@ -295,7 +295,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
               <h3 className="font-bold text-sm text-[var(--text)]">Object vs. Image Challenge</h3>
             </div>
             <p className="text-xs text-[var(--muted)] leading-relaxed">
-              Master prime notation, forward vs reverse vectors, and inverted scale factors.
+              Match the object and image, find translation vectors, and use negative scale factors.
             </p>
           </div>
 
@@ -414,7 +414,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
             <Compass className="w-5 h-5 text-[var(--primary)]" />
             <h3 className="font-black text-base text-[var(--text)]">Recommended Next Study Modules</h3>
           </div>
-          <span className="text-xs text-[var(--muted)] font-semibold">Active Syllabus Trail</span>
+          <span className="text-xs text-[var(--muted)] font-semibold">Your learning path</span>
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
