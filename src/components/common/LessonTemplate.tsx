@@ -37,6 +37,7 @@ interface LessonTemplateProps {
   conceptMath?: string;
   properties?: string[];
   interactiveComponent?: React.ReactNode;
+  graphCanDrag?: boolean;
   guidedExample?: {
     problemStatement: string;
     steps: { title: string; explanation: string; math?: string }[];
@@ -58,6 +59,7 @@ export const LessonTemplate: React.FC<LessonTemplateProps> = ({
   conceptMath,
   properties,
   interactiveComponent,
+  graphCanDrag = true,
   guidedExample,
   examApproach,
   commonMistakes,
@@ -309,13 +311,13 @@ export const LessonTemplate: React.FC<LessonTemplateProps> = ({
               <div className="flex items-center justify-between">
                 <h2 className="text-base font-black flex items-center space-x-2">
                   <Eye className="w-4 h-4 text-[var(--primary)]" />
-                  <span>Visual Exploration</span>
+                  <span>{graphCanDrag ? 'Visual Exploration' : 'Graph Example'}</span>
                 </h2>
-                <span className="text-xs font-bold text-[var(--muted)]">Interactive Plane</span>
+                <span className="text-xs font-bold text-[var(--muted)]">{graphCanDrag ? 'Interactive Plane' : 'Diagram'}</span>
               </div>
               <div className="flex justify-center">
                 {React.isValidElement(interactiveComponent)
-                  ? React.cloneElement(interactiveComponent as React.ReactElement<{ interactive?: boolean }>, { interactive: true })
+                  ? React.cloneElement(interactiveComponent as React.ReactElement<{ interactive?: boolean }>, { interactive: graphCanDrag })
                   : interactiveComponent}
               </div>
             </div>
