@@ -59,7 +59,7 @@ export const QuickRevision: React.FC = () => {
             </div>
             <div className="p-3.5 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)]">
               <strong className="text-[var(--text)] font-black">Isometry (Congruency):</strong>
-              <p className="text-[var(--muted)] mt-0.5">Transformations that preserve side lengths and angles: Translations, Reflections, and Rotations.</p>
+              <p className="text-[var(--muted)] mt-0.5">Translations, reflections, and rotations preserve side lengths and angles. Enlargements with |k| = 1 do as well.</p>
             </div>
           </div>
         </div>
@@ -113,13 +113,13 @@ export const QuickRevision: React.FC = () => {
           <div className="p-4 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)] space-y-1">
             <span className="font-bold text-[var(--text)] block">Congruent vs Similar</span>
             <p className="text-[var(--muted)]">
-              Translations, reflections, and rotations produce <strong>congruent</strong> shapes (identical lengths). Enlargements produce <strong>similar</strong> shapes (proportional lengths).
+              Translations, reflections, rotations, and enlargements with |k| = 1 produce <strong>congruent</strong> shapes. Enlargements with |k| ≠ 1 produce <strong>similar but not congruent</strong> shapes.
             </p>
           </div>
           <div className="p-4 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)] space-y-1">
             <span className="font-bold text-[var(--text)] block">Direct vs Opposite Orientation</span>
             <p className="text-[var(--muted)]">
-              Translations and rotations preserve circular vertex order. Only reflections reverse orientation (clockwise becomes anticlockwise).
+              Translations, rotations, and non-zero enlargements preserve circular vertex order. Reflections reverse orientation (clockwise becomes anticlockwise).
             </p>
           </div>
           <div className="p-4 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)] space-y-1">
