@@ -10,7 +10,8 @@ import {
   rotatePoint,
   enlargePoint,
   applyPipeline,
-  polygonSideLengths
+  polygonSideLengths,
+  doesPreserveOrientation
 } from './mathEngine';
 
 describe('CSEC Transformations Mathematical Engine', () => {
@@ -90,5 +91,13 @@ describe('CSEC Transformations Mathematical Engine', () => {
     const rotatedPoly = triangle.map(pt => rotatePoint(pt, 90));
     const rotatedLengths = polygonSideLengths(rotatedPoly);
     expect(rotatedLengths).toEqual(originalLengths);
+  });
+
+  it('correctly determines orientation preservation for transformations', () => {
+    expect(doesPreserveOrientation('translate')).toBe(true);
+    expect(doesPreserveOrientation('rotate')).toBe(true);
+    expect(doesPreserveOrientation('reflect')).toBe(false);
+    expect(doesPreserveOrientation('enlarge', 2)).toBe(true);
+    expect(doesPreserveOrientation('enlarge', -2)).toBe(true);
   });
 });

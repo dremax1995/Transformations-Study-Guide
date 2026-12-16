@@ -195,7 +195,7 @@ export function polygonSignedArea(poly: Polygon): number {
 
 export function doesPreserveOrientation(stepType: 'translate' | 'reflect' | 'rotate' | 'enlarge', scaleFactor?: number): boolean {
   if (stepType === 'reflect') return false;
-  if (stepType === 'enlarge' && scaleFactor !== undefined && scaleFactor < 0) return false;
+  if (stepType === 'enlarge' && scaleFactor === 0) return false;
   return true;
 }
 

@@ -46,8 +46,11 @@ export const InteractiveLab: React.FC = () => {
   const [scaleFactor, setScaleFactor] = useState<number>(2);
   const [enlCentre, setEnlCentre] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
 
-  const handleObjectChange = (newPoly: Polygon) => {
+  const handleDragStart = () => {
     setHistory(prev => [...prev.slice(-10), objectPoly]);
+  };
+
+  const handleObjectChange = (newPoly: Polygon) => {
     if (gridSnap) {
       setObjectPoly(newPoly.map(pt => ({ x: Math.round(pt.x), y: Math.round(pt.y) })));
     } else {
@@ -239,7 +242,9 @@ export const InteractiveLab: React.FC = () => {
               vector={showRays ? getGridVector() : undefined}
               showConstructionRays={showRays}
               interactive={viewMode !== 'image'}
+              gridSnap={gridSnap}
               onObjectChange={handleObjectChange}
+              onDragStart={handleDragStart}
               width={560}
               height={560}
             />

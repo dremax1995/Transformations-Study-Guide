@@ -22,7 +22,10 @@ interface InteractiveCoordinateGridProps {
   gridMin?: number;
   gridMax?: number;
   interactive?: boolean;
+  gridSnap?: boolean;
   onObjectChange?: (newPoly: Polygon) => void;
+  onDragStart?: () => void;
+  onDragEnd?: () => void;
 }
 
 export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps> = ({
@@ -40,10 +43,14 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
   gridMin = -6,
   gridMax = 6,
   interactive = false,
+  gridSnap = true,
   onObjectChange,
+  onDragStart,
+  onDragEnd,
 }) => {
   const { colorMode } = useTheme();
   const [activeVertexIndex, setActiveVertexIndex] = useState<number | null>(null);
+  const [dragOffset, setDragOffset] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const svgRef = useRef<SVGSVGElement>(null);
 
   // Coordinate conversion helpers
@@ -55,19 +62,29 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
   const toScreenX = (x: number) => padding + ((x - gridMin) / range) * effectiveWidth;
   const toScreenY = (y: number) => height - (padding + ((y - gridMin) / range) * effectiveHeight);
 
-  const toMathX = (screenX: number) => {
-    const raw = gridMin + ((screenX - padding) / effectiveWidth) * range;
-    return Math.round(raw);
-  };
-
-  const toMathY = (screenY: number) => {
-    const raw = gridMin + ((height - screenY - padding) / effectiveHeight) * range;
-    return Math.round(raw);
-  };
-
   const handlePointerDown = (index: number, e: React.PointerEvent<SVGCircleElement>) => {
     if (!interactive) return;
     setActiveVertexIndex(index);
+    if (onDragStart) onDragStart();
+
+    const svg = svgRef.current;
+    if (svg) {
+      const pt = svg.createSVGPoint();
+      pt.x = e.clientX;
+      pt.y = e.clientY;
+      const ctm = svg.getScreenCTM();
+      if (ctm) {
+        const localPt = pt.matrixTransform(ctm.inverse());
+        const vertex = objectPolygon[index];
+        const vertexScreenX = toScreenX(vertex.x);
+        const vertexScreenY = toScreenY(vertex.y);
+        setDragOffset({
+          x: localPt.x - vertexScreenX,
+          y: localPt.y - vertexScreenY,
+        });
+      }
+    }
+
     try {
       e.currentTarget.setPointerCapture(e.pointerId);
     } catch (err) {
@@ -85,8 +102,14 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
     if (!ctm) return;
     const localPt = pt.matrixTransform(ctm.inverse());
 
-    const mathX = Math.max(gridMin, Math.min(gridMax, Math.round(gridMin + ((localPt.x - padding) / effectiveWidth) * range)));
-    const mathY = Math.max(gridMin, Math.min(gridMax, Math.round(gridMin + ((height - localPt.y - padding) / effectiveHeight) * range)));
+    const adjustedX = localPt.x - dragOffset.x;
+    const adjustedY = localPt.y - dragOffset.y;
+
+    const rawMathX = gridMin + ((adjustedX - padding) / effectiveWidth) * range;
+    const rawMathY = gridMin + ((height - adjustedY - padding) / effectiveHeight) * range;
+
+    const mathX = Math.max(gridMin, Math.min(gridMax, gridSnap ? Math.round(rawMathX) : Math.round(rawMathX * 100) / 100));
+    const mathY = Math.max(gridMin, Math.min(gridMax, gridSnap ? Math.round(rawMathY) : Math.round(rawMathY * 100) / 100));
 
     const updated = [...objectPolygon];
     updated[activeVertexIndex] = { x: mathX, y: mathY };
@@ -94,6 +117,9 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
   };
 
   const handlePointerUp = () => {
+    if (activeVertexIndex !== null && onDragEnd) {
+      onDragEnd();
+    }
     setActiveVertexIndex(null);
   };
 
@@ -123,7 +149,8 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
           viewBox={`0 0 ${width} ${height}`}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
-          onPointerLeave={handlePointerUp}
+          onPointerCancel={handlePointerUp}
+          onLostPointerCapture={handlePointerUp}
           className="w-full h-full touch-none cursor-crosshair"
         >
           {/* Grid lines */}
