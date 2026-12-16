@@ -11,6 +11,7 @@ import {
 import { InteractiveCoordinateGrid } from '../math/InteractiveCoordinateGrid';
 import { MathText } from '../math/MathText';
 import { useProgress } from '../../context/ProgressContext';
+import { useCelebration } from '../common/CelebrationContext';
 import { Point } from '../../engine/mathEngine';
 
 interface ChallengeItem {
@@ -131,6 +132,7 @@ export const ObjectVsImageChallenge: React.FC = () => {
   const [streak, setStreak] = useState(0);
 
   const { saveQuizScore } = useProgress();
+  const { celebrate } = useCelebration();
   const current = CHALLENGES[currentIndex];
 
   const handleSelect = (index: number) => {
@@ -140,6 +142,7 @@ export const ObjectVsImageChallenge: React.FC = () => {
 
     const isCorrect = current.options[index].isCorrect;
     if (isCorrect) {
+      celebrate();
       setScore(prev => prev + 1);
       setStreak(prev => prev + 1);
     } else {
