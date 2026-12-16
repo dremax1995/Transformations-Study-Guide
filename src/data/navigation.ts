@@ -105,6 +105,12 @@ export const navigationGroups: NavGroup[] = [
         ],
       },
       {
+        id: 'dictionary',
+        title: 'Maths Dictionary',
+        iconName: 'BookOpen',
+        path: '/dictionary',
+      },
+      {
         id: 'combinations',
         title: 'Combined Transformations',
         iconName: 'Layers',
