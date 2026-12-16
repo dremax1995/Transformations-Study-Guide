@@ -81,7 +81,7 @@ export const LessonTemplate: React.FC<LessonTemplateProps> = ({
   conceptMath,
   properties,
   interactiveComponent,
-  graphCanDrag = true,
+  graphCanDrag = false,
   guidedExample,
   examApproach,
   commonMistakes,
