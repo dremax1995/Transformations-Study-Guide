@@ -95,12 +95,12 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({ onNavigate
               <span className="text-xs font-bold text-[var(--muted)] uppercase tracking-wider block mb-2">Best Practice Score</span>
               <div className="flex items-baseline space-x-2 mb-3">
                 <span className="text-4xl font-black text-amber-500">
-                  {quizScores['final_assessment'] ? `${quizScores['final_assessment']}%` : '—'}
+                  {quizScores['final_assessment'] !== undefined ? `${quizScores['final_assessment']}%` : '—'}
                 </span>
                 <span className="text-xs text-[var(--muted)] font-semibold">Practice set</span>
               </div>
               <span className="text-xs text-[var(--muted)] font-medium block">
-                {quizScores['final_assessment'] ? 'Best score saved' : 'No practice score yet'}
+                {quizScores['final_assessment'] !== undefined ? 'Best score saved' : 'No practice score yet'}
               </span>
             </div>
           </div>
