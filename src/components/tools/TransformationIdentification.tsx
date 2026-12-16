@@ -202,7 +202,7 @@ export const TransformationIdentification: React.FC = () => {
         <div>
           <div className="flex items-center space-x-2 text-[var(--primary)] text-xs font-bold uppercase tracking-wider mb-1">
             <Compass className="w-4 h-4" />
-            <span>Interactive Examination Tool</span>
+            <span>Transformation Practice Tool</span>
           </div>
           <h1 className="text-xl sm:text-2xl font-black text-[var(--text)] tracking-tight">
             Transformation Identification Laboratory
