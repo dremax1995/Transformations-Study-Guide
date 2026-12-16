@@ -6,6 +6,7 @@
 import React, { useState, useEffect } from 'react';
 import { ThemeProvider } from './context/ThemeContext';
 import { ProgressProvider } from './context/ProgressContext';
+import { CelebrationProvider } from './components/common/CelebrationContext';
 import { AppShell } from './components/layout/AppShell';
 import { Dashboard } from './components/dashboard/Dashboard';
 import { InteractiveLab } from './components/labs/InteractiveLab';
@@ -559,9 +560,11 @@ export default function App() {
   return (
     <ThemeProvider>
       <ProgressProvider>
-        <AppShell currentPath={currentPath} onNavigate={navigateTo}>
-          {renderPageContent()}
-        </AppShell>
+        <CelebrationProvider>
+          <AppShell currentPath={currentPath} onNavigate={navigateTo}>
+            {renderPageContent()}
+          </AppShell>
+        </CelebrationProvider>
       </ProgressProvider>
     </ThemeProvider>
   );
