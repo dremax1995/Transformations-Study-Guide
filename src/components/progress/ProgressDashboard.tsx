@@ -189,7 +189,7 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({ onNavigate
                 <div key={idx} className="p-4 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)] flex items-center justify-between">
                   <div>
                     <span className="text-xs font-bold text-[var(--text)]">Saved Question #{qId}</span>
-                    <p className="text-xs text-[var(--muted)]">Saved for high-yield examination review.</p>
+                    <p className="text-xs text-[var(--muted)]">Saved for later practice.</p>
                   </div>
                   <button 
                     onClick={() => toggleBookmark(qId)}
