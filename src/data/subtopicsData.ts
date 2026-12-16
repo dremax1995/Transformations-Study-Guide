@@ -187,19 +187,19 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
   '/intro/approach': {
     id: 'intro-approach',
     title: 'How to Approach CSEC Questions',
-    subtitle: 'Systematic flowchart and marking criteria for full marks',
+    subtitle: 'A clear checklist for complete transformation descriptions',
     whatYouWillLearn: [
       'Follow the CSEC 3-step transformation identification flowchart.',
       'State all required parameters for each transformation type.',
       'Avoid common fatal examination errors.'
     ],
-    conceptExplanation: 'CSEC Mathematics transformation questions in Paper 02 are worth 2 to 3 marks each. CXC marks are awarded strictly: 1 mark for naming the transformation, and 1 to 2 marks for stating the exact geometric parameters.',
+    conceptExplanation: 'A complete transformation description identifies the transformation and gives its defining information. The exact mark allocation depends on the question. Use the checklist below to make your answer clear and complete.',
     conceptMath:'\\text{Translation: Vector } \\begin{pmatrix} a \\\\ b \\end{pmatrix}; \\quad \\text{Reflection: Mirror Line } L; \\quad \\text{Rotation: Centre, Angle, Direction}',
     properties: [
-      'Translations require: Name + Column Vector (2 marks)',
-      'Reflections require: Name + Line Equation (2 marks)',
-      'Rotations require: Name + Centre + Angle + Direction (3 marks)',
-      'Enlargements require: Name + Centre + Scale Factor k (3 marks)'
+      'Translation: name it and give the vector in column notation.',
+      'Reflection: name it and state the mirror line.',
+      'Rotation: give the centre, angle and direction.',
+      'Enlargement: give the centre and signed scale factor k.'
     ],
     gridConfig: {
       objectPolygon: [{ x: 1, y: 1 }, { x: 4, y: 1 }, { x: 1, y: 3 }],
@@ -223,10 +223,10 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     ],
     quizQuestions: [
       {
-        question: 'A student writes: "The shape was shifted 3 units right and 2 units down". Why will they lose marks in CSEC?',
+        question: 'A student writes: "The shape was shifted 3 units right and 2 units down." What would make this a clearer formal description?',
         options: ['Shift is not accepted; they must write Translation and use column vector notation', 'The math was incorrect', 'They needed to draw a ray', 'They needed to provide a matrix'],
         correctIndex: 0,
-        explanation: 'CSEC requires formal terminology ("Translation") and column vector notation.'
+        explanation: 'Name it as a translation and state the displacement as a column vector, for example (3, -2)ᵀ.'
       }
     ],
     prevPath: '/intro/congruency',
@@ -329,7 +329,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
       'Graph translated figures on Cartesian grids.',
       'Express displacement accurately using column vectors.'
     ],
-    conceptExplanation: 'Review all skills: translating vertices, determining displacement vectors from coordinates, reversing transformations, and stating the formal 2-mark CSEC description.',
+    conceptExplanation: 'Review all skills: translating vertices, determining displacement vectors from coordinates, reversing transformations, and writing a complete formal description.',
     conceptMath:'\\begin{pmatrix} x\' \\\\ y\' \\end{pmatrix} = \\begin{pmatrix} x \\\\ y \\end{pmatrix} + \\begin{pmatrix} a \\\\ b \\end{pmatrix}',
     gridConfig: {
       objectPolygon: [{ x: 2, y: -3 }, { x: 5, y: -3 }, { x: 4, y: -1 }],
@@ -539,11 +539,11 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     title: 'Reflection Examination Practice',
     subtitle: 'Past CXC question patterns and full description practice',
     whatYouWillLearn: [
-      'Solve full 2-mark reflection exam questions.',
+      'Practise complete reflection descriptions.',
       'Plot reflected images on graph paper accurately.',
       'State mirror lines using correct algebraic equations.'
     ],
-    conceptExplanation: 'To gain full 2 marks for reflection questions on CSEC Paper 02: (1) State the word "Reflection", (2) State the exact equation of the mirror line (e.g. "in the line x = 2" or "in the y-axis").',
+    conceptExplanation: 'A complete reflection description names the reflection and identifies its mirror line (for example, the line x = 2 or the y-axis). Follow the mark allocation given in each question.',
     conceptMath:'\\text{Reflection in the line } y = mx + c',
     gridConfig: {
       objectPolygon: [{ x: -3, y: 2 }, { x: -1, y: 2 }, { x: -2, y: 5 }],
@@ -668,11 +668,11 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
   '/rotations/identify': {
     id: 'rot-identify',
     title: 'Identifying & Describing Rotations',
-    subtitle: 'Finding the centre, angle, and direction for full 3 CSEC marks',
+    subtitle: 'Finding the centre, angle and direction of a rotation',
     whatYouWillLearn: [
       'Locate the centre of rotation using intersecting perpendicular bisectors.',
       'Measure the angle of rotation between ray CA and ray CA\'.',
-      'State all 3 required CSEC parameters.'
+      'State the centre, angle and direction.'
     ],
     conceptExplanation: 'To find the centre of rotation C: (1) Join A to A\' and draw its perpendicular bisector, (2) Join B to B\' and draw its perpendicular bisector. The intersection point of the two bisectors is the centre of rotation C. The angle between CA and CA\' is the rotation angle.',
     conceptMath:'C = \\text{Perpendicular Bisector}(AA\') \\cap \\text{Perpendicular Bisector}(BB\')',
@@ -695,11 +695,11 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
       ]
     },
     examApproach: [
-      'Full 3 marks breakdown: 1 mark for "Rotation", 1 mark for "90° anticlockwise", 1 mark for "centre (0, 0)".'
+      'A complete description names the rotation, gives its centre, and states its angle and direction. Marks depend on the question.'
     ],
     quizQuestions: [
       {
-        question: 'Which of the following descriptions would earn full marks on a CSEC exam?',
+        question: 'Which of the following is a complete description of this rotation?',
         options: ['Rotation of 90° anticlockwise about centre (2, 1)', 'Rotated by 90°', 'Turned about (2, 1)', 'Rotation about (0,0)'],
         correctIndex: 0,
         explanation: 'Must include all three: transformation type, angle & direction, and centre coordinates.'
@@ -949,7 +949,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
       ]
     },
     examApproach: [
-      'State: (1) "Enlargement", (2) "Scale factor k = ...", (3) "Centre (...)" for all 3 marks.'
+      'For a complete enlargement description, state the centre and signed scale factor. Marks depend on the question.'
     ],
     quizQuestions: [
       {
