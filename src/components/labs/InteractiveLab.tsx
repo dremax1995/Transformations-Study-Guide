@@ -244,7 +244,7 @@ export const InteractiveLab: React.FC = () => {
       {/* 2. Workspace Layout: 68% Coordinate Plane & 32% Control Panel on Desktop */}
       <div className="grid lg:grid-cols-12 gap-8 items-start">
         {/* Large Central Coordinate Plane (approx 68% width on desktop) */}
-        <div className="lg:col-span-8 space-y-4">
+        <div className="order-2 space-y-4 lg:order-1 lg:col-span-8">
           <div className="p-6 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-sm flex flex-col items-center">
             <InteractiveCoordinateGrid
               objectPolygon={viewMode === 'image' ? undefined : objectPoly}
@@ -299,7 +299,7 @@ export const InteractiveLab: React.FC = () => {
         </div>
 
         {/* Dedicated Control Panel (approx 32% width on desktop) */}
-        <div className="lg:col-span-4 space-y-6">
+        <div className="order-1 space-y-6 lg:order-2 lg:col-span-4">
           {/* Section 1: Choose Transformation */}
           <div className="p-5 sm:p-6 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs space-y-3">
             <span className="text-xs font-black uppercase tracking-wider text-[var(--muted)] block">
