@@ -140,11 +140,11 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     title: 'Same Size or Similar Shape',
     subtitle: 'What stays the same and what can change',
     whatYouWillLearn: [
-      'Learn that congruent shapes have the same size and shape.',
+      'Learn that “congruent” means the same size and the same shape.',
       'Learn that similar shapes look the same but can be different sizes.',
       'See which moves keep the same size.'
     ],
-    conceptExplanation: 'Congruent shapes have the same size and shape. Similar shapes have the same angles and proportions, but one may be larger. A translation, reflection or rotation keeps the size the same.',
+    conceptExplanation: '“Congruent” means same size and same shape. “Similar” means same shape, but the sizes may differ. Slides, flips and turns keep the size the same.',
     conceptMath:'\\text{Same size and shape: } AB = A\'B\', \\quad \\text{Similarity: } \\frac{A\'B\'}{AB} = |k|',
     properties: [
       'Translations, reflections, and rotations keep the same size and shape.',
@@ -161,7 +161,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
       showConstructionRays: true
     },
     guidedExample: {
-      problemStatement: 'Triangle T has side lengths 3 cm, 4 cm, 5 cm. Its image T\' has side lengths 6 cm, 8 cm, 10 cm. Are the triangles congruent or similar? State the scale factor.',
+      problemStatement: 'Triangle T has side lengths 3 cm, 4 cm and 5 cm. Its image T\' has side lengths 6 cm, 8 cm and 10 cm. Are they the same size, or the same shape but a different size? Use the words congruent or similar, and find the scale factor.',
       steps: [
         { title: 'Compare side ratios', explanation: '6/3 = 8/4 = 10/5 = 2. Sides are in a constant ratio of 2.' },
         { title: 'Compare the sizes', explanation: 'The side lengths differ, but they all grow by the same factor. The shapes are similar, but not the same size.' },
@@ -212,7 +212,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     guidedExample: {
       problemStatement: 'Describe fully the single transformation that maps T onto T\'.',
       steps: [
-        { title: 'Check size and whether the shape flipped', explanation: 'T and T\' are congruent and orientation is preserved without turning. It is a translation.' },
+        { title: 'Check size and whether the shape flipped', explanation: 'T and T\' are the same size. The shape has not flipped or turned, so the move is a translation.' },
         { title: 'Find the translation vector', explanation: 'Corresponding vertex (1, 1) -> (4, 2). Change in x = 4 - 1 = 3; change in y = 2 - 1 = 1.' },
         { title: 'Write complete description', explanation: 'Translation by vector (3, 1)ᵀ.', math: '\\text{Translation by vector } \\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix}' }
       ]
@@ -328,7 +328,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     whatYouWillLearn: [
       'Solve multi-part CSEC translation questions.',
       'Graph translated figures on coordinate grids.',
-      'Express displacement accurately using column vectors.'
+      'Write the translation vector as a vertical column.'
     ],
     conceptExplanation: 'Review how to move vertices, find translation vectors, work backwards and describe each move clearly.',
     conceptMath:'\\begin{pmatrix} x\' \\\\ y\' \\end{pmatrix} = \\begin{pmatrix} x \\\\ y \\end{pmatrix} + \\begin{pmatrix} a \\\\ b \\end{pmatrix}',
