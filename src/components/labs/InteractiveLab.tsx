@@ -247,7 +247,7 @@ export const InteractiveLab: React.FC = () => {
         <div className="order-2 space-y-4 lg:order-1 lg:col-span-8">
           <div className="p-6 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-sm flex flex-col items-center">
             <InteractiveCoordinateGrid
-              objectPolygon={viewMode === 'image' ? undefined : objectPoly}
+              objectPolygon={viewMode === 'image' ? [] : objectPoly}
               imagePolygon={viewMode === 'object' ? undefined : fullImagePoly}
               mirrorLine={showRays ? getGridMirrorLine() : undefined}
               centrePoint={showRays ? getGridCentre() : undefined}
