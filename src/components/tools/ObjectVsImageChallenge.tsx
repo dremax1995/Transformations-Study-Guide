@@ -21,6 +21,8 @@ interface ChallengeItem {
   imagePolygon?: Point[];
   objectLabel?: string;
   imageLabel?: string;
+  objectVertexLabels?: string[];
+  imageVertexLabels?: string[];
   question: string;
   options: { text: string; math?: string; isCorrect: boolean }[];
   explanation: string;
@@ -35,6 +37,8 @@ const CHALLENGES: ChallengeItem[] = [
     imagePolygon: [{ x: 6, y: -2 }, { x: 8, y: -2 }, { x: 7, y: 0 }],
     objectLabel: 'P (Object)',
     imageLabel: "Q (Image)",
+    objectVertexLabels: ['A', 'B', 'C'],
+    imageVertexLabels: ['D', 'E', 'F'],
     question: 'What is the translation vector from shape P to shape Q?',
     options: [
       { text: 'Vector', math: '\\begin{pmatrix} 5 \\\\ -4 \\end{pmatrix}', isCorrect: true },
@@ -52,6 +56,8 @@ const CHALLENGES: ChallengeItem[] = [
     imagePolygon: [{ x: 1, y: 1 }, { x: 4, y: 1 }, { x: 2.5, y: 3 }],
     objectLabel: 'ABC (Base 6)',
     imageLabel: "DEF (Base 3)",
+    objectVertexLabels: ['A', 'B', 'C'],
+    imageVertexLabels: ['D', 'E', 'F'],
     question: 'What is the scale factor k from ABC to DEF?',
     options: [
       { text: 'Scale factor', math: 'k = \\frac{1}{2} \\text{ (or } 0.5)', isCorrect: true },
@@ -82,6 +88,8 @@ const CHALLENGES: ChallengeItem[] = [
     imagePolygon: [{ x: 1, y: -1 }, { x: 1, y: -3 }, { x: 4, y: -1 }],
     objectLabel: 'K (Object)',
     imageLabel: "L (Image)",
+    objectVertexLabels: ['A', 'B', 'C'],
+    imageVertexLabels: ['D', 'E', 'F'],
     question: 'What move returns image L back to shape K?',
     options: [
       { text: 'Rotation of 90° anticlockwise about the origin', isCorrect: true },
@@ -112,6 +120,8 @@ const CHALLENGES: ChallengeItem[] = [
     imagePolygon: [{ x: 1, y: -2 }, { x: 4, y: -2 }, { x: 3, y: -5 }],
     objectLabel: 'XYZ (Object)',
     imageLabel: "KLM (Image)",
+    objectVertexLabels: ['X', 'Y', 'Z'],
+    imageVertexLabels: ['K', 'L', 'M'],
     question: 'Which figure is the original Object, and across which line was it reflected to form the Image?',
     options: [
       { text: 'XYZ is the Object; reflected in the x-axis (line y = 0)', isCorrect: true },
@@ -229,6 +239,8 @@ export const ObjectVsImageChallenge: React.FC = () => {
                 imagePolygon={current.imagePolygon}
                 objectLabel={current.objectLabel || 'Object'}
                 imageLabel={current.imageLabel || 'Image'}
+                objectVertexLabels={current.objectVertexLabels}
+                imageVertexLabels={current.imageVertexLabels}
                 width={380}
                 height={340}
               />
