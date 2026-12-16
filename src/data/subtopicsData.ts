@@ -145,7 +145,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
       'See which moves keep the same size.'
     ],
     conceptExplanation: 'Congruent shapes have the same size and shape. Similar shapes have the same angles and proportions, but one may be larger. A translation, reflection or rotation keeps the size the same.',
-    conceptMath:'\\text{Isometry: } AB = A\'B\', \\quad \\text{Similarity: } \\frac{A\'B\'}{AB} = |k|',
+    conceptMath:'\\text{Same size and shape: } AB = A\'B\', \\quad \\text{Similarity: } \\frac{A\'B\'}{AB} = |k|',
     properties: [
       'Translations, reflections, and rotations keep the same size and shape.',
       'An enlargement keeps the same shape. If |k| = 1, the image is the same size too.',
@@ -327,7 +327,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     subtitle: 'Comprehensive CSEC exam problems on translations',
     whatYouWillLearn: [
       'Solve multi-part CSEC translation questions.',
-      'Graph translated figures on Cartesian grids.',
+      'Graph translated figures on coordinate grids.',
       'Express displacement accurately using column vectors.'
     ],
     conceptExplanation: 'Review all skills: translating vertices, determining displacement vectors from coordinates, reversing transformations, and writing a complete formal description.',
@@ -414,7 +414,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     whatYouWillLearn: [
       'Reflect across the line y = x using the swap rule (x, y) -> (y, x).',
       'Reflect across the line y = -x using the rule (x, y) -> (-y, -x).',
-      'Verify that the mirror line is the perpendicular bisector of AA\'.'
+      'Check that the mirror line is halfway between A and A′ and meets the line between them at a right angle.'
     ],
     conceptExplanation: 'The diagonal lines y = x and y = -x pass through the origin at 45°. Reflecting in y = x interchanges the coordinates: (x, y) becomes (y, x). Reflecting in y = -x interchanges and negates both coordinates: (x, y) becomes (-y, -x).',
     conceptMath:'(x, y) \\xrightarrow{\\text{in } y = x} (y, x), \\qquad (x, y) \\xrightarrow{\\text{in } y = -x} (-y, -x)',
@@ -503,7 +503,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
       'Recognise that a reflection flips the order of the vertices.'
     ],
     conceptExplanation: 'In a reflection, the mirror line is halfway between each point and its image. The line joining matching points meets the mirror line at a right angle. Reflections keep lengths the same and flip the shape.',
-    conceptMath: '\\text{Mirror line is the perpendicular bisector of each point-image segment}',
+    conceptMath: '\\text{Mirror line is the halfway between matching points at a right angle}',
     gridConfig: {
       objectPolygon: [{ x: 0, y: 1 }, { x: 3, y: 1 }, { x: 0, y: 4 }],
       imagePolygon: [{ x: 0, y: 1 }, { x: -3, y: 1 }, { x: 0, y: 4 }],
@@ -653,7 +653,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
       ]
     },
     examApproach: [
-      'If tracing paper is available and permitted, place it over the grid, trace the shape, keep the centre (h, k) fixed, and turn. Otherwise, use the coordinate rules or perpendicular-bisector method.'
+      'If tracing paper is available and permitted, place it over the grid, trace the shape, keep the centre (h, k) fixed, and turn. Otherwise, use the coordinate rules or draw lines halfway between matching points at right angles.'
     ],
     quizQuestions: [
       {
@@ -691,7 +691,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
       problemStatement: 'Describe fully the transformation mapping Triangle P onto Triangle Q.',
       steps: [
         { title: 'Check shape and orientation', explanation: 'Both triangles are congruent. Orientation is preserved, but sides are rotated. It is a rotation.' },
-        { title: 'Find centre of rotation', explanation: 'Bisectors of AA\' and BB\' intersect at (0, 0).' },
+        { title: 'Find centre of rotation', explanation: 'The two halfway lines meet at (0, 0), so that is the rotation centre.' },
         { title: 'Determine angle and direction', explanation: 'Vector (1, 2) maps to (-2, 1). This is 90° anticlockwise.' },
         { title: 'Write complete description', explanation: 'Rotation of 90° anticlockwise about the centre (0, 0).' }
       ]
