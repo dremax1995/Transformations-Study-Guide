@@ -38,8 +38,8 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({ onToggleSidebar, onOpenSea
         <button
           onClick={onToggleSidebar}
           className="shrink-0 p-2 sm:p-2.5 rounded-xl hover:bg-[var(--surface-hover)] text-[var(--text)] transition-colors border border-[var(--border)]"
-          aria-label="Toggle Sidebar"
-          title="Toggle Navigation Sidebar"
+          aria-label="Open or close navigation"
+          title="Open or close navigation"
         >
           <Menu className="w-5 h-5 text-[var(--primary)]" />
         </button>
@@ -74,7 +74,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({ onToggleSidebar, onOpenSea
         <button
           onClick={onOpenSearch}
           className="flex items-center space-x-2 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-[var(--surface-hover)] hover:bg-[var(--border)] text-[var(--muted)] hover:text-[var(--text)] text-xs font-semibold transition-all border border-[var(--border)]"
-          title="Search Topics (Ctrl + K)"
+          title="Search lessons and tools (Ctrl + K)"
         >
           <Search className="w-4 h-4 text-[var(--primary)]" />
           <span className="hidden md:inline">Search...</span>
@@ -91,7 +91,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({ onToggleSidebar, onOpenSea
         {/* Online / Offline Status Indicator */}
         <div 
           className="hidden md:flex items-center space-x-1.5 px-2.5 py-1.5 rounded-xl bg-[var(--surface-hover)] border border-[var(--border)] text-xs font-medium"
-          title={isOnline ? "Online: PWA cached for offline use" : "Offline Mode: Full access available"}
+          title={isOnline ? "Online: lessons are saved for offline study" : "Offline: saved lessons are available"}
         >
           {isOnline ? (
             <>
