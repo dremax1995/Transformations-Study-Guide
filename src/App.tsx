@@ -127,8 +127,8 @@ export default function App() {
           }}
           examApproach={[
             'Match corresponding vertices (A to A\', B to B\').',
-            'Compare the size, shape, and orientation of object and image.',
-            'State the required parameters completely for full marks.'
+            'Compare the size and direction of the object and image.',
+            'Name the transformation and state its vector, mirror line, centre, angle or scale factor.'
           ]}
           commonMistakes={[
             { mistake: 'Confusing object ABC with image A\'B\'C\'.', correction: 'Always check prime notation carefully before calculating displacement.' }
@@ -218,10 +218,10 @@ export default function App() {
           conceptExplanation="A translation moves every point of a figure by the exact same distance and in the exact same direction. The shape retains its size, side lengths, angles, and orientation."
           conceptMath="\begin{pmatrix} x' \\ y' \end{pmatrix} = \begin{pmatrix} x \\ y \end{pmatrix} + \begin{pmatrix} a \\ b \end{pmatrix}"
           properties={[
-            'Preserves lengths (isometry)',
+            'Keeps side lengths the same',
             'Preserves angles and shape',
             'Preserves orientation (vertices read in same circular order)',
-            'No invariant points unless vector is (0, 0)'
+            'Every vertex moves by the same vector'
           ]}
           interactiveComponent={
             <InteractiveCoordinateGrid
@@ -324,9 +324,9 @@ export default function App() {
           conceptMath="A \text{ and } A' \text{ are equidistant from mirror line } L"
           properties={[
             'Preserves lengths and angles (congruent)',
-            'Reverses orientation (lateral inversion)',
+            'Flips the order of the vertices',
             'The mirror line is the perpendicular bisector of AA\'',
-            'Points lying directly on the mirror line are invariant'
+            'The mirror line is halfway between matching points'
           ]}
           interactiveComponent={
             <InteractiveCoordinateGrid
@@ -348,10 +348,10 @@ export default function App() {
           }}
           quizQuestions={[
             {
-              question: 'Which of the following points is invariant under reflection in the line y = 3?',
-              options: ['(3, 0)', '(5, 3)', '(0, -3)', '(3, 3)'],
+              question: 'Point (5, 1) is reflected in the line y = 3. What is its image?',
+              options: ['(5, 5)', '(1, 5)', '(5, -1)', '(3, 1)'],
               correctIndex: 1,
-              explanation: 'Any point with y-coordinate 3 lies on the mirror line and is therefore invariant.'
+              explanation: 'The point is 2 units below y = 3. Its image is 2 units above the line, at (5, 5).'
             }
           ]}
           prevPath="/translations/practice"
@@ -378,7 +378,7 @@ export default function App() {
           properties={[
             'Preserves lengths and angles (congruent)',
             'Preserves orientation (does not flip)',
-            'Centre of rotation is the sole invariant point (for non-zero angle)',
+            'Points stay the same distance from the centre during a turn',
             'Distance from centre to object equals distance from centre to image'
           ]}
           interactiveComponent={
@@ -432,7 +432,7 @@ export default function App() {
             'Preserves angles and shape (similar)',
             'Side lengths multiplied by |k|',
             'Area of image multiplied by k²',
-            'Centre of enlargement is the only invariant point'
+            'A negative scale factor places the image on the opposite side of the centre'
           ]}
           interactiveComponent={
             <InteractiveCoordinateGrid
@@ -540,9 +540,9 @@ export default function App() {
         quizQuestions={[
           {
             question: 'What is the primary objective when solving CSEC transformation questions?',
-            options: ['To provide accurate parameters and coordinates', 'To guess coordinates randomly', 'To draw freehand sketches without axes', 'To use matrices'],
+            options: ['To describe the transformation and give accurate coordinates', 'To guess coordinates randomly', 'To draw freehand sketches without axes', 'To use matrices'],
             correctIndex: 0,
-            explanation: 'Accuracy in coordinates and parameter descriptions is essential for full examination marks.'
+            explanation: 'Accurate coordinates and a clear description help explain how the shape moves.'
           }
         ]}
         prevPath="/"
