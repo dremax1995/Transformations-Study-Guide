@@ -26,6 +26,8 @@ interface ChallengeItem {
   question: string;
   options: { text: string; math?: string; isCorrect: boolean }[];
   explanation: string;
+  explanationMath?: string;
+  scenarioMath?: string;
   goldenRule: string;
 }
 
@@ -46,7 +48,8 @@ const CHALLENGES: ChallengeItem[] = [
       { text: 'Vector', math: '\\begin{pmatrix} 9 \\\\ 2 \\end{pmatrix}', isCorrect: false },
       { text: 'Vector', math: '\\begin{pmatrix} -4 \\\\ 5 \\end{pmatrix}', isCorrect: false },
     ],
-    explanation: 'Displacement = Image - Object. Horizontal: 6 - 1 = 5. Vertical: -2 - 2 = -4. The vector is (5, -4)ᵀ.',
+    explanation: 'Subtract the object coordinates from the image coordinates. The forward translation vector is:',
+    explanationMath: '\\begin{pmatrix} 5 \\\\ -4 \\end{pmatrix}',
     goldenRule: '\\text{Vector} = \\text{Image} - \\text{Object}',
   },
   {
@@ -70,15 +73,17 @@ const CHALLENGES: ChallengeItem[] = [
   },
   {
     id: 'ovi-3',
-    scenario: 'A candidate writes that a shape is translated by (-3, 4)ᵀ. When checking their work, you see they subtracted the Image coordinates from the Object coordinates.',
+    scenario: 'A student wrote the translation vector shown below, but subtracted the image coordinates from the object coordinates.',
+    scenarioMath: '\\begin{pmatrix} -3 \\\\ 4 \\end{pmatrix}',
     question: 'What error did the student commit, and what is the true vector from Object to Image?',
     options: [
       { text: 'They calculated Object - Image; the true vector is', math: '\\begin{pmatrix} 3 \\\\ -4 \\end{pmatrix}', isCorrect: true },
-      { text: 'They calculated correctly; the true vector is (-3, 4)ᵀ', isCorrect: false },
+      { text: 'They calculated correctly; the true vector is', math: '\\begin{pmatrix} -3 \\\\ 4 \\end{pmatrix}', isCorrect: false },
       { text: 'They forgot the scale factor', isCorrect: false },
       { text: 'They calculated Image + Object', isCorrect: false },
     ],
-    explanation: 'Subtracting Object - Image gives the reverse vector from image back to object. The true forward vector is (3, -4)ᵀ.',
+    explanation: 'Subtracting Object − Image gives the reverse vector from image back to object. The true forward vector is:',
+    explanationMath: '\\begin{pmatrix} 3 \\\\ -4 \\end{pmatrix}',
     goldenRule: '\\text{Forward Vector} = -\\text{Reverse Vector}',
   },
   {
@@ -230,6 +235,7 @@ export const ObjectVsImageChallenge: React.FC = () => {
         <div className="space-y-4">
           <div className="p-4 rounded-xl bg-[var(--surface-hover)] border border-[var(--border)] text-xs sm:text-sm font-medium text-[var(--text)] leading-relaxed">
             {current.scenario}
+            {current.scenarioMath && <MathText math={current.scenarioMath} />}
           </div>
 
           {current.objectPolygon && current.imagePolygon && (
@@ -306,6 +312,7 @@ export const ObjectVsImageChallenge: React.FC = () => {
                 <span>{isCurrentCorrect ? 'Correct!' : 'Incorrect'}</span>
               </div>
               <p className="mt-1">{current.explanation}</p>
+              {current.explanationMath && <MathText math={current.explanationMath} />}
             </div>
 
             {/* Golden Rule Card */}
