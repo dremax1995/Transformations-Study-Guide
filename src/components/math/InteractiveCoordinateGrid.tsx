@@ -295,8 +295,6 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
 
   const handleGridClick = (e: React.MouseEvent<SVGSVGElement>) => {
     if (!onPlotPoint || dragRef.current) return;
-    const target = e.target as SVGElement;
-    if (target.closest('circle, polygon, text, path')) return;
     const localPt = getLocalPoint(e.clientX, e.clientY);
     if (!localPt) return;
     const rawX = viewMinX + ((localPt.x - padding) / effectiveWidth) * rangeX;
