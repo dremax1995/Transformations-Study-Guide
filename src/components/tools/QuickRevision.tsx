@@ -54,12 +54,8 @@ export const QuickRevision: React.FC = () => {
               <p className="text-[var(--muted)] mt-0.5">The resulting figure after transformation, denoted with prime notation (<MathText math="A', B', C'" />).</p>
             </div>
             <div className="p-3.5 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)]">
-              <strong className="text-[var(--text)] font-black">Invariant Point:</strong>
-              <p className="text-[var(--muted)] mt-0.5">A point that maps directly to itself under a transformation (e.g. any point on a mirror line, or the centre of rotation/enlargement).</p>
-            </div>
-            <div className="p-3.5 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)]">
-              <strong className="text-[var(--text)] font-black">Isometry (Congruency):</strong>
-              <p className="text-[var(--muted)] mt-0.5">Translations, reflections, and rotations preserve side lengths and angles. Enlargements with |k| = 1 do as well.</p>
+              <strong className="text-[var(--text)] font-black">Same size and shape:</strong>
+              <p className="text-[var(--muted)] mt-0.5">Translations, reflections and rotations keep side lengths the same. An enlargement with scale factor 1 or -1 does too.</p>
             </div>
           </div>
         </div>
