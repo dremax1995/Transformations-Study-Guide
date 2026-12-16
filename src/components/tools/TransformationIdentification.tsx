@@ -18,6 +18,10 @@ import { Point } from '../../engine/mathEngine';
 interface IdentificationProblem {
   id: string;
   title: string;
+  objectLabel: string;
+  imageLabel: string;
+  objectVertexLabels: string[];
+  imageVertexLabels: string[];
   objectPolygon: Point[];
   imagePolygon: Point[];
   type: 'Translation' | 'Reflection' | 'Rotation' | 'Enlargement';
@@ -37,6 +41,10 @@ const PROBLEMS: IdentificationProblem[] = [
   {
     id: 'ident-1',
     title: 'Problem 1: Slide a Triangle',
+    objectLabel: 'Object ABC',
+    imageLabel: 'Image PQR',
+    objectVertexLabels: ['A', 'B', 'C'],
+    imageVertexLabels: ['P', 'Q', 'R'],
     objectPolygon: [{ x: 1, y: 1 }, { x: 4, y: 1 }, { x: 1, y: 4 }],
     imagePolygon: [{ x: -3, y: 3 }, { x: 0, y: 3 }, { x: -3, y: 6 }],
     type: 'Translation',
@@ -55,6 +63,10 @@ const PROBLEMS: IdentificationProblem[] = [
   {
     id: 'ident-2',
     title: 'Problem 2: Flip Across the y-axis',
+    objectLabel: 'Object KLM',
+    imageLabel: 'Image XYZ',
+    objectVertexLabels: ['K', 'L', 'M'],
+    imageVertexLabels: ['X', 'Y', 'Z'],
     objectPolygon: [{ x: 2, y: 1 }, { x: 5, y: 1 }, { x: 3, y: 4 }],
     imagePolygon: [{ x: -2, y: 1 }, { x: -5, y: 1 }, { x: -3, y: 4 }],
     type: 'Reflection',
@@ -73,6 +85,10 @@ const PROBLEMS: IdentificationProblem[] = [
   {
     id: 'ident-3',
     title: 'Problem 3: Turn 90° About the Origin',
+    objectLabel: 'Object DEF',
+    imageLabel: 'Image RST',
+    objectVertexLabels: ['D', 'E', 'F'],
+    imageVertexLabels: ['R', 'S', 'T'],
     objectPolygon: [{ x: 1, y: 2 }, { x: 4, y: 2 }, { x: 1, y: 4 }],
     imagePolygon: [{ x: -2, y: 1 }, { x: -2, y: 4 }, { x: -4, y: 1 }],
     type: 'Rotation',
@@ -92,6 +108,10 @@ const PROBLEMS: IdentificationProblem[] = [
   {
     id: 'ident-4',
     title: 'Problem 4: Change the Size',
+    objectLabel: 'Object TUV',
+    imageLabel: 'Image WXY',
+    objectVertexLabels: ['T', 'U', 'V'],
+    imageVertexLabels: ['W', 'X', 'Y'],
     objectPolygon: [{ x: 1, y: 1 }, { x: 3, y: 1 }, { x: 1, y: 3 }],
     imagePolygon: [{ x: 2, y: 2 }, { x: 6, y: 2 }, { x: 2, y: 6 }],
     type: 'Enlargement',
@@ -111,6 +131,10 @@ const PROBLEMS: IdentificationProblem[] = [
   {
     id: 'ident-5',
     title: 'Problem 5: Flip Across a Horizontal Line',
+    objectLabel: 'Object GHI',
+    imageLabel: 'Image JKL',
+    objectVertexLabels: ['G', 'H', 'I'],
+    imageVertexLabels: ['J', 'K', 'L'],
     objectPolygon: [{ x: -2, y: 3 }, { x: 2, y: 3 }, { x: 0, y: 5 }],
     imagePolygon: [{ x: -2, y: -1 }, { x: 2, y: -1 }, { x: 0, y: -3 }],
     type: 'Reflection',
@@ -129,6 +153,10 @@ const PROBLEMS: IdentificationProblem[] = [
   {
     id: 'ident-6',
     title: 'Problem 6: Half-Turn (180° Rotation)',
+    objectLabel: 'Object MNO',
+    imageLabel: 'Image ABC',
+    objectVertexLabels: ['M', 'N', 'O'],
+    imageVertexLabels: ['A', 'B', 'C'],
     objectPolygon: [{ x: 1, y: 1 }, { x: 3, y: 1 }, { x: 2, y: 3 }],
     imagePolygon: [{ x: -1, y: -1 }, { x: -3, y: -1 }, { x: -2, y: -3 }],
     type: 'Rotation',
@@ -272,8 +300,10 @@ export const TransformationIdentification: React.FC = () => {
             <InteractiveCoordinateGrid
               objectPolygon={current.objectPolygon}
               imagePolygon={current.imagePolygon}
-              objectLabel="Object T"
-              imageLabel="Image T'"
+              objectLabel={current.objectLabel}
+              imageLabel={current.imageLabel}
+              objectVertexLabels={current.objectVertexLabels}
+              imageVertexLabels={current.imageVertexLabels}
               vector={showRays ? current.vector : undefined}
               mirrorLine={showRays ? current.mirrorLine : undefined}
               centrePoint={showRays ? current.centrePoint : undefined}
@@ -293,7 +323,7 @@ export const TransformationIdentification: React.FC = () => {
               </div>
               <div className="font-mono text-[11px] text-[var(--muted)] space-x-2">
                 {current.objectPolygon.map((p, i) => (
-                  <span key={i}>({p.x}, {p.y})</span>
+                  <span key={i}>{current.objectVertexLabels[i] || 'A'}({p.x}, {p.y})</span>
                 ))}
               </div>
             </div>
@@ -304,7 +334,7 @@ export const TransformationIdentification: React.FC = () => {
               </div>
               <div className="font-mono text-[11px] text-[var(--muted)] space-x-2">
                 {current.imagePolygon.map((p, i) => (
-                  <span key={i}>({p.x}, {p.y})</span>
+                  <span key={i}>{current.imageVertexLabels[i] || 'P'}({p.x}, {p.y})</span>
                 ))}
               </div>
             </div>
