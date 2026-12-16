@@ -29,7 +29,7 @@ interface ChallengeItem {
 const CHALLENGES: ChallengeItem[] = [
   {
     id: 'ovi-1',
-    scenario: 'Triangle P with vertex A(2, 3) is mapped to Triangle P\' with vertex A\'(7, -1).',
+    scenario: 'Triangle P with vertex A(1, 2) is mapped to Triangle P\' with vertex A\'(6, -2).',
     objectPolygon: [{ x: 1, y: 2 }, { x: 3, y: 2 }, { x: 2, y: 4 }],
     imagePolygon: [{ x: 6, y: -2 }, { x: 8, y: -2 }, { x: 7, y: 0 }],
     objectLabel: 'P (Object)',
@@ -106,7 +106,7 @@ const CHALLENGES: ChallengeItem[] = [
   },
   {
     id: 'ovi-6',
-    scenario: 'Look at the prime notation on a diagram: Figure XYZ and Figure X\'Y\'Z\'. Point X is at (3, 2) and X\' is at (3, -2).',
+    scenario: 'Look at the prime notation on a diagram: Figure XYZ and Figure X\'Y\'Z\'. Point X is at (1, 2) and X\' is at (1, -2).',
     objectPolygon: [{ x: 1, y: 2 }, { x: 4, y: 2 }, { x: 3, y: 5 }],
     imagePolygon: [{ x: 1, y: -2 }, { x: 4, y: -2 }, { x: 3, y: -5 }],
     objectLabel: 'XYZ (Object)',
