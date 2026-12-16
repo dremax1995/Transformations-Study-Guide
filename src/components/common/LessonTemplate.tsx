@@ -277,7 +277,9 @@ export const LessonTemplate: React.FC<LessonTemplateProps> = ({
                 <span className="text-xs font-bold text-[var(--muted)]">Interactive Plane</span>
               </div>
               <div className="flex justify-center">
-                {interactiveComponent}
+                {React.isValidElement(interactiveComponent)
+                  ? React.cloneElement(interactiveComponent as React.ReactElement<{ interactive?: boolean }>, { interactive: true })
+                  : interactiveComponent}
               </div>
             </div>
           )}
