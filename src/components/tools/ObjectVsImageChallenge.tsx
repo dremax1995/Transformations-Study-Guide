@@ -172,13 +172,13 @@ export const ObjectVsImageChallenge: React.FC = () => {
         <div>
           <div className="flex items-center space-x-2 text-[var(--primary)] text-xs font-bold uppercase tracking-wider mb-1">
             <Eye className="w-4 h-4" />
-            <span>High-Yield CSEC Drill</span>
+            <span>Transformation Practice</span>
           </div>
           <h1 className="text-xl sm:text-2xl font-black text-[var(--text)] tracking-tight">
             Object vs. Image Challenge
           </h1>
           <p className="text-xs sm:text-sm text-[var(--muted)] mt-1">
-            Eliminate the #1 cause of lost marks on CSEC transformation questions: backwards vectors, inverted scale factors, and prime notation confusion.
+            Practise avoiding common mix-ups with vector direction, scale factors and image notation.
           </p>
         </div>
 
