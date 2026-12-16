@@ -143,8 +143,8 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     }
   };
 
-  // Total lessons estimate ~ 30 subtopics
-  const totalEstimatedLessons = 28;
+  // The six module counts in the progress dashboard total 32 lessons and activities.
+  const totalEstimatedLessons = 32;
   const overallProgressPercentage = Math.min(
     100,
     Math.round((completedLessons.length / totalEstimatedLessons) * 100)
