@@ -98,7 +98,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
         <div className="lg:col-span-7 space-y-4">
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full text-xs font-bold bg-[var(--primary)]/10 text-[var(--primary)]">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>CSEC Mathematics 2027 Syllabus</span>
+            <span>CSEC Mathematics</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
             Welcome to <span className="bg-gradient-to-r from-[var(--primary)] to-[var(--secondary)] bg-clip-text text-transparent">Transformations Studio</span>
