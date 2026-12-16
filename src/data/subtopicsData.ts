@@ -226,7 +226,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
         question: 'A student writes: "The shape was shifted 3 units right and 2 units down." What would make this a clearer formal description?',
         options: ['Shift is not accepted; they must write Translation and use column vector notation', 'The math was incorrect', 'They needed to draw a ray', 'They needed to provide a matrix'],
         correctIndex: 0,
-        explanation: 'Name the translation and write its vector as a column, for example (3, -2).'
+        explanation: 'Name the translation and write its x-move above its y-move in a column.'
       }
     ],
     prevPath: '/intro/congruency',
@@ -311,10 +311,10 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     ],
     quizQuestions: [
       {
-        question: 'A(1, 2) maps to A(4, 0), and B(3, 2) maps to B(6, 0). What vector moves both points?',
+        question: 'A(1, 2) maps to A(4, 0), and B(3, 2) maps to B(6, 0). What translation vector moves both points?',
         options: ['(3, -2)', '(-3, 2)', '(4, 0)', '(2, 3)'],
         correctIndex: 0,
-        explanation: 'Both points move 3 units right and 2 units down, so the vector is (3, -2).'
+        explanation: 'Both points move 3 units right and 2 units down, so write 3 above -2 in the translation vector.'
       }
     ],
     prevPath: '/translations/points',
@@ -692,7 +692,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
       steps: [
         { title: 'Check size and whether the shape turned', explanation: 'The triangles are the same size and have not flipped. The shape has turned, so it is a rotation.' },
         { title: 'Find centre of rotation', explanation: 'The two halfway lines meet at (0, 0), so that is the rotation centre.' },
-        { title: 'Determine angle and direction', explanation: 'Vector (1, 2) maps to (-2, 1). This is 90° anticlockwise.' },
+        { title: 'Determine angle and direction', explanation: 'Point (1, 2) maps to point (-2, 1). This is a 90° anticlockwise turn.' },
         { title: 'Write complete description', explanation: 'Rotation of 90° anticlockwise about the centre (0, 0).' }
       ]
     },
