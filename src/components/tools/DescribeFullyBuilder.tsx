@@ -9,6 +9,8 @@ import { MathText } from '../math/MathText';
 import { useCelebration } from '../common/CelebrationContext';
 import { CheckCircle2, AlertCircle, RefreshCw, Send, FileText, Sparkles, ArrowRight } from 'lucide-react';
 
+const shapeLabelChoices = ['ABC', 'PQR', 'XYZ', 'KLM', 'NOP', 'RST', 'UVW', 'DEF'];
+
 export const DescribeFullyBuilder: React.FC = () => {
   const { celebrate } = useCelebration();
   // Challenge problems covering all four transformations
@@ -16,6 +18,7 @@ export const DescribeFullyBuilder: React.FC = () => {
     {
       id: 1,
       type: 'translation',
+      objectName: 'ABC', imageName: 'PQR',
       title: 'Challenge 1: Translation',
       description: 'Describe fully the single transformation that maps Object A to Image A\'.',
       object: [{ x: 1, y: 1 }, { x: 3, y: 1 }, { x: 1, y: 3 }],
@@ -25,6 +28,7 @@ export const DescribeFullyBuilder: React.FC = () => {
     {
       id: 2,
       type: 'reflection',
+      objectName: 'KLM', imageName: 'NOP',
       title: 'Challenge 2: Reflection',
       description: 'Describe fully the single transformation that maps Object B to Image B\'.',
       object: [{ x: 1, y: 1 }, { x: 4, y: 1 }, { x: 1, y: 3 }],
@@ -34,6 +38,7 @@ export const DescribeFullyBuilder: React.FC = () => {
     {
       id: 3,
       type: 'rotation',
+      objectName: 'RST', imageName: 'UVW',
       title: 'Challenge 3: Rotation',
       description: 'Describe fully the single transformation that maps Object C to Image C\'.',
       object: [{ x: 1, y: 1 }, { x: 3, y: 1 }, { x: 1, y: 3 }],
@@ -43,6 +48,7 @@ export const DescribeFullyBuilder: React.FC = () => {
     {
       id: 4,
       type: 'enlargement',
+      objectName: 'XYZ', imageName: 'DEF',
       title: 'Challenge 4: Enlargement',
       description: 'Describe fully the single transformation that maps Object D to Image D\'.',
       object: [{ x: 1, y: 1 }, { x: 3, y: 1 }, { x: 1, y: 3 }],
@@ -53,6 +59,8 @@ export const DescribeFullyBuilder: React.FC = () => {
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedType, setSelectedType] = useState<string>('translation');
+  const [selectedObjectName, setSelectedObjectName] = useState('');
+  const [selectedImageName, setSelectedImageName] = useState('');
   const [ansVecX, setAnsVecX] = useState<number>(0);
   const [ansVecY, setAnsVecY] = useState<number>(0);
   const [ansAxis, setAnsAxis] = useState<string>('y-axis');
@@ -63,6 +71,7 @@ export const DescribeFullyBuilder: React.FC = () => {
   const [feedback, setFeedback] = useState<{ correct: boolean; message: string; math?: string } | null>(null);
 
   const current = challenges[currentIndex];
+  const labelsMatch = selectedObjectName === current.objectName && selectedImageName === current.imageName;
 
   const handleSubmit = () => {
     let isCorrect = false;
@@ -70,7 +79,7 @@ export const DescribeFullyBuilder: React.FC = () => {
     let mathAnswer: string | undefined = undefined;
 
     if (current.type === 'translation') {
-      if (selectedType === 'translation' && ansVecX === 3 && ansVecY === 2) {
+      if (labelsMatch && selectedType === 'translation' && ansVecX === 3 && ansVecY === 2) {
         isCorrect = true;
         msg = 'Complete description. Translation by column vector:';
         mathAnswer = '\\begin{pmatrix} 3 \\\\ 2 \\end{pmatrix}';
@@ -78,21 +87,21 @@ export const DescribeFullyBuilder: React.FC = () => {
         msg = 'Incomplete or incorrect. Horizontal displacement is 3 units right, vertical is 2 units up.';
       }
     } else if (current.type === 'reflection') {
-      if (selectedType === 'reflection' && ansAxis === 'y-axis') {
+      if (labelsMatch && selectedType === 'reflection' && ansAxis === 'y-axis') {
         isCorrect = true;
         msg = 'Complete description. Reflection in the y-axis (line x = 0).';
       } else {
         msg = 'Incorrect. Notice that every x-coordinate is negated while y remains the same. Mirror line is the y-axis.';
       }
     } else if (current.type === 'rotation') {
-      if (selectedType === 'rotation' && ansAngle === '90' && ansDir === 'anticlockwise') {
+      if (labelsMatch && selectedType === 'rotation' && ansAngle === '90' && ansDir === 'anticlockwise') {
         isCorrect = true;
         msg = 'Complete description. Rotation of 90° anticlockwise about the origin (0, 0).';
       } else {
         msg = 'Incorrect. Verify the angle of turn (90°) and direction (anticlockwise about origin).';
       }
     } else if (current.type === 'enlargement') {
-      if (selectedType === 'enlargement' && ansScaleFactor === 2) {
+      if (labelsMatch && selectedType === 'enlargement' && ansScaleFactor === 2) {
         isCorrect = true;
         msg = 'Complete description. Enlargement with scale factor 2 and centre of enlargement (0, 0).';
       } else {
@@ -107,6 +116,8 @@ export const DescribeFullyBuilder: React.FC = () => {
 
   const handleNext = () => {
     setCurrentIndex((currentIndex + 1) % challenges.length);
+    setSelectedObjectName('');
+    setSelectedImageName('');
     setSubmitted(false);
     setFeedback(null);
   };
@@ -136,8 +147,10 @@ export const DescribeFullyBuilder: React.FC = () => {
           <InteractiveCoordinateGrid
             objectPolygon={current.object}
             imagePolygon={current.image}
-            objectLabel="Object"
-            imageLabel="Image"
+            objectLabel={`Object ${current.objectName}`}
+            imageLabel={`Image ${current.imageName}`}
+            centrePoint={current.type === 'rotation' || current.type === 'enlargement' ? { x: 0, y: 0 } : undefined}
+            centreLabel={current.type === 'rotation' ? 'Rotation centre' : 'Enlargement centre'}
             width={460}
             height={440}
           />
@@ -150,6 +163,22 @@ export const DescribeFullyBuilder: React.FC = () => {
               {current.title}
             </span>
             <p className="text-sm mt-1 font-bold text-[var(--text)]">{current.description}</p>
+            <div className="mt-3 flex flex-wrap items-center gap-2 text-sm font-semibold">
+              <span>The object</span>
+              <select value={selectedObjectName} disabled={submitted} onChange={e => setSelectedObjectName(e.target.value)} aria-label="Choose the object label" className="rounded-lg border border-[var(--border)] bg-[var(--surface-hover)] px-2 py-1 text-[var(--text)]">
+                <option value="">choose…</option>
+                {shapeLabelChoices.map(label => <option key={label} value={label}>{label}</option>)}
+              </select>
+              <span>maps to image</span>
+              <select value={selectedImageName} disabled={submitted} onChange={e => setSelectedImageName(e.target.value)} aria-label="Choose the image label" className="rounded-lg border border-[var(--border)] bg-[var(--surface-hover)] px-2 py-1 text-[var(--text)]">
+                <option value="">choose…</option>
+                {shapeLabelChoices.map(label => <option key={label} value={label}>{label}</option>)}
+              </select>
+              <span>.</span>
+            </div>
+            <div className="mt-3 rounded-xl border border-[var(--primary)]/20 bg-[var(--primary)]/5 p-3 text-xs text-[var(--text)]">
+              <strong>Remember:</strong> {current.type === 'translation' ? 'Give the translation vector, with the x-move above the y-move.' : current.type === 'reflection' ? 'Name the mirror line.' : current.type === 'rotation' ? 'Give the centre, angle and direction.' : 'Give the centre and signed scale factor.'}
+            </div>
           </div>
 
           <div className="space-y-4">
