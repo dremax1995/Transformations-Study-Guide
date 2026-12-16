@@ -784,10 +784,10 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     ],
     quizQuestions: [
       {
-        question: 'Which transformation maps point (4, -1) to (1, 4)?',
+        question: 'Which transformation maps both (4, -1) to (1, 4) and (2, 1) to (-1, 2)?',
         options: ['Rotation 90° anticlockwise about (0,0)', 'Rotation 90° clockwise about (0,0)', 'Reflection in y = -x', 'Translation by (-3, 5)ᵀ'],
         correctIndex: 0,
-        explanation: '(-y, x) = (-(-1), 4) = (1, 4), which is 90° anticlockwise about the origin.'
+        explanation: 'A 90° anticlockwise rotation maps (x, y) to (-y, x), giving (1, 4) and (-1, 2). The second point rules out the translation that would also map the first point.'
       }
     ],
     prevPath: '/rotations/properties',
