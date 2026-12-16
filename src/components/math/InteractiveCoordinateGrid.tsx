@@ -513,6 +513,28 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
                       strokeWidth={isDragging ? '3' : '2'}
                       className={interactive ? 'cursor-grab active:cursor-grabbing pointer-events-none' : ''}
                     />
+                    {isDragging && (
+                      <>
+                        <circle
+                          cx={toScreenX(p.x)}
+                          cy={toScreenY(p.y)}
+                          r="15"
+                          fill="none"
+                          stroke="#ffffff"
+                          strokeWidth="6"
+                          pointerEvents="none"
+                        />
+                        <circle
+                          cx={toScreenX(p.x)}
+                          cy={toScreenY(p.y)}
+                          r="15"
+                          fill="none"
+                          stroke="#f59e0b"
+                          strokeWidth="3"
+                          pointerEvents="none"
+                        />
+                      </>
+                    )}
                     <text
                       x={toScreenX(p.x) + 10}
                       y={toScreenY(p.y) - 8}
