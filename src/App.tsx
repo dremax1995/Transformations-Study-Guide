@@ -523,14 +523,14 @@ export default function App() {
     return (
       <LessonTemplate
         lessonId={currentPath.replace(/\//g, '_')}
-        title="CSEC Study Module"
-        subtitle="Explore mathematical concepts and interactive examples for this topic."
+        title="CSEC Maths Practice"
+        subtitle="Learn this topic with examples and a coordinate grid."
         whatYouWillLearn={[
-          'Master coordinate geometry principles for this CSEC topic.',
-          'Practice forward and reverse mapping on Cartesian planes.',
-          'Apply step-by-step examination techniques.'
+          'Use the coordinate grid to solve questions on this topic.',
+          'Find where each point goes, or work backwards from the image.',
+          'Use a clear step-by-step method in exam questions.'
         ]}
-        conceptExplanation="This module covers essential CSEC Mathematics syllabus requirements effective May/June 2027. Use the interactive grid and practice questions below to strengthen your examination skills."
+        conceptExplanation="Use the grid and practice questions below to learn how the shapes move and change."
         conceptMath="(x, y) \longrightarrow (x', y')"
         interactiveComponent={
           <InteractiveCoordinateGrid
@@ -543,8 +543,8 @@ export default function App() {
           />
         }
         examApproach={[
-          'Identify corresponding vertices carefully.',
-          'Verify your answers using coordinate rules.'
+          'Match the corners on the object and its image.',
+          'Check your answers on the coordinate grid.'
         ]}
         quizQuestions={[
           {
