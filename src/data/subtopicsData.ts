@@ -321,7 +321,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     nextPath: '/translations/practice'
   },
 
-    '/translations/practice': {
+  '/translations/practice': {
     id: 'trans-practice',
     title: 'Translation Examination Practice',
     subtitle: 'Comprehensive CSEC exam problems on translations',
@@ -536,7 +536,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     nextPath: '/reflections/practice'
   },
 
-    '/reflections/practice': {
+  '/reflections/practice': {
     id: 'ref-practice',
     title: 'Reflection Examination Practice',
     subtitle: 'Complete description practice',
@@ -657,10 +657,10 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     ],
     quizQuestions: [
       {
-        question: 'If a point is rotated about itself as the centre of rotation, what are the image coordinates?',
-        options: ['The exact same coordinates (it is invariant)', '(0, 0)', 'Opposite coordinates', 'Undefined'],
+        question: 'Point A(3, 2) is rotated 90° anticlockwise about C(1, 1). What are the image coordinates?',
+        options: ['(0, 3)', '(3, 0)', '(2, 1)', '(-1, 2)'],
         correctIndex: 0,
-        explanation: 'The centre of rotation is always an invariant point.'
+        explanation: 'From C(1, 1), the point is (2, 1). A 90° anticlockwise turn gives (-1, 2); add the centre back to get (0, 3).'
       }
     ],
     prevPath: '/rotations/origin',
@@ -755,7 +755,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     nextPath: '/rotations/practice'
   },
 
-    '/rotations/practice': {
+  '/rotations/practice': {
     id: 'rot-practice',
     title: 'Rotation Examination Practice',
     subtitle: 'Comprehensive CSEC practice problems on rotations',
