@@ -36,7 +36,7 @@ interface IdentificationProblem {
 const PROBLEMS: IdentificationProblem[] = [
   {
     id: 'ident-1',
-    title: 'Problem 1: Two Congruent Triangles on the Plane',
+    title: 'Problem 1: Slide a Triangle',
     objectPolygon: [{ x: 1, y: 1 }, { x: 4, y: 1 }, { x: 1, y: 4 }],
     imagePolygon: [{ x: -3, y: 3 }, { x: 0, y: 3 }, { x: -3, y: 6 }],
     type: 'Translation',
@@ -54,7 +54,7 @@ const PROBLEMS: IdentificationProblem[] = [
   },
   {
     id: 'ident-2',
-    title: 'Problem 2: Lateral Inversion Across a Line',
+    title: 'Problem 2: Flip Across the y-axis',
     objectPolygon: [{ x: 2, y: 1 }, { x: 5, y: 1 }, { x: 3, y: 4 }],
     imagePolygon: [{ x: -2, y: 1 }, { x: -5, y: 1 }, { x: -3, y: 4 }],
     type: 'Reflection',
@@ -67,12 +67,12 @@ const PROBLEMS: IdentificationProblem[] = [
       { label: 'Translation by vector', math: '\\begin{pmatrix} -4 \\\\ 0 \\end{pmatrix}', isCorrect: false },
       { label: 'Rotation of 180° about (0, 0)', isCorrect: false },
     ],
-    hint: 'Notice that orientation has reversed (flipped). The y-values are unchanged while x-values are negated.',
+    hint: 'The shape has flipped. Its y-coordinates stay the same, while its x-coordinates change sign.',
     csecRubric: 'Checklist: name the reflection and identify its mirror line.',
   },
   {
     id: 'ident-3',
-    title: 'Problem 3: Quarter Turn About the Origin',
+    title: 'Problem 3: Turn 90° About the Origin',
     objectPolygon: [{ x: 1, y: 2 }, { x: 4, y: 2 }, { x: 1, y: 4 }],
     imagePolygon: [{ x: -2, y: 1 }, { x: -2, y: 4 }, { x: -4, y: 1 }],
     type: 'Rotation',
@@ -91,7 +91,7 @@ const PROBLEMS: IdentificationProblem[] = [
   },
   {
     id: 'ident-4',
-    title: 'Problem 4: Similar Figures with Scaled Sides',
+    title: 'Problem 4: Change the Size',
     objectPolygon: [{ x: 1, y: 1 }, { x: 3, y: 1 }, { x: 1, y: 3 }],
     imagePolygon: [{ x: 2, y: 2 }, { x: 6, y: 2 }, { x: 2, y: 6 }],
     type: 'Enlargement',
@@ -110,7 +110,7 @@ const PROBLEMS: IdentificationProblem[] = [
   },
   {
     id: 'ident-5',
-    title: 'Problem 5: Inversion in Horizontal Mirror Line',
+    title: 'Problem 5: Flip Across a Horizontal Line',
     objectPolygon: [{ x: -2, y: 3 }, { x: 2, y: 3 }, { x: 0, y: 5 }],
     imagePolygon: [{ x: -2, y: -1 }, { x: 2, y: -1 }, { x: 0, y: -3 }],
     type: 'Reflection',
@@ -311,16 +311,16 @@ export const TransformationIdentification: React.FC = () => {
           </div>
         </div>
 
-        {/* Right: Step-by-Step Diagnostic & Identification Panel */}
+        {/* Right: Step-by-step answer panel */}
         <div className="lg:col-span-5 space-y-4">
           {/* Step 1: Type Selection */}
           <div className="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-5 shadow-xs">
             <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--muted)] mb-2 flex items-center gap-2">
               <span className="w-5 h-5 rounded-full bg-[var(--primary)] text-white flex items-center justify-center text-[10px]">1</span>
-              Classify Transformation Type
+              Name the move
             </h3>
             <p className="text-xs text-[var(--text)] mb-3">
-              Are the shapes congruent or similar? Has the orientation reversed?
+              Are the shapes the same size? Did the shape flip?
             </p>
             <div className="grid grid-cols-2 gap-2">
               {current.optionsType.map((t) => {
