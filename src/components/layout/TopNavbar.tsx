@@ -57,9 +57,6 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({ onToggleSidebar, onOpenSea
                 <span className="sm:hidden">Transformations</span>
                 <span className="hidden sm:inline">CSEC Transformations Studio</span>
               </span>
-              <span className="hidden lg:inline text-[10px] font-bold px-2 py-0.5 rounded-md bg-[var(--primary)]/10 text-[var(--primary)]">
-                CSEC Mathematics 2027
-              </span>
             </div>
             <span className="text-[11px] font-semibold text-[var(--muted)] hidden sm:block">
               Interactive Study Guide & Laboratory
@@ -107,16 +104,20 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({ onToggleSidebar, onOpenSea
         </div>
 
         {/* Progress Pill */}
-        <div 
+        <button
+          type="button"
           onClick={() => onNavigate('/progress')}
-          className="hidden sm:flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-[var(--primary)]/10 border border-[var(--primary)]/20 cursor-pointer hover:bg-[var(--primary)]/20 transition-colors"
-          title="View Student Progress"
+          className="hidden sm:flex items-center gap-2.5 rounded-xl border border-[var(--primary)]/20 bg-[var(--primary)]/10 px-3 py-1.5 transition-colors hover:bg-[var(--primary)]/20"
+          title="View my progress"
+          aria-label={`My progress: ${overallProgressPercentage}% complete`}
         >
-          <div className="w-2 h-2 rounded-full bg-[var(--primary)]" />
-          <span className="text-xs font-bold text-[var(--primary)]">
-            {overallProgressPercentage}% Complete
+          <span aria-hidden="true" className="text-base">🏆</span>
+          <span className="text-xs font-bold text-[var(--primary)]">{overallProgressPercentage}%</span>
+          <span aria-hidden="true" className="text-sm">🏁</span>
+          <span role="progressbar" aria-label="Overall lesson progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={overallProgressPercentage} className="h-1.5 w-16 overflow-hidden rounded-full bg-[var(--surface)]">
+            <span className="block h-full rounded-full bg-[var(--primary)] transition-all" style={{ width: `${overallProgressPercentage}%` }} />
           </span>
-        </div>
+        </button>
 
         {/* Settings Button */}
         <button
