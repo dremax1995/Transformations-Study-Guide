@@ -145,7 +145,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
       'Classify translations, reflections, and rotations as isometries.'
     ],
     conceptExplanation: 'Two figures are congruent (≅) if all corresponding sides are equal in length and all corresponding angles are equal. Two figures are similar (∼) if corresponding angles are equal and corresponding sides are in the same constant ratio.',
-    conceptMath:'\\text{Isometry: } AB = A\'B\', \\quad \\text{Similarity: } \\frac{A\'B\'}{AB} = |k|',
+    conceptMath:'\\text{Isometry: } AB = A\'B\', \\quad \\text{Similarity: } \\frac{A\'B\'}{AB} = |k|,
     properties: [
       'Translations, reflections, and rotations are ISOMETRIES (Congruent)',
       'Every non-zero enlargement produces a similar image; it is congruent to the object when |k| = 1.',
