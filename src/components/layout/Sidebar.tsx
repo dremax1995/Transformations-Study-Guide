@@ -43,6 +43,7 @@ const iconMap: Record<string, React.ElementType> = {
   Bookmark,
   Settings,
   Palette,
+  BookOpen,
 };
 
 export const Sidebar: React.FC<SidebarProps> = ({
