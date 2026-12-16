@@ -12,6 +12,7 @@ import {
 import { InteractiveCoordinateGrid } from '../math/InteractiveCoordinateGrid';
 import { MathText } from '../math/MathText';
 import { useProgress } from '../../context/ProgressContext';
+import { useCelebration } from '../common/CelebrationContext';
 import { Point } from '../../engine/mathEngine';
 
 interface IdentificationProblem {
@@ -158,6 +159,7 @@ export const TransformationIdentification: React.FC = () => {
   const [streak, setStreak] = useState(0);
 
   const { saveQuizScore, toggleBookmark, isBookmarked: checkBookmarked } = useProgress();
+  const { celebrate } = useCelebration();
   const current = PROBLEMS[currentIndex];
   const isQuestionBookmarked = checkBookmarked(current.id);
 
@@ -177,6 +179,7 @@ export const TransformationIdentification: React.FC = () => {
     const isCorrect = selectedType === current.type && current.optionsDetails[selectedDetailIndex].isCorrect;
 
     if (isCorrect) {
+      celebrate();
       if (!solvedProblemIds.includes(current.id)) {
         setScore(prev => prev + 1);
         setSolvedProblemIds(prev => [...prev, current.id]);
