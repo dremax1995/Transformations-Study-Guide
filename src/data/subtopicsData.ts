@@ -190,7 +190,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     subtitle: 'A clear checklist for complete transformation descriptions',
     whatYouWillLearn: [
       'Follow the CSEC 3-step transformation identification flowchart.',
-      'State all required parameters for each transformation type.',
+      'State the information needed for each transformation: vector, mirror line, centre and angle, or centre and scale factor.',
       'Avoid common fatal examination errors.'
     ],
     conceptExplanation: 'A complete transformation description identifies the transformation and gives its defining information. The exact mark allocation depends on the question. Use the checklist below to make your answer clear and complete.',
@@ -280,47 +280,48 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
 
   '/translations/properties': {
     id: 'trans-properties',
-    title: 'Properties of Translations',
-    subtitle: 'Isometry, parallel vectors, and absence of invariant points',
+    title: 'Checking a Translation',
+    subtitle: 'Every point moves by the same vector',
     whatYouWillLearn: [
-      'Understand why translation is a rigid motion (isometry).',
-      'Explain why corresponding line segments are equal and parallel.',
-      'Identify invariant points under translation (none for non-zero vectors).'
+      'Check that matching points move the same number of units.',
+      'Use the translation vector to check each vertex.',
+      'Recognise that a translation keeps the shape the same size.'
     ],
-    conceptExplanation: 'Under translation, every point moves the same distance in the same direction. Consequently, every line segment AB is parallel and equal in length to its image A\'B\'. Because every point moves, there are NO invariant points unless the translation vector is the zero vector (0, 0)ᵀ.',
-    conceptMath:'AB \\parallel A\'B\', \\quad AB = A\'B\', \\quad \\angle ABC = \\angle A\'B\'C\'',
+    conceptExplanation: 'A translation moves every point by the same vector. If one vertex moves 5 units right and 3 units up, every other vertex must move 5 units right and 3 units up too.',
+    conceptMath: '\\begin{pmatrix} x\' \\\\ y\' \\end{pmatrix} = \\begin{pmatrix} x \\\\ y \\end{pmatrix} + \\begin{pmatrix} a \\\\ b \\end{pmatrix}',
     gridConfig: {
       objectPolygon: [{ x: -4, y: -2 }, { x: -1, y: -2 }, { x: -3, y: 1 }],
       imagePolygon: [{ x: 1, y: 1 }, { x: 4, y: 1 }, { x: 2, y: 4 }],
-      objectLabel: 'Original',
-      imageLabel: 'Parallel Image',
+      objectLabel: 'Object',
+      imageLabel: 'Image',
       vector: [5, 3],
       showConstructionRays: true
     },
     guidedExample: {
-      problemStatement: 'Does the line 2x + y = 5 contain any invariant points under translation by vector (2, -1)?',
+      problemStatement: 'Point A(-4, -2) moves to A(1, 1). Check whether point B(-1, -2) moves to B(4, 1) under the same translation.',
       steps: [
-        { title: 'Examine translation vector', explanation: 'The vector is non-zero (2, -1).' },
-        { title: 'Apply invariant point property', explanation: 'A point is invariant if and only if it maps to itself.' },
-        { title: 'Conclude', explanation: 'Since every point moves by (2, -1), there are NO invariant points.' }
+        { title: 'Find the vector from A', explanation: 'The x-value changes by 1 - (-4) = 5. The y-value changes by 1 - (-2) = 3.' },
+        { title: 'Check point B', explanation: 'B(-1, -2) + (5, 3) = (4, 1), so it matches the given image point.' },
+        { title: 'Conclude', explanation: 'Both points move by the same vector, so the translation is consistent.' }
       ]
     },
     examApproach: [
-      'If an exam question asks: "State the number of invariant points under translation by (a, b)", write "None" if (a, b) is non-zero.'
+      'Compare the x-change and y-change for matching points.',
+      'Check that every matching pair has the same translation vector.'
     ],
     quizQuestions: [
       {
-        question: 'Under a non-zero translation, how many invariant points exist?',
-        options: ['None', 'Exactly one', 'Two points', 'Infinitely many'],
+        question: 'A(1, 2) maps to A(4, 0), and B(3, 2) maps to B(6, 0). What vector moves both points?',
+        options: ['(3, -2)', '(-3, 2)', '(4, 0)', '(2, 3)'],
         correctIndex: 0,
-        explanation: 'Every point on the Cartesian plane is displaced, so zero invariant points exist.'
+        explanation: 'Both points move 3 units right and 2 units down, so the vector is (3, -2).'
       }
     ],
     prevPath: '/translations/points',
     nextPath: '/translations/practice'
   },
 
-  '/translations/practice': {
+    '/translations/practice': {
     id: 'trans-practice',
     title: 'Translation Examination Practice',
     subtitle: 'Comprehensive CSEC exam problems on translations',
@@ -494,47 +495,48 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
 
   '/reflections/properties': {
     id: 'ref-properties',
-    title: 'Properties of Reflections',
-    subtitle: 'Perpendicular bisectors, invariant lines, and lateral inversion',
+    title: 'How Reflections Work',
+    subtitle: 'The mirror line sits halfway between matching points',
     whatYouWillLearn: [
-      'Identify invariant points (any point on the mirror line is invariant).',
-      'Explain why reflections reverse orientation.',
-      'Prove congruency between object and image.'
+      'Check that matching points are the same distance from the mirror line.',
+      'Use a right angle to check the distance to the mirror line.',
+      'Recognise that a reflection flips the order of the vertices.'
     ],
-    conceptExplanation: 'Reflections preserve side lengths, angles, and area. However, they reverse orientation (clockwise becomes anticlockwise). Every point lying on the mirror line is invariant (maps onto itself). Lines perpendicular to the mirror line are invariant lines.',
-    conceptMath:'P \\in L \\implies P\' = P \\quad (\\text{Invariant})',
+    conceptExplanation: 'In a reflection, the mirror line is halfway between each point and its image. The line joining matching points meets the mirror line at a right angle. Reflections keep lengths the same and flip the shape.',
+    conceptMath: '\\text{Mirror line is the perpendicular bisector of each point-image segment}',
     gridConfig: {
       objectPolygon: [{ x: 0, y: 1 }, { x: 3, y: 1 }, { x: 0, y: 4 }],
       imagePolygon: [{ x: 0, y: 1 }, { x: -3, y: 1 }, { x: 0, y: 4 }],
       objectLabel: 'Object',
-      imageLabel: 'Reflected',
+      imageLabel: 'Reflected image',
       mirrorLine: { type: 'axis', name: 'y-axis (x = 0)' },
       showConstructionRays: true
     },
     guidedExample: {
-      problemStatement: 'Which vertices of triangle ABC with A(0, 2), B(4, 2), C(0, 5) are invariant under reflection in the y-axis?',
+      problemStatement: 'Point A(3, 5) is reflected in the line x = 1. Find the image point.',
       steps: [
-        { title: 'Equation of y-axis', explanation: 'The y-axis is the line x = 0.' },
-        { title: 'Check x-coordinates', explanation: 'A has x = 0 and C has x = 0. Both lie on the mirror line.' },
-        { title: 'State invariant vertices', explanation: 'Vertices A and C are invariant.' }
+        { title: 'Measure to the mirror line', explanation: 'A is 2 units to the right of x = 1.' },
+        { title: 'Move the same distance across', explanation: 'The image is 2 units to the left of x = 1, so its x-coordinate is -1.' },
+        { title: 'Keep the other coordinate', explanation: 'The y-coordinate stays 5. The image is (-1, 5).' }
       ]
     },
     examApproach: [
-      'In CSEC questions asking: "State any invariant point(s)", look for vertices that lie directly on the mirror line.'
+      'Find the distance from a point to the mirror line.',
+      'Place its image the same distance on the other side.'
     ],
     quizQuestions: [
       {
-        question: 'Under reflection in the line x = 4, which point is invariant?',
-        options: ['(4, -2)', '(0, 4)', '(-4, 2)', '(2, 4)'],
+        question: 'Point (5, 1) is reflected in the line y = 3. What is its image?',
+        options: ['(5, 5)', '(1, 5)', '(5, -1)', '(3, 1)'],
         correctIndex: 0,
-        explanation: 'Any point whose x-coordinate is 4 lies on the mirror line and is invariant.'
+        explanation: 'The point is 2 units below y = 3, so its image is 2 units above the line: (5, 5).'
       }
     ],
     prevPath: '/reflections/images',
     nextPath: '/reflections/practice'
   },
 
-  '/reflections/practice': {
+    '/reflections/practice': {
     id: 'ref-practice',
     title: 'Reflection Examination Practice',
     subtitle: 'Complete description practice',
@@ -711,48 +713,49 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
 
   '/rotations/properties': {
     id: 'rot-properties',
-    title: 'Properties of Rotations',
-    subtitle: 'Isometry, circular symmetry, and invariant centres',
+    title: 'How Rotations Work',
+    subtitle: 'A turn keeps every point the same distance from the centre',
     whatYouWillLearn: [
-      'Explain why rotations preserve side lengths and angles (isometry).',
-      'Identify the unique invariant point of a rotation.',
-      'Understand why distance from centre to vertex is constant.'
+      'Check that a rotation keeps the shape the same size.',
+      'Measure distances from the centre before and after a turn.',
+      'Recognise that a rotation does not flip the shape.'
     ],
-    conceptExplanation: 'Under rotation, every point moves along a circular arc centred at the centre of rotation. The distance from the centre to any object point P equals the distance from the centre to its image point P\'. The centre of rotation itself is the ONLY invariant point.',
-    conceptMath:'CP = CP\', \\quad \\angle PCP\' = \\theta',
+    conceptExplanation: 'A rotation turns a shape around a centre. Each point and its image stay the same distance from that centre. The side lengths and angles stay the same too.',
+    conceptMath: 'OP = OP\'',
     gridConfig: {
       objectPolygon: [{ x: 2, y: 1 }, { x: 4, y: 1 }, { x: 3, y: 3 }],
       imagePolygon: [{ x: -1, y: 2 }, { x: -1, y: 4 }, { x: -3, y: 3 }],
       objectLabel: 'Object',
       imageLabel: 'Image',
       centrePoint: { x: 0, y: 0 },
-      centreLabel: 'Invariant Centre (0,0)',
+      centreLabel: 'Centre',
       showConstructionRays: true
     },
     guidedExample: {
-      problemStatement: 'Point A(3, 4) is rotated about origin O(0, 0) to A\'. Find the distance OA\'.',
+      problemStatement: 'Point A(3, 4) is rotated about the origin. How far is its image from the origin?',
       steps: [
-        { title: 'Calculate distance OA', explanation: 'OA = √(3² + 4²) = √(9 + 16) = √25 = 5 units.' },
-        { title: 'Apply rotation distance property', explanation: 'Rotations preserve distances from the centre.' },
-        { title: 'State OA\'', explanation: 'OA\' = OA = 5 units.' }
+        { title: 'Find the distance to the centre', explanation: 'OA = √(3² + 4²) = √25 = 5 units.' },
+        { title: 'Use the rotation rule', explanation: 'Turning the point does not change its distance from the centre.' },
+        { title: 'Answer', explanation: 'The image is 5 units from the origin.' }
       ]
     },
     examApproach: [
-      'If given a rotation, check that distance from centre to A equals distance from centre to A\'.'
+      'Check that matching points are the same distance from the rotation centre.',
+      'Check that side lengths stay the same.'
     ],
     quizQuestions: [
       {
-        question: 'How many invariant points exist under a non-trivial rotation (angle not a multiple of 360°)?',
-        options: ['Exactly 1 (the centre)', '0', '2', 'Infinitely many'],
+        question: 'Point A is 5 units from the centre of a rotation. How far is its image from the centre?',
+        options: ['5 units', '10 units', 'It depends on the angle', '0 units'],
         correctIndex: 0,
-        explanation: 'The centre of rotation is the only point that does not change position.'
+        explanation: 'A rotation keeps each point the same distance from its centre.'
       }
     ],
-    prevPath: '/rotations/identify',
+    prevPath: '/rotations/centres',
     nextPath: '/rotations/practice'
   },
 
-  '/rotations/practice': {
+    '/rotations/practice': {
     id: 'rot-practice',
     title: 'Rotation Examination Practice',
     subtitle: 'Comprehensive CSEC practice problems on rotations',
@@ -970,7 +973,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     whatYouWillLearn: [
       'Distinguish linear scale factor k from area scale factor k².',
       'Calculate the area of an image given the object area and scale factor.',
-      'Identify invariant points under enlargement: for k ≠ 1, the centre is the only invariant point; for k = 1, every point is invariant.'
+      'Compare the area before and after an enlargement.'
     ],
     conceptExplanation: 'Under enlargement by scale factor k, all side lengths are multiplied by |k|. However, the area of the figure is multiplied by k²! This is one of CXC\'s favorite examination topics.',
     conceptMath:'\\text{Area of Image} = k^2 \\times \\text{Area of Object}',
