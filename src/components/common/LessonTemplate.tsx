@@ -14,16 +14,18 @@ import { MathText } from '../math/MathText';
 
 const renderVectorNotation = (text: string, formatBarePairs = false): React.ReactNode => {
   const pattern = formatBarePairs
-    ? /\\(?(-?\\d+(?:\\.\\d+)?),\\s*(-?\\d+(?:\\.\\d+)?)\\)?(?:ᵀ)?/g
-    : /\\b((?:(?:translation|inverse|forward|reverse|column)\\s+)?vector)\\s*(?:(?:is|=|by|of|:)\\s*)?\\(?(-?\\d+(?:\\.\\d+)?),\\s*(-?\\d+(?:\\.\\d+)?)\\)?(?:ᵀ)?/gi;
+    ? /\(?(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)\)?(?:ᵀ)?/g
+    : /\b((?:(?:translation|inverse|forward|reverse|column)\s+)?vector)\s*(?:(?:is|=|by|of|:)\s*)?\(?(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)\)?(?:ᵀ)?/gi;
   const pieces: React.ReactNode[] = [];
   let lastIndex = 0;
   let match: RegExpExecArray | null;
   let key = 0;
   while ((match = pattern.exec(text)) !== null) {
     pieces.push(text.slice(lastIndex, match.index));
-    const vectorMath = `\\\\begin{pmatrix} ${match[formatBarePairs ? 1 : 2]} \\\\\\\\ ${match[formatBarePairs ? 2 : 3]} \\\\end{pmatrix}`;
-    if (!formatBarePairs) pieces.push(`${match[1]} `);
+    const x = match[formatBarePairs ? 1 : 2];
+    const y = match[formatBarePairs ? 2 : 3];
+    const vectorMath = "\\begin{pmatrix} " + x + " \\\\ " + y + " \\end{pmatrix}";
+    if (!formatBarePairs) pieces.push(match[1] + " ");
     pieces.push(<MathText key={key++} math={vectorMath} />);
     lastIndex = match.index + match[0].length;
   }
