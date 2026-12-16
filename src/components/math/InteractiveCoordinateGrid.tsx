@@ -180,18 +180,13 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
     if (!interactive || !dragRef.current || e.pointerId !== dragRef.current.pointerId) return;
     pendingPointerRef.current = { clientX: e.clientX, clientY: e.clientY };
 
-    if (animationFrameRef.current === null) {
-      if (process.env.VITest || process.env.VITEST || process.env.NODE_ENV === 'test') {
-        processPendingPointer();
-        pendingPointerRef.current = null;
-      } else {
-        animationFrameRef.current = requestAnimationFrame(() => {
-          animationFrameRef.current = null;
-          processPendingPointer();
-          pendingPointerRef.current = null;
-        });
-      }
+    // Apply each pointer event immediately so the vertex tracks the pointer in real time.
+    if (animationFrameRef.current !== null) {
+      cancelAnimationFrame(animationFrameRef.current);
+      animationFrameRef.current = null;
     }
+    processPendingPointer();
+    pendingPointerRef.current = null;
   };
 
   const terminateDrag = (e: React.PointerEvent<SVGSVGElement>, isCancelled = false) => {
@@ -513,28 +508,6 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
                       strokeWidth={isDragging ? '3' : '2'}
                       className={interactive ? 'cursor-grab active:cursor-grabbing pointer-events-none' : ''}
                     />
-                    {isDragging && (
-                      <>
-                        <circle
-                          cx={toScreenX(p.x)}
-                          cy={toScreenY(p.y)}
-                          r="15"
-                          fill="none"
-                          stroke="#ffffff"
-                          strokeWidth="6"
-                          pointerEvents="none"
-                        />
-                        <circle
-                          cx={toScreenX(p.x)}
-                          cy={toScreenY(p.y)}
-                          r="15"
-                          fill="none"
-                          stroke="#f59e0b"
-                          strokeWidth="3"
-                          pointerEvents="none"
-                        />
-                      </>
-                    )}
                     <text
                       x={toScreenX(p.x) + 10}
                       y={toScreenY(p.y) - 8}
