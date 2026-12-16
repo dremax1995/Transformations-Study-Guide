@@ -154,6 +154,7 @@ export const TransformationIdentification: React.FC = () => {
   const [showHint, setShowHint] = useState(false);
   const [showRays, setShowRays] = useState(true);
   const [score, setScore] = useState(0);
+  const [solvedProblemIds, setSolvedProblemIds] = useState<string[]>([]);
   const [streak, setStreak] = useState(0);
 
   const { saveQuizScore, toggleBookmark, isBookmarked: checkBookmarked } = useProgress();
@@ -176,7 +177,10 @@ export const TransformationIdentification: React.FC = () => {
     const isCorrect = selectedType === current.type && current.optionsDetails[selectedDetailIndex].isCorrect;
 
     if (isCorrect) {
-      setScore(prev => prev + 1);
+      if (!solvedProblemIds.includes(current.id)) {
+        setScore(prev => prev + 1);
+        setSolvedProblemIds(prev => [...prev, current.id]);
+      }
       setStreak(prev => prev + 1);
     } else {
       setStreak(0);
@@ -193,7 +197,7 @@ export const TransformationIdentification: React.FC = () => {
     setCurrentIndex((prev) => (prev + 1) % PROBLEMS.length);
   };
 
-  const isCurrentCorrect = selectedDetailIndex !== null && current.optionsDetails[selectedDetailIndex]?.isCorrect;
+  const isCurrentCorrect = selectedType === current.type && selectedDetailIndex !== null && current.optionsDetails[selectedDetailIndex]?.isCorrect;
 
   return (
     <div className="max-w-7xl mx-auto space-y-6">
