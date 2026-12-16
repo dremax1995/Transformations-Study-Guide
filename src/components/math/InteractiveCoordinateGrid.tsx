@@ -23,6 +23,9 @@ interface InteractiveCoordinateGridProps {
   imageLabel?: string;
   objectVertexLabels?: string[];
   imageVertexLabels?: string[];
+  showObjectCoordinates?: boolean;
+  showImageCoordinates?: boolean;
+  onPlotPoint?: (point: Point) => void;
   mirrorLine?: { type: 'axis' | 'horizontal' | 'vertical' | 'general' | 'diagonal'; value?: number; p1?: Point; p2?: Point; name?: string };
   centrePoint?: Point;
   centreLabel?: string;
@@ -47,6 +50,9 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
   imageLabel = 'Image',
   objectVertexLabels,
   imageVertexLabels,
+  showObjectCoordinates = true,
+  showImageCoordinates = true,
+  onPlotPoint,
   mirrorLine,
   centrePoint,
   centreLabel = 'Centre (h, k)',
@@ -287,6 +293,19 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
     if (e.touches.length < 2) pinchDistanceRef.current = null;
   };
 
+  const handleGridClick = (e: React.MouseEvent<SVGSVGElement>) => {
+    if (!onPlotPoint || dragRef.current) return;
+    const target = e.target as SVGElement;
+    if (target.closest('circle, polygon, text, path')) return;
+    const localPt = getLocalPoint(e.clientX, e.clientY);
+    if (!localPt) return;
+    const rawX = viewMinX + ((localPt.x - padding) / effectiveWidth) * rangeX;
+    const rawY = viewMinY + ((height - localPt.y - padding) / effectiveHeight) * rangeY;
+    const x = Math.max(viewMinX, Math.min(viewMaxX, gridSnap ? Math.round(rawX) : Math.round(rawX * 100) / 100));
+    const y = Math.max(viewMinY, Math.min(viewMaxY, gridSnap ? Math.round(rawY) : Math.round(rawY * 100) / 100));
+    onPlotPoint({ x, y });
+  };
+
 
   return (
     <div className="w-full flex flex-col items-center select-none">
@@ -336,6 +355,7 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
+          onClick={handleGridClick}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerCancel}
@@ -541,7 +561,7 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
                       y={toScreenY(p.y) - 8}
                       className="text-xs font-black fill-rose-600 dark:fill-rose-400"
                     >
-                      {labels[idx] || `P${idx}'`} ({p.x}, {p.y})
+                      {labels[idx] || `P${idx}'`}{showImageCoordinates ? ` (${p.x}, ${p.y})` : ''}
                     </text>
                   </g>
                 );
@@ -588,7 +608,7 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
                       y={toScreenY(p.y) - 8}
                       className="text-xs font-black fill-emerald-600 dark:fill-emerald-400 select-none pointer-events-none"
                     >
-                      {labels[idx] || `P${idx}`} ({p.x}, {p.y})
+                      {labels[idx] || `P${idx}`}{showObjectCoordinates ? ` (${p.x}, ${p.y})` : ''}
                     </text>
                   </g>
                 );
