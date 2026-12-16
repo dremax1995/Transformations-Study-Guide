@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { themes, ThemeId } from '../../themes/themeConfig';
 import { useCelebration } from '../common/CelebrationContext';
+import { PWAInstallButton } from '../pwa/PWAInstallButton';
 
 export const SettingsPage: React.FC = () => {
   const { themeId, setThemeId, displayPreference, setDisplayPreference, colorMode } = useTheme();
@@ -24,7 +25,7 @@ export const SettingsPage: React.FC = () => {
   const [appStatusMessage, setAppStatusMessage] = useState<string | null>(null);
   const [isOnline] = useState<boolean>(typeof navigator !== 'undefined' ? navigator.onLine : true);
 
-  // Learning & Accessibility Preferences stored in localStorage
+  // Study settings stored in localStorage
   const [highContrastGrid, setHighContrastGrid] = useState<boolean>(() => {
     return localStorage.getItem('csec_high_contrast_grid') === 'true';
   });
@@ -118,10 +119,10 @@ export const SettingsPage: React.FC = () => {
           </div>
           <div>
             <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[var(--text)]">
-              Settings & Preferences
+              Settings
             </h1>
             <p className="text-xs sm:text-sm text-[var(--muted)] font-medium">
-              Configure your visual appearance, study options, and local progress backups.
+              Choose colours, change how the app looks, and back up your progress.
             </p>
           </div>
         </div>
@@ -135,7 +136,7 @@ export const SettingsPage: React.FC = () => {
             <span>Colour Themes</span>
           </h2>
           <p className="text-xs text-[var(--muted)] mt-1">
-            Choose any of the four official themes. All themes adapt seamlessly to both light and dark display modes.
+            Choose a colour theme. Each one works in both light and dark mode.
           </p>
         </div>
 
@@ -238,15 +239,15 @@ export const SettingsPage: React.FC = () => {
             <span>Learning & Accessibility Preferences</span>
           </h2>
           <p className="text-xs text-[var(--muted)] mt-1">
-            Tailor the interactive mathematics workspace and visual elements to your learning style.
+            Change the grid and animations to make studying more comfortable.
           </p>
         </div>
 
         <div className="space-y-3">
           <div className="p-4 rounded-2xl bg-[var(--surface)] border border-[var(--border)] flex items-center justify-between">
             <div>
-              <h4 className="text-xs font-bold text-[var(--text)]">High-Contrast Coordinate Grid</h4>
-              <p className="text-[11px] text-[var(--muted)]">Increases stroke thickness on Cartesian axes and grid markings.</p>
+              <h4 className="text-xs font-bold text-[var(--text)]">Clearer grid lines</h4>
+              <p className="text-[11px] text-[var(--muted)]">Makes the graph lines easier to see.</p>
             </div>
             <button
               onClick={handleToggleHighContrast}
@@ -262,8 +263,8 @@ export const SettingsPage: React.FC = () => {
 
           <div className="p-4 rounded-2xl bg-[var(--surface)] border border-[var(--border)] flex items-center justify-between">
             <div>
-              <h4 className="text-xs font-bold text-[var(--text)]">Reduced Motion</h4>
-              <p className="text-[11px] text-[var(--muted)]">Minimises animated transitions and polygon morphing.</p>
+              <h4 className="text-xs font-bold text-[var(--text)]">Fewer animations</h4>
+              <p className="text-[11px] text-[var(--muted)]">Reduces movement on the screen.</p>
             </div>
             <button
               onClick={handleToggleReducedMotion}
@@ -279,8 +280,8 @@ export const SettingsPage: React.FC = () => {
 
           <div className="p-4 rounded-2xl bg-[var(--surface)] border border-[var(--border)] flex items-center justify-between">
             <div>
-              <h4 className="text-xs font-bold text-[var(--text)]">Large Mathematical Formulas</h4>
-              <p className="text-[11px] text-[var(--muted)]">Enlarges formulas and column vectors for easier reading.</p>
+              <h4 className="text-xs font-bold text-[var(--text)]">Larger formulas</h4>
+              <p className="text-[11px] text-[var(--muted)]">Makes formulas and vectors easier to read.</p>
             </div>
             <button type="button" onClick={handleToggleLargeMath} aria-pressed={largeMath} aria-label="Toggle large mathematical formulas" className={`w-11 h-6 rounded-full transition-colors relative cursor-pointer ${largeMath ? 'bg-[var(--primary)]' : 'bg-[var(--border)]'}`}>
               <span className={`w-4 h-4 rounded-full bg-white absolute top-1 transition-transform ${largeMath ? 'left-6' : 'left-1'}`} />
@@ -299,7 +300,7 @@ export const SettingsPage: React.FC = () => {
         </div>
       </section>
 
-      {/* 3. Data & Progress Management */}
+      {/* 3. Back up progress */}
       <section className="pt-8 border-t border-[var(--border)] space-y-6">
         <div>
           <h2 className="text-lg font-black text-[var(--text)] flex items-center space-x-2">
@@ -307,7 +308,7 @@ export const SettingsPage: React.FC = () => {
             <span>Data & Progress Management</span>
           </h2>
           <p className="text-xs text-[var(--muted)] mt-1">
-            Export your syllabus milestones, quiz scores, and saved questions to back up or transfer between devices.
+            Save lesson checks, quiz scores and saved questions so you can move them to another device.
           </p>
         </div>
 
@@ -362,11 +363,19 @@ export const SettingsPage: React.FC = () => {
         <div>
           <h2 className="text-lg font-black text-[var(--text)] flex items-center space-x-2">
             <ShieldCheck className="w-5 h-5 text-[var(--primary)]" />
-            <span>Application & Offline Status</span>
+            <span>App and offline use</span>
           </h2>
           <p className="text-xs text-[var(--muted)] mt-1">
-            PWA service worker details, offline availability, and asset cache management.
+            Check your connection and look for app updates.
           </p>
+        </div>
+
+        <div className="flex flex-col gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h3 className="text-xs font-bold text-[var(--text)]">Install on this device</h3>
+            <p className="mt-1 text-[11px] text-[var(--muted)]">Add the study guide to your home screen when your browser allows it.</p>
+          </div>
+          <PWAInstallButton />
         </div>
 
         <div className="p-5 rounded-3xl bg-[var(--surface)] border border-[var(--border)] space-y-4">
