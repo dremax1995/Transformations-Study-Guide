@@ -3,10 +3,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import { useProgress } from '../../context/ProgressContext';
+import { navigationGroups } from '../../data/navigation';
 import { 
-  BarChart2, CheckCircle2, Award, AlertCircle, Bookmark, ArrowRight, RotateCcw, Sparkles 
+  BarChart2, CheckCircle2, Award, AlertCircle, Bookmark, ArrowRight, RotateCcw, Sparkles, ChevronDown, ChevronRight 
 } from 'lucide-react';
 
 interface ProgressDashboardProps {
@@ -17,17 +18,13 @@ interface ProgressDashboardProps {
 export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({ onNavigate, view = 'overview' }) => {
   const { 
     overallProgressPercentage, completedLessons, quizScores, 
-    incorrectQuestions, bookmarkedQuestions, toggleBookmark 
+    incorrectQuestions, bookmarkedQuestions, toggleBookmark, isLessonComplete, toggleLessonComplete 
   } = useProgress();
 
-  const syllabusSections = [
-    { title: 'Introduction', count: 6, path: '/intro/what' },
-    { title: 'Translations', count: 5, path: '/translations/understanding' },
-    { title: 'Reflections', count: 6, path: '/reflections/understanding' },
-    { title: 'Rotations', count: 6, path: '/rotations/understanding' },
-    { title: 'Enlargements', count: 7, path: '/enlargements/understanding' },
-    { title: 'Combined Transformations', count: 2, path: '/combinations' },
-  ];
+  const [expandedSection, setExpandedSection] = useState<string | null>(null);
+  const learnItems = navigationGroups.find(group => group.id === 'learn')?.items ?? [];
+  const trackedSections = learnItems.filter(item => item.subtopics && item.subtopics.length > 0);
+  const combinedPractice = learnItems.find(item => item.id === 'combinations');
 
   return (
     <div className="space-y-8 max-w-5xl mx-auto pb-24 text-[var(--text)]">
@@ -105,29 +102,49 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({ onNavigate
             </div>
           </div>
 
-          {/* Module Breakdown List */}
+          {/* Lesson checklist */}
           <div className="p-6 sm:p-8 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs space-y-4">
-            <h2 className="text-lg font-black">Module Breakdown</h2>
+            <h2 className="text-lg font-black">Lesson checklist</h2>
+            <p className="text-xs text-[var(--muted)]">Open a topic to mark lessons complete or change your mind later.</p>
             <div className="divide-y divide-[var(--border)]">
-              {syllabusSections.map((sec, idx) => (
-                <div 
-                  key={idx}
-                  onClick={() => onNavigate(sec.path)}
-                  className="py-4 flex items-center justify-between hover:bg-[var(--surface-hover)] px-3 rounded-2xl cursor-pointer transition-colors"
-                >
-                  <div className="space-y-0.5">
-                    <span className="font-bold text-sm block">{sec.title}</span>
-                    <span className="text-xs text-[var(--muted)]">{sec.count} {sec.title === 'Combined Transformations' ? 'Activities' : 'Lessons'}</span>
-                  </div>
-                  <div className="flex items-center space-x-3">
-                    <button className="text-xs font-bold text-[var(--primary)] flex items-center space-x-1">
-                      <span>Study</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+              {trackedSections.map(section => {
+                const lessons = section.subtopics ?? [];
+                const completedCount = lessons.filter(lesson => isLessonComplete(lesson.id)).length;
+                const isOpen = expandedSection === section.id;
+                return (
+                  <section key={section.id} className="py-2">
+                    <button type="button" onClick={() => setExpandedSection(isOpen ? null : section.id)} aria-expanded={isOpen} className="flex w-full items-center justify-between gap-3 rounded-xl px-3 py-3 text-left hover:bg-[var(--surface-hover)]">
+                      <span>
+                        <span className="block text-sm font-bold">{section.title}</span>
+                        <span className="text-xs text-[var(--muted)]">{completedCount} of {lessons.length} lessons checked</span>
+                      </span>
+                      {isOpen ? <ChevronDown className="h-4 w-4 text-[var(--muted)]" /> : <ChevronRight className="h-4 w-4 text-[var(--muted)]" />}
                     </button>
-                  </div>
-                </div>
-              ))}
+                    {isOpen && (
+                      <div className="mt-1 divide-y divide-[var(--border)] rounded-xl bg-[var(--surface-hover)] px-3">
+                        {lessons.map(lesson => (
+                          <div key={lesson.id} className="flex items-center justify-between gap-3 py-3">
+                            <button type="button" onClick={() => onNavigate(lesson.path)} className="text-left text-sm font-medium text-[var(--text)] hover:text-[var(--primary)]">
+                              {lesson.title}
+                            </button>
+                            <label className="flex shrink-0 items-center gap-2 text-xs font-semibold text-[var(--muted)]">
+                              <input type="checkbox" checked={isLessonComplete(lesson.id)} onChange={() => toggleLessonComplete(lesson.id)} aria-label={`Mark ${lesson.title} complete`} className="h-4 w-4 accent-[var(--primary)]" />
+                              Done
+                            </label>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </section>
+                );
+              })}
             </div>
+            {combinedPractice && (
+              <button type="button" onClick={() => onNavigate(combinedPractice.path)} className="flex w-full items-center justify-between rounded-xl bg-[var(--surface-hover)] px-3 py-3 text-left hover:text-[var(--primary)]">
+                <span><span className="block text-sm font-bold">{combinedPractice.title}</span><span className="text-xs text-[var(--muted)]">Practice activities</span></span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            )}
           </div>
         </div>
       )}
