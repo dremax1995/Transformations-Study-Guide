@@ -19,13 +19,13 @@ export const QuickRevision: React.FC = () => {
         <div>
           <div className="inline-flex items-center space-x-1.5 text-xs font-bold text-[var(--primary)] uppercase tracking-wider mb-1">
             <Zap className="w-4 h-4 fill-[var(--primary)]" />
-            <span>High-Yield CSEC Revision</span>
+            <span>Quick CSEC Revision</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-black tracking-tight">
             Quick Revision Guide
           </h1>
           <p className="text-xs sm:text-sm text-[var(--muted)] font-medium mt-1">
-            High-yield definitions, essential coordinate mapping rules, and vital distinctions for CSEC Mathematics.
+            Key definitions, coordinate mapping rules and distinctions for CSEC Mathematics.
           </p>
         </div>
         <button
@@ -103,7 +103,7 @@ export const QuickRevision: React.FC = () => {
         </div>
       </div>
 
-      {/* High-Yield CSEC Exam Distinctions */}
+      {/* CSEC Exam Distinctions */}
       <div className="p-6 sm:p-8 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs space-y-4">
         <h2 className="text-base font-black text-[var(--primary)] flex items-center space-x-2">
           <Sparkles className="w-4 h-4 text-amber-500" />
