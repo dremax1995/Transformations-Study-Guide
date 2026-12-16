@@ -30,12 +30,12 @@ interface ChallengeItem {
 const CHALLENGES: ChallengeItem[] = [
   {
     id: 'ovi-1',
-    scenario: 'Triangle P with vertex A(1, 2) is mapped to Triangle P\' with vertex A\'(6, -2).',
+    scenario: 'Triangle P with vertex A(1, 2) maps to Triangle Q with matching point D(6, -2).',
     objectPolygon: [{ x: 1, y: 2 }, { x: 3, y: 2 }, { x: 2, y: 4 }],
     imagePolygon: [{ x: 6, y: -2 }, { x: 8, y: -2 }, { x: 7, y: 0 }],
     objectLabel: 'P (Object)',
-    imageLabel: "P' (Image)",
-    question: 'What is the correct translation vector mapping the Object onto the Image?',
+    imageLabel: "Q (Image)",
+    question: 'What is the translation vector from shape P to shape Q?',
     options: [
       { text: 'Vector', math: '\\begin{pmatrix} 5 \\\\ -4 \\end{pmatrix}', isCorrect: true },
       { text: 'Vector', math: '\\begin{pmatrix} -5 \\\\ 4 \\end{pmatrix}', isCorrect: false },
@@ -47,12 +47,12 @@ const CHALLENGES: ChallengeItem[] = [
   },
   {
     id: 'ovi-2',
-    scenario: 'A student looks at two triangles on a grid: Triangle ABC has a base of 6 cm and Triangle A\'B\'C\' has a base of 3 cm.',
+    scenario: 'Two triangles are on a grid: ABC has a base of 6 cm, and DEF has a base of 3 cm. DEF is the image of ABC.',
     objectPolygon: [{ x: -3, y: -1 }, { x: 3, y: -1 }, { x: 0, y: 3 }],
     imagePolygon: [{ x: 1, y: 1 }, { x: 4, y: 1 }, { x: 2.5, y: 3 }],
     objectLabel: 'ABC (Base 6)',
-    imageLabel: "A'B'C' (Base 3)",
-    question: 'What is the scale factor k of the enlargement mapping ABC onto A\'B\'C\'?',
+    imageLabel: "DEF (Base 3)",
+    question: 'What is the scale factor k from ABC to DEF?',
     options: [
       { text: 'Scale factor', math: 'k = \\frac{1}{2} \\text{ (or } 0.5)', isCorrect: true },
       { text: 'Scale factor', math: 'k = 2', isCorrect: false },
@@ -77,12 +77,12 @@ const CHALLENGES: ChallengeItem[] = [
   },
   {
     id: 'ovi-4',
-    scenario: 'Triangle K is rotated 90° clockwise about the origin to produce Triangle K\'.',
+    scenario: 'Triangle K turns 90° clockwise about the origin to make Triangle L.',
     objectPolygon: [{ x: 1, y: 1 }, { x: 3, y: 1 }, { x: 1, y: 4 }],
     imagePolygon: [{ x: 1, y: -1 }, { x: 1, y: -3 }, { x: 4, y: -1 }],
     objectLabel: 'K (Object)',
-    imageLabel: "K' (Image)",
-    question: 'What single transformation returns Image K\' back to Object K?',
+    imageLabel: "L (Image)",
+    question: 'What move returns image L back to shape K?',
     options: [
       { text: 'Rotation of 90° anticlockwise about the origin', isCorrect: true },
       { text: 'Rotation of 90° clockwise about the origin', isCorrect: false },
@@ -94,8 +94,8 @@ const CHALLENGES: ChallengeItem[] = [
   },
   {
     id: 'ovi-5',
-    scenario: 'In an exam question, you are given Object T with area 8 cm² and Image T\' with area 32 cm².',
-    question: 'Assuming a positive enlargement, what is the linear scale factor k from T to T\'?',
+    scenario: 'An exam question gives original shape T an area of 8 cm² and its image M an area of 32 cm².',
+    question: 'Assuming a positive enlargement, what is the scale factor k from T to M?',
     options: [
       { text: 'Scale factor', math: 'k = 2', isCorrect: true },
       { text: 'Scale factor', math: 'k = 4', isCorrect: false },
@@ -107,20 +107,20 @@ const CHALLENGES: ChallengeItem[] = [
   },
   {
     id: 'ovi-6',
-    scenario: 'Look at the prime notation on a diagram: Figure XYZ and Figure X\'Y\'Z\'. Point X is at (1, 2) and X\' is at (1, -2).',
+    scenario: 'The diagram shows original shape XYZ and image KLM. Point X is at (1, 2), and the matching point K is at (1, -2).',
     objectPolygon: [{ x: 1, y: 2 }, { x: 4, y: 2 }, { x: 3, y: 5 }],
     imagePolygon: [{ x: 1, y: -2 }, { x: 4, y: -2 }, { x: 3, y: -5 }],
     objectLabel: 'XYZ (Object)',
-    imageLabel: "X'Y'Z' (Image)",
+    imageLabel: "KLM (Image)",
     question: 'Which figure is the original Object, and across which line was it reflected to form the Image?',
     options: [
       { text: 'XYZ is the Object; reflected in the x-axis (line y = 0)', isCorrect: true },
-      { text: 'X\'Y\'Z\' is the Object; reflected in the y-axis', isCorrect: false },
+      { text: 'KLM is the Object; reflected in the y-axis', isCorrect: false },
       { text: 'XYZ is the Object; reflected in the line y = 2', isCorrect: false },
-      { text: 'X\'Y\'Z\' is the Object; reflected in the x-axis', isCorrect: false },
+      { text: 'KLM is the Object; reflected in the x-axis', isCorrect: false },
     ],
-    explanation: 'The unprimed label XYZ is the Object. Negating y-coordinates while preserving x corresponds to reflection across the x-axis (y = 0).',
-    goldenRule: '\\text{Unprimed = Object, Primed (\') = Image}',
+    explanation: 'Shape XYZ is the original. The x-coordinate stays the same while the y-coordinate changes from 2 to -2, so it is reflected in the x-axis (y = 0).',
+    goldenRule: '\\text{Object = original shape, Image = result}',
   },
 ];
 
