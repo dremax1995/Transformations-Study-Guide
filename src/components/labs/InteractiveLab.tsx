@@ -46,8 +46,19 @@ export const InteractiveLab: React.FC = () => {
   const [scaleFactor, setScaleFactor] = useState<number>(2);
   const [enlCentre, setEnlCentre] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
 
-  const handleDragStart = () => {
-    setHistory(prev => [...prev.slice(-10), objectPoly]);
+  const handleDragStart = (startPoly: Polygon) => {
+    // Drag started with startPoly
+  };
+
+  const handleDragEnd = (finalPoly: Polygon, startPoly: Polygon, moved: boolean) => {
+    if (moved) {
+      setHistory(prev => [...prev.slice(-10), startPoly]);
+    }
+    setObjectPoly(finalPoly);
+  };
+
+  const handleDragCancel = (startPoly: Polygon) => {
+    setObjectPoly(startPoly);
   };
 
   const handleObjectChange = (newPoly: Polygon) => {
@@ -245,6 +256,8 @@ export const InteractiveLab: React.FC = () => {
               gridSnap={gridSnap}
               onObjectChange={handleObjectChange}
               onDragStart={handleDragStart}
+              onDragEnd={handleDragEnd}
+              onDragCancel={handleDragCancel}
               width={560}
               height={560}
             />
