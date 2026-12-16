@@ -95,13 +95,13 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
       'Distinguish between transformations that preserve orientation and those that reverse it.',
       'Use orientation reversal as the immediate identifier for reflections.'
     ],
-    conceptExplanation: 'Orientation refers to the rotational sense (clockwise or anticlockwise) in which the vertices of a shape are labelled. Translations and rotations maintain orientation (direct isometries), while reflections reverse orientation (opposite isometry).',
+    conceptExplanation: 'Orientation refers to the rotational sense (clockwise or anticlockwise) in which the vertices of a shape are labelled. Translations, rotations, and non-zero enlargements preserve orientation; reflections reverse it. An enlargement with scale factor 0 collapses the figure, so its orientation is undefined.',
     conceptMath:'\\text{Direct: } A \\to B \\to C \\text{ is ACW} \\implies A\' \\to B\' \\to C\' \\text{ is ACW}',
     properties: [
       'Translations: Orientation is strictly PRESERVED',
       'Rotations: Orientation is strictly PRESERVED',
       'Reflections: Orientation is strictly REVERSED (lateral inversion)',
-      'Enlargements (k > 0): Orientation is PRESERVED'
+      'Enlargements (k ≠ 0): Orientation is PRESERVED, including negative k; k = 0 collapses the figure.'
     ],
     gridConfig: {
       objectPolygon: [{ x: 1, y: 1 }, { x: 4, y: 1 }, { x: 2, y: 4 }],
@@ -145,10 +145,10 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
       'Classify translations, reflections, and rotations as isometries.'
     ],
     conceptExplanation: 'Two figures are congruent (≅) if all corresponding sides are equal in length and all corresponding angles are equal. Two figures are similar (∼) if corresponding angles are equal and corresponding sides are in the same constant ratio.',
-    conceptMath:'\\text{Isometry: } AB = A\'B\', \\quad \\text{Similarity: } \\frac{A\'B\'}{AB} = k',
+    conceptMath:'\\text{Isometry: } AB = A\'B\', \\quad \\text{Similarity: } \\frac{A\'B\'}{AB} = |k|',
     properties: [
       'Translations, reflections, and rotations are ISOMETRIES (Congruent)',
-      'Enlargements produce SIMILAR figures (Unless k = ±1)',
+      'Every non-zero enlargement produces a similar image; it is congruent to the object when |k| = 1.',
       'Area ratio of similar figures is k²'
     ],
     gridConfig: {
@@ -169,8 +169,8 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
       ]
     },
     examApproach: [
-      'If side lengths are identical, it CANNOT be an enlargement (unless k = 1).',
-      'If side lengths differ, it MUST be an enlargement.'
+      'An enlargement preserves lengths only when |k| = 1; k = 1 leaves the figure unchanged and k = -1 gives a half-turn about the centre.',
+      'When corresponding lengths differ by a common positive ratio, check whether a single centre and signed scale factor map the object to the image.'
     ],
     quizQuestions: [
       {
@@ -651,7 +651,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
       ]
     },
     examApproach: [
-      'In CSEC exams, tracing paper is provided! Place tracing paper over the grid, trace the shape, pin your pencil at (h, k), and turn.'
+      'If tracing paper is available and permitted, place it over the grid, trace the shape, keep the centre (h, k) fixed, and turn. Otherwise, use the coordinate rules or perpendicular-bisector method.'
     ],
     quizQuestions: [
       {
@@ -887,7 +887,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
       'Multiply displacement vectors by negative numbers: Vector(C -> A\') = k * Vector(C -> A).',
       'Compare negative enlargement with combinations of enlargement and 180° rotation.'
     ],
-    conceptExplanation: 'When the scale factor k is negative, the image appears on the opposite side of the centre of enlargement and is inverted (upside down). If k = -1, the enlargement is identical to a 180° rotation about the centre.',
+    conceptExplanation: 'When k is negative, each image point lies on the opposite ray from the centre and its distance from the centre is multiplied by |k|. This is equivalent to a 180° rotation followed by an enlargement of scale factor |k|. For k = -1, it is exactly a 180° rotation about the centre.',
     conceptMath:'k < 0 \\implies \\vec{CA\'} = -|k| \\cdot \\vec{CA} \\quad (\\text{Opposite side})',
     gridConfig: {
       objectPolygon: [{ x: 1, y: 1 }, { x: 3, y: 1 }, { x: 1, y: 3 }],
@@ -970,7 +970,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     whatYouWillLearn: [
       'Distinguish linear scale factor k from area scale factor k².',
       'Calculate the area of an image given the object area and scale factor.',
-      'Identify invariant points under enlargement (the centre is the only invariant point).'
+      'Identify invariant points under enlargement: for k ≠ 1, the centre is the only invariant point; for k = 1, every point is invariant.'
     ],
     conceptExplanation: 'Under enlargement by scale factor k, all side lengths are multiplied by |k|. However, the area of the figure is multiplied by k²! This is one of CXC\'s favorite examination topics.',
     conceptMath:'\\text{Area of Image} = k^2 \\times \\text{Area of Object}',
