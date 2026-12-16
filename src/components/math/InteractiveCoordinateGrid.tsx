@@ -96,11 +96,11 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
   const padding = 36;
   const effectiveWidth = width - 2 * padding;
   const effectiveHeight = height - 2 * padding;
-  const axisX = toScreenX(0);
-  const axisY = toScreenY(0);
 
   const toScreenX = (x: number) => padding + ((x - viewMin) / range) * effectiveWidth;
   const toScreenY = (y: number) => height - (padding + ((y - viewMin) / range) * effectiveHeight);
+  const axisX = toScreenX(0);
+  const axisY = toScreenY(0);
 
   const getLocalPoint = (clientX: number, clientY: number) => {
     const svg = svgRef.current;
@@ -250,7 +250,7 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
           )}
         </div>
         <div className="flex items-center gap-2" aria-label="Graph controls">
-          {vector && showVector && (
+          {vector && (
             <button type="button" onClick={() => setShowVector(value => !value)} aria-pressed={showVector} className="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--surface-hover)] text-[var(--text)] text-[11px] font-semibold hover:border-[var(--primary)]">
               {showVector ? 'Hide vector' : 'Show vector'}
             </button>
@@ -299,7 +299,7 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
                   y1={sy}
                   x2={width - padding}
                   y2={sy}
-                  stroke={isOrigin ? (colorMode === 'dark' ? '#94a3b8' : '#334155') : (colorMode === 'dark' ? '#1e293b' : '#e2e8f0')}
+                  stroke={isOrigin ? (colorMode === 'dark' ? '#cbd5e1' : '#334155') : (colorMode === 'dark' ? '#475569' : '#cbd5e1')}
                   strokeWidth={isOrigin ? 2.5 : 1}
                 />
                 {/* Axis Coordinate Numbers */}
@@ -443,7 +443,7 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
           )}
 
           {/* Translation Vector Arrow */}
-          {vector && (
+          {vector && showVector && (
             <g>
               <defs>
                 <marker id={`arrow-${arrowId}`} viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
