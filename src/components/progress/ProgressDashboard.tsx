@@ -39,7 +39,7 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({ onNavigate
             <span>Student Analytics & Records</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-black tracking-tight">
-            {view === 'mistakes' ? 'My Mistakes' : view === 'saved' ? 'Saved Questions' : 'My Progress & Exam Readiness'}
+            {view === 'mistakes' ? 'My Mistakes' : view === 'saved' ? 'Saved Questions' : 'My Progress'}
           </h1>
           <p className="text-xs sm:text-sm text-[var(--muted)] font-medium mt-1">
             {view === 'mistakes' 
@@ -56,7 +56,7 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({ onNavigate
             className="px-5 py-2.5 rounded-xl font-bold text-xs bg-[var(--primary)] text-white shadow-md hover:opacity-90 transition-all flex items-center space-x-1.5"
           >
             <Award className="w-4 h-4" />
-            <span>Take Mixed Exam</span>
+            <span>Start Mixed Practice</span>
           </button>
         </div>
       </div>
@@ -70,7 +70,7 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({ onNavigate
               <span className="text-xs font-bold text-[var(--muted)] uppercase tracking-wider block mb-2">Overall Syllabus</span>
               <div className="flex items-baseline space-x-2 mb-3">
                 <span className="text-4xl font-black text-[var(--primary)]">{overallProgressPercentage}%</span>
-                <span className="text-xs text-[var(--muted)] font-semibold">Mastered</span>
+                <span className="text-xs text-[var(--muted)] font-semibold">Complete</span>
               </div>
               <div className="w-full bg-[var(--surface-hover)] h-2.5 rounded-full overflow-hidden">
                 <div 
@@ -84,23 +84,23 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({ onNavigate
               <span className="text-xs font-bold text-[var(--muted)] uppercase tracking-wider block mb-2">Lessons Completed</span>
               <div className="flex items-baseline space-x-2 mb-3">
                 <span className="text-4xl font-black text-[var(--text)]">{completedLessons.length}</span>
-                <span className="text-xs text-[var(--muted)] font-semibold">of 28 Subtopics</span>
+                <span className="text-xs text-[var(--muted)] font-semibold">of 32 Lessons & Activities</span>
               </div>
               <span className="text-xs text-emerald-600 font-bold block">
-                {28 - completedLessons.length} remaining to finish curriculum
+                {32 - completedLessons.length} remaining to finish curriculum
               </span>
             </div>
 
             <div className="p-6 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs">
-              <span className="text-xs font-bold text-[var(--muted)] uppercase tracking-wider block mb-2">Latest Exam Score</span>
+              <span className="text-xs font-bold text-[var(--muted)] uppercase tracking-wider block mb-2">Best Practice Score</span>
               <div className="flex items-baseline space-x-2 mb-3">
                 <span className="text-4xl font-black text-amber-500">
                   {quizScores['final_assessment'] ? `${quizScores['final_assessment']}%` : '—'}
                 </span>
-                <span className="text-xs text-[var(--muted)] font-semibold">Paper 01/02</span>
+                <span className="text-xs text-[var(--muted)] font-semibold">Practice set</span>
               </div>
               <span className="text-xs text-[var(--muted)] font-medium block">
-                {quizScores['final_assessment'] ? 'Ready for CXC CSEC 2027' : 'Assessment pending'}
+                {quizScores['final_assessment'] ? 'Best score saved' : 'No practice score yet'}
               </span>
             </div>
           </div>
