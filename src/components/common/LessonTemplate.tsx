@@ -12,6 +12,26 @@ import { useProgress } from '../../context/ProgressContext';
 import { useCelebration } from './CelebrationContext';
 import { MathText } from '../math/MathText';
 
+const renderVectorNotation = (text: string, formatBarePairs = false): React.ReactNode => {
+  const pattern = formatBarePairs
+    ? /\\(?(-?\\d+(?:\\.\\d+)?),\\s*(-?\\d+(?:\\.\\d+)?)\\)?(?:ᵀ)?/g
+    : /\\b((?:(?:translation|inverse|forward|reverse|column)\\s+)?vector)\\s*(?:(?:is|=|by|of|:)\\s*)?\\(?(-?\\d+(?:\\.\\d+)?),\\s*(-?\\d+(?:\\.\\d+)?)\\)?(?:ᵀ)?/gi;
+  const pieces: React.ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  let key = 0;
+  while ((match = pattern.exec(text)) !== null) {
+    pieces.push(text.slice(lastIndex, match.index));
+    const vectorMath = `\\\\begin{pmatrix} ${match[formatBarePairs ? 1 : 2]} \\\\\\\\ ${match[formatBarePairs ? 2 : 3]} \\\\end{pmatrix}`;
+    if (!formatBarePairs) pieces.push(`${match[1]} `);
+    pieces.push(<MathText key={key++} math={vectorMath} />);
+    lastIndex = match.index + match[0].length;
+  }
+  if (!key) return text;
+  pieces.push(text.slice(lastIndex));
+  return <>{pieces}</>;
+};
+
 const lessonVideoFor = (lessonId: string) => {
   if (lessonId.startsWith('trans-')) return { title: 'Translations', url: 'https://www.youtube.com/watch?v=KBsM2nLChrk' };
   if (lessonId.startsWith('ref-')) return { title: 'Reflections', url: 'https://www.youtube.com/watch?v=GOR--JqCRA0' };
@@ -209,7 +229,7 @@ export const LessonTemplate: React.FC<LessonTemplateProps> = ({
 
               <div className="p-5 rounded-2xl bg-amber-500/10 border-l-4 border-amber-500 text-xs sm:text-sm">
                 <strong className="block font-bold text-amber-700 dark:text-amber-400 mb-1">Problem Statement:</strong>
-                <span className="text-[var(--text)] font-medium">{guidedExample.problemStatement}</span>
+                <span className="text-[var(--text)] font-medium">{renderVectorNotation(guidedExample.problemStatement)}</span>
               </div>
 
               <div className="space-y-3">
@@ -223,7 +243,7 @@ export const LessonTemplate: React.FC<LessonTemplateProps> = ({
                         Step {idx + 1}: {step.title}
                       </span>
                       <p className="text-xs sm:text-sm text-[var(--text)] font-medium leading-relaxed">
-                        {step.explanation}
+                        {renderVectorNotation(step.explanation)}
                       </p>
                       {step.math && (
                         <div className="pt-1.5 font-mono text-xs sm:text-sm font-bold text-[var(--primary)]">
@@ -339,7 +359,7 @@ export const LessonTemplate: React.FC<LessonTemplateProps> = ({
                   return (
                     <div key={qIdx} className="space-y-3">
                       <p className="font-bold text-xs sm:text-sm text-[var(--text)]">
-                        Q{qIdx + 1}. {q.question} {q.math && <MathText math={q.math} />}
+                        Q{qIdx + 1}. {renderVectorNotation(q.question)} {q.math && <MathText math={q.math} />}
                       </p>
                       <div className="space-y-2">
                         {q.options.map((opt, optIdx) => (
@@ -358,7 +378,7 @@ export const LessonTemplate: React.FC<LessonTemplateProps> = ({
                               onChange={() => setQuizAnswers(prev => ({ ...prev, [qIdx]: optIdx }))}
                               className="accent-[var(--primary)]"
                             />
-                            <span>{opt}</span>
+                            <span>{renderVectorNotation(opt, /(?:which|what)(?:\\s+is)?\\s+(?:the\\s+)?(?:translation\\s+)?vector\\b|vector notation|translation vector/i.test(q.question))}</span>
                           </label>
                         ))}
                       </div>
@@ -368,7 +388,7 @@ export const LessonTemplate: React.FC<LessonTemplateProps> = ({
                           isCorrect ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-700 dark:text-rose-300'
                         }`}>
                           {isCorrect ? '✅ Correct! ' : '❌ Incorrect. '}
-                          {q.explanation}
+                          {renderVectorNotation(q.explanation)}
                         </div>
                       )}
                     </div>
