@@ -189,7 +189,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     title: 'How to Approach CSEC Questions',
     subtitle: 'A clear checklist for complete transformation descriptions',
     whatYouWillLearn: [
-      'Follow the CSEC 3-step transformation identification flowchart.',
+      'Use the three-step guide to name a transformation.',
       'State the information needed for each transformation: vector, mirror line, centre and angle, or centre and scale factor.',
       'Avoid common fatal examination errors.'
     ],
@@ -226,7 +226,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
         question: 'A student writes: "The shape was shifted 3 units right and 2 units down." What would make this a clearer formal description?',
         options: ['Shift is not accepted; they must write Translation and use column vector notation', 'The math was incorrect', 'They needed to draw a ray', 'They needed to provide a matrix'],
         correctIndex: 0,
-        explanation: 'Name it as a translation and state the displacement as a column vector, for example (3, -2)ᵀ.'
+        explanation: 'Name the translation and write its vector as a column, for example (3, -2).'
       }
     ],
     prevPath: '/intro/congruency',
@@ -237,10 +237,10 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
   '/translations/points': {
     id: 'trans-points',
     title: 'Translating Points and Shapes',
-    subtitle: 'Forward mapping and finding original pre-images',
+    subtitle: 'Move points to their images, or work backwards',
     whatYouWillLearn: [
       'Translate individual coordinate points using vector addition.',
-      'Reverse a translation to find the original pre-image: Object = Image - Vector.',
+      'Work backwards from the image to find the original point: object = image − vector.',
       'Map multi-vertex polygons onto the coordinate plane.'
     ],
     conceptExplanation: 'To translate any point P(x, y) by vector (a, b)ᵀ, add a to x and add b to y. To reverse the process when given the image P\'(x\', y\') and vector (a, b)ᵀ, subtract the vector from the image.',
@@ -248,8 +248,8 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     gridConfig: {
       objectPolygon: [{ x: -3, y: 1 }, { x: -1, y: 1 }, { x: -3, y: 4 }],
       imagePolygon: [{ x: 1, y: -2 }, { x: 3, y: -2 }, { x: 1, y: 1 }],
-      objectLabel: 'Pre-image P',
-      imageLabel: "Image P'",
+      objectLabel: 'Object P',
+      imageLabel: "Image Q",
       vector: [4, -3],
       showConstructionRays: true
     },
@@ -330,7 +330,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
       'Graph translated figures on coordinate grids.',
       'Express displacement accurately using column vectors.'
     ],
-    conceptExplanation: 'Review all skills: translating vertices, determining displacement vectors from coordinates, reversing transformations, and writing a complete formal description.',
+    conceptExplanation: 'Review how to move vertices, find translation vectors, work backwards and describe each move clearly.',
     conceptMath:'\\begin{pmatrix} x\' \\\\ y\' \\end{pmatrix} = \\begin{pmatrix} x \\\\ y \\end{pmatrix} + \\begin{pmatrix} a \\\\ b \\end{pmatrix}',
     gridConfig: {
       objectPolygon: [{ x: 2, y: -3 }, { x: 5, y: -3 }, { x: 4, y: -1 }],
@@ -372,7 +372,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     whatYouWillLearn: [
       'Reflect across the x-axis (line y = 0): (x, y) -> (x, -y).',
       'Reflect across the y-axis (line x = 0): (x, y) -> (-x, y).',
-      'Reflect across arbitrary vertical line x = a and horizontal line y = b.'
+      'Reflect across any vertical mirror line x = a or horizontal mirror line y = b.'
     ],
     conceptExplanation: 'When reflecting in the x-axis, the x-coordinate stays unchanged and the y-coordinate changes sign. In the y-axis, the y-coordinate stays unchanged and x changes sign. For line x = a, the distance from x to a is reflected on the opposite side: x\' = 2a - x.',
     conceptMath:'\\text{x-axis: } (x, -y); \\quad \\text{y-axis: } (-x, y); \\quad x=a: (2a - x, y); \\quad y=b: (x, 2b - y)',
@@ -626,11 +626,11 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
   '/rotations/centres': {
     id: 'rot-centres',
     title: 'Rotations About Other Centres (h, k)',
-    subtitle: 'Pivoting shapes about non-origin points on the coordinate plane',
+    subtitle: 'Turn a shape around a point other than (0, 0)',
     whatYouWillLearn: [
-      'Rotate shapes about arbitrary coordinate centres (h, k).',
-      'Use the translate-rotate-translate method.',
-      'Use tracing paper or perpendicular vector methods.'
+      'Turn shapes around a chosen point, such as (h, k).',
+      'Move the shape to the origin, turn it, then move it back.',
+      'Use tracing paper or follow the coordinate steps.'
     ],
     conceptExplanation: 'When the centre of rotation is not the origin but (h, k), shift the coordinate system so (h, k) acts as the origin: (1) Subtract centre: (x - h, y - k), (2) Apply rotation rule, (3) Add centre back: (x\' + h, y\' + k).',
     conceptMath:'(x, y) \\xrightarrow{-(h, k)} (x-h, y-k) \\xrightarrow{\\text{rotate}} (X\', Y\') \\xrightarrow{+(h, k)} (X\'+h, Y\'+k)',
@@ -887,7 +887,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     subtitle: 'Inverted figures located on the opposite side of the centre',
     whatYouWillLearn: [
       'Understand negative scale factors: the image is inverted and on the opposite side of the centre.',
-      'Multiply displacement vectors by negative numbers: Vector(C -> A\') = k * Vector(C -> A).',
+      'A negative scale factor puts the image on the opposite side of the centre.',
       'Compare negative enlargement with combinations of enlargement and 180° rotation.'
     ],
     conceptExplanation: 'When k is negative, each image point lies on the opposite ray from the centre and its distance from the centre is multiplied by |k|. This is equivalent to a 180° rotation followed by an enlargement of scale factor |k|. For k = -1, it is exactly a 180° rotation about the centre.',
