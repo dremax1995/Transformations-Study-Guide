@@ -32,7 +32,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
       path: '/translations/understanding',
       icon: Move,
       color: '#2563EB',
-      description: 'Displacements across the coordinate plane specified by column vectors.',
+      description: 'Slide shapes across the grid using a column vector.',
       lessonCount: 5,
       subtopicIds: ['trans-understand', 'trans-vectors', 'trans-points', 'trans-properties', 'trans-practice'],
     },
@@ -42,7 +42,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
       path: '/reflections/understanding',
       icon: FlipHorizontal,
       color: '#047857',
-      description: 'Mirror transformations across standard axes, parallel, and diagonal lines.',
+      description: 'Flip shapes across horizontal, vertical or diagonal mirror lines.',
       lessonCount: 6,
       subtopicIds: ['ref-understand', 'ref-axes', 'ref-diagonal', 'ref-images', 'ref-properties', 'ref-practice'],
     },
@@ -52,7 +52,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
       path: '/rotations/understanding',
       icon: RotateCw,
       color: '#6D28D9',
-      description: 'Turns through specified angles about the origin or arbitrary centres (h, k).',
+      description: 'Turn shapes around a centre point by a chosen angle.',
       lessonCount: 6,
       subtopicIds: ['rot-understand', 'rot-origin', 'rot-centres', 'rot-identify', 'rot-properties', 'rot-practice'],
     },
@@ -62,7 +62,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
       path: '/enlargements/understanding',
       icon: Maximize,
       color: '#B45309',
-      description: 'Size scaling from a centre with positive, fractional, and negative factors.',
+      description: 'Make shapes larger or smaller from a centre point.',
       lessonCount: 7,
       subtopicIds: ['enl-understand', 'enl-greater', 'enl-fractional', 'enl-negative', 'enl-centre', 'enl-properties', 'enl-practice'],
     },
@@ -194,7 +194,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
             {continueInfo.topicTitle} · <span className="text-[var(--primary)] font-extrabold">{continueInfo.lessonTitle}</span>
           </h2>
           <p className="text-xs sm:text-sm text-[var(--muted)] font-medium">
-            Continue working through your curriculum milestones with step-by-step guidance.
+            Keep learning with step-by-step help.
           </p>
         </div>
         <div className="flex items-center space-x-4 shrink-0 w-full md:w-auto justify-between md:justify-end">
@@ -264,7 +264,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
       {/* 4. Interactive Examination & Laboratory Tools */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-xl font-black text-[var(--text)]">Interactive Examination Tools</h2>
+          <h2 className="text-xl font-black text-[var(--text)]">Practice and graph tools</h2>
           <span className="text-xs font-semibold text-[var(--muted)]">Exam Practice & Labs</span>
         </div>
 
@@ -280,7 +280,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
               <h3 className="font-bold text-sm text-[var(--text)]">Transformation Identification</h3>
             </div>
             <p className="text-xs text-[var(--muted)] leading-relaxed">
-              Use the coordinate grid to spot the move and work out the details for full marks.
+              Use the grid to name the move and work out its details.
             </p>
           </div>
 
@@ -310,7 +310,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
               <h3 className="font-bold text-sm text-[var(--text)]">Describe Fully Builder</h3>
             </div>
             <p className="text-xs text-[var(--muted)] leading-relaxed">
-              Step-by-step description wizard that validates all CSEC criteria before submission.
+              Build a full answer by naming the object, image and move details.
             </p>
           </div>
 
@@ -325,7 +325,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
               <h3 className="font-bold text-sm text-[var(--text)]">Interactive Laboratory</h3>
             </div>
             <p className="text-xs text-[var(--muted)] leading-relaxed">
-              Freeform coordinate workspace with draggable polygons and live transformation chains.
+              Move shapes on the grid and try more than one move.
             </p>
           </div>
         </div>
