@@ -549,12 +549,12 @@ export const CombinedTransformations: React.FC = () => {
             )}
             <div>
               <h3 className="font-black text-base">
-                {isCommutative ? 'These Transformations COMMUTE!' : 'NON-COMMUTATIVE: Order Alters the Result!'}
+                {isCommutative ? 'Same final image in either order for this object' : 'Different final images for this object'}
               </h3>
               <p className="text-xs mt-1 leading-relaxed opacity-90">
                 {isCommutative
-                  ? 'Applying T₁ then T₂ produces the exact same final coordinates as applying T₂ then T₁. (T₂ ∘ T₁ = T₁ ∘ T₂).'
-                  : 'Notice that final Image A differs from final Image B! In CSEC examination questions, always apply transformations in the exact sequence requested.'}
+                  ? 'For this object, applying T₁ then T₂ gives the same final coordinates as applying T₂ then T₁. This comparison alone does not show that the transformations commute for every possible object.'
+                  : 'The final images differ for this object when the order is reversed. In CSEC examination questions, always apply transformations in the exact sequence requested.'}
               </p>
             </div>
           </div>
