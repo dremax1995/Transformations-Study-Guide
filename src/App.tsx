@@ -247,7 +247,7 @@ export default function App() {
           examApproach={[
             'Add the top number of the vector to x.',
             'Add the bottom number of the vector to y.',
-            'State both the word "Translation" and the column vector for full CSEC marks.'
+            'Name the translation and give its vector in column notation.'
           ]}
           quizQuestions={[
             {
