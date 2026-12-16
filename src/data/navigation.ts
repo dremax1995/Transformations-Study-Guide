@@ -171,6 +171,12 @@ export const navigationGroups: NavGroup[] = [
         path: '/assessment',
       },
       {
+        id: 'past-papers',
+        title: 'CSEC Past Paper Practice',
+        iconName: 'FileText',
+        path: '/past-papers',
+      },
+      {
         id: 'mistakes',
         title: 'My Mistakes',
         iconName: 'AlertCircle',
@@ -192,12 +198,6 @@ export const navigationGroups: NavGroup[] = [
         id: 'settings',
         title: 'Settings',
         iconName: 'Settings',
-        path: '/settings',
-      },
-      {
-        id: 'appearance',
-        title: 'Appearance',
-        iconName: 'Palette',
         path: '/settings',
       },
     ],
