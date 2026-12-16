@@ -41,7 +41,7 @@ const CHALLENGES: ChallengeItem[] = [
       { text: 'Vector', math: '\\begin{pmatrix} 9 \\\\ 2 \\end{pmatrix}', isCorrect: false },
       { text: 'Vector', math: '\\begin{pmatrix} -4 \\\\ 5 \\end{pmatrix}', isCorrect: false },
     ],
-    explanation: 'Displacement = Image - Object. Horizontal: 7 - 2 = 5. Vertical: -1 - 3 = -4. The vector is (5, -4)ᵀ.',
+    explanation: 'Displacement = Image - Object. Horizontal: 6 - 1 = 5. Vertical: -2 - 2 = -4. The vector is (5, -4)ᵀ.',
     goldenRule: '\\text{Vector} = \\text{Image} - \\text{Object}',
   },
   {
