@@ -514,6 +514,7 @@ export default function App() {
               height={420}
             />
           }
+          graphCanDrag={subtopic.id === 'intro-plane'}
           guidedExample={subtopic.guidedExample}
           examApproach={subtopic.examApproach}
           commonMistakes={subtopic.commonMistakes}
