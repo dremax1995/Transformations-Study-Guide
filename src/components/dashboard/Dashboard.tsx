@@ -5,6 +5,7 @@
 
 import React, { useState } from 'react';
 import { useProgress } from '../../context/ProgressContext';
+import { useCelebration } from '../common/CelebrationContext';
 import { 
   Move, FlipHorizontal, RotateCw, Maximize, Layers, Cpu, Award, 
   ArrowRight, BookOpen, CheckCircle2, Zap, BarChart2, Sparkles, Check,
@@ -385,6 +386,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
                   key={opt.val}
                   onClick={() => {
                     setDailyAnswer(opt.val);
+                    if (opt.correct) celebrate();
                     setDailySubmitted(true);
                   }}
                   className="w-full text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-xs font-semibold flex items-center justify-between transition-all"
