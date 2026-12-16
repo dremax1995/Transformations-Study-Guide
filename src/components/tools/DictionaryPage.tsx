@@ -7,6 +7,10 @@ import React, { useMemo, useState } from 'react';
 import { BookOpen, Search } from 'lucide-react';
 
 const terms = [
+  { term: 'Anticlockwise', meaning: 'Turning in the opposite direction to a clock’s hands.' },
+  { term: 'Clockwise', meaning: 'Turning in the same direction as a clock’s hands.' },
+  { term: 'Column vector', meaning: 'Two numbers written one above the other. For a translation, the top number moves x and the bottom number moves y.' },
+  { term: 'Corresponding vertices', meaning: 'Corners that match on the object and its image.' },
   { term: 'Angle', meaning: 'The amount of turn between two lines or sides.' },
   { term: 'Centre of enlargement', meaning: 'The fixed point from which an enlargement moves each point.' },
   { term: 'Centre of rotation', meaning: 'The fixed point around which a shape turns.' },
@@ -16,6 +20,11 @@ const terms = [
   { term: 'Image', meaning: 'The new point or shape after a transformation.' },
   { term: 'Mirror line', meaning: 'The line a shape flips across in a reflection.' },
   { term: 'Object', meaning: 'The original point or shape before it moves or changes.' },
+  { term: 'Origin', meaning: 'The point (0, 0) where the x-axis and y-axis meet.' },
+  { term: 'Perpendicular', meaning: 'Two lines that meet at a right angle (90°).' },
+  { term: 'Perpendicular bisector', meaning: 'A line that cuts a line segment in half at a right angle.' },
+  { term: 'Quadrant', meaning: 'One of the four sections of the coordinate grid.' },
+  { term: 'Right angle', meaning: 'A 90° angle, like the corner of a square.' },
   { term: 'Orientation', meaning: 'The order you meet the corners as you go around a shape.' },
   { term: 'Reflection', meaning: 'A flip across a mirror line.' },
   { term: 'Rotation', meaning: 'A turn around a fixed centre.' },
