@@ -20,19 +20,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v1
       - name: Install dependencies
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci
-          else
-            npm install
-          fi
+        run: bun install
       - name: Build production bundle
-        run: npm run build
+        run: bun run build
       - name: Disable Jekyll processing
         run: touch dist/.nojekyll
       - name: Setup Pages
