@@ -13,12 +13,15 @@ export interface SubtopicLessonConfig {
   whatYouWillLearn: string[];
   conceptExplanation: string;
   conceptMath?: string;
+  visualType?: 'congruency-similarity';
   properties?: string[];
   gridConfig: {
     objectPolygon: Point[];
     imagePolygon: Point[];
     objectLabel?: string;
     imageLabel?: string;
+    objectVertexLabels?: string[];
+    imageVertexLabels?: string[];
     vector?: [number, number];
     mirrorLine?: { type: 'axis' | 'vertical' | 'horizontal' | 'diagonal'; value?: number; name?: string };
     centrePoint?: Point;
@@ -58,16 +61,16 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     gridConfig: {
       objectPolygon: [{ x: 2, y: 1 }, { x: 5, y: 1 }, { x: 3, y: 4 }],
       imagePolygon: [{ x: -5, y: 1 }, { x: -2, y: 1 }, { x: -4, y: 4 }],
-      objectLabel: 'Quad I',
-      imageLabel: 'Quad II',
+      objectLabel: 'Quadrant I Shape',
+      imageLabel: 'Quadrant II Shape',
       showConstructionRays: false,
     },
     guidedExample: {
-      problemStatement: 'State the quadrant and coordinates of the midpoint between A(-4, 2) and B(2, -6).',
+      problemStatement: 'State the quadrant and coordinates of the midpoint between $A(-4, 2)$ and $B(2, -6)$.',
       steps: [
-        { title: 'Calculate midpoint x-coordinate', explanation: 'x = (-4 + 2) / 2 = -2 / 2 = -1.' },
-        { title: 'Calculate midpoint y-coordinate', explanation: 'y = (2 + -6) / 2 = -4 / 2 = -2.' },
-        { title: 'Determine quadrant', explanation: 'Both coordinates are negative: (-1, -2) lies in Quadrant III.', math: 'M(-1, -2) \\in \\text{Quadrant III}' }
+        { title: 'Calculate midpoint x-coordinate', explanation: 'Average the x-values: $x = \\frac{-4 + 2}{2} = \\frac{-2}{2} = -1$.' },
+        { title: 'Calculate midpoint y-coordinate', explanation: 'Average the y-values: $y = \\frac{2 + (-6)}{2} = \\frac{-4}{2} = -2$.' },
+        { title: 'Determine quadrant', explanation: 'Both coordinates are negative, so $M(-1, -2)$ lies in Quadrant III.', math: 'M(-1, -2) \\in \\text{Quadrant III}' }
       ]
     },
     examApproach: [
@@ -91,44 +94,46 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     title: 'Which Way a Shape Faces',
     subtitle: 'Spot when a shape has flipped',
     whatYouWillLearn: [
-      'Follow the corners in the order they are labelled.',
-      'Tell whether a move keeps the shape facing the same way or flips it.',
-      'Use a flip to help spot a reflection.'
+      'Follow the corners in matching letter order (for example, A to B to C, then P to Q to R).',
+      'Tell whether a transformation keeps the shape facing the same way or flips it.',
+      'Use a flip in vertex order to spot a reflection immediately.'
     ],
-    conceptExplanation: 'To check whether a shape has flipped, trace its corners in order. A translation, turn, or enlargement keeps the corner order. A reflection flips it. A scale factor of 0 shrinks the shape to a point.',
-    conceptMath:'\\text{Direct: } A \\to B \\to C \\text{ is ACW} \\implies A\' \\to B\' \\to C\' \\text{ is ACW}',
+    conceptExplanation: 'Orientation is the direction you go around a shape when following its matching corners in order. Put your finger on the first corner, move to the second, then the third. On Object ABC on the grid, moving $A \\to B \\to C$ goes anticlockwise. On its mirror image PQR, moving through the matching corners $P \\to Q \\to R$ goes clockwise. Whenever the direction reverses (from anticlockwise to clockwise, or clockwise to anticlockwise), the shape has been flipped by a reflection. Slides (translations), turns (rotations), and enlargements keep the corner order the same.',
+    conceptMath: '\\text{Same way: } A \\to B \\to C \\text{ (ACW)} \\implies \\text{Image stays ACW} \\qquad \\text{Flipped: } A \\to B \\to C \\text{ (ACW)} \\implies P \\to Q \\to R \\text{ (CW)}',
     properties: [
-      'Translations: the shape slides without flipping',
-      'Rotations: the shape turns without flipping',
-      'Reflections: the shape flips over the mirror line',
-      'Enlargements change size. A negative scale factor puts the image on the other side of the centre.'
+      'Translations: slide the shape without turning or flipping, so vertex order stays the same.',
+      'Rotations: turn the shape around a centre, so vertex order stays the same.',
+      'Reflections: flip the shape across a mirror line, reversing vertex order (clockwise becomes anticlockwise).',
+      'Enlargements: change size while keeping the vertex order the same.'
     ],
     gridConfig: {
       objectPolygon: [{ x: 1, y: 1 }, { x: 4, y: 1 }, { x: 2, y: 4 }],
       imagePolygon: [{ x: -1, y: 1 }, { x: -4, y: 1 }, { x: -2, y: 4 }],
       objectLabel: 'Object ABC',
-      imageLabel: 'Flipped image PQR',
+      imageLabel: 'Image PQR',
+      objectVertexLabels: ['A', 'B', 'C'],
+      imageVertexLabels: ['P', 'Q', 'R'],
       mirrorLine: { type: 'axis', name: 'y-axis' },
       showConstructionRays: true
     },
     guidedExample: {
-      problemStatement: 'Triangle ABC is mapped onto Triangle A\'B\'C\'. Vertices A, B, C are ordered clockwise, but A\', B\', C\' are ordered anticlockwise. Side lengths are unchanged. What type of transformation has taken place?',
+      problemStatement: 'Triangle ABC is mapped onto Triangle PQR on the grid, where A maps to P, B maps to Q, and C maps to R. Both triangles have the same side lengths. Moving $A \\to B \\to C$ goes anticlockwise, while moving $P \\to Q \\to R$ goes clockwise. What type of transformation took place?',
       steps: [
-        { title: 'Check the size', explanation: 'The side lengths stay the same.' },
-        { title: 'Check if it flipped', explanation: 'The corners now go anticlockwise instead of clockwise.' },
-        { title: 'Name the move', explanation: 'A reflection flips a shape and keeps its size the same.' }
+        { title: 'Compare size and shape', explanation: 'Object ABC and Image PQR have the exact same side lengths and angles.' },
+        { title: 'Trace the corner order', explanation: 'From $A(1, 1) \\to B(4, 1) \\to C(2, 4)$ goes anticlockwise. On the image, $P(-1, 1) \\to Q(-4, 1) \\to R(-2, 4)$ goes clockwise.' },
+        { title: 'Identify the transformation', explanation: 'Because the vertex order reversed while the size stayed the same, the shape was flipped by a reflection across the y-axis.' }
       ]
     },
     examApproach: [
-      'Trace your finger along A -> B -> C on the object, then A\' -> B\' -> C\' on the image.',
-      'If the direction flips from clockwise to anticlockwise, it is definitely a reflection.'
+      'Place your pencil on the first corner of the object and trace A -> B -> C to see whether it goes clockwise or anticlockwise.',
+      'Trace the matching corners on the image (P -> Q -> R or A\' -> B\' -> C\'). If the direction reverses, it is a reflection.'
     ],
     quizQuestions: [
       {
-        question: 'Which move flips the shape?',
-        options: ['Translation', 'Rotation', 'Reflection', 'Positive Enlargement'],
+        question: 'When tracing corners in matching order, which transformation flips the shape so clockwise becomes anticlockwise?',
+        options: ['Translation', 'Rotation', 'Reflection', 'Enlargement'],
         correctIndex: 2,
-        explanation: 'A reflection makes a mirror image, so the order of the corners goes the other way.'
+        explanation: 'A reflection produces a mirror image, so tracing matching corners goes in the opposite direction.'
       }
     ],
     prevPath: '/intro/plane',
@@ -140,48 +145,67 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     title: 'Same Size or Similar Shape',
     subtitle: 'What stays the same and what can change',
     whatYouWillLearn: [
-      'Learn that “congruent” means the same size and the same shape.',
-      'Learn that similar shapes look the same but can be different sizes.',
-      'See which moves keep the same size.'
+      'Recognise that congruent shapes have the exact same shape and the exact same size.',
+      'Recognise that similar shapes have the same interior angles but can be different sizes.',
+      'Identify when two shapes are similar but not congruent.'
     ],
-    conceptExplanation: '“Congruent” means same size and same shape. “Similar” means same shape, but the sizes may differ. Slides, flips and turns keep the size the same.',
-    conceptMath:'\\text{Same size and shape: } AB = A\'B\', \\quad \\text{Similarity: } \\frac{A\'B\'}{AB} = |k|',
+    conceptExplanation: 'Two shapes are congruent when they are an exact match in both shape and size — all matching side lengths are equal and all matching interior angles are equal. Two shapes are similar when they are the same shape (all matching interior angles are equal), even if one shape is larger or smaller than the other. Notice an important rule: if two shapes have all the same interior angles but are different sizes, they are similar, NOT congruent.',
+    visualType: 'congruency-similarity',
     properties: [
-      'Translations, reflections, and rotations keep the same size and shape.',
-      'An enlargement keeps the same shape. If |k| = 1, the image is the same size too.',
-      'The area changes by the scale factor squared (k²).'
+      'Congruent shapes: equal matching angles AND equal matching side lengths (same shape, same size).',
+      'Similar shapes: equal matching angles and sides scaled by the same number (same shape, size may differ).',
+      'All congruent shapes are also similar, because their scale factor is 1.',
+      'Shapes with equal interior angles and different sizes are similar, not congruent.'
     ],
     gridConfig: {
       objectPolygon: [{ x: 1, y: 1 }, { x: 3, y: 1 }, { x: 1, y: 3 }],
       imagePolygon: [{ x: 2, y: 2 }, { x: 6, y: 2 }, { x: 2, y: 6 }],
-      objectLabel: 'Object (Area 2)',
-      imageLabel: 'Image (Area 8)',
+      objectLabel: 'Original Triangle (Sides 2, 2, 2√2)',
+      imageLabel: 'Similar Triangle (Sides 4, 4, 4√2)',
+      objectVertexLabels: ['A', 'B', 'C'],
+      imageVertexLabels: ['P', 'Q', 'R'],
       centrePoint: { x: 0, y: 0 },
       centreLabel: 'Centre (0,0)',
       showConstructionRays: true
     },
     guidedExample: {
-      problemStatement: 'Triangle T has side lengths 3 cm, 4 cm and 5 cm. Its image T\' has side lengths 6 cm, 8 cm and 10 cm. Are they the same size, or the same shape but a different size? Use the words congruent or similar, and find the scale factor.',
+      problemStatement: 'Triangle T has side lengths 3 cm, 4 cm and 5 cm. Triangle U has the same interior angles, with side lengths 6 cm, 8 cm and 10 cm. Are T and U congruent or similar? Find the ratio comparing their sides.',
       steps: [
-        { title: 'Compare side ratios', explanation: '6/3 = 8/4 = 10/5 = 2. Sides are in a constant ratio of 2.' },
-        { title: 'Compare the sizes', explanation: 'The side lengths differ, but they all grow by the same factor. The shapes are similar, but not the same size.' },
-        { title: 'State scale factor', explanation: 'Scale factor k = 2.' }
+        { title: 'Compare matching side ratios', explanation: 'Divide each side of U by the matching side of T: $\\frac{6}{3} = \\frac{8}{4} = \\frac{10}{5} = 2$. Every side is multiplied by $2$.' },
+        { title: 'Check angles and size', explanation: 'Both triangles have the exact same interior angles, so they have the same shape, but Triangle U is twice as wide and twice as tall.' },
+        { title: 'Conclude congruent or similar', explanation: 'Because the interior angles are equal but the sizes are different, Triangle T and Triangle U are similar, not congruent.' }
       ]
     },
     examApproach: [
-      'An enlargement preserves lengths only when |k| = 1; k = 1 leaves the figure unchanged and k = -1 gives a half-turn about the centre.',
-      'When corresponding lengths differ by a common positive ratio, check whether a single centre and signed scale factor map the object to the image.'
+      'Check the interior angles first: if they do not match, the shapes are neither congruent nor similar.',
+      'Next check the matching side lengths: if all ratios equal $1$, the shapes are congruent; if all ratios equal another constant like $2$ or $\\frac{1}{2}$, they are similar but not congruent.'
     ],
     quizQuestions: [
       {
-        question: 'Which move changes the side lengths of the shape?',
-        options: ['Translation by (3, 2)ᵀ', 'Reflection in y = x', 'Enlargement by scale factor 3', 'Rotation 180°'],
-        correctIndex: 2,
-        explanation: 'An enlargement with scale factor 3 makes each side three times as long.'
+        question: 'Two triangles have the exact same interior angles (30°, 60°, and 90°), but the second triangle has sides twice as long as the first. How should you describe them?',
+        options: [
+          'Similar, but not congruent',
+          'Congruent, because the angles match',
+          'Neither similar nor congruent',
+          'Congruent only if flipped'
+        ],
+        correctIndex: 0,
+        explanation: 'Equal interior angles give the same shape (similar), while different side lengths mean they are different sizes (not congruent).'
+      },
+      {
+        question: 'Which statement describes two congruent shapes?',
+        options: [
+          'Same shape and exact same size',
+          'Same interior angles but one is larger',
+          'Same area only, with different angles',
+          'Different angles and different side lengths'
+        ],
+        correctIndex: 0,
+        explanation: 'Congruent shapes match completely in both shape (angles) and size (side lengths).'
       }
     ],
     prevPath: '/intro/orientation',
-    nextPath: '/intro/approach'
+    nextPath: '/translations/understanding'
   },
 
   '/intro/approach': {
@@ -189,48 +213,57 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     title: 'How to Approach CSEC Questions',
     subtitle: 'A clear checklist for complete transformation descriptions',
     whatYouWillLearn: [
-      'Use the three-step guide to name a transformation.',
-      'State the information needed for each transformation: vector, mirror line, centre and angle, or centre and scale factor.',
-      'Avoid common exam mistakes.'
+      'Identify both the object and the image before naming the transformation.',
+      'State every detail required for Translations, Reflections, Rotations, and Enlargements.',
+      'Avoid the most common CSEC Paper 02 mark losses.'
     ],
-    conceptExplanation: 'A full answer names the move and gives the details needed for that move. Use the checklist below to make your answer clear.',
-    conceptMath:'\\text{Translation: Vector } \\begin{pmatrix} a \\\\ b \\end{pmatrix}; \\quad \\text{Reflection: Mirror Line } L; \\quad \\text{Rotation: Centre, Angle, Direction}',
+    conceptExplanation: 'A complete CSEC answer must clearly state the object, the image, the single transformation name, and all required geometric details for that transformation. Never omit the object and image names, and always write translation vectors as column vectors.',
+    conceptMath: '\\text{Translation: Vector } \\begin{pmatrix} a \\\\ b \\end{pmatrix}; \\quad \\text{Reflection: Mirror Line } L; \\quad \\text{Rotation: Centre, Angle, Direction}; \\quad \\text{Enlargement: Centre, Scale Factor } k',
     properties: [
-      'Translation: name it and give the vector in column notation.',
-      'Reflection: name it and state the mirror line.',
-      'Rotation: give the centre, angle and direction.',
-      'Enlargement: give the centre and signed scale factor k.'
+      'Object & Image: explicitly name which shape is the object and which is the image (e.g. maps $T$ onto $T\'$).',
+      'Translation: state "Translation", the object and image, and the column vector $\\begin{pmatrix} a \\\\ b \\end{pmatrix}$.',
+      'Reflection: state "Reflection", the object and image, and the exact mirror line equation (e.g. $x = 2$ or $y = -x$).',
+      'Rotation: state "Rotation", the object and image, the centre $(h, k)$, the angle, and direction (clockwise or anticlockwise).',
+      'Enlargement: state "Enlargement", the object and image, the centre $(h, k)$, and the signed scale factor $k$ (including negative or fractional $k$).'
     ],
     gridConfig: {
       objectPolygon: [{ x: 1, y: 1 }, { x: 4, y: 1 }, { x: 1, y: 3 }],
       imagePolygon: [{ x: 4, y: 2 }, { x: 7, y: 2 }, { x: 4, y: 4 }],
-      objectLabel: 'T',
-      imageLabel: "T'",
+      objectLabel: 'Object T',
+      imageLabel: "Image T'",
+      objectVertexLabels: ['A', 'B', 'C'],
+      imageVertexLabels: ["A'", "B'", "C'"],
       vector: [3, 1],
       showConstructionRays: true
     },
     guidedExample: {
-      problemStatement: 'Describe fully the single transformation that maps T onto T\'.',
+      problemStatement: 'Describe fully the single transformation that maps Object $T$ onto Image $T\'$.',
       steps: [
-        { title: 'Check size and whether the shape flipped', explanation: 'T and T\' are the same size. The shape has not flipped or turned, so the move is a translation.' },
-        { title: 'Find the translation vector', explanation: 'Corresponding vertex (1, 1) -> (4, 2). Change in x = 4 - 1 = 3; change in y = 2 - 1 = 1.' },
-        { title: 'Write complete description', explanation: 'Translation by vector (3, 1)ᵀ.', math: '\\text{Translation by vector } \\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix}' }
+        { title: 'Name the object and image and check size', explanation: 'Object $T$ maps onto Image $T\'$. Both shapes are congruent and face the same way without turning or flipping, so it is a translation.' },
+        { title: 'Find the column vector', explanation: 'Compare matching vertices: $A(1, 1) \\to A\'(4, 2)$. Horizontal change $= 4 - 1 = 3$; vertical change $= 2 - 1 = 1$.' },
+        { title: 'Write complete description', explanation: 'A translation of Object $T$ onto Image $T\'$ by the column vector:', math: '\\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix}' }
       ]
     },
     examApproach: [
+      'Always state both the object and the image in your final sentence (for example, "maps triangle T onto triangle T\'").',
       'Never write two transformations when asked for a SINGLE transformation.',
-      'Never write "turn" for rotation, "slide" for translation, or "flip" for reflection.'
+      'For Enlargements, always check whether the image is upside down on the other side of the centre (negative $k$) or smaller than the object (fractional $k$).'
     ],
     quizQuestions: [
       {
-        question: 'A student writes: "The shape was shifted 3 units right and 2 units down." What would make this a clearer formal description?',
-        options: ['Shift is not accepted; they must write Translation and use column vector notation', 'The math was incorrect', 'They needed to draw a ray', 'They needed to provide a matrix'],
+        question: 'A student writes: "The shape was shifted 3 units right and 2 units down." What two things are missing for full CSEC marks?',
+        options: [
+          'They must name the object and image, write "Translation", and give the column vector $\\begin{pmatrix} 3 \\\\ -2 \\end{pmatrix}$',
+          'They needed to give an angle and direction',
+          'They needed to draw enlargement rays from the origin',
+          'They needed to provide a transformation matrix'
+        ],
         correctIndex: 0,
-        explanation: 'Name the translation and write its x-move above its y-move in a column.'
+        explanation: 'Use the formal word Translation, state both the object and image, and write the movement as a stacked column vector.'
       }
     ],
-    prevPath: '/intro/congruency',
-    nextPath: '/translations/understanding'
+    prevPath: '/enlargements/practice',
+    nextPath: '/assessment'
   },
 
   // 2. Translations Subtopics
@@ -243,7 +276,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
       'Work backwards from the image to find the original point: object = image − vector.',
       'Map multi-vertex polygons onto the coordinate plane.'
     ],
-    conceptExplanation: 'To translate any point P(x, y) by vector (a, b)ᵀ, add a to x and add b to y. To reverse the process when given the image P\'(x\', y\') and vector (a, b)ᵀ, subtract the vector from the image.',
+    conceptExplanation: 'To translate any point $P(x, y)$ by column vector $\\begin{pmatrix} a \\\\ b \\end{pmatrix}$, add $a$ to $x$ and add $b$ to $y$. To reverse the process when given the image $P\'(x\', y\')$ and column vector $\\begin{pmatrix} a \\\\ b \\end{pmatrix}$, subtract the vector from the image.',
     conceptMath:'(x\', y\') = (x + a, y + b) \\iff (x, y) = (x\' - a, y\' - b)',
     gridConfig: {
       objectPolygon: [{ x: -3, y: 1 }, { x: -1, y: 1 }, { x: -3, y: 4 }],
@@ -254,7 +287,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
       showConstructionRays: true
     },
     guidedExample: {
-      problemStatement: 'Point B\'(1, 5) is the image of B after translation by vector (-3, 4). Find the coordinates of B.',
+      problemStatement: 'Point $B\'(1, 5)$ is the image of $B$ after translation by column vector $\\begin{pmatrix} -3 \\\\ 4 \\end{pmatrix}$. Find the coordinates of $B$.',
       steps: [
         { title: 'Set up reverse equation', explanation: 'Object = Image - Vector.' },
         { title: 'Calculate x-coordinate', explanation: 'x = 1 - (-3) = 1 + 3 = 4.' },
@@ -268,7 +301,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     ],
     quizQuestions: [
       {
-        question: 'If the image of point Q is Q\'(2, -3) under translation vector (5, -1), what is point Q?',
+        question: 'If the image of point Q is $Q\'(2, -3)$ under translation vector $\\begin{pmatrix} 5 \\\\ -1 \\end{pmatrix}$, what is point Q?',
         options: ['(-3, -2)', '(7, -4)', '(3, 2)', '(-3, -4)'],
         correctIndex: 0,
         explanation: 'Q = (2 - 5, -3 - (-1)) = (-3, -2).'
@@ -298,11 +331,11 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
       showConstructionRays: true
     },
     guidedExample: {
-      problemStatement: 'Point A(-4, -2) moves to A(1, 1). Check whether point B(-1, -2) moves to B(4, 1) under the same translation.',
+      problemStatement: 'Point $A(-4, -2)$ moves to $A\'(1, 1)$. Check whether point $B(-1, -2)$ moves to $B\'(4, 1)$ under the same translation.',
       steps: [
-        { title: 'Find the vector from A', explanation: 'The x-value changes by 1 - (-4) = 5. The y-value changes by 1 - (-2) = 3.' },
-        { title: 'Check point B', explanation: 'B(-1, -2) + (5, 3) = (4, 1), so it matches the given image point.' },
-        { title: 'Conclude', explanation: 'Both points move by the same vector, so the translation is consistent.' }
+        { title: 'Find the vector from A', explanation: 'The x-value changes by $1 - (-4) = 5$. The y-value changes by $1 - (-2) = 3$, giving column vector $\\begin{pmatrix} 5 \\\\ 3 \\end{pmatrix}$.' },
+        { title: 'Check point B', explanation: 'Add $\\begin{pmatrix} 5 \\\\ 3 \\end{pmatrix}$ to $B(-1, -2)$: $(-1 + 5, -2 + 3) = (4, 1)$, so it matches $B\'$.' },
+        { title: 'Conclude', explanation: 'Both points move by the same column vector, so the translation is consistent.' }
       ]
     },
     examApproach: [
@@ -311,10 +344,15 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     ],
     quizQuestions: [
       {
-        question: 'A(1, 2) maps to A(4, 0), and B(3, 2) maps to B(6, 0). What translation vector moves both points?',
-        options: ['(3, -2)', '(-3, 2)', '(4, 0)', '(2, 3)'],
+        question: 'A(1, 2) maps to A\'(4, 0), and B(3, 2) maps to B\'(6, 0). What translation vector moves both points?',
+        options: [
+          '$\\begin{pmatrix} 3 \\\\ -2 \\end{pmatrix}$',
+          '$\\begin{pmatrix} -3 \\\\ 2 \\end{pmatrix}$',
+          '$\\begin{pmatrix} 4 \\\\ 0 \\end{pmatrix}$',
+          '$\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}$'
+        ],
         correctIndex: 0,
-        explanation: 'Both points move 3 units right and 2 units down, so write 3 above -2 in the translation vector.'
+        explanation: 'Both points move 3 units right and 2 units down, giving column vector $\\begin{pmatrix} 3 \\\\ -2 \\end{pmatrix}$.'
       }
     ],
     prevPath: '/translations/points',
@@ -346,18 +384,23 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
         { title: 'Pick corresponding vertex', explanation: '(2, -3) maps to (-2, 2).' },
         { title: 'Find horizontal change', explanation: '-2 - 2 = -4.' },
         { title: 'Find vertical change', explanation: '2 - (-3) = 5.' },
-        { title: 'Write column vector', explanation: 'Vector is (-4, 5)ᵀ.', math: '\\begin{pmatrix} -4 \\\\ 5 \\end{pmatrix}' }
+        { title: 'Write column vector', explanation: 'The column vector is:', math: '\\begin{pmatrix} -4 \\\\ 5 \\end{pmatrix}' }
       ]
     },
     examApproach: [
-      'Write the vector in vertical column brackets. Writing ( -4, 5 ) horizontally may cost 1 mark.'
+      'Write the vector in vertical column brackets like $\\begin{pmatrix} -4 \\\\ 5 \\end{pmatrix}$. Writing $(-4, 5)$ horizontally may cost 1 mark.'
     ],
     quizQuestions: [
       {
         question: 'Which vector translates point (-1, 4) to (3, -2)?',
-        options: ['(4, -6)ᵀ', '(-4, 6)ᵀ', '(2, 2)ᵀ', '(4, 2)ᵀ'],
+        options: [
+          '$\\begin{pmatrix} 4 \\\\ -6 \\end{pmatrix}$',
+          '$\\begin{pmatrix} -4 \\\\ 6 \\end{pmatrix}$',
+          '$\\begin{pmatrix} 2 \\\\ 2 \\end{pmatrix}$',
+          '$\\begin{pmatrix} 4 \\\\ 2 \\end{pmatrix}$'
+        ],
         correctIndex: 0,
-        explanation: '3 - (-1) = 4; -2 - 4 = -6. Vector is (4, -6)ᵀ.'
+        explanation: '$3 - (-1) = 4$ horizontally and $-2 - 4 = -6$ vertically, giving $\\begin{pmatrix} 4 \\\\ -6 \\end{pmatrix}$.'
       }
     ],
     prevPath: '/translations/properties',
@@ -473,20 +516,20 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
       problemStatement: 'A(1, 4) is reflected onto A\'(5, 4). Find the equation of the mirror line.',
       steps: [
         { title: 'Examine coordinate changes', explanation: 'y is constant at 4; x changes from 1 to 5.' },
-        { title: 'Find midpoint of x', explanation: 'x = (1 + 5) / 2 = 6 / 2 = 3.' },
-        { title: 'State line equation', explanation: 'The line is vertical: x = 3.' }
+        { title: 'Find midpoint of x', explanation: '$x = \\frac{1 + 5}{2} = \\frac{6}{2} = 3$.' },
+        { title: 'State line equation', explanation: 'The line is vertical: $x = 3$.' }
       ]
     },
     examApproach: [
-      'If y-coordinates are equal, the mirror line is vertical: x = (x1 + x2)/2.',
-      'If x-coordinates are equal, the mirror line is horizontal: y = (y1 + y2)/2.'
+      'If y-coordinates are equal, the mirror line is vertical: $x = \\frac{x_1 + x_2}{2}$.',
+      'If x-coordinates are equal, the mirror line is horizontal: $y = \\frac{y_1 + y_2}{2}$.'
     ],
     quizQuestions: [
       {
         question: 'Point (3, 7) maps to (3, -1) under a reflection. What is the equation of the mirror line?',
         options: ['y = 3', 'x = 3', 'y = 4', 'y = 0'],
         correctIndex: 0,
-        explanation: 'x is unchanged. Midpoint of y: (7 + (-1))/2 = 3. The mirror line is y = 3.'
+        explanation: 'x is unchanged. Midpoint of y: $\\frac{7 + (-1)}{2} = 3$. The mirror line is $y = 3$.'
       }
     ],
     prevPath: '/reflections/diagonal',
@@ -751,7 +794,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
         explanation: 'A rotation keeps each point the same distance from its centre.'
       }
     ],
-    prevPath: '/rotations/centres',
+    prevPath: '/rotations/identify',
     nextPath: '/rotations/practice'
   },
 
@@ -788,7 +831,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     quizQuestions: [
       {
         question: 'Which transformation maps both (4, -1) to (1, 4) and (2, 1) to (-1, 2)?',
-        options: ['Rotation 90° anticlockwise about (0,0)', 'Rotation 90° clockwise about (0,0)', 'Reflection in y = -x', 'Translation by (-3, 5)ᵀ'],
+        options: ['Rotation 90° anticlockwise about (0,0)', 'Rotation 90° clockwise about (0,0)', 'Reflection in y = -x', 'Translation by $\\begin{pmatrix} -3 \\\\ 5 \\end{pmatrix}$'],
         correctIndex: 0,
         explanation: 'A 90° anticlockwise rotation maps (x, y) to (-y, x), giving (1, 4) and (-1, 2). The second point rules out the translation that would also map the first point.'
       }
@@ -807,7 +850,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
       'Draw construction rays from centre through object to image.',
       'Verify that distance from centre to image vertex is k times the distance to object vertex.'
     ],
-    conceptExplanation: 'When k > 1, the image is larger than the object and lies further from the centre on the same side of the centre. Each image point satisfies: Vector(Centre -> Image) = k * Vector(Centre -> Object).',
+    conceptExplanation: 'When $k > 1$, the image is larger than the object and lies further from the centre on the same side of the centre. Each image point is $k$ times as far from the centre as its matching object point along the same ray.',
     conceptMath:'\\vec{CA\'} = k \\cdot \\vec{CA}',
     gridConfig: {
       objectPolygon: [{ x: 1, y: 1 }, { x: 3, y: 1 }, { x: 1, y: 3 }],
@@ -845,11 +888,11 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     title: 'Fractional Scale Factors (0 < k < 1)',
     subtitle: 'Reductions in size where images lie closer to the centre',
     whatYouWillLearn: [
-      'Understand why enlargements with 0 < k < 1 reduce the size of the figure.',
-      'Calculate coordinates under fractional scale factors like k = 1/2 or k = 1/3.',
+      'Understand why enlargements with $0 < k < 1$ reduce the size of the figure.',
+      'Calculate coordinates under fractional scale factors like $k = \\frac{1}{2}$ or $k = \\frac{1}{3}$.',
       'Explain why CSEC refers to reductions as enlargements.'
     ],
-    conceptExplanation: 'In mathematics, the term "enlargement" includes reductions! When 0 < k < 1, the image is smaller than the object and lies between the centre and the object along the construction rays.',
+    conceptExplanation: 'In mathematics, the term "enlargement" includes reductions! When $0 < k < 1$, the image is smaller than the object and lies between the centre and the object along the construction rays.',
     conceptMath:'0 < k < 1 \\implies \\text{Image is smaller than Object}',
     gridConfig: {
       objectPolygon: [{ x: 2, y: 2 }, { x: 6, y: 2 }, { x: 2, y: 6 }],
@@ -861,18 +904,18 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
       showConstructionRays: true
     },
     guidedExample: {
-      problemStatement: 'A shape with base 8 cm is enlarged by scale factor k = 1/4. What is the base of the image?',
+      problemStatement: 'A shape with base 8 cm is enlarged by scale factor $k = \\frac{1}{4}$. What is the base of the image?',
       steps: [
-        { title: 'Multiply length by scale factor', explanation: 'Image base = 8 × (1/4) = 2 cm.' }
+        { title: 'Multiply length by scale factor', explanation: 'Image base $= 8 \\times \\frac{1}{4} = 2\\text{ cm}$.' }
       ]
     },
     examApproach: [
-      'For a reduction, describe an enlargement with a scale factor between 0 and 1; for example, k = 1/2.'
+      'For a reduction, describe an enlargement with a scale factor between $0$ and $1$; for example, $k = \\frac{1}{2}$.'
     ],
     quizQuestions: [
       {
         question: 'What is the correct CSEC term for a transformation that halves the dimensions of a shape?',
-        options: ['Enlargement with scale factor 1/2', 'Reduction by 2', 'Shrinkage of 1/2', 'Compression'],
+        options: ['Enlargement with scale factor $\\frac{1}{2}$', 'Reduction by 2', 'Shrinkage of $\\frac{1}{2}$', 'Compression'],
         correctIndex: 0,
         explanation: 'The syllabus specifies the formal term is "Enlargement", accompanied by the fractional scale factor.'
       }
@@ -914,7 +957,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     quizQuestions: [
       {
         question: 'An enlargement with centre (0, 0) and scale factor k = -1 is geometrically identical to:',
-        options: ['Rotation of 180° about (0, 0)', 'Reflection in y-axis', 'Translation by (-1, -1)', 'Reflection in y = x'],
+        options: ['Rotation of 180° about (0, 0)', 'Reflection in y-axis', 'Translation by $\\begin{pmatrix} -1 \\\\ -1 \\end{pmatrix}$', 'Reflection in y = x'],
         correctIndex: 0,
         explanation: 'Both transformations map (x, y) to (-x, -y).'
       }
@@ -929,7 +972,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     subtitle: 'Drawing rays through corresponding vertices to locate the centre',
     whatYouWillLearn: [
       'Locate the centre of enlargement by extending rays through corresponding vertices.',
-      'Calculate the scale factor k = Image length / Object length.',
+      'Calculate the scale factor $k = \\frac{\\text{Image length}}{\\text{Object length}}$.',
       'Determine the sign of k (+ for same side, - for opposite side).'
     ],
     conceptExplanation: 'To find the centre of enlargement: draw lines connecting vertex A to A\', B to B\', and C to C\'. Extend these lines until they intersect. The single point where all construction rays meet is the centre of enlargement.',
@@ -946,7 +989,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     guidedExample: {
       problemStatement: 'Object side AB = 3 cm and Image side A\'B\' = 9 cm. Vertices lie on the same side of the ray intersection (1, 1). Describe the transformation fully.',
       steps: [
-        { title: 'Calculate scale factor', explanation: 'k = 9 / 3 = 3.' },
+        { title: 'Calculate scale factor', explanation: '$k = \\frac{9}{3} = 3$.' },
         { title: 'State centre', explanation: 'Rays meet at (1, 1).' },
         { title: 'Write complete description', explanation: 'Enlargement with scale factor 3 and centre (1, 1).' }
       ]
@@ -1001,7 +1044,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
         question: 'If the area of an object is 5 cm² and the image area is 45 cm², what is the scale factor k (assuming k > 0)?',
         options: ['k = 3', 'k = 9', 'k = 40', 'k = 15'],
         correctIndex: 0,
-        explanation: 'k² = 45 / 5 = 9, so k = √9 = 3.'
+        explanation: '$k^2 = \\frac{45}{5} = 9$, so $k = \\sqrt{9} = 3$.'
       }
     ],
     prevPath: '/enlargements/centre',
@@ -1041,7 +1084,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
     quizQuestions: [
       {
         question: 'Under an enlargement with k = -2, the perimeter is multiplied by:',
-        options: ['2', '-2', '4', '1/2'],
+        options: ['2', '-2', '4', '$\\frac{1}{2}$'],
         correctIndex: 0,
         explanation: 'Lengths and perimeters are positive distances, multiplied by |k| = |-2| = 2.'
       }

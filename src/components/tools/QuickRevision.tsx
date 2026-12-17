@@ -68,7 +68,10 @@ export const QuickRevision: React.FC = () => {
           </h2>
           <div className="space-y-2.5 text-xs font-mono">
             <div className="p-3 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)]">
-              <span className="text-[var(--muted)] font-sans block text-[11px] font-bold mb-0.5">Translation by vector (a, b)ᵀ:</span>
+              <span className="text-[var(--muted)] font-sans flex items-center gap-1.5 text-[11px] font-bold mb-1">
+                <span>Translation by vector</span>
+                <MathText math="\begin{pmatrix} a \\ b \end{pmatrix}" />:
+              </span>
               <MathText math="(x, y) \longrightarrow (x + a, y + b)" />
             </div>
             <div className="p-3 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)]">

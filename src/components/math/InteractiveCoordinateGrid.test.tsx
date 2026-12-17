@@ -111,4 +111,62 @@ describe('InteractiveCoordinateGrid Interaction Tests', () => {
       expect(onDragCancel).toHaveBeenCalled();
     }
   });
+
+  it('labels all four quadrants as I, II, III, IV', () => {
+    const { container } = render(
+      <ThemeProvider>
+        <InteractiveCoordinateGrid />
+      </ThemeProvider>
+    );
+    expect(container.querySelector('[data-testid="quadrant-label-I"]')?.textContent).toBe('I');
+    expect(container.querySelector('[data-testid="quadrant-label-II"]')?.textContent).toBe('II');
+    expect(container.querySelector('[data-testid="quadrant-label-III"]')?.textContent).toBe('III');
+    expect(container.querySelector('[data-testid="quadrant-label-IV"]')?.textContent).toBe('IV');
+  });
+
+  it('toggles integer labels on both axes when clicking the 1, 2, 3 button', () => {
+    const { getByRole, container } = render(
+      <ThemeProvider>
+        <InteractiveCoordinateGrid />
+      </ThemeProvider>
+    );
+    const toggle = getByRole('button', { name: '1, 2, 3' });
+    expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    expect(container.querySelector('[data-testid="x-axis-label-1"]')).toBeNull();
+
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    expect(container.querySelector('[data-testid="x-axis-label-1"]')).toBeInTheDocument();
+    expect(container.querySelector('[data-testid="y-axis-label--1"]')).toBeInTheDocument();
+  });
+
+  it('pans the viewing area when dragging the graph background and resets cleanly', () => {
+    const polygon = [{ x: 1, y: 1 }, { x: 3, y: 1 }, { x: 1, y: 3 }];
+    const onObjectChange = vi.fn();
+    const { container, getByRole } = render(
+      <ThemeProvider>
+        <InteractiveCoordinateGrid
+          objectPolygon={polygon}
+          interactive={true}
+          onObjectChange={onObjectChange}
+        />
+      </ThemeProvider>
+    );
+    const svg = container.querySelector('svg')!;
+    const resetBtn = getByRole('button', { name: 'Reset view' });
+    expect(resetBtn).toBeDisabled();
+
+    const originBefore = Number(container.querySelector('[data-testid="x-axis-label-2"]')?.getAttribute('x'));
+    fireEvent.pointerDown(svg, { clientX: 250, clientY: 250, pointerId: 3, button: 0, pointerType: 'mouse' });
+    fireEvent.pointerMove(svg, { clientX: 150, clientY: 250, pointerId: 3 });
+    fireEvent.pointerUp(svg, { pointerId: 3 });
+
+    expect(onObjectChange).not.toHaveBeenCalled();
+    expect(resetBtn).not.toBeDisabled();
+    const originAfterPan = Number(container.querySelector('[data-testid="x-axis-label-2"]')?.getAttribute('x'));
+    expect(originAfterPan).toBeLessThan(originBefore);
+
+    fireEvent.click(resetBtn);
+    expect(resetBtn).toBeDisabled();
+  });
 });

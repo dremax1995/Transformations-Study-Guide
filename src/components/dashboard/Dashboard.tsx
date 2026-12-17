@@ -6,10 +6,12 @@
 import React, { useState } from 'react';
 import { useProgress } from '../../context/ProgressContext';
 import { useCelebration } from '../common/CelebrationContext';
+import { MathText } from '../math/MathText';
+import { useSpeechNarration } from '../../utils/speech';
 import { 
   Move, FlipHorizontal, RotateCw, Maximize, Layers, Cpu, Award, 
   ArrowRight, BookOpen, CheckCircle2, Zap, BarChart2, Sparkles, Check,
-  Compass, Eye, FileText
+  Compass, Eye, FileText, Volume2, Square
 } from 'lucide-react';
 
 interface DashboardProps {
@@ -19,6 +21,7 @@ interface DashboardProps {
 export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
   const { overallProgressPercentage, completedLessons, isLessonComplete, quizScores } = useProgress();
   const { celebrate } = useCelebration();
+  const { activeClipId, isSupported, toggleSpeech } = useSpeechNarration('dashboard');
 
   // Daily challenge state
   const [dailyAnswer, setDailyAnswer] = useState<string | null>(null);
@@ -367,21 +370,48 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
 
         {/* Daily Challenge Card */}
         <div className="lg:col-span-5 p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[var(--surface)] to-[var(--surface-hover)] border border-[var(--border)] shadow-sm space-y-4">
-          <div className="flex items-center space-x-2 text-xs font-black uppercase tracking-wider text-amber-500">
-            <Zap className="w-4 h-4 fill-amber-500" />
-            <span>Daily Practice Challenge</span>
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center space-x-2 text-xs font-black uppercase tracking-wider text-amber-500">
+              <Zap className="w-4 h-4 fill-amber-500" />
+              <span>Daily Practice Challenge</span>
+            </div>
+            <button
+              type="button"
+              onClick={() =>
+                toggleSpeech(
+                  'daily-challenge',
+                  "Daily Practice Challenge. What column vector translates point P(2, -3) to P'(5, 1)? Subtract the object coordinates from the image coordinates: 5 minus 2 equals 3 horizontally, and 1 minus negative 3 equals 4 vertically."
+                )
+              }
+              disabled={!isSupported}
+              aria-pressed={activeClipId === 'daily-challenge'}
+              title={isSupported ? 'Listen to challenge' : 'Audio playback is unavailable in this browser'}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-[11px] font-bold text-[var(--text)] hover:border-[var(--primary)] disabled:opacity-50"
+            >
+              {activeClipId === 'daily-challenge' ? (
+                <>
+                  <Square className="h-3 w-3 text-[var(--primary)] fill-[var(--primary)]" />
+                  <span>Stop</span>
+                </>
+              ) : (
+                <>
+                  <Volume2 className="h-3.5 w-3.5 text-[var(--primary)]" />
+                  <span>Listen</span>
+                </>
+              )}
+            </button>
           </div>
 
           <h3 className="font-extrabold text-base">
-            What vector translates point P(2, -3) to P'(5, 1)?
+            What column vector translates point <MathText math="P(2, -3)" /> to <MathText math="P'(5, 1)" />?
           </h3>
 
           {!dailySubmitted ? (
             <div className="space-y-2">
               {[
-                { label: 'Vector (3, 4)', val: 'A', correct: true },
-                { label: 'Vector (-3, -4)', val: 'B', correct: false },
-                { label: 'Vector (7, -2)', val: 'C', correct: false },
+                { math: '\\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix}', val: 'A', correct: true },
+                { math: '\\begin{pmatrix} -3 \\\\ -4 \\end{pmatrix}', val: 'B', correct: false },
+                { math: '\\begin{pmatrix} 7 \\\\ -2 \\end{pmatrix}', val: 'C', correct: false },
               ].map(opt => (
                 <button
                   key={opt.val}
@@ -392,16 +422,29 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
                   }}
                   className="w-full text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-xs font-semibold flex items-center justify-between transition-all"
                 >
-                  <span>{opt.label}</span>
+                  <span className="flex items-center gap-2">
+                    <span>Column vector</span>
+                    <MathText math={opt.math} />
+                  </span>
                   <span className="text-[10px] font-mono text-[var(--muted)]">{opt.val}</span>
                 </button>
               ))}
             </div>
           ) : (
-            <div className={`p-4 rounded-2xl text-xs font-bold ${dailyAnswer === 'A' ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-700 dark:text-rose-300'}`}>
-              {dailyAnswer === 'A' 
-                ? '✅ Excellent! 5 - 2 = 3 horizontally, and 1 - (-3) = 4 vertically. Vector is (3, 4).' 
-                : '❌ Incorrect. Subtract object coordinates from image coordinates: 5 - 2 = 3, and 1 - (-3) = 4.'}
+            <div className={`p-4 rounded-2xl text-xs font-bold space-y-2 ${dailyAnswer === 'A' ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-700 dark:text-rose-300'}`}>
+              <div>
+                {dailyAnswer === 'A'
+                  ? '✅ Excellent! 5 − 2 = 3 horizontally, and 1 − (−3) = 4 vertically. The column vector is '
+                  : '❌ Incorrect. Subtract object coordinates from image coordinates: 5 − 2 = 3, and 1 − (−3) = 4, giving '}
+                <MathText math="\begin{pmatrix} 3 \\ 4 \end{pmatrix}" />.
+              </div>
+              <button
+                type="button"
+                onClick={() => { setDailySubmitted(false); setDailyAnswer(null); }}
+                className="text-[11px] underline font-semibold opacity-80 hover:opacity-100"
+              >
+                Try again
+              </button>
             </div>
           )}
         </div>

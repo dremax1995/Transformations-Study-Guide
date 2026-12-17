@@ -23,6 +23,7 @@ import { SettingsPage } from './components/settings/SettingsPage';
 import { ProgressDashboard } from './components/progress/ProgressDashboard';
 import { LessonTemplate } from './components/common/LessonTemplate';
 import { InteractiveCoordinateGrid } from './components/math/InteractiveCoordinateGrid';
+import { CongruencySimilarityVisuals } from './components/math/CongruencySimilarityVisuals';
 import { subtopicsData } from './data/subtopicsData';
 
 export default function App() {
@@ -98,6 +99,7 @@ export default function App() {
     if (currentPath === '/intro' || currentPath === '/intro/what') {
       return (
         <LessonTemplate
+          key="intro-what"
           lessonId="intro-what"
           title="Understanding Transformations"
           subtitle="Learn how shapes move, flip, turn and change size"
@@ -163,6 +165,7 @@ export default function App() {
     if (currentPath === '/intro/object') {
       return (
         <LessonTemplate
+          key="intro-object"
           lessonId="intro-object"
           title="Object and Image"
           subtitle="Match corners on the original shape and its image"
@@ -171,7 +174,7 @@ export default function App() {
             'Read prime marks, such as A′ and A′′, when a question uses them.',
             'Find the translation vector from a point to its image.',
           ]}
-          conceptExplanation="The original shape is called the object. The new shape is the image. Some questions use prime marks to match corners, such as A to A′. Other questions use different labels, such as shape P and shape Q. Follow the labels in the question."
+          conceptExplanation="The original shape is called the object. The new shape is the image. Some questions use prime marks to match corners, such as A to A′. Other questions use different labels, such as shape ABC and image DEF. Follow the labels in the question."
           conceptMath="A(x, y) \longrightarrow A'(x', y')"
           properties={[
             'A prime mark can label the first image, such as A′.',
@@ -182,8 +185,8 @@ export default function App() {
             <InteractiveCoordinateGrid
               objectPolygon={[{ x: -3, y: 1 }, { x: -1, y: 1 }, { x: -3, y: 4 }]}
               imagePolygon={[{ x: 1, y: 1 }, { x: 3, y: 1 }, { x: 1, y: 4 }]}
-              objectLabel="Shape P"
-              imageLabel="Image Q"
+              objectLabel="Shape ABC"
+              imageLabel="Image DEF"
               objectVertexLabels={['A', 'B', 'C']}
               imageVertexLabels={['D', 'E', 'F']}
               width={420}
@@ -222,6 +225,7 @@ export default function App() {
     if (currentPath === '/translations' || currentPath === '/translations/understanding') {
       return (
         <LessonTemplate
+          key="trans-understand"
           lessonId="trans-understand"
           title="Understanding Translations"
           subtitle="Slide shapes across the grid using a translation vector"
@@ -252,7 +256,7 @@ export default function App() {
             />
           }
           guidedExample={{
-            problemStatement: 'Triangle ABC with vertices A(1, 2), B(3, 1), and C(2, 4) is translated by vector (-3, 2). Find the coordinates of A\', B\', and C\'.',
+            problemStatement: 'Triangle ABC with vertices A(1, 2), B(3, 1), and C(2, 4) is translated by column vector $\\begin{pmatrix} -3 \\\\ 2 \\end{pmatrix}$. Find the coordinates of A\', B\', and C\'.',
             steps: [
               { title: 'Translate vertex A', explanation: 'A\' = (1 + (-3), 2 + 2) = (-2, 4).' },
               { title: 'Translate vertex B', explanation: 'B\' = (3 + (-3), 1 + 2) = (0, 3).' },
@@ -262,17 +266,17 @@ export default function App() {
           examApproach={[
             'Add the top number of the vector to x.',
             'Add the bottom number of the vector to y.',
-            'Name the translation and give its vector in column notation.'
+            'Name the transformation, object, and image, and give the vector in column notation.'
           ]}
           quizQuestions={[
             {
-              question: 'What is the image of point (4, -1) translated by vector (-2, 5)?',
+              question: 'What is the image of point (4, -1) translated by column vector $\\begin{pmatrix} -2 \\\\ 5 \\end{pmatrix}$?',
               options: ['(2, 4)', '(6, -6)', '(-8, -5)', '(2, -6)'],
               correctIndex: 0,
               explanation: '4 + (-2) = 2 and -1 + 5 = 4, giving (2, 4).'
             }
           ]}
-          prevPath="/intro/approach"
+          prevPath="/intro/congruency"
           nextPath="/translations/vectors"
           onNavigate={navigateTo}
         />
@@ -282,6 +286,7 @@ export default function App() {
     if (currentPath === '/translations/vectors') {
       return (
         <LessonTemplate
+          key="trans-vectors"
           lessonId="trans-vectors"
           title="Translation Vectors"
           subtitle="Column vector notation and directional components"
@@ -305,15 +310,20 @@ export default function App() {
             problemStatement: 'Find the inverse vector that returns Image (5, -2) back to Object (1, 4).',
             steps: [
               { title: 'Determine forward vector', explanation: 'Subtract the object coordinates from the image coordinates.', math: '\\begin{pmatrix} 4 \\\\ -6 \\end{pmatrix}' },
-              { title: 'Negate components', explanation: 'Inverse vector is (-4, 6).', math: '\\begin{pmatrix} -4 \\\\ 6 \\end{pmatrix}' }
+              { title: 'Negate components', explanation: 'The inverse vector is:', math: '\\begin{pmatrix} -4 \\\\ 6 \\end{pmatrix}' }
             ]
           }}
           quizQuestions={[
             {
-              question: 'If a shape moves 5 units left and 3 units up, how is this written in vector notation?',
-              options: ['( -5, 3 )ᵀ', '( 5, -3 )ᵀ', '( 3, -5 )ᵀ', '( -3, 5 )ᵀ'],
+              question: 'If a shape moves 5 units left and 3 units up, how is this written in column vector notation?',
+              options: [
+                '$\\begin{pmatrix} -5 \\\\ 3 \\end{pmatrix}$',
+                '$\\begin{pmatrix} 5 \\\\ -3 \\end{pmatrix}$',
+                '$\\begin{pmatrix} 3 \\\\ -5 \\end{pmatrix}$',
+                '$\\begin{pmatrix} -3 \\\\ 5 \\end{pmatrix}$'
+              ],
               correctIndex: 0,
-              explanation: '5 units left = -5, 3 units up = 3.'
+              explanation: '5 units left = -5 on top, and 3 units up = 3 on the bottom.'
             }
           ]}
           prevPath="/translations/understanding"
@@ -327,6 +337,7 @@ export default function App() {
     if (currentPath === '/reflections' || currentPath === '/reflections/understanding') {
       return (
         <LessonTemplate
+          key="ref-understand"
           lessonId="ref-understand"
           title="Understanding Reflections"
           subtitle="Mirror transformations across lines of symmetry"
@@ -365,7 +376,7 @@ export default function App() {
             {
               question: 'Point (5, 1) is reflected in the line y = 3. What is its image?',
               options: ['(5, 5)', '(1, 5)', '(5, -1)', '(3, 1)'],
-              correctIndex: 1,
+              correctIndex: 0,
               explanation: 'The point is 2 units below y = 3. Its image is 2 units above the line, at (5, 5).'
             }
           ]}
@@ -380,6 +391,7 @@ export default function App() {
     if (currentPath === '/rotations' || currentPath === '/rotations/understanding') {
       return (
         <LessonTemplate
+          key="rot-understand"
           lessonId="rot-understand"
           title="Understanding Rotations"
           subtitle="Turn shapes around a fixed centre point"
@@ -433,6 +445,7 @@ export default function App() {
     if (currentPath === '/enlargements' || currentPath === '/enlargements/understanding') {
       return (
         <LessonTemplate
+          key="enl-understand"
           lessonId="enl-understand"
           title="Understanding Enlargements"
           subtitle="Scaling figures from a centre of enlargement"
@@ -492,12 +505,14 @@ export default function App() {
     if (subtopic) {
       return (
         <LessonTemplate
+          key={subtopic.id}
           lessonId={subtopic.id}
           title={subtopic.title}
           subtitle={subtopic.subtitle}
           whatYouWillLearn={subtopic.whatYouWillLearn}
           conceptExplanation={subtopic.conceptExplanation}
           conceptMath={subtopic.conceptMath}
+          conceptVisuals={subtopic.visualType === 'congruency-similarity' ? <CongruencySimilarityVisuals /> : undefined}
           properties={subtopic.properties}
           interactiveComponent={
             <InteractiveCoordinateGrid
@@ -505,6 +520,8 @@ export default function App() {
               imagePolygon={subtopic.gridConfig.imagePolygon}
               objectLabel={subtopic.gridConfig.objectLabel || 'Object'}
               imageLabel={subtopic.gridConfig.imageLabel || 'Image'}
+              objectVertexLabels={subtopic.gridConfig.objectVertexLabels}
+              imageVertexLabels={subtopic.gridConfig.imageVertexLabels}
               vector={subtopic.gridConfig.vector}
               mirrorLine={subtopic.gridConfig.mirrorLine}
               centrePoint={subtopic.gridConfig.centrePoint}

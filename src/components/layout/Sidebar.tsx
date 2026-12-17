@@ -104,7 +104,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
 
         {/* Scrollable Navigation Groups */}
-        <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-6 scrollbar-thin">
+        <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-6 scrollbar-hidden">
           {navigationGroups.map(group => (
             <div key={group.id} className="space-y-1">
               {/* Group Header Label */}

@@ -22,12 +22,6 @@ export const navigationGroups: NavGroup[] = [
         iconName: 'BarChart2',
         path: '/progress',
       },
-      {
-        id: 'search',
-        title: 'Search',
-        iconName: 'Search',
-        path: '/search',
-      },
     ],
   },
   {
@@ -45,7 +39,6 @@ export const navigationGroups: NavGroup[] = [
           { id: 'intro-plane', title: 'The Coordinate Grid', path: '/intro/plane', description: 'Find points by reading x, then y.' },
           { id: 'intro-orientation', title: 'Which Way a Shape Faces', path: '/intro/orientation', description: 'Spot when a shape has flipped.' },
           { id: 'intro-congruency', title: 'Same Size or Similar Shape', path: '/intro/congruency', description: 'Learn what stays the same and what can change.' },
-          { id: 'intro-approach', title: 'How to Approach Questions', path: '/intro/approach', description: 'Exam strategies for transformation problems.' },
         ],
       },
       {
@@ -152,6 +145,12 @@ export const navigationGroups: NavGroup[] = [
     id: 'revision-assessment',
     groupTitle: 'REVISION AND ASSESSMENT',
     items: [
+      {
+        id: 'intro-approach',
+        title: 'How to Approach Questions',
+        iconName: 'Compass',
+        path: '/intro/approach',
+      },
       {
         id: 'revision',
         title: 'Quick Revision',
