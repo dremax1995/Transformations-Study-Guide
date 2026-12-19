@@ -262,7 +262,7 @@ export const subtopicsData: Record<string, SubtopicLessonConfig> = {
         explanation: 'Use the formal word Translation, state both the object and image, and write the movement as a stacked column vector.'
       }
     ],
-    prevPath: '/enlargements/practice',
+    prevPath: '/enl/practice',
     nextPath: '/assessment'
   },
 

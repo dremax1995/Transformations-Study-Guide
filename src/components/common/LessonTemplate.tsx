@@ -6,7 +6,8 @@
 import React, { useEffect, useState } from 'react';
 import {
   CheckCircle2, ChevronLeft, ChevronRight, HelpCircle, AlertTriangle,
-  Lightbulb, Check, ArrowRight, Eye, ShieldCheck, Volume2, Square, Youtube
+  Lightbulb, Check, ArrowRight, Eye, ShieldCheck, Volume2, Square, Youtube,
+  Play, Pause, SkipBack, SkipForward
 } from 'lucide-react';
 import { useProgress } from '../../context/ProgressContext';
 import { useCelebration } from './CelebrationContext';
@@ -76,18 +77,38 @@ export const LessonTemplate: React.FC<LessonTemplateProps> = ({
   const { celebrate } = useCelebration();
   const { activeClipId, isSupported, toggleSpeech } = useSpeechNarration(lessonId);
 
-  const [revealedSteps, setRevealedSteps] = useState<number>(-1);
+  const [revealedSteps, setRevealedSteps] = useState<number>(0);
+  const [isExamplePlaying, setIsExamplePlaying] = useState<boolean>(false);
   const [quizAnswers, setQuizAnswers] = useState<Record<number, number>>({});
   const [quizSubmitted, setQuizSubmitted] = useState<boolean>(false);
   const [quizScore, setQuizScore] = useState<number>(0);
 
   // Reset progressive worked-example steps and quiz answers when navigating to another lesson
   useEffect(() => {
-    setRevealedSteps(-1);
+    setRevealedSteps(0);
+    setIsExamplePlaying(false);
     setQuizAnswers({});
     setQuizSubmitted(false);
     setQuizScore(0);
   }, [lessonId]);
+
+  useEffect(() => {
+    let timer: number | null = null;
+    if (isExamplePlaying && guidedExample) {
+      timer = window.setInterval(() => {
+        setRevealedSteps(prev => {
+          if (prev >= guidedExample.steps.length - 1) {
+            setIsExamplePlaying(false);
+            return prev;
+          }
+          return prev + 1;
+        });
+      }, 4000);
+    }
+    return () => {
+      if (timer !== null) clearInterval(timer);
+    };
+  }, [isExamplePlaying, guidedExample]);
 
   const completed = isLessonComplete(lessonId);
   const lessonVideo = lessonVideoFor(lessonId);
@@ -315,17 +336,21 @@ export const LessonTemplate: React.FC<LessonTemplateProps> = ({
                 </span>
               </div>
 
-              {revealedSteps >= 0 && (
+              {guidedExample.steps && (
                 <div className="space-y-3">
                   {guidedExample.steps.map((step, idx) => {
                     const isVisible = idx <= revealedSteps;
                     if (!isVisible) return null;
+                    const isCurrent = idx === revealedSteps;
 
                     return (
-                      <div key={idx} className="p-5 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)] animate-fadeIn space-y-1.5">
-                        <span className="text-xs font-black uppercase tracking-wider text-[var(--primary)] block">
-                          Step {idx + 1}: {step.title}
-                        </span>
+                      <div key={idx} className={`p-5 rounded-2xl border transition-all space-y-1.5 ${isCurrent ? 'bg-[var(--primary)]/10 border-[var(--primary)] shadow-sm' : 'bg-[var(--surface-hover)] border-[var(--border)]'}`}>
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs font-black uppercase tracking-wider text-[var(--primary)]">
+                            Step {idx + 1}: {step.title}
+                          </span>
+                          {renderAudioButton(`step-${idx}`, `Step ${idx + 1}. ${step.title}. ${step.explanation} ${step.math ?? ''}`, 'Listen')}
+                        </div>
                         <p className="text-xs sm:text-sm text-[var(--text)] font-medium leading-relaxed">
                           <RichMathText text={step.explanation} />
                         </p>
@@ -340,24 +365,74 @@ export const LessonTemplate: React.FC<LessonTemplateProps> = ({
                 </div>
               )}
 
-              <div className="flex items-center justify-center gap-3 pt-1">
-                {revealedSteps < guidedExample.steps.length - 1 ? (
+              {/* VCR Control Bar */}
+              <div className="flex items-center justify-between pt-3 border-t border-[var(--border)] gap-2">
+                <div className="flex items-center gap-1.5">
                   <button
                     type="button"
-                    onClick={() => setRevealedSteps(prev => Math.min(guidedExample.steps.length - 1, prev + 1))}
-                    className="px-6 py-2.5 rounded-xl font-bold text-xs bg-[var(--primary)] text-white shadow-md hover:opacity-90 transition-all"
+                    title="Skip to Start"
+                    onClick={() => { setRevealedSteps(0); setIsExamplePlaying(false); }}
+                    className="p-2 rounded-xl border border-[var(--border)] bg-[var(--surface-hover)] text-[var(--text)] hover:border-[var(--primary)]"
                   >
-                    {revealedSteps === -1 ? 'Reveal Step 1' : `Reveal Step ${revealedSteps + 2}`}
+                    <SkipBack className="w-4 h-4" />
                   </button>
-                ) : (
                   <button
                     type="button"
-                    onClick={() => setRevealedSteps(-1)}
-                    className="px-4 py-2 rounded-xl font-bold text-xs bg-[var(--surface-hover)] border border-[var(--border)] text-[var(--muted)] hover:text-[var(--text)] transition-all"
+                    title="Previous Step"
+                    onClick={() => { setRevealedSteps(prev => Math.max(0, prev - 1)); setIsExamplePlaying(false); }}
+                    disabled={revealedSteps === 0}
+                    className="p-2 rounded-xl border border-[var(--border)] bg-[var(--surface-hover)] text-[var(--text)] disabled:opacity-40 hover:border-[var(--primary)]"
                   >
-                    Hide Steps
+                    <ChevronLeft className="w-4 h-4" />
                   </button>
-                )}
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setIsExamplePlaying(p => !p)}
+                    className={`px-4 py-2 rounded-xl font-bold text-xs flex items-center space-x-1.5 shadow-md transition-all ${
+                      isExamplePlaying
+                        ? 'bg-amber-600 text-white'
+                        : 'bg-[var(--primary)] text-white hover:opacity-95'
+                    }`}
+                  >
+                    {isExamplePlaying ? (
+                      <>
+                        <Pause className="w-4 h-4 fill-white" />
+                        <span>Pause</span>
+                      </>
+                    ) : (
+                      <>
+                        <Play className="w-4 h-4 fill-white" />
+                        <span>Play Animation</span>
+                      </>
+                    )}
+                  </button>
+                  <span className="text-xs font-bold text-[var(--muted)]">
+                    Step {revealedSteps + 1} of {guidedExample.steps.length}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    title="Next Step"
+                    onClick={() => { setRevealedSteps(prev => Math.min(guidedExample.steps.length - 1, prev + 1)); setIsExamplePlaying(false); }}
+                    disabled={revealedSteps >= guidedExample.steps.length - 1}
+                    className="p-2 rounded-xl border border-[var(--border)] bg-[var(--surface-hover)] text-[var(--text)] disabled:opacity-40 hover:border-[var(--primary)]"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    title="Skip to End"
+                    onClick={() => { setRevealedSteps(guidedExample.steps.length - 1); setIsExamplePlaying(false); }}
+                    className="p-2 rounded-xl border border-[var(--border)] bg-[var(--surface-hover)] text-[var(--text)] hover:border-[var(--primary)]"
+                  >
+                    <SkipForward className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
             </div>
           )}

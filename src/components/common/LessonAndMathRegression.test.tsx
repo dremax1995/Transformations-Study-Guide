@@ -54,15 +54,15 @@ describe('Lesson, Math Formatting, Speech, and Progress Regression Tests', () =>
       </ProgressProvider>
     );
 
-    // Step 1 starts hidden behind Reveal Step 1 button
-    expect(screen.getByRole('button', { name: /Reveal Step 1/i })).toBeInTheDocument();
-    expect(screen.queryByText('First hidden explanation')).toBeNull();
-
-    // Reveal step 1
-    fireEvent.click(screen.getByRole('button', { name: /Reveal Step 1/i }));
+    // Guided example starts at Step 1 of 2 with VCR controls
+    expect(screen.getByText(/Step 1 of 2/i)).toBeInTheDocument();
     expect(screen.getByText('First hidden explanation')).toBeInTheDocument();
 
-    // Switch lessonId -> steps reset back to hidden
+    // Click Next Step VCR button
+    fireEvent.click(screen.getByTitle('Next Step'));
+    expect(screen.getByText('Second hidden explanation')).toBeInTheDocument();
+
+    // Switch lessonId -> steps reset back to step 1
     rerender(
       <ProgressProvider>
         <CelebrationProvider>
@@ -70,8 +70,8 @@ describe('Lesson, Math Formatting, Speech, and Progress Regression Tests', () =>
         </CelebrationProvider>
       </ProgressProvider>
     );
-    expect(screen.getByRole('button', { name: /Reveal Step 1/i })).toBeInTheDocument();
-    expect(screen.queryByText('First hidden explanation')).toBeNull();
+    expect(screen.getByText(/Step 1 of 2/i)).toBeInTheDocument();
+    expect(screen.queryByText('Second hidden explanation')).toBeNull();
   });
 
   it('omits the App request checklist from My Progress while keeping Lesson checklist', () => {

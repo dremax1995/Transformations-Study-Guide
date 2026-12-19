@@ -58,6 +58,25 @@ const renderPlainSegment = (segment: string, formatBarePairs: boolean, keyPrefix
   return <>{pieces}</>;
 };
 
+const renderBoldAndVectors = (segment: string, formatBarePairs: boolean, keyPrefix: string): React.ReactNode => {
+  const boldParts = segment.split(/(\*\*[^*]+\*\*)/g);
+  return boldParts.map((bp, bIdx) => {
+    if (bp.startsWith('**') && bp.endsWith('**') && bp.length >= 5) {
+      const inner = bp.slice(2, -2);
+      return (
+        <strong key={`${keyPrefix}-b-${bIdx}`} className="font-black text-[var(--text)]">
+          {renderPlainSegment(inner, formatBarePairs, `${keyPrefix}-bi-${bIdx}`)}
+        </strong>
+      );
+    }
+    return (
+      <React.Fragment key={`${keyPrefix}-p-${bIdx}`}>
+        {renderPlainSegment(bp, formatBarePairs, `${keyPrefix}-pi-${bIdx}`)}
+      </React.Fragment>
+    );
+  });
+};
+
 export const RichMathText: React.FC<RichMathTextProps> = ({
   text,
   formatBarePairs = false,
@@ -73,7 +92,7 @@ export const RichMathText: React.FC<RichMathTextProps> = ({
     }
     return (
       <React.Fragment key={`t-${idx}`}>
-        {renderPlainSegment(part, formatBarePairs, `s${idx}`)}
+        {renderBoldAndVectors(part, formatBarePairs, `s${idx}`)}
       </React.Fragment>
     );
   });

@@ -1,0 +1,1748 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  Pause,
+  Play,
+  SkipBack,
+  SkipForward,
+  Volume2,
+  VolumeX,
+} from 'lucide-react';
+import {
+  Point,
+  Polygon,
+  enlargePolygon,
+  reflectPoint,
+  rotatePoint,
+  round,
+  translatePolygon,
+} from '../../engine/mathEngine';
+import { useTheme } from '../../context/ThemeContext';
+import { MathText } from './MathText';
+import { RichMathText } from './RichMathText';
+import { isSpeechSupported, speakText, stopSpeech } from '../../utils/speech';
+
+export type MirrorLineSpec =
+  | { kind: 'x-axis'; label?: string }
+  | { kind: 'y-axis'; label?: string }
+  | { kind: 'y=x'; label?: string }
+  | { kind: 'y=-x'; label?: string }
+  | { kind: 'vertical'; value: number; label?: string }
+  | { kind: 'horizontal'; value: number; label?: string };
+
+export interface AnimationStepDef {
+  title: string;
+  explanation: string;
+  /** Optional natural spoken script (falls back to title + explanation + math). */
+  voiceScript?: string;
+  math?: string;
+  /** Scene phase identifier controlling what is drawn/animated at this step. */
+  phase: string;
+  /** Optional label for the key takeaway badge. */
+  callout?: string;
+}
+
+export interface AnimatedExampleConfig {
+  id: string;
+  tabLabel: string;
+  title: string;
+  prompt: string;
+  mode:
+    | 'overview-showcase'
+    | 'grid-quadrants'
+    | 'grid-plot'
+    | 'grid-polygon'
+    | 'grid-count'
+    | 'translation'
+    | 'reflection'
+    | 'rotation'
+    | 'bisector'
+    | 'enlargement';
+  gridMin?: number;
+  gridMax?: number;
+  objectPolygon?: Polygon;
+  imagePolygon?: Polygon;
+  objectLabel?: string;
+  imageLabel?: string;
+  vertexLabels?: string[];
+  imageVertexLabels?: string[];
+  /** Point for grid-plot mode or start point for grid-count mode. */
+  targetPoint?: Point;
+  targetLabel?: string;
+  /** Second point for grid-count mode. */
+  endPoint?: Point;
+  endLabel?: string;
+  /** Translation vector [a, b]. */
+  vector?: [number, number];
+  /** If true, highlights finding object from image (reverse translation / reflection). */
+  reverseMode?: boolean;
+  /** Reflection mirror line spec. */
+  mirrorLine?: MirrorLineSpec;
+  /** Rotation or enlargement centre. */
+  centre?: Point;
+  centreLabel?: string;
+  /** Signed rotation angle in degrees (+ = anticlockwise, - = clockwise). */
+  angle?: number;
+  /** Enlargement scale factor k (positive, fractional, or negative). */
+  scaleFactor?: number;
+  /** Step-by-step teaching cards + synced animation phases. */
+  steps: AnimationStepDef[];
+}
+
+function getMirrorAxis(spec: MirrorLineSpec) {
+  switch (spec.kind) {
+    case 'x-axis':
+      return 'x-axis' as const;
+    case 'y-axis':
+      return 'y-axis' as const;
+    case 'y=x':
+      return 'y=x' as const;
+    case 'y=-x':
+      return 'y=-x' as const;
+    case 'vertical':
+      return { type: 'vertical' as const, x: spec.value };
+    case 'horizontal':
+      return { type: 'horizontal' as const, y: spec.value };
+  }
+}
+
+function getMirrorDefaultLabel(spec: MirrorLineSpec): string {
+  if (spec.label) return spec.label;
+  switch (spec.kind) {
+    case 'x-axis':
+      return 'x-axis (y = 0)';
+    case 'y-axis':
+      return 'y-axis (x = 0)';
+    case 'y=x':
+      return 'y = x';
+    case 'y=-x':
+      return 'y = -x';
+    case 'vertical':
+      return `x = ${spec.value}`;
+    case 'horizontal':
+      return `y = ${spec.value}`;
+  }
+}
+
+function polygonCentroid(poly: Polygon): Point {
+  if (!poly.length) return { x: 0, y: 0 };
+  const sx = poly.reduce((acc, p) => acc + p.x, 0);
+  const sy = poly.reduce((acc, p) => acc + p.y, 0);
+  return { x: sx / poly.length, y: sy / poly.length };
+}
+
+function easeInOutCubic(t: number): number {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+
+function clamp01(t: number): number {
+  return Math.max(0, Math.min(1, t));
+}
+
+function prefersReducedMotion(): boolean {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+interface AnimatedLessonStageProps {
+  config: AnimatedExampleConfig;
+  /** Optional external callback when active step changes. */
+  onStepChange?: (stepIndex: number) => void;
+}
+
+export const AnimatedLessonStage: React.FC<AnimatedLessonStageProps> = ({
+  config,
+  onStepChange,
+}) => {
+  const { colorMode } = useTheme();
+  const uid = useId().replace(/:/g, '');
+  const speechAvailable = isSpeechSupported();
+
+  const [stepIndex, setStepIndex] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [voiceEnabled, setVoiceEnabled] = useState(true);
+  const [animProgress, setAnimProgress] = useState(1);
+
+  const isPlayingRef = useRef(false);
+  const stepIndexRef = useRef(0);
+  const voiceEnabledRef = useRef(true);
+  const timerRef = useRef<number | null>(null);
+  const rafRef = useRef<number | null>(null);
+  const stepListRef = useRef<HTMLDivElement>(null);
+
+  const clearScheduledAdvance = useCallback(() => {
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+  }, []);
+
+  const stopAnimation = useCallback(() => {
+    if (rafRef.current !== null) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+  }, []);
+
+  const stopAll = useCallback(() => {
+    clearScheduledAdvance();
+    stopSpeech();
+    isPlayingRef.current = false;
+    setIsPlaying(false);
+  }, [clearScheduledAdvance]);
+
+  useEffect(() => {
+    isPlayingRef.current = isPlaying;
+  }, [isPlaying]);
+
+  useEffect(() => {
+    stepIndexRef.current = stepIndex;
+    onStepChange?.(stepIndex);
+  }, [stepIndex, onStepChange]);
+
+  useEffect(() => {
+    voiceEnabledRef.current = voiceEnabled;
+  }, [voiceEnabled]);
+
+  // Reset cleanly when switching to a different example/config
+  useEffect(() => {
+    stopAll();
+    stopAnimation();
+    setStepIndex(0);
+    setAnimProgress(prefersReducedMotion() ? 1 : 0);
+    return () => {
+      stopAll();
+      stopAnimation();
+    };
+  }, [config.id, stopAll, stopAnimation]);
+
+  // Animate progress 0 -> 1 whenever stepIndex changes
+  useEffect(() => {
+    stopAnimation();
+    if (prefersReducedMotion()) {
+      setAnimProgress(1);
+      return;
+    }
+    setAnimProgress(0);
+    const startTime = performance.now();
+    const duration = 1150;
+
+    const tick = (now: number) => {
+      const p = clamp01((now - startTime) / duration);
+      setAnimProgress(p);
+      if (p < 1) {
+        rafRef.current = requestAnimationFrame(tick);
+      } else {
+        rafRef.current = null;
+      }
+    };
+    rafRef.current = requestAnimationFrame(tick);
+    return () => stopAnimation();
+  }, [stepIndex, config.id, stopAnimation]);
+
+  // Advance / speak loop starting from ANY current step
+  const playStep = useCallback(
+    (idx: number) => {
+      clearScheduledAdvance();
+      stopSpeech();
+      const step = config.steps[idx];
+      if (!step) {
+        stopAll();
+        return;
+      }
+
+      const advanceAfterStep = () => {
+        if (!isPlayingRef.current) return;
+        const nextIdx = idx + 1;
+        if (nextIdx >= config.steps.length) {
+          isPlayingRef.current = false;
+          setIsPlaying(false);
+          return;
+        }
+        timerRef.current = window.setTimeout(() => {
+          if (!isPlayingRef.current) return;
+          setStepIndex(nextIdx);
+          playStep(nextIdx);
+        }, 450);
+      };
+
+      if (voiceEnabledRef.current && speechAvailable) {
+        const script =
+          step.voiceScript ??
+          `Step ${idx + 1}. ${step.title}. ${step.explanation}${step.math ? `. ${step.math}` : ''}`;
+        let ended = false;
+        const started = speakText(script, {
+          rate: 0.96,
+          onEnd: () => {
+            if (!ended) {
+              ended = true;
+              advanceAfterStep();
+            }
+          },
+          onError: () => {
+            if (!ended) {
+              ended = true;
+              timerRef.current = window.setTimeout(advanceAfterStep, 2200);
+            }
+          },
+        });
+        if (!started) {
+          timerRef.current = window.setTimeout(advanceAfterStep, 3600);
+        }
+      } else {
+        timerRef.current = window.setTimeout(advanceAfterStep, 3600);
+      }
+    },
+    [clearScheduledAdvance, config.steps, speechAvailable, stopAll]
+  );
+
+  const handleTogglePlay = () => {
+    if (isPlaying) {
+      stopAll();
+      return;
+    }
+    const startIdx =
+      stepIndex >= config.steps.length - 1 ? 0 : stepIndex;
+    if (startIdx !== stepIndex) {
+      setStepIndex(startIdx);
+    }
+    isPlayingRef.current = true;
+    setIsPlaying(true);
+    playStep(startIdx);
+  };
+
+  const jumpToStep = (nextIdx: number) => {
+    const clamped = Math.max(0, Math.min(config.steps.length - 1, nextIdx));
+    clearScheduledAdvance();
+    stopSpeech();
+    setStepIndex(clamped);
+    // If already playing, immediately continue voiceover from the new current step
+    if (isPlayingRef.current) {
+      playStep(clamped);
+    }
+  };
+
+  const handleToggleVoice = () => {
+    setVoiceEnabled(prev => {
+      const next = !prev;
+      if (!next) {
+        stopSpeech();
+      } else if (isPlayingRef.current) {
+        clearScheduledAdvance();
+        voiceEnabledRef.current = true;
+        playStep(stepIndexRef.current);
+      }
+      return next;
+    });
+  };
+
+  const currentStep = config.steps[stepIndex] ?? config.steps[0];
+  const eased = easeInOutCubic(animProgress);
+  const phase = currentStep?.phase ?? '';
+
+  // SVG Coordinate Plane geometry
+  const width = 480;
+  const height = 480;
+  const padding = 34;
+  const gridMin = config.gridMin ?? -6;
+  const gridMax = config.gridMax ?? 6;
+  const range = gridMax - gridMin;
+  const innerW = width - padding * 2;
+  const innerH = height - padding * 2;
+  const toX = (x: number) => padding + ((x - gridMin) / range) * innerW;
+  const toY = (y: number) => height - (padding + ((y - gridMin) / range) * innerH);
+  const unitPx = innerW / range;
+
+  const isDark = colorMode === 'dark';
+  const gridStroke = isDark ? '#334155' : '#cbd5e1';
+  const axisStroke = isDark ? '#e2e8f0' : '#1e293b';
+
+  const objectPoly = config.objectPolygon ?? [];
+  const objLabels = config.vertexLabels ?? ['A', 'B', 'C', 'D', 'E'];
+  const imgLabels = config.imageVertexLabels ?? ["A'", "B'", "C'", "D'", "E'"];
+  const objShapeLabel = config.objectLabel ?? 'T';
+  const imgShapeLabel = config.imageLabel ?? "T'";
+
+  const computedImagePoly = useMemo<Polygon>(() => {
+    if (config.imagePolygon && config.imagePolygon.length) return config.imagePolygon;
+    if (!objectPoly.length) return [];
+    if (config.mode === 'translation' && config.vector) {
+      return translatePolygon(objectPoly, config.vector);
+    }
+    if (config.mode === 'reflection' && config.mirrorLine) {
+      const axis = getMirrorAxis(config.mirrorLine);
+      return objectPoly.map(p => reflectPoint(p, axis));
+    }
+    if (config.mode === 'rotation' && config.angle !== undefined) {
+      const c = config.centre ?? { x: 0, y: 0 };
+      return objectPoly.map(p => rotatePoint(p, config.angle!, c));
+    }
+    if (config.mode === 'enlargement' && config.scaleFactor !== undefined) {
+      const c = config.centre ?? { x: 0, y: 0 };
+      return enlargePolygon(objectPoly, config.scaleFactor, c);
+    }
+    return [];
+  }, [config, objectPoly]);
+
+  const ticks = useMemo(() => {
+    const arr: number[] = [];
+    for (let v = gridMin; v <= gridMax; v++) arr.push(v);
+    return arr;
+  }, [gridMin, gridMax]);
+
+  // Helper to render crisp polygon with centroid shape label & vertex labels
+  const renderPolygonGroup = (
+    poly: Polygon,
+    opts: {
+      stroke: string;
+      fill: string;
+      dashed?: boolean;
+      opacity?: number;
+      shapeLabel?: string;
+      shapeLabelColor?: string;
+      vertexLabels?: string[];
+      showCoords?: boolean;
+      showVertices?: boolean;
+      vertexOffsetSign?: number;
+      dotRadius?: number;
+    }
+  ) => {
+    if (!poly.length) return null;
+    const centroid = polygonCentroid(poly);
+    const sign = opts.vertexOffsetSign ?? 1;
+    return (
+      <g opacity={opts.opacity ?? 1}>
+        <polygon
+          points={poly.map(p => `${toX(p.x)},${toY(p.y)}`).join(' ')}
+          fill={opts.fill}
+          stroke={opts.stroke}
+          strokeWidth={2.5}
+          strokeDasharray={opts.dashed ? '6 4' : undefined}
+          strokeLinejoin="round"
+        />
+        {opts.shapeLabel && poly.length >= 3 && (
+          <text
+            x={toX(centroid.x)}
+            y={toY(centroid.y)}
+            textAnchor="middle"
+            dominantBaseline="middle"
+            paintOrder="stroke"
+            stroke="var(--surface)"
+            strokeWidth={4}
+            className={`text-sm font-black select-none ${opts.shapeLabelColor ?? ''}`}
+          >
+            {opts.shapeLabel}
+          </text>
+        )}
+        {(opts.showVertices ?? true) &&
+          poly.map((p, i) => {
+            const lbl = opts.vertexLabels?.[i] ?? '';
+            const dx = p.x >= centroid.x ? 9 * sign : -9 * sign;
+            const dy = p.y >= centroid.y ? -9 : 14;
+            const anchor = dx >= 0 ? 'start' : 'end';
+            return (
+              <g key={`v-${i}`}>
+                <circle
+                  cx={toX(p.x)}
+                  cy={toY(p.y)}
+                  r={opts.dotRadius ?? 4.8}
+                  fill={opts.stroke}
+                  stroke="var(--surface)"
+                  strokeWidth={1.8}
+                />
+                {(lbl || opts.showCoords) && (
+                  <text
+                    x={toX(p.x) + dx}
+                    y={toY(p.y) + dy}
+                    textAnchor={anchor}
+                    paintOrder="stroke"
+                    stroke="var(--surface)"
+                    strokeWidth={3.5}
+                    className="text-[11px] font-black select-none"
+                    fill={opts.stroke}
+                  >
+                    {lbl}
+                    {opts.showCoords ? `(${round(p.x, 1)}, ${round(p.y, 1)})` : ''}
+                  </text>
+                )}
+              </g>
+            );
+          })}
+      </g>
+    );
+  };
+
+  // Draw step-by-step jump arcs between (x1, y1) and (x2, y2)
+  const renderJumpArcs = (
+    from: Point,
+    to: Point,
+    horizProgress: number,
+    vertProgress: number,
+    colorH = '#0ea5e9',
+    colorV = '#f59e0b'
+  ) => {
+    const dx = Math.round(to.x - from.x);
+    const dy = Math.round(to.y - from.y);
+    const hSteps = Math.abs(dx);
+    const vSteps = Math.abs(dy);
+    const hDir = dx >= 0 ? 1 : -1;
+    const vDir = dy >= 0 ? 1 : -1;
+
+    const hVisible = Math.min(hSteps, horizProgress * hSteps);
+    const vVisible = Math.min(vSteps, vertProgress * vSteps);
+
+    const nodes: React.ReactNode[] = [];
+
+    for (let i = 0; i < hSteps; i++) {
+      if (hVisible < i + 0.05) break;
+      const x1 = toX(from.x + i * hDir);
+      const x2 = toX(from.x + (i + 1) * hDir);
+      const y = toY(from.y);
+      const midX = (x1 + x2) / 2;
+      const arcY = y + (dy >= 0 ? 16 : -16);
+      const segFrac = clamp01(hVisible - i);
+      nodes.push(
+        <path
+          key={`jh-${i}`}
+          d={`M ${x1} ${y} Q ${midX} ${arcY} ${x2} ${y}`}
+          fill="none"
+          stroke={colorH}
+          strokeWidth={2.4}
+          strokeLinecap="round"
+          pathLength={1}
+          strokeDasharray="1"
+          strokeDashoffset={1 - segFrac}
+        />
+      );
+    }
+    if (dx !== 0 && horizProgress > 0.3) {
+      const labelX = toX(from.x + dx / 2);
+      const labelY = toY(from.y) + (dy >= 0 ? 28 : -18);
+      nodes.push(
+        <text
+          key="jh-lbl"
+          x={labelX}
+          y={labelY}
+          textAnchor="middle"
+          paintOrder="stroke"
+          stroke="var(--surface)"
+          strokeWidth={4}
+          fill={colorH}
+          className="text-[11px] font-black select-none"
+        >
+          {dx > 0 ? `+${dx} right` : `${dx} left`}
+        </text>
+      );
+    }
+
+    for (let j = 0; j < vSteps; j++) {
+      if (vVisible < j + 0.05) break;
+      const x = toX(to.x);
+      const y1 = toY(from.y + j * vDir);
+      const y2 = toY(from.y + (j + 1) * vDir);
+      const midY = (y1 + y2) / 2;
+      const arcX = x + (dx >= 0 ? 16 : -16);
+      const segFrac = clamp01(vVisible - j);
+      nodes.push(
+        <path
+          key={`jv-${j}`}
+          d={`M ${x} ${y1} Q ${arcX} ${midY} ${x} ${y2}`}
+          fill="none"
+          stroke={colorV}
+          strokeWidth={2.4}
+          strokeLinecap="round"
+          pathLength={1}
+          strokeDasharray="1"
+          strokeDashoffset={1 - segFrac}
+        />
+      );
+    }
+    if (dy !== 0 && vertProgress > 0.3) {
+      const labelX = toX(to.x) + (dx >= 0 ? 20 : -20);
+      const labelY = toY(from.y + dy / 2) + 4;
+      nodes.push(
+        <text
+          key="jv-lbl"
+          x={labelX}
+          y={labelY}
+          textAnchor={dx >= 0 ? 'start' : 'end'}
+          paintOrder="stroke"
+          stroke="var(--surface)"
+          strokeWidth={4}
+          fill={colorV}
+          className="text-[11px] font-black select-none"
+        >
+          {dy > 0 ? `+${dy} up` : `${dy} down`}
+        </text>
+      );
+    }
+
+    return nodes;
+  };
+
+  const renderMirrorLine = (spec: MirrorLineSpec, opacity = 1) => {
+    const lbl = getMirrorDefaultLabel(spec);
+    let x1 = padding;
+    let y1 = toY(0);
+    let x2 = width - padding;
+    let y2 = toY(0);
+    let lx = width - padding - 8;
+    let ly = toY(0) - 10;
+
+    if (spec.kind === 'x-axis') {
+      x1 = padding;
+      y1 = toY(0);
+      x2 = width - padding;
+      y2 = toY(0);
+      lx = width - padding - 8;
+      ly = toY(0) - 10;
+    } else if (spec.kind === 'y-axis') {
+      x1 = toX(0);
+      y1 = padding;
+      x2 = toX(0);
+      y2 = height - padding;
+      lx = toX(0) + 8;
+      ly = padding + 18;
+    } else if (spec.kind === 'vertical') {
+      x1 = toX(spec.value);
+      y1 = padding;
+      x2 = toX(spec.value);
+      y2 = height - padding;
+      lx = toX(spec.value) + 8;
+      ly = padding + 18;
+    } else if (spec.kind === 'horizontal') {
+      x1 = padding;
+      y1 = toY(spec.value);
+      x2 = width - padding;
+      y2 = toY(spec.value);
+      lx = width - padding - 8;
+      ly = toY(spec.value) - 10;
+    } else if (spec.kind === 'y=x') {
+      x1 = toX(gridMin);
+      y1 = toY(gridMin);
+      x2 = toX(gridMax);
+      y2 = toY(gridMax);
+      lx = toX(gridMax - 1.5);
+      ly = toY(gridMax - 1.5) - 12;
+    } else if (spec.kind === 'y=-x') {
+      x1 = toX(gridMin);
+      y1 = toY(-gridMin);
+      x2 = toX(gridMax);
+      y2 = toY(-gridMax);
+      lx = toX(gridMin + 1.5);
+      ly = toY(-gridMin - 1.5) - 12;
+    }
+
+    return (
+      <g opacity={opacity}>
+        <line
+          x1={x1}
+          y1={y1}
+          x2={x2}
+          y2={y2}
+          stroke="#f59e0b"
+          strokeWidth={3.2}
+          strokeDasharray="8 5"
+        />
+        <text
+          x={lx}
+          y={ly}
+          textAnchor={spec.kind === 'vertical' || spec.kind === 'y-axis' ? 'start' : 'end'}
+          paintOrder="stroke"
+          stroke="var(--surface)"
+          strokeWidth={4}
+          fill="#d97706"
+          className="text-xs font-black select-none"
+        >
+          {lbl}
+        </text>
+      </g>
+    );
+  };
+
+  // Perpendicular distance marker between object vertex and mirror image vertex
+  const renderEqualDistanceGuide = (p: Point, q: Point, progress: number) => {
+    const mid: Point = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 };
+    const dist = round(Math.hypot(mid.x - p.x, mid.y - p.y), 1);
+    const sx = toX(p.x);
+    const sy = toY(p.y);
+    const mx = toX(mid.x);
+    const my = toY(mid.y);
+    const qx = toX(q.x);
+    const qy = toY(q.y);
+
+    // Tiny right-angle marker at midpoint
+    const dx = qx - sx;
+    const dy = qy - sy;
+    const len = Math.hypot(dx, dy) || 1;
+    const ux = (dx / len) * 7;
+    const uy = (dy / len) * 7;
+    const px = -uy;
+    const py = ux;
+
+    return (
+      <g opacity={progress}>
+        <line
+          x1={sx}
+          y1={sy}
+          x2={qx}
+          y2={qy}
+          stroke="#64748b"
+          strokeWidth={1.6}
+          strokeDasharray="4 3"
+        />
+        {/* Right-angle square at mirror line */}
+        <path
+          d={`M ${mx - ux} ${my - uy} L ${mx - ux + px} ${my - uy + py} L ${mx + px} ${my + py}`}
+          fill="none"
+          stroke="#f59e0b"
+          strokeWidth={1.8}
+        />
+        {/* Midpoint dot */}
+        <circle cx={mx} cy={my} r={3.5} fill="#f59e0b" />
+        {/* Distance badges */}
+        {dist >= 0.5 && (
+          <>
+            <text
+              x={(sx + mx) / 2}
+              y={(sy + my) / 2 - 7}
+              textAnchor="middle"
+              paintOrder="stroke"
+              stroke="var(--surface)"
+              strokeWidth={3.5}
+              fill="#10b981"
+              className="text-[10px] font-black select-none"
+            >
+              {dist}
+            </text>
+            <text
+              x={(mx + qx) / 2}
+              y={(my + qy) / 2 - 7}
+              textAnchor="middle"
+              paintOrder="stroke"
+              stroke="var(--surface)"
+              strokeWidth={3.5}
+              fill="#f43f5e"
+              className="text-[10px] font-black select-none"
+            >
+              {dist}
+            </text>
+          </>
+        )}
+      </g>
+    );
+  };
+
+  // Single non-duplicate centre marker
+  const renderCentreMarker = (c: Point, customLabel?: string) => {
+    const lbl = customLabel
+      ? /\(\s*-?\d/.test(customLabel)
+        ? customLabel
+        : `${customLabel} (${c.x}, ${c.y})`
+      : `C (${c.x}, ${c.y})`;
+    return (
+      <g>
+        <circle cx={toX(c.x)} cy={toY(c.y)} r={9} fill="rgba(139, 92, 246, 0.2)" />
+        <circle
+          cx={toX(c.x)}
+          cy={toY(c.y)}
+          r={5.5}
+          fill="#8b5cf6"
+          stroke="var(--surface)"
+          strokeWidth={2}
+        />
+        <text
+          x={toX(c.x) + 10}
+          y={toY(c.y) - 10}
+          paintOrder="stroke"
+          stroke="var(--surface)"
+          strokeWidth={4}
+          fill="#7c3aed"
+          className="text-[11px] font-black select-none"
+        >
+          {lbl}
+        </text>
+      </g>
+    );
+  };
+
+  // Render scene contents based on mode & phase
+  const renderScene = () => {
+    // 1. Overview Showcase (shows all 4 transformations cleanly)
+    if (config.mode === 'overview-showcase') {
+      const base = objectPoly;
+      if (phase === 'slide') {
+        const vec: [number, number] = [3, 2];
+        const moved = translatePolygon(base, [vec[0] * eased, vec[1] * eased]);
+        return (
+          <>
+            {renderPolygonGroup(base, { stroke: '#10b981', fill: 'rgba(16,185,129,0.12)', dashed: true, shapeLabel: 'T', shapeLabelColor: 'fill-emerald-600 dark:fill-emerald-400', vertexLabels: objLabels, opacity: 0.7 })}
+            {renderPolygonGroup(moved, { stroke: '#f43f5e', fill: 'rgba(244,63,94,0.2)', shapeLabel: "T'", shapeLabelColor: 'fill-rose-600 dark:fill-rose-400', vertexLabels: imgLabels })}
+          </>
+        );
+      }
+      if (phase === 'flip') {
+        const flipped = base.map(p => ({ x: p.x + (-p.x - p.x) * eased, y: p.y }));
+        return (
+          <>
+            {renderMirrorLine({ kind: 'y-axis', label: 'Mirror line' })}
+            {renderPolygonGroup(base, { stroke: '#10b981', fill: 'rgba(16,185,129,0.14)', shapeLabel: 'T', shapeLabelColor: 'fill-emerald-600 dark:fill-emerald-400', vertexLabels: objLabels, opacity: 0.6 })}
+            {renderPolygonGroup(flipped, { stroke: '#f43f5e', fill: 'rgba(244,63,94,0.2)', shapeLabel: "T'", shapeLabelColor: 'fill-rose-600 dark:fill-rose-400', vertexLabels: imgLabels })}
+          </>
+        );
+      }
+      if (phase === 'turn') {
+        const turned = base.map(p => rotatePoint(p, 90 * eased, { x: 0, y: 0 }));
+        return (
+          <>
+            {renderCentreMarker({ x: 0, y: 0 }, 'Centre (0, 0)')}
+            {renderPolygonGroup(base, { stroke: '#10b981', fill: 'rgba(16,185,129,0.14)', shapeLabel: 'T', shapeLabelColor: 'fill-emerald-600 dark:fill-emerald-400', vertexLabels: objLabels, opacity: 0.6 })}
+            {renderPolygonGroup(turned, { stroke: '#f43f5e', fill: 'rgba(244,63,94,0.2)', shapeLabel: "T'", shapeLabelColor: 'fill-rose-600 dark:fill-rose-400', vertexLabels: imgLabels })}
+          </>
+        );
+      }
+      if (phase === 'enlarge') {
+        const scaled = enlargePolygon(base, 1 + 0.8 * eased, { x: 0, y: 0 });
+        return (
+          <>
+            {renderCentreMarker({ x: 0, y: 0 }, 'Centre (0, 0)')}
+            {renderPolygonGroup(base, { stroke: '#10b981', fill: 'rgba(16,185,129,0.16)', shapeLabel: 'T', shapeLabelColor: 'fill-emerald-600 dark:fill-emerald-400', vertexLabels: objLabels, opacity: 0.65 })}
+            {renderPolygonGroup(scaled, { stroke: '#f43f5e', fill: 'rgba(244,63,94,0.18)', shapeLabel: "T'", shapeLabelColor: 'fill-rose-600 dark:fill-rose-400', vertexLabels: imgLabels })}
+          </>
+        );
+      }
+      return (
+        <>
+          {renderPolygonGroup(base, { stroke: '#10b981', fill: 'rgba(16,185,129,0.2)', shapeLabel: objShapeLabel, shapeLabelColor: 'fill-emerald-700 dark:fill-emerald-300', vertexLabels: objLabels, showCoords: phase === 'labels' })}
+          {(phase === 'image' || phase === 'labels') &&
+            renderPolygonGroup(computedImagePoly, { stroke: '#f43f5e', fill: 'rgba(244,63,94,0.18)', dashed: true, shapeLabel: imgShapeLabel, shapeLabelColor: 'fill-rose-700 dark:fill-rose-300', vertexLabels: imgLabels, showCoords: phase === 'labels', opacity: eased })}
+        </>
+      );
+    }
+
+    // 2. Grid Quadrants
+    if (config.mode === 'grid-quadrants') {
+      const quads = [
+        { id: 'I', x: toX(0), y: padding, w: width - padding - toX(0), h: toY(0) - padding, signs: '(+, +)', desc: 'x > 0, y > 0', color: 'rgba(16,185,129,0.16)', text: '#059669' },
+        { id: 'II', x: padding, y: padding, w: toX(0) - padding, h: toY(0) - padding, signs: '(−, +)', desc: 'x < 0, y > 0', color: 'rgba(59,130,246,0.16)', text: '#2563eb' },
+        { id: 'III', x: padding, y: toY(0), w: toX(0) - padding, h: height - padding - toY(0), signs: '(−, −)', desc: 'x < 0, y < 0', color: 'rgba(245,158,11,0.18)', text: '#d97706' },
+        { id: 'IV', x: toX(0), y: toY(0), w: width - padding - toX(0), h: height - padding - toY(0), signs: '(+, −)', desc: 'x > 0, y < 0', color: 'rgba(244,63,94,0.16)', text: '#e11d48' },
+      ];
+      return (
+        <>
+          {quads.map(q => {
+            const active = phase === 'all' || phase === q.id || (phase === 'origin' && false);
+            return (
+              <g key={q.id} opacity={active ? (phase === q.id ? 1 : 0.85) : 0.25}>
+                <rect x={q.x} y={q.y} width={q.w} height={q.h} fill={q.color} />
+                <text x={q.x + q.w / 2} y={q.y + q.h / 2 - 12} textAnchor="middle" fill={q.text} className="text-2xl font-black select-none">
+                  {q.id}
+                </text>
+                <text x={q.x + q.w / 2} y={q.y + q.h / 2 + 10} textAnchor="middle" fill={q.text} className="text-sm font-black font-mono select-none">
+                  {q.signs}
+                </text>
+                <text x={q.x + q.w / 2} y={q.y + q.h / 2 + 28} textAnchor="middle" fill="var(--muted)" className="text-[11px] font-bold select-none">
+                  {q.desc}
+                </text>
+              </g>
+            );
+          })}
+          {phase === 'origin' && (
+            <g>
+              <circle cx={toX(0)} cy={toY(0)} r={14 * (0.6 + 0.4 * eased)} fill="rgba(139,92,246,0.28)" />
+              <circle cx={toX(0)} cy={toY(0)} r={6} fill="#8b5cf6" stroke="var(--surface)" strokeWidth={2} />
+              <text x={toX(0) + 12} y={toY(0) - 12} paintOrder="stroke" stroke="var(--surface)" strokeWidth={4} fill="#7c3aed" className="text-xs font-black">
+                Origin (0, 0)
+              </text>
+            </g>
+          )}
+        </>
+      );
+    }
+
+    // 3. Plotting a Point Step by Step
+    if (config.mode === 'grid-plot' && config.targetPoint) {
+      const tp = config.targetPoint;
+      const lbl = config.targetLabel ?? `P(${tp.x}, ${tp.y})`;
+      const showX = phase === 'move-x' || phase === 'move-y' || phase === 'plot';
+      const showY = phase === 'move-y' || phase === 'plot';
+      const showDot = phase === 'plot';
+
+      const curX = phase === 'move-x' ? tp.x * eased : showX ? tp.x : 0;
+      const curY = phase === 'move-y' ? tp.y * eased : showY ? tp.y : 0;
+
+      return (
+        <>
+          {/* Origin highlight */}
+          <circle cx={toX(0)} cy={toY(0)} r={phase === 'origin' ? 10 : 5} fill="#8b5cf6" stroke="var(--surface)" strokeWidth={2} />
+          {phase === 'origin' && (
+            <text x={toX(0) + 12} y={toY(0) - 12} paintOrder="stroke" stroke="var(--surface)" strokeWidth={4} fill="#7c3aed" className="text-xs font-black">
+              Start at (0, 0)
+            </text>
+          )}
+          {/* Jump arcs along x and y */}
+          {showX && renderJumpArcs({ x: 0, y: 0 }, tp, phase === 'move-x' ? eased : 1, phase === 'move-y' ? eased : showY ? 1 : 0)}
+          {/* Guide lines when plotted */}
+          {showDot && (
+            <g opacity={eased}>
+              <line x1={toX(tp.x)} y1={toY(0)} x2={toX(tp.x)} y2={toY(tp.y)} stroke="#10b981" strokeWidth={1.8} strokeDasharray="4 4" />
+              <line x1={toX(0)} y1={toY(tp.y)} x2={toX(tp.x)} y2={toY(tp.y)} stroke="#10b981" strokeWidth={1.8} strokeDasharray="4 4" />
+            </g>
+          )}
+          {/* Moving marker */}
+          <circle cx={toX(curX)} cy={toY(curY)} r={showDot ? 8 : 6.5} fill="#10b981" stroke="var(--surface)" strokeWidth={2.5} />
+          {showDot && (
+            <text
+              x={toX(tp.x) + (tp.x >= 0 ? 12 : -12)}
+              y={toY(tp.y) + (tp.y >= 0 ? -12 : 18)}
+              textAnchor={tp.x >= 0 ? 'start' : 'end'}
+              paintOrder="stroke"
+              stroke="var(--surface)"
+              strokeWidth={4}
+              fill="#059669"
+              className="text-sm font-black"
+            >
+              {lbl}
+            </text>
+          )}
+        </>
+      );
+    }
+
+    // 4. Drawing a Polygon Step by Step
+    if (config.mode === 'grid-polygon' && objectPoly.length >= 3) {
+      const count = phase === 'plot-a' ? 1 : phase === 'plot-b' ? 2 : 3;
+      const showEdges = phase === 'connect' || phase === 'complete';
+      const showFill = phase === 'complete';
+      return (
+        <>
+          {showFill && (
+            <polygon
+              points={objectPoly.map(p => `${toX(p.x)},${toY(p.y)}`).join(' ')}
+              fill="rgba(16,185,129,0.22)"
+              stroke="#10b981"
+              strokeWidth={2.5}
+              opacity={eased}
+            />
+          )}
+          {showEdges &&
+            objectPoly.map((p, i) => {
+              const next = objectPoly[(i + 1) % objectPoly.length];
+              const edgeFrac = phase === 'complete' ? 1 : clamp01(eased * objectPoly.length - i);
+              return (
+                <line
+                  key={`edge-${i}`}
+                  x1={toX(p.x)}
+                  y1={toY(p.y)}
+                  x2={toX(p.x + (next.x - p.x) * edgeFrac)}
+                  y2={toY(p.y + (next.y - p.y) * edgeFrac)}
+                  stroke="#10b981"
+                  strokeWidth={2.8}
+                  strokeLinecap="round"
+                />
+              );
+            })}
+          {objectPoly.slice(0, count).map((p, i) => (
+            <g key={`gp-${i}`}>
+              <circle cx={toX(p.x)} cy={toY(p.y)} r={6} fill="#10b981" stroke="var(--surface)" strokeWidth={2} />
+              <text
+                x={toX(p.x) + (i === 1 ? 10 : -10)}
+                y={toY(p.y) + (i === 2 ? -10 : 18)}
+                textAnchor={i === 1 ? 'start' : 'end'}
+                paintOrder="stroke"
+                stroke="var(--surface)"
+                strokeWidth={4}
+                fill="#059669"
+                className="text-xs font-black"
+              >
+                {objLabels[i]}({p.x}, {p.y})
+              </text>
+            </g>
+          ))}
+          {showFill && (
+            <text
+              x={toX(polygonCentroid(objectPoly).x)}
+              y={toY(polygonCentroid(objectPoly).y)}
+              textAnchor="middle"
+              dominantBaseline="middle"
+              paintOrder="stroke"
+              stroke="var(--surface)"
+              strokeWidth={4}
+              fill="#047857"
+              className="text-sm font-black"
+            >
+              {objShapeLabel}
+            </text>
+          )}
+        </>
+      );
+    }
+
+    // 5. Counting Squares Between Two Points
+    if (config.mode === 'grid-count' && config.targetPoint && config.endPoint) {
+      const a = config.targetPoint;
+      const b = config.endPoint;
+      const showH = phase === 'count-x' || phase === 'count-y' || phase === 'vector';
+      const showV = phase === 'count-y' || phase === 'vector';
+      const showArrow = phase === 'vector';
+      return (
+        <>
+          {showH && renderJumpArcs(a, b, phase === 'count-x' ? eased : 1, phase === 'count-y' ? eased : showV ? 1 : 0)}
+          {showArrow && (
+            <line
+              x1={toX(a.x)}
+              y1={toY(a.y)}
+              x2={toX(a.x + (b.x - a.x) * eased)}
+              y2={toY(a.y + (b.y - a.y) * eased)}
+              stroke="#8b5cf6"
+              strokeWidth={3.2}
+              markerEnd={`url(#arrow-v-${uid})`}
+            />
+          )}
+          <circle cx={toX(a.x)} cy={toY(a.y)} r={6.5} fill="#10b981" stroke="var(--surface)" strokeWidth={2} />
+          <text x={toX(a.x) + (a.x > b.x ? 10 : -10)} y={toY(a.y) + 18} textAnchor={a.x > b.x ? 'start' : 'end'} paintOrder="stroke" stroke="var(--surface)" strokeWidth={4} fill="#059669" className="text-xs font-black">
+            {config.targetLabel ?? `A(${a.x}, ${a.y})`}
+          </text>
+          <circle cx={toX(b.x)} cy={toY(b.y)} r={6.5} fill="#f43f5e" stroke="var(--surface)" strokeWidth={2} />
+          <text x={toX(b.x) + (b.x >= a.x ? 10 : -10)} y={toY(b.y) - 10} textAnchor={b.x >= a.x ? 'start' : 'end'} paintOrder="stroke" stroke="var(--surface)" strokeWidth={4} fill="#e11d48" className="text-xs font-black">
+            {config.endLabel ?? `B(${b.x}, ${b.y})`}
+          </text>
+        </>
+      );
+    }
+
+    // 6. TRANSLATION (slide + fading dotted trace + jump arcs + vector arrow)
+    if (config.mode === 'translation' && config.vector && objectPoly.length) {
+      const [vx, vy] = config.vector;
+      const isReverse = config.reverseMode;
+      const startPoly = isReverse ? computedImagePoly : objectPoly;
+      const finishPoly = isReverse ? objectPoly : computedImagePoly;
+      const activeVec: [number, number] = isReverse ? [-vx, -vy] : [vx, vy];
+
+      const pA = startPoly[0];
+      const pAEnd = finishPoly[0];
+
+      const slideT = phase === 'slide' ? eased : phase === 'vector' || phase === 'describe' ? 1 : 0;
+      const movingPoly = translatePolygon(startPoly, [activeVec[0] * slideT, activeVec[1] * slideT]);
+
+      // Dotted trace fades out towards the end of slide!
+      const traceOpacity =
+        phase === 'slide'
+          ? animProgress < 0.72
+            ? 0.9
+            : Math.max(0, 1 - (animProgress - 0.72) / 0.28) * 0.9
+          : 0;
+
+      const showJumps = phase === 'count-x' || phase === 'count-y' || phase === 'vector';
+      const horizP = phase === 'count-x' ? eased : showJumps ? 1 : 0;
+      const vertP = phase === 'count-y' ? eased : phase === 'vector' ? 1 : 0;
+      const showVectorArrow = phase === 'vector' || phase === 'describe';
+
+      return (
+        <>
+          {/* Fading dotted movement traces connecting every vertex */}
+          {traceOpacity > 0.02 &&
+            startPoly.map((p, i) => (
+              <line
+                key={`trace-${i}`}
+                x1={toX(p.x)}
+                y1={toY(p.y)}
+                x2={toX(movingPoly[i].x)}
+                y2={toY(movingPoly[i].y)}
+                stroke="#64748b"
+                strokeWidth={2}
+                strokeDasharray="5 5"
+                opacity={traceOpacity}
+              />
+            ))}
+
+          {/* Jump arcs counting squares */}
+          {showJumps && renderJumpArcs(pA, pAEnd, horizP, vertP)}
+
+          {/* Reference starting shape */}
+          {renderPolygonGroup(startPoly, {
+            stroke: isReverse ? '#f43f5e' : '#10b981',
+            fill: isReverse ? 'rgba(244,63,94,0.12)' : 'rgba(16,185,129,0.14)',
+            dashed: phase !== 'start',
+            opacity: phase === 'start' ? 1 : 0.65,
+            shapeLabel: isReverse ? imgShapeLabel : objShapeLabel,
+            shapeLabelColor: isReverse ? 'fill-rose-600 dark:fill-rose-400' : 'fill-emerald-600 dark:fill-emerald-400',
+            vertexLabels: isReverse ? imgLabels : objLabels,
+            showCoords: phase === 'start' || phase === 'vector',
+          })}
+
+          {/* Sliding / Final shape */}
+          {phase !== 'start' &&
+            renderPolygonGroup(slideT > 0 ? movingPoly : finishPoly, {
+              stroke: isReverse ? '#10b981' : '#f43f5e',
+              fill: isReverse ? 'rgba(16,185,129,0.22)' : 'rgba(244,63,94,0.2)',
+              opacity: phase === 'count-x' || phase === 'count-y' ? 0.8 : 1,
+              shapeLabel: isReverse ? objShapeLabel : imgShapeLabel,
+              shapeLabelColor: isReverse ? 'fill-emerald-700 dark:fill-emerald-300' : 'fill-rose-700 dark:fill-rose-300',
+              vertexLabels: isReverse ? objLabels : imgLabels,
+              showCoords: phase === 'vector' || phase === 'describe',
+            })}
+
+          {/* Resultant vector arrow drawn once counting finishes */}
+          {showVectorArrow && (
+            <g>
+              <line
+                x1={toX(pA.x)}
+                y1={toY(pA.y)}
+                x2={toX(pA.x + activeVec[0] * (phase === 'vector' ? eased : 1))}
+                y2={toY(pA.y + activeVec[1] * (phase === 'vector' ? eased : 1))}
+                stroke="#8b5cf6"
+                strokeWidth={3.6}
+                markerEnd={`url(#arrow-v-${uid})`}
+              />
+            </g>
+          )}
+        </>
+      );
+    }
+
+    // 7. REFLECTION (animated fold/flip over mirror line + equal-distance markers)
+    if (config.mode === 'reflection' && config.mirrorLine && objectPoly.length) {
+      const showMirror = phase !== 'hide-mirror';
+      const flipT = phase === 'flip' ? eased : phase === 'distance' || phase === 'describe' ? 1 : 0;
+      const flippedPoly: Polygon = objectPoly.map((p, i) => {
+        const q = computedImagePoly[i];
+        return { x: p.x + (q.x - p.x) * flipT, y: p.y + (q.y - p.y) * flipT };
+      });
+      const showDistances = phase === 'distance' || phase === 'midpoint' || phase === 'describe';
+
+      return (
+        <>
+          {showMirror && renderMirrorLine(config.mirrorLine, phase === 'mirror' ? eased : 1)}
+
+          {showDistances &&
+            objectPoly.map((p, i) => (
+              <React.Fragment key={`eq-${i}`}>
+                {renderEqualDistanceGuide(p, computedImagePoly[i], phase === 'describe' ? 1 : eased)}
+              </React.Fragment>
+            ))}
+
+          {/* Reference Object */}
+          {renderPolygonGroup(objectPoly, {
+            stroke: '#10b981',
+            fill: 'rgba(16,185,129,0.2)',
+            shapeLabel: objShapeLabel,
+            shapeLabelColor: 'fill-emerald-700 dark:fill-emerald-300',
+            vertexLabels: objLabels,
+            showCoords: phase === 'start' || phase === 'describe',
+          })}
+
+          {/* Animated Flipping Image or Static Image */}
+          {(phase === 'flip' || phase === 'distance' || phase === 'describe' || phase === 'hide-mirror' || phase === 'midpoint' || phase === 'mirror') &&
+            renderPolygonGroup(phase === 'flip' ? flippedPoly : computedImagePoly, {
+              stroke: '#f43f5e',
+              fill: 'rgba(244,63,94,0.2)',
+              dashed: phase === 'flip' && eased < 0.99,
+              shapeLabel: imgShapeLabel,
+              shapeLabelColor: 'fill-rose-700 dark:fill-rose-300',
+              vertexLabels: imgLabels,
+              showCoords: phase === 'distance' || phase === 'describe' || phase === 'hide-mirror',
+              opacity: phase === 'flip' && Math.abs(eased - 0.5) < 0.08 ? 0.45 : 1,
+            })}
+        </>
+      );
+    }
+
+    // 8. ROTATION (smooth turning around centre + sweeping angle arc)
+    if (config.mode === 'rotation' && objectPoly.length && config.angle !== undefined) {
+      const c = config.centre ?? { x: 0, y: 0 };
+      const theta = config.angle;
+      const turnT = phase === 'rotate' ? eased : phase === 'describe' ? 1 : 0;
+      const turnedPoly = objectPoly.map(p => rotatePoint(p, theta * turnT, c));
+
+      const pA = objectPoly[0];
+      const pAEnd = computedImagePoly[0];
+      const rad = Math.hypot(pA.x - c.x, pA.y - c.y) * unitPx;
+      const startAngleDeg = (Math.atan2(toY(pA.y) - toY(c.y), toX(pA.x) - toX(c.x)) * 180) / Math.PI;
+      const sweepDeg = -theta * turnT; // SVG y is downward so math ACW (+theta) is negative SVG angle
+      const endAngleRad = ((startAngleDeg + sweepDeg) * Math.PI) / 180;
+      const arcEndX = toX(c.x) + rad * Math.cos(endAngleRad);
+      const arcEndY = toY(c.y) + rad * Math.sin(endAngleRad);
+      const largeArc = Math.abs(sweepDeg) > 180 ? 1 : 0;
+      const sweepFlag = sweepDeg >= 0 ? 1 : 0;
+
+      return (
+        <>
+          {/* Dashed radius arms */}
+          {(phase === 'arms' || phase === 'rotate' || phase === 'describe') && (
+            <g>
+              <line x1={toX(c.x)} y1={toY(c.y)} x2={toX(pA.x)} y2={toY(pA.y)} stroke="#8b5cf6" strokeWidth={2} strokeDasharray="5 4" />
+              {(phase === 'rotate' || phase === 'describe') && (
+                <line
+                  x1={toX(c.x)}
+                  y1={toY(c.y)}
+                  x2={toX(turnedPoly[0].x)}
+                  y2={toY(turnedPoly[0].y)}
+                  stroke="#8b5cf6"
+                  strokeWidth={2}
+                  strokeDasharray="5 4"
+                />
+              )}
+            </g>
+          )}
+
+          {/* Sweeping rotation arc */}
+          {(phase === 'rotate' || phase === 'describe') && Math.abs(sweepDeg) > 1 && rad > 6 && (
+            <g>
+              <path
+                d={`M ${toX(pA.x)} ${toY(pA.y)} A ${rad} ${rad} 0 ${largeArc} ${sweepFlag} ${arcEndX} ${arcEndY}`}
+                fill="none"
+                stroke="#f59e0b"
+                strokeWidth={2.8}
+                markerEnd={`url(#arrow-arc-${uid})`}
+              />
+              <text
+                x={(toX(pA.x) + toX(pAEnd.x)) / 2}
+                y={(toY(pA.y) + toY(pAEnd.y)) / 2 - 10}
+                textAnchor="middle"
+                paintOrder="stroke"
+                stroke="var(--surface)"
+                strokeWidth={4}
+                fill="#d97706"
+                className="text-xs font-black"
+              >
+                {Math.abs(theta)}° {theta > 0 ? 'ACW' : 'CW'}
+              </text>
+            </g>
+          )}
+
+          {/* Object polygon */}
+          {renderPolygonGroup(objectPoly, {
+            stroke: '#10b981',
+            fill: 'rgba(16,185,129,0.2)',
+            shapeLabel: objShapeLabel,
+            shapeLabelColor: 'fill-emerald-700 dark:fill-emerald-300',
+            vertexLabels: objLabels,
+            showCoords: phase === 'start' || phase === 'describe',
+          })}
+
+          {/* Rotating / Final image polygon */}
+          {(phase === 'rotate' || phase === 'describe') &&
+            renderPolygonGroup(turnedPoly, {
+              stroke: '#f43f5e',
+              fill: 'rgba(244,63,94,0.2)',
+              shapeLabel: imgShapeLabel,
+              shapeLabelColor: 'fill-rose-700 dark:fill-rose-300',
+              vertexLabels: imgLabels,
+              showCoords: phase === 'describe',
+            })}
+
+          {/* Centre marker (rendered once, no duplicate coordinates) */}
+          {renderCentreMarker(c, config.centreLabel)}
+        </>
+      );
+    }
+
+    // 9. PERPENDICULAR BISECTOR COMPASS CONSTRUCTION
+    if (config.mode === 'bisector' && objectPoly.length >= 2 && computedImagePoly.length >= 2) {
+      const renderBisectorSet = (p: Point, q: Point, color: string, label: string, stage: number) => {
+        const sx = toX(p.x);
+        const sy = toY(p.y);
+        const qx = toX(q.x);
+        const qy = toY(q.y);
+        const dx = qx - sx;
+        const dy = qy - sy;
+        const d = Math.hypot(dx, dy) || 1;
+        const r = d * 0.68; // > half segment length
+        const mx = (sx + qx) / 2;
+        const my = (sy + qy) / 2;
+        const nx = -dy / d;
+        const ny = dx / d;
+        const h = Math.sqrt(Math.max(0, r * r - (d / 2) * (d / 2)));
+        const ix1 = mx + nx * h;
+        const iy1 = my + ny * h;
+        const ix2 = mx - nx * h;
+        const iy2 = my - ny * h;
+
+        // Extend perpendicular bisector line across the grid
+        const ext = 260;
+
+        return (
+          <g>
+            {/* Segment connecting matching pair */}
+            <line x1={sx} y1={sy} x2={qx} y2={qy} stroke={color} strokeWidth={1.8} strokeDasharray="4 4" opacity={0.85} />
+            {/* Compass arc from first vertex */}
+            {stage >= 1 && (
+              <circle
+                cx={sx}
+                cy={sy}
+                r={r}
+                fill="none"
+                stroke={color}
+                strokeWidth={1.4}
+                strokeDasharray="3 3"
+                opacity={stage === 1 ? 0.85 * eased : 0.35}
+              />
+            )}
+            {/* Matching compass arc from second vertex */}
+            {stage >= 2 && (
+              <circle
+                cx={qx}
+                cy={qy}
+                r={r}
+                fill="none"
+                stroke={color}
+                strokeWidth={1.4}
+                strokeDasharray="3 3"
+                opacity={stage === 2 ? 0.85 * eased : 0.35}
+              />
+            )}
+            {/* Intersection dots + straight bisector */}
+            {stage >= 3 && (
+              <>
+                <circle cx={ix1} cy={iy1} r={3.2} fill={color} />
+                <circle cx={ix2} cy={iy2} r={3.2} fill={color} />
+                <line
+                  x1={mx - nx * ext}
+                  y1={my - ny * ext}
+                  x2={mx + nx * ext}
+                  y2={my + ny * ext}
+                  stroke={color}
+                  strokeWidth={2.5}
+                  opacity={stage === 3 ? eased : 0.9}
+                />
+                <circle cx={mx} cy={my} r={3.5} fill={color} />
+                <text
+                  x={mx + nx * 28}
+                  y={my + ny * 28}
+                  textAnchor="middle"
+                  paintOrder="stroke"
+                  stroke="var(--surface)"
+                  strokeWidth={3.5}
+                  fill={color}
+                  className="text-[10px] font-black select-none"
+                >
+                  {label}
+                </text>
+              </>
+            )}
+          </g>
+        );
+      };
+
+      const aStage =
+        phase === 'join-a' ? 0
+        : phase === 'arc-a1' ? 1
+        : phase === 'arc-a2' ? 2
+        : phase === 'bisector-a' || phase === 'bisector-b' || phase === 'centre' ? 3
+        : -1;
+      const bStage = phase === 'bisector-b' || phase === 'centre' ? 3 : -1;
+
+      return (
+        <>
+          {aStage >= 0 && renderBisectorSet(objectPoly[0], computedImagePoly[0], '#0ea5e9', "Bisector of AA'", aStage)}
+          {bStage >= 0 && renderBisectorSet(objectPoly[1], computedImagePoly[1], '#f59e0b', "Bisector of BB'", bStage)}
+
+          {renderPolygonGroup(objectPoly, {
+            stroke: '#10b981',
+            fill: 'rgba(16,185,129,0.2)',
+            shapeLabel: objShapeLabel,
+            shapeLabelColor: 'fill-emerald-700 dark:fill-emerald-300',
+            vertexLabels: objLabels,
+          })}
+          {renderPolygonGroup(computedImagePoly, {
+            stroke: '#f43f5e',
+            fill: 'rgba(244,63,94,0.2)',
+            shapeLabel: imgShapeLabel,
+            shapeLabelColor: 'fill-rose-700 dark:fill-rose-300',
+            vertexLabels: imgLabels,
+          })}
+
+          {phase === 'centre' && config.centre && renderCentreMarker(config.centre, config.centreLabel)}
+        </>
+      );
+    }
+
+    // 10. ENLARGEMENT (construction rays + smooth scale along rays, supports k > 1, 0 < k < 1, and k < 0)
+    if (config.mode === 'enlargement' && objectPoly.length && config.scaleFactor !== undefined) {
+      const c = config.centre ?? { x: 0, y: 0 };
+      const k = config.scaleFactor;
+      const scaleT = phase === 'scale' ? eased : phase === 'describe' ? 1 : 0;
+      const currentK = phase === 'scale' ? 1 + (k - 1) * scaleT : k;
+      const scaledPoly = enlargePolygon(objectPoly, currentK, c);
+      const showRays = phase === 'rays' || phase === 'scale' || phase === 'describe';
+
+      return (
+        <>
+          {/* Construction rays extending through centre, object, and image */}
+          {showRays &&
+            objectPoly.map((p, i) => {
+              const q = computedImagePoly[i];
+              const maxDist = Math.max(
+                Math.hypot(p.x - c.x, p.y - c.y),
+                Math.hypot(q.x - c.x, q.y - c.y)
+              );
+              const dirP = k >= 0 ? p : q;
+              const startPt = k >= 0 ? c : p;
+              const endPt = k >= 0 ? (Math.hypot(q.x - c.x, q.y - c.y) >= Math.hypot(p.x - c.x, p.y - c.y) ? q : p) : dirP;
+              const rayProgress = phase === 'rays' ? eased : 1;
+              void maxDist;
+              return (
+                <line
+                  key={`ray-${i}`}
+                  x1={toX(startPt.x)}
+                  y1={toY(startPt.y)}
+                  x2={toX(startPt.x + (endPt.x - startPt.x) * rayProgress)}
+                  y2={toY(startPt.y + (endPt.y - startPt.y) * rayProgress)}
+                  stroke="#8b5cf6"
+                  strokeWidth={1.8}
+                  strokeDasharray="5 4"
+                  opacity={0.75}
+                />
+              );
+            })}
+
+          {/* Reference Object polygon */}
+          {renderPolygonGroup(objectPoly, {
+            stroke: '#10b981',
+            fill: 'rgba(16,185,129,0.2)',
+            shapeLabel: objShapeLabel,
+            shapeLabelColor: 'fill-emerald-700 dark:fill-emerald-300',
+            vertexLabels: objLabels,
+            showCoords: phase === 'start' || phase === 'describe',
+          })}
+
+          {/* Scaled / Final Image polygon */}
+          {(phase === 'scale' || phase === 'describe') &&
+            renderPolygonGroup(scaledPoly, {
+              stroke: '#f43f5e',
+              fill: 'rgba(244,63,94,0.18)',
+              shapeLabel: imgShapeLabel,
+              shapeLabelColor: 'fill-rose-700 dark:fill-rose-300',
+              vertexLabels: imgLabels,
+              showCoords: phase === 'describe',
+            })}
+
+          {/* Single Centre of Enlargement marker */}
+          {renderCentreMarker(c, config.centreLabel)}
+        </>
+      );
+    }
+
+    return null;
+  };
+
+  return (
+    <div className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-sm overflow-hidden">
+      {/* Top Banner */}
+      <div className="px-5 py-4 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-[var(--surface-hover)]/50">
+        <div>
+          <h3 className="text-base sm:text-lg font-black text-[var(--text)]">{config.title}</h3>
+          <p className="text-xs sm:text-sm text-[var(--muted)] font-medium mt-0.5">
+            <RichMathText text={config.prompt} />
+          </p>
+        </div>
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={handleToggleVoice}
+            disabled={!speechAvailable}
+            aria-pressed={voiceEnabled}
+            title={voiceEnabled ? 'Mute voiceover' : 'Unmute voiceover'}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-colors ${
+              voiceEnabled && speechAvailable
+                ? 'border-[var(--primary)] bg-[var(--primary)]/12 text-[var(--primary)]'
+                : 'border-[var(--border)] bg-[var(--surface)] text-[var(--muted)]'
+            } disabled:opacity-45`}
+          >
+            {voiceEnabled && speechAvailable ? (
+              <>
+                <Volume2 className="w-3.5 h-3.5" />
+                <span>Voice On</span>
+              </>
+            ) : (
+              <>
+                <VolumeX className="w-3.5 h-3.5" />
+                <span>Voice Off</span>
+              </>
+            )}
+          </button>
+        </div>
+      </div>
+
+      {/* Main Split: Animated Graph + Step Cards */}
+      <div className="grid lg:grid-cols-12 gap-5 p-5 items-start">
+        {/* Left: Crisp SVG Coordinate Grid */}
+        <div className="lg:col-span-6 flex flex-col items-center">
+          <div className="w-full max-w-[460px] rounded-2xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden shadow-inner">
+            <svg
+              viewBox={`0 0 ${width} ${height}`}
+              className="w-full h-auto block"
+              role="img"
+              aria-label={config.title}
+            >
+              <defs>
+                <clipPath id={`stage-clip-${uid}`}>
+                  <rect x={padding} y={padding} width={innerW} height={innerH} />
+                </clipPath>
+                <marker id={`arrow-v-${uid}`} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#8b5cf6" />
+                </marker>
+                <marker id={`arrow-arc-${uid}`} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" />
+                </marker>
+              </defs>
+
+              <g clipPath={`url(#stage-clip-${uid})`}>
+                {/* Grid lines */}
+                {ticks.map(v => {
+                  const isOrigin = v === 0;
+                  return (
+                    <React.Fragment key={`gl-${v}`}>
+                      <line
+                        x1={toX(v)}
+                        y1={padding}
+                        x2={toX(v)}
+                        y2={height - padding}
+                        stroke={isOrigin ? axisStroke : gridStroke}
+                        strokeWidth={isOrigin ? 2.2 : 1}
+                      />
+                      <line
+                        x1={padding}
+                        y1={toY(v)}
+                        x2={width - padding}
+                        y2={toY(v)}
+                        stroke={isOrigin ? axisStroke : gridStroke}
+                        strokeWidth={isOrigin ? 2.2 : 1}
+                      />
+                    </React.Fragment>
+                  );
+                })}
+
+                {/* Quadrant labels I, II, III, IV */}
+                {config.mode !== 'grid-quadrants' && (
+                  <g className="pointer-events-none select-none opacity-45">
+                    <text x={width - padding - 10} y={padding + 16} textAnchor="end" fill="var(--muted)" className="text-[11px] font-black">I</text>
+                    <text x={padding + 10} y={padding + 16} textAnchor="start" fill="var(--muted)" className="text-[11px] font-black">II</text>
+                    <text x={padding + 10} y={height - padding - 8} textAnchor="start" fill="var(--muted)" className="text-[11px] font-black">III</text>
+                    <text x={width - padding - 10} y={height - padding - 8} textAnchor="end" fill="var(--muted)" className="text-[11px] font-black">IV</text>
+                  </g>
+                )}
+
+                {/* Active Animated Scene */}
+                {renderScene()}
+              </g>
+
+              {/* Axis names */}
+              <text x={width - padding + 14} y={toY(0) + 4} fill="var(--text)" className="text-xs font-black italic">x</text>
+              <text x={toX(0)} y={padding - 12} textAnchor="middle" fill="var(--text)" className="text-xs font-black italic">y</text>
+
+              {/* Crisp integer tick labels */}
+              {ticks.map(v => {
+                if (v === 0) return null;
+                if (range > 14 && v % 2 !== 0) return null;
+                return (
+                  <React.Fragment key={`tk-${v}`}>
+                    <text
+                      x={toX(v)}
+                      y={Math.min(height - padding + 14, toY(0) + 14)}
+                      textAnchor="middle"
+                      paintOrder="stroke"
+                      stroke="var(--surface)"
+                      strokeWidth={3}
+                      fill="var(--muted)"
+                      className="text-[9.5px] font-mono font-bold select-none"
+                    >
+                      {v}
+                    </text>
+                    <text
+                      x={Math.max(padding - 8, toX(0) - 7)}
+                      y={toY(v) + 3.5}
+                      textAnchor="end"
+                      paintOrder="stroke"
+                      stroke="var(--surface)"
+                      strokeWidth={3}
+                      fill="var(--muted)"
+                      className="text-[9.5px] font-mono font-bold select-none"
+                    >
+                      {v}
+                    </text>
+                  </React.Fragment>
+                );
+              })}
+              <text
+                x={toX(0) - 6}
+                y={toY(0) + 13}
+                textAnchor="end"
+                paintOrder="stroke"
+                stroke="var(--surface)"
+                strokeWidth={3}
+                fill="var(--muted)"
+                className="text-[9.5px] font-mono font-bold select-none"
+              >
+                0
+              </text>
+            </svg>
+          </div>
+
+          {/* VCR Control Toolbar */}
+          <div className="w-full max-w-[460px] mt-3 px-3 py-2.5 rounded-2xl bg-[var(--surface-hover)] border border-[var(--border)] flex flex-col gap-2">
+            {/* Step Progress Dots */}
+            <div className="flex items-center justify-center gap-1.5" role="tablist" aria-label="Example steps">
+              {config.steps.map((s, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => jumpToStep(idx)}
+                  aria-label={`Jump to step ${idx + 1}: ${s.title}`}
+                  aria-selected={idx === stepIndex}
+                  className={`h-2 rounded-full transition-all ${
+                    idx === stepIndex
+                      ? 'w-7 bg-[var(--primary)]'
+                      : idx < stepIndex
+                      ? 'w-2.5 bg-[var(--primary)]/45 hover:bg-[var(--primary)]/70'
+                      : 'w-2.5 bg-[var(--border)] hover:bg-[var(--muted)]'
+                  }`}
+                />
+              ))}
+            </div>
+
+            {/* VCR Buttons: |<  <  [Play/Pause]  >  >| */}
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => jumpToStep(0)}
+                  aria-label="Skip to first step"
+                  title="Skip to first step"
+                  disabled={stepIndex === 0}
+                  className="w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] flex items-center justify-center hover:border-[var(--primary)] disabled:opacity-35 transition-colors"
+                >
+                  <SkipBack className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => jumpToStep(stepIndex - 1)}
+                  aria-label="Previous step"
+                  title="Previous step"
+                  disabled={stepIndex === 0}
+                  className="w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] flex items-center justify-center hover:border-[var(--primary)] disabled:opacity-35 transition-colors"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleTogglePlay}
+                aria-label={isPlaying ? 'Pause walkthrough' : 'Play walkthrough'}
+                className={`px-5 h-10 font-bold text-xs flex items-center gap-2 shadow-sm transition-all ${
+                  isPlaying
+                    ? 'rounded-lg bg-amber-600 text-white hover:bg-amber-700'
+                    : 'rounded-full bg-[var(--primary)] text-white hover:opacity-95'
+                }`}
+              >
+                {isPlaying ? (
+                  <>
+                    <Pause className="w-4 h-4 fill-current" />
+                    <span>Pause</span>
+                  </>
+                ) : (
+                  <>
+                    <Play className="w-4 h-4 fill-current" />
+                    <span>{stepIndex === 0 ? 'Play' : 'Resume'}</span>
+                  </>
+                )}
+              </button>
+
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => jumpToStep(stepIndex + 1)}
+                  aria-label="Next step"
+                  title="Next step"
+                  disabled={stepIndex >= config.steps.length - 1}
+                  className="w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] flex items-center justify-center hover:border-[var(--primary)] disabled:opacity-35 transition-colors"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => jumpToStep(config.steps.length - 1)}
+                  aria-label="Skip to last step"
+                  title="Skip to last step"
+                  disabled={stepIndex >= config.steps.length - 1}
+                  className="w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] flex items-center justify-center hover:border-[var(--primary)] disabled:opacity-35 transition-colors"
+                >
+                  <SkipForward className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            <div className="text-center text-[11px] font-bold text-[var(--muted)]">
+              Step {stepIndex + 1} of {config.steps.length}
+              {isPlaying && voiceEnabled && speechAvailable ? ' • Playing with voiceover' : ''}
+            </div>
+          </div>
+        </div>
+
+        {/* Right: Scaffolded Step-by-Step Walkthrough */}
+        <div ref={stepListRef} className="lg:col-span-6 space-y-2.5">
+          {config.steps.map((s, idx) => {
+            const isCurrent = idx === stepIndex;
+            const isPast = idx < stepIndex;
+            return (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => jumpToStep(idx)}
+                className={`w-full text-left p-4 rounded-2xl border transition-all ${
+                  isCurrent
+                    ? 'border-[var(--primary)] bg-[var(--primary)]/10 shadow-xs'
+                    : isPast
+                    ? 'border-[var(--border)] bg-[var(--surface-hover)]/70 opacity-90 hover:opacity-100'
+                    : 'border-[var(--border)] bg-[var(--surface)] opacity-70 hover:opacity-100 hover:border-[var(--primary)]/50'
+                }`}
+              >
+                <div className="flex items-start gap-3">
+                  <span
+                    className={`w-6 h-6 rounded-full text-xs font-black flex items-center justify-center shrink-0 mt-0.5 ${
+                      isCurrent
+                        ? 'bg-[var(--primary)] text-white'
+                        : isPast
+                        ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
+                        : 'bg-[var(--surface-hover)] text-[var(--muted)]'
+                    }`}
+                  >
+                    {idx + 1}
+                  </span>
+                  <div className="space-y-1 min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className={`text-xs sm:text-sm font-black ${isCurrent ? 'text-[var(--primary)]' : 'text-[var(--text)]'}`}>
+                        {s.title}
+                      </span>
+                      {s.callout && (
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-700 dark:text-amber-300 shrink-0">
+                          {s.callout}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs sm:text-sm text-[var(--text)] leading-relaxed font-medium">
+                      <RichMathText text={s.explanation} />
+                    </p>
+                    {s.math && (
+                      <div className="pt-1 text-xs sm:text-sm font-bold text-[var(--primary)] overflow-x-auto">
+                        <MathText math={s.math} />
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+};

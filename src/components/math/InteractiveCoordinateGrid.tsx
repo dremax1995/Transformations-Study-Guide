@@ -402,6 +402,17 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
   const axisTickY = Math.max(padding + 10, Math.min(height - padding - 6, axisY + 12));
   const axisTickX = Math.max(padding + 16, Math.min(width - padding - 6, axisX - 6));
 
+  const getPolygonCentroid = (poly: Polygon) => {
+    if (!poly || poly.length === 0) return { x: 0, y: 0 };
+    let sumX = 0;
+    let sumY = 0;
+    poly.forEach(p => {
+      sumX += p.x;
+      sumY += p.y;
+    });
+    return { x: sumX / poly.length, y: sumY / poly.length };
+  };
+
   return (
     <div className="w-full flex flex-col items-center select-none">
       {/* Legend & Grid Info */}
@@ -643,7 +654,9 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
                   strokeWidth="4"
                   className="text-xs fill-violet-600 dark:fill-violet-400 font-bold"
                 >
-                  {centreLabel} ({centrePoint.x}, {centrePoint.y})
+                  {/\(\s*-?\d/.test(centreLabel)
+                    ? centreLabel
+                    : `${centreLabel} (${centrePoint.x}, ${centrePoint.y})`}
                 </text>
               </g>
             )}
@@ -673,6 +686,20 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
                   strokeWidth="2.5"
                   strokeDasharray="5 3"
                 />
+                {imageLabel && (
+                  <text
+                    x={toScreenX(getPolygonCentroid(imagePolygon).x)}
+                    y={toScreenY(getPolygonCentroid(imagePolygon).y)}
+                    textAnchor="middle"
+                    dominantBaseline="middle"
+                    paintOrder="stroke"
+                    stroke="var(--surface)"
+                    strokeWidth="4"
+                    className="text-xs font-black fill-rose-700 dark:fill-rose-300 select-none pointer-events-none"
+                  >
+                    {imageLabel}
+                  </text>
+                )}
                 {imagePolygon.map((p, idx) => {
                   const labels = imageVertexLabels ?? ['A′', 'B′', 'C′', 'D′', 'E′', 'F′'];
                   return (
@@ -710,6 +737,20 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
                   stroke="#10b981"
                   strokeWidth="2.5"
                 />
+                {objectLabel && (
+                  <text
+                    x={toScreenX(getPolygonCentroid(displayedObjectPolygon).x)}
+                    y={toScreenY(getPolygonCentroid(displayedObjectPolygon).y)}
+                    textAnchor="middle"
+                    dominantBaseline="middle"
+                    paintOrder="stroke"
+                    stroke="var(--surface)"
+                    strokeWidth="4"
+                    className="text-xs font-black fill-emerald-700 dark:fill-emerald-300 select-none pointer-events-none"
+                  >
+                    {objectLabel}
+                  </text>
+                )}
                 {displayedObjectPolygon.map((p, idx) => {
                   const labels = objectVertexLabels ?? ['A', 'B', 'C', 'D', 'E', 'F'];
                   const isDragging = interactive && activeVertexIndex === idx;
