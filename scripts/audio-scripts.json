@@ -1,0 +1,1341 @@
+{
+  "version": "1.0.0",
+  "extractedAt": "2026-12-20T02:09:58.173Z",
+  "clipCount": 148,
+  "totalWords": 5027,
+  "estMinutesPerVoice": 34.7,
+  "clips": [
+    {
+      "id": "settings-voice-preview",
+      "lessonId": "settings",
+      "kind": "preview",
+      "path": "settings/settings-voice-preview.mp3",
+      "rawText": "Welcome to CSEC Transformations Study Guide. For example, solve $\\frac{(x + 4)^2}{2} = 8$ and translate $A'$ by the vector $\\begin{pmatrix} 3 \\\\ -2 \\end{pmatrix}$.",
+      "spokenText": "Welcome to see sec Transformations Study Guide. For example, solve the fraction with numerator the quantity x plus 4, all squared and denominator 2, equals, 8 and translate A-prime by the vector 3, negative 2.",
+      "textHash": "a8b0e73d6ac48bbf"
+    },
+    {
+      "id": "intro-overview-notes",
+      "lessonId": "intro-overview",
+      "kind": "notes",
+      "path": "intro-overview/intro-overview-notes.mp3",
+      "rawText": "Understanding Transformations, Object & Image. Think of a transformation like moving a sticker or photo on a sheet of graph paper. You start with one shape, apply a single clear rule, and end up with a shape in a new position or size. Remember: matrix methods are NOT used in this course.. Transformation: A rule that maps every point of a shape from its starting position to a new position on the coordinate plane.. Object: The original shape before any transformation is applied. Questions often label it with capital letters like $T$, $P$, or $ABC$.. Image: The new shape produced after the transformation. Matching corners are often marked with a prime symbol ($A'$, $B'$, $C'$) or given new letters ($PQR$).. Corresponding Vertices: Corners that match up between the object and the image. Always pair matching letters in order ($A \\to A'$, $B \\to B'$, $C \\to C'$).",
+      "spokenText": "Understanding Transformations, Object and Image. Think of a transformation like moving a sticker or photo on a sheet of graph paper. You start with one shape, apply a single clear rule, and end up with a shape in a new position or size. Remember: matrix methods are NOT used in this course. Transformation: A rule that maps every point of a shape from its starting position to a new position on the coordinate plane. Object: The original shape before any transformation is applied. Questions often label it with capital letters like T, P, or A B C. Image: The new shape produced after the transformation. Matching corners are often marked with a prime symbol (A-prime, B prime, C prime) or given new letters (P Q R). Corresponding Vertices: Corners that match up between the object and the image. Always pair matching letters in order (A, maps to A-prime, B maps to B prime, C maps to C prime).",
+      "textHash": "7847f7fc06e78dfe"
+    },
+    {
+      "id": "intro-overview-tips",
+      "lessonId": "intro-overview",
+      "kind": "tips",
+      "path": "intro-overview/intro-overview-tips.mp3",
+      "rawText": "CSEC Exam Tips. Before writing any answer, identify which shape is the **object** and which is the **image**.. In CSEC Paper 02, always write the transformation name plus every required detail (and name both shapes, e.g. \"$T$ onto $T'$\").",
+      "spokenText": "see sec Exam Tips. Before writing any answer, identify which shape is the object and which is the image. In see sec Paper 02, always write the transformation name plus every required detail (and name both shapes, e.g. \" T onto T prime \").",
+      "textHash": "f1e03ea465273843"
+    },
+    {
+      "id": "intro-overview-quiz",
+      "lessonId": "intro-overview",
+      "kind": "quiz",
+      "path": "intro-overview/intro-overview-quiz.mp3",
+      "rawText": "Question 1. In transformational geometry, what is the shape called AFTER a transformation is applied?. Question 2. If triangle $ABC$ is transformed twice, how are the corners of the second image usually labelled?",
+      "spokenText": "Question 1. In transformational geometry, what is the shape called AFTER a transformation is applied?. Question 2. If triangle A B C is transformed twice, how are the corners of the second image usually labelled?",
+      "textHash": "a7a8d8b910362ac6"
+    },
+    {
+      "id": "intro-overview-ex1-step-0",
+      "lessonId": "intro-overview",
+      "kind": "step",
+      "path": "intro-overview/intro-overview-ex1-step-0.mp3",
+      "rawText": "Step 1. Start with the Object. Green triangle $T$ is our original shape, the object. Its corners are labelled $A$, $B$, and $C$.",
+      "spokenText": "Step 1. Start with the Object. Green triangle T is our original shape, the object. Its corners are labelled A, B, and C.",
+      "textHash": "f86f0ac14805dba8"
+    },
+    {
+      "id": "intro-overview-ex1-step-1",
+      "lessonId": "intro-overview",
+      "kind": "step",
+      "path": "intro-overview/intro-overview-ex1-step-1.mp3",
+      "rawText": "Step 2. Show the Image & Prime Notation. After transforming $T$, we get the pink dashed triangle $T'$ (read \"T prime\"). Corner $A$ maps to $A'$, $B$ to $B'$, and $C$ to $C'$.",
+      "spokenText": "Step 2. Show the Image and Prime Notation. After transforming T, we get the pink dashed triangle T prime (read \"T prime\"). Corner A, maps to A-prime, B to B prime, and C to C prime.",
+      "textHash": "49e926b29c05e264"
+    },
+    {
+      "id": "intro-overview-ex1-step-2",
+      "lessonId": "intro-overview",
+      "kind": "step",
+      "path": "intro-overview/intro-overview-ex1-step-2.mp3",
+      "rawText": "Step 3. 1. Translation (Slide). Every corner slides by the exact same distance and direction. Size and shape stay identical.",
+      "spokenText": "Step 3. 1. Translation (Slide). Every corner slides by the exact same distance and direction. Size and shape stay identical.",
+      "textHash": "f42496a230e26c61"
+    },
+    {
+      "id": "intro-overview-ex1-step-3",
+      "lessonId": "intro-overview",
+      "kind": "step",
+      "path": "intro-overview/intro-overview-ex1-step-3.mp3",
+      "rawText": "Step 4. 2. Reflection (Flip). The shape flips across a mirror line. Matching corners sit the same distance from the line on opposite sides.",
+      "spokenText": "Step 4. 2. Reflection (Flip). The shape flips across a mirror line. Matching corners sit the same distance from the line on opposite sides.",
+      "textHash": "8926f09b08a53063"
+    },
+    {
+      "id": "intro-overview-ex1-step-4",
+      "lessonId": "intro-overview",
+      "kind": "step",
+      "path": "intro-overview/intro-overview-ex1-step-4.mp3",
+      "rawText": "Step 5. 3. Rotation (Turn). The shape turns around a fixed centre point through an angle such as $90^\\circ$ or $180^\\circ$.",
+      "spokenText": "Step 5. 3. Rotation (Turn). The shape turns around a fixed centre point through an angle such as ninety degrees or one hundred and eighty degrees.",
+      "textHash": "203ac6faad5990ca"
+    },
+    {
+      "id": "intro-overview-ex1-step-5",
+      "lessonId": "intro-overview",
+      "kind": "step",
+      "path": "intro-overview/intro-overview-ex1-step-5.mp3",
+      "rawText": "Step 6. 4. Enlargement (Resize). The shape keeps its angles but grows or shrinks from a centre point by a scale factor $k$.",
+      "spokenText": "Step 6. 4. Enlargement (Resize). The shape keeps its angles but grows or shrinks from a centre point by a scale factor k.",
+      "textHash": "8868ca0b73b90a27"
+    },
+    {
+      "id": "intro-grid-notes",
+      "lessonId": "intro-grid",
+      "kind": "notes",
+      "path": "intro-grid/intro-grid-notes.mp3",
+      "rawText": "The Coordinate Grid & Quadrants. Every transformation question happens on a coordinate grid made by crossing a horizontal $x$-axis and a vertical $y$-axis at the origin $(0, 0)$. Once you can read the four quadrants and count squares left/right and up/down confidently, every transformation becomes straightforward.. Origin: The centre point where the $x$-axis and $y$-axis cross at right angles.. Coordinates $(x, y)$: An ordered pair telling you where a point sits: $x$ moves across (left or right), then $y$ moves up or down.. The Four Quadrants: The two axes split the grid into four quarters numbered anticlockwise using Roman numerals I, II, III, and IV.. Positive & Negative Moves: Right ($+$) and left ($-$) describe horizontal moves; up ($+$) and down ($-$) describe vertical moves.",
+      "spokenText": "The Coordinate Grid and Quadrants. Every transformation question happens on a coordinate grid made by crossing a horizontal x -axis and a vertical y -axis at the origin 0, 0. Once you can read the four quadrants and count squares left/right and up/down confidently, every transformation becomes straightforward. Origin: The centre point where the x -axis and y -axis cross at right angles. Coordinates x, y: An ordered pair telling you where a point sits: x moves across (left or right), then y moves up or down. The Four Quadrants: The two axes split the grid into four quarters numbered anticlockwise using Roman numerals I, II, III, and IV. Positive and Negative Moves: Right (plus) and left (minus) describe horizontal moves; up (plus) and down (minus) describe vertical moves.",
+      "textHash": "832e69d1f524164b"
+    },
+    {
+      "id": "intro-grid-tips",
+      "lessonId": "intro-grid",
+      "kind": "tips",
+      "path": "intro-grid/intro-grid-tips.mp3",
+      "rawText": "CSEC Exam Tips. Always read $x$ first (across), then $y$ (up or down).. Watch out for points on the axes: $(0, 3)$ is on the **$y$-axis**, and $(3, 0)$ is on the **$x$-axis**.",
+      "spokenText": "see sec Exam Tips. Always read x first (across), then y (up or down). Watch out for points on the axes: 0, 3 is on the y -axis, and 3, 0 is on the x -axis.",
+      "textHash": "3105b5945d5a653b"
+    },
+    {
+      "id": "intro-grid-quiz",
+      "lessonId": "intro-grid",
+      "kind": "quiz",
+      "path": "intro-grid/intro-grid-quiz.mp3",
+      "rawText": "Question 1. In which quadrant does the point $(-5, 3)$ lie?. Question 2. Starting at $(2, -1)$, you move $3$ squares left and $2$ squares up. What are the signed movements?",
+      "spokenText": "Question 1. In which quadrant does the point negative 5, 3 lie?. Question 2. Starting at 2, negative 1, you move 3 squares left and 2 squares up. What are the signed movements?",
+      "textHash": "04b615f987415566"
+    },
+    {
+      "id": "grid-ex-quadrants-step-0",
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-quadrants-step-0.mp3",
+      "rawText": "Step 1. Start at the Origin. The horizontal $x$-axis and vertical $y$-axis cross at $(0, 0)$.",
+      "spokenText": "Step 1. Start at the Origin. The horizontal x -axis and vertical y -axis cross at 0, 0.",
+      "textHash": "0b097ee9156ff44f"
+    },
+    {
+      "id": "grid-ex-quadrants-step-1",
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-quadrants-step-1.mp3",
+      "rawText": "Step 2. Quadrant I (Top-Right). Move right ($+$) and up ($+$). Both $x$ and $y$ are positive.. (+, +)",
+      "spokenText": "Step 2. Quadrant I (Top-Right). Move right (plus) and up (plus). Both x and y are positive. (plus, plus)",
+      "textHash": "ec6de2cb9356c9a5"
+    },
+    {
+      "id": "grid-ex-quadrants-step-2",
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-quadrants-step-2.mp3",
+      "rawText": "Step 3. Quadrant II (Top-Left). Move left ($-$) and up ($+$). Here $x$ is negative and $y$ is positive.. (-, +)",
+      "spokenText": "Step 3. Quadrant II (Top-Left). Move left (minus) and up (plus). Here x is negative and y is positive. (-, plus)",
+      "textHash": "0f2f6d054f3f2966"
+    },
+    {
+      "id": "grid-ex-quadrants-step-3",
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-quadrants-step-3.mp3",
+      "rawText": "Step 4. Quadrant III (Bottom-Left). Move left ($-$) and down ($-$). Both $x$ and $y$ are negative.. (-, -)",
+      "spokenText": "Step 4. Quadrant III (Bottom-Left). Move left (minus) and down (minus). Both x and y are negative. (-, -)",
+      "textHash": "feb4d2af72290d5f"
+    },
+    {
+      "id": "grid-ex-quadrants-step-4",
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-quadrants-step-4.mp3",
+      "rawText": "Step 5. Quadrant IV (Bottom-Right). Move right ($+$) and down ($-$). Here $x$ is positive and $y$ is negative.. (+, -)",
+      "spokenText": "Step 5. Quadrant IV (Bottom-Right). Move right (plus) and down (minus). Here x is positive and y is negative. (plus, -)",
+      "textHash": "80d26874cccdc2dd"
+    },
+    {
+      "id": "grid-ex-quadrants-step-5",
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-quadrants-step-5.mp3",
+      "rawText": "Step 6. All Four Together. Notice the Roman numerals go anticlockwise: I, II, III, IV.",
+      "spokenText": "Step 6. All Four Together. Notice the Roman numerals go anticlockwise: I, II, III, IV.",
+      "textHash": "523e45a1a28ae900"
+    },
+    {
+      "id": "grid-ex-plot-pos-step-0",
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-plot-pos-step-0.mp3",
+      "rawText": "Step 1. Start at the Origin. Put your pencil on $(0, 0)$ where both axes cross.",
+      "spokenText": "Step 1. Start at the Origin. Put your pencil on 0, 0 where both axes cross.",
+      "textHash": "67c68e48d2ae1c41"
+    },
+    {
+      "id": "grid-ex-plot-pos-step-1",
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-plot-pos-step-1.mp3",
+      "rawText": "Step 2. Move Across ($x = 3$). The first number is $+3$, so jump $3$ squares to the **right** along the $x$-axis.",
+      "spokenText": "Step 2. Move Across (x, equals, 3). The first number is positive 3, so jump 3 squares to the right along the x -axis.",
+      "textHash": "ce8cec32b8ac6acb"
+    },
+    {
+      "id": "grid-ex-plot-pos-step-2",
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-plot-pos-step-2.mp3",
+      "rawText": "Step 3. Move Up ($y = 4$). From $x = 3$, the second number is $+4$, so jump $4$ squares **up** parallel to the $y$-axis.",
+      "spokenText": "Step 3. Move Up (y, equals, 4). From x, equals, 3, the second number is positive 4, so jump 4 squares up parallel to the y -axis.",
+      "textHash": "d2557c1dea582ac7"
+    },
+    {
+      "id": "grid-ex-plot-pos-step-3",
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-plot-pos-step-3.mp3",
+      "rawText": "Step 4. Mark & Label the Point. Draw a neat dot at the intersection and label it $P(3, 4)$. It sits in Quadrant I.",
+      "spokenText": "Step 4. Mark and Label the Point. Draw a neat dot at the intersection and label it P at coordinates 3, 4. It sits in Quadrant I.",
+      "textHash": "4c1e6db27e6e9866"
+    },
+    {
+      "id": "grid-ex-plot-neg-step-0",
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-plot-neg-step-0.mp3",
+      "rawText": "Step 1. Start at the Origin. Begin at $(0, 0)$ before reading the first number.",
+      "spokenText": "Step 1. Start at the Origin. Begin at 0, 0 before reading the first number.",
+      "textHash": "7e552d6ea71197c3"
+    },
+    {
+      "id": "grid-ex-plot-neg-step-1",
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-plot-neg-step-1.mp3",
+      "rawText": "Step 2. Move Left ($x = -4$). Because $x$ is negative, jump $4$ squares to the **left** along the $x$-axis.",
+      "spokenText": "Step 2. Move Left (x, equals, negative 4). Because x is negative, jump 4 squares to the left along the x -axis.",
+      "textHash": "716ba431b0f7f95b"
+    },
+    {
+      "id": "grid-ex-plot-neg-step-2",
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-plot-neg-step-2.mp3",
+      "rawText": "Step 3. Move Down ($y = -2$). Because $y$ is negative, jump $2$ squares **down** from $x = -4$.",
+      "spokenText": "Step 3. Move Down (y, equals, negative 2). Because y is negative, jump 2 squares down from x, equals, negative 4.",
+      "textHash": "a0ed8c02ed438eb7"
+    },
+    {
+      "id": "grid-ex-plot-neg-step-3",
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-plot-neg-step-3.mp3",
+      "rawText": "Step 4. Mark & Label Q(−4, −2). Both coordinates are negative, so $Q(-4, -2)$ lies in Quadrant III.",
+      "spokenText": "Step 4. Mark and Label Q(minus 4, minus 2). Both coordinates are negative, so Q at coordinates negative 4, negative 2 lies in Quadrant III.",
+      "textHash": "34c84f74691c1fbd"
+    },
+    {
+      "id": "grid-ex-polygon-step-0",
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-polygon-step-0.mp3",
+      "rawText": "Step 1. Plot Corner A(−3, 1). Move $3$ left and $1$ up from $(0, 0)$. Mark and label $A$.",
+      "spokenText": "Step 1. Plot Corner A(minus 3, 1). Move 3 left and 1 up from 0, 0. Mark and label A.",
+      "textHash": "6ddc08cf8aac01f7"
+    },
+    {
+      "id": "grid-ex-polygon-step-1",
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-polygon-step-1.mp3",
+      "rawText": "Step 2. Plot Corner B(0, 1). Stay at $x = 0$ on the $y$-axis and move $1$ up. Mark and label $B$.",
+      "spokenText": "Step 2. Plot Corner B at coordinates 0, 1. Stay at x, equals, 0 on the y -axis and move 1 up. Mark and label B.",
+      "textHash": "b63cdff10be2318d"
+    },
+    {
+      "id": "grid-ex-polygon-step-2",
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-polygon-step-2.mp3",
+      "rawText": "Step 3. Plot Corner C(−3, 4). Move $3$ left and $4$ up. Mark and label $C$.",
+      "spokenText": "Step 3. Plot Corner C(minus 3, 4). Move 3 left and 4 up. Mark and label C.",
+      "textHash": "767a134432851a70"
+    },
+    {
+      "id": "grid-ex-polygon-step-3",
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-polygon-step-3.mp3",
+      "rawText": "Step 4. Join Vertices in Order. Use a straight edge to join $A \\to B \\to C \\to A$.",
+      "spokenText": "Step 4. Join Vertices in Order. Use a straight edge to join A, maps to B maps to C maps to A.",
+      "textHash": "ac8ab108308afaae"
+    },
+    {
+      "id": "grid-ex-polygon-step-4",
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-polygon-step-4.mp3",
+      "rawText": "Step 5. Label the Shape. Write the shape name $T$ neatly in the centre of the triangle.",
+      "spokenText": "Step 5. Label the Shape. Write the shape name T neatly in the centre of the triangle.",
+      "textHash": "ac4868b3a929dcc0"
+    },
+    {
+      "id": "grid-ex-count-step-0",
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-count-step-0.mp3",
+      "rawText": "Step 1. Count Horizontally First. From $A$ at $x = 2$, count across to $B$ at $x = -1$: that is $3$ squares **left**, written as $-3$.",
+      "spokenText": "Step 1. Count Horizontally First. From A, at x, equals, 2, count across to B at x, equals, negative 1: that is 3 squares left, written as negative 3.",
+      "textHash": "56b5532d388e00a3"
+    },
+    {
+      "id": "grid-ex-count-step-1",
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-count-step-1.mp3",
+      "rawText": "Step 2. Count Vertically Second. Now count from $y = -1$ up to $y = 1$: that is $2$ squares **up**, written as $+2$.",
+      "spokenText": "Step 2. Count Vertically Second. Now count from y, equals, negative 1 up to y, equals, 1: that is 2 squares up, written as positive 2.",
+      "textHash": "11c0db46c25da4b3"
+    },
+    {
+      "id": "grid-ex-count-step-2",
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-count-step-2.mp3",
+      "rawText": "Step 3. Combine as a Signed Move. Overall movement from $A$ to $B$ is $3$ spaces left ($-3$) and $2$ spaces up ($+2$). You will write this as a column vector in Translations!. \\text{Across: } -3, \\quad \\text{Up: } +2",
+      "spokenText": "Step 3. Combine as a Signed Move. Overall movement from A, to B is 3 spaces left (negative 3) and 2 spaces up (positive 2. You will write this as a column vector in Translations!. Across: negative 3, Up: plus 2",
+      "textHash": "f591d40eacf240de"
+    },
+    {
+      "id": "trans-core-notes",
+      "lessonId": "trans-core",
+      "kind": "notes",
+      "path": "trans-core/trans-core-notes.mp3",
+      "rawText": "Understanding, Vectors & Translating Shapes. A **translation** is a straight-line slide: the shape never turns, flips, or changes size. Every single corner travels the exact same horizontal step ($a$) and vertical step ($b$), which CSEC writes stacked inside tall brackets as a **column vector**.. Column Vector: Two numbers stacked vertically inside brackets. The top number $a$ gives horizontal movement ($+$ right, $-$ left). The bottom number $b$ gives vertical movement ($+$ up, $-$ down).. Finding the Image (Forward): Add the translation vector to every object coordinate.. Finding the Vector: Subtract the object coordinates from the matching image coordinates.. Finding the Object (Reverse): Subtract the translation vector from the image coordinates, or add the opposite vector $\\begin{pmatrix} -a \\\\ -b \\end{pmatrix}$.",
+      "spokenText": "Understanding, Vectors and Translating Shapes. A translation is a straight-line slide: the shape never turns, flips, or changes size. Every single corner travels the exact same horizontal step (a) and vertical step (b), which see sec writes stacked inside tall brackets as a column vector. Column Vector: Two numbers stacked vertically inside brackets. The top number a gives horizontal movement (plus right, minus left). The bottom number b gives vertical movement (plus up, minus down). Finding the Image (Forward): Add the translation vector to every object coordinate. Finding the Vector: Subtract the object coordinates from the matching image coordinates. Finding the Object (Reverse): Subtract the translation vector from the image coordinates, or add the opposite the vector minus a, -b.",
+      "textHash": "8dbf6e7d6efeeeb9"
+    },
+    {
+      "id": "trans-core-tips",
+      "lessonId": "trans-core",
+      "kind": "tips",
+      "path": "trans-core/trans-core-tips.mp3",
+      "rawText": "CSEC Exam Tips. Always write column vectors vertically: $\\begin{pmatrix} 5 \\\\ -3 \\end{pmatrix}$, **never** horizontally like $(5, -3)$.. Check **two** vertices to make sure you did not misread the grid.",
+      "spokenText": "see sec Exam Tips. Always write column vectors vertically: column vector 5, negative 3, never horizontally like 5, negative 3. Check two vertices to make sure you did not misread the grid.",
+      "textHash": "9f1e426d508a28fa"
+    },
+    {
+      "id": "trans-core-quiz",
+      "lessonId": "trans-core",
+      "kind": "quiz",
+      "path": "trans-core/trans-core-quiz.mp3",
+      "rawText": "Question 1. A shape slides $3$ units left and $5$ units up. What is the translation vector?. Question 2. Point $P'(4, -2)$ is the image of $P$ after translation by $\\begin{pmatrix} 3 \\\\ -5 \\end{pmatrix}$. Find $P$.",
+      "spokenText": "Question 1. A shape slides 3 units left and 5 units up. What is the translation vector?. Question 2. Point P prime at coordinates 4, negative 2 is the image of P after translation by column vector 3, negative 5. Find P.",
+      "textHash": "b5a9a602372e66db"
+    },
+    {
+      "id": "trans-ex-forward-step-0",
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-forward-step-0.mp3",
+      "rawText": "Step 1. Read the Object $T$. Locate vertex $A(-4, -2)$ on green triangle $T$.",
+      "spokenText": "Step 1. Read the Object T. Locate vertex A, at coordinates negative 4, negative 2 on green triangle T.",
+      "textHash": "56f5c4c455131fa1"
+    },
+    {
+      "id": "trans-ex-forward-step-1",
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-forward-step-1.mp3",
+      "rawText": "Step 2. Slide Every Vertex Together. Watch $T$ glide along dotted parallel tracks to $T'$. The dotted tracks fade once it arrives.",
+      "spokenText": "Step 2. Slide Every Vertex Together. Watch T glide along dotted parallel tracks to T prime. The dotted tracks fade once it arrives.",
+      "textHash": "388e4a36499326b4"
+    },
+    {
+      "id": "trans-ex-forward-step-2",
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-forward-step-2.mp3",
+      "rawText": "Step 3. Count Horizontal Jumps. From $A(-4, -2)$, count $4$ squares **right** ($+4$) to $x = 0$.",
+      "spokenText": "Step 3. Count Horizontal Jumps. From A, at coordinates negative 4, negative 2, count 4 squares right (positive 4) to x, equals, 0.",
+      "textHash": "ae73ae1c29824852"
+    },
+    {
+      "id": "trans-ex-forward-step-3",
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-forward-step-3.mp3",
+      "rawText": "Step 4. Count Vertical Jumps. Now count $3$ squares **up** ($+3$) from $y = -2$ to $y = 1$.",
+      "spokenText": "Step 4. Count Vertical Jumps. Now count 3 squares up (positive 3) from y, equals, negative 2 to y, equals, 1.",
+      "textHash": "a9f72bec3c05cf4d"
+    },
+    {
+      "id": "trans-ex-forward-step-4",
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-forward-step-4.mp3",
+      "rawText": "Step 5. Draw the Vector Arrow. As counting finishes, we draw the column vector arrow directly from $A$ to $A'$.. \\begin{pmatrix} 4 \\\\ 3 \\end{pmatrix}",
+      "spokenText": "Step 5. Draw the Vector Arrow. As counting finishes, we draw the column vector arrow directly from A, to A-prime. column vector 4, 3",
+      "textHash": "b772055a65fc5615"
+    },
+    {
+      "id": "trans-ex-find-vector-step-0",
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-find-vector-step-0.mp3",
+      "rawText": "Step 1. Identify Object & Image. Green $T$ is the object; pink dashed $T'$ is the image. Pick matching corners $A(2, -1)$ and $A'(-2, 2)$.",
+      "spokenText": "Step 1. Identify Object and Image. Green T is the object; pink dashed T prime is the image. Pick matching corners A, at coordinates 2, negative 1 and A-prime at coordinates negative 2, 2.",
+      "textHash": "dca1099eca1d5dc7"
+    },
+    {
+      "id": "trans-ex-find-vector-step-1",
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-find-vector-step-1.mp3",
+      "rawText": "Step 2. Watch the Slide. Triangle $T$ slides left and up onto $T'$ without turning or flipping.",
+      "spokenText": "Step 2. Watch the Slide. Triangle T slides left and up onto T prime without turning or flipping.",
+      "textHash": "b444bf964a09eeb6"
+    },
+    {
+      "id": "trans-ex-find-vector-step-2",
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-find-vector-step-2.mp3",
+      "rawText": "Step 3. Count Across ($x$-change). From $A$ ($x = 2$) to $A'$ ($x = -2$) is $4$ squares **left** $= -4$.. -2 - 2 = -4",
+      "spokenText": "Step 3. Count Across (x -change). From A (x, equals, 2) to A-prime (x, equals, negative 2) is 4 squares left, equals, negative 4. negative 2 - 2, equals, negative 4",
+      "textHash": "aa261c27f5a0834a"
+    },
+    {
+      "id": "trans-ex-find-vector-step-3",
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-find-vector-step-3.mp3",
+      "rawText": "Step 4. Count Up ($y$-change). From $A$ ($y = -1$) to $A'$ ($y = 2$) is $3$ squares **up** $= +3$.. 2 - (-1) = 3",
+      "spokenText": "Step 4. Count Up (y -change). From A (y, equals, negative 1) to A-prime (y, equals, 2) is 3 squares up, equals, positive 3. 2 - (negative 1), equals, 3",
+      "textHash": "9bacd5ca044a887d"
+    },
+    {
+      "id": "trans-ex-find-vector-step-4",
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-find-vector-step-4.mp3",
+      "rawText": "Step 5. Write Column Vector. Stack horizontal over vertical inside brackets.. \\begin{pmatrix} -4 \\\\ 3 \\end{pmatrix}",
+      "spokenText": "Step 5. Write Column Vector. Stack horizontal over vertical inside brackets. column vector negative 4, 3",
+      "textHash": "acc9e8dfc02bd7a0"
+    },
+    {
+      "id": "trans-ex-reverse-step-0",
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-reverse-step-0.mp3",
+      "rawText": "Step 1. Start at the Image $T'$. Here we know $T'$ first: corner $A'$ is at $(1, 0)$. To undo the move, reverse both signs of the vector.. \\text{Inverse: } \\begin{pmatrix} -4 \\\\ -2 \\end{pmatrix}",
+      "spokenText": "Step 1. Start at the Image T prime. Here we know T prime first: corner A-prime is at 1, 0. To undo the move, reverse both signs of the vector. Inverse: column vector negative 4, negative 2",
+      "textHash": "59bccceec758b2ca"
+    },
+    {
+      "id": "trans-ex-reverse-step-1",
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-reverse-step-1.mp3",
+      "rawText": "Step 2. Slide Backwards. Slide $T'$ back along the opposite direction to reveal the original object $T$.",
+      "spokenText": "Step 2. Slide Backwards. Slide T prime back along the opposite direction to reveal the original object T.",
+      "textHash": "87ac655f6fada825"
+    },
+    {
+      "id": "trans-ex-reverse-step-2",
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-reverse-step-2.mp3",
+      "rawText": "Step 3. Step Left ($-4$). From $A'(1, 0)$, jump $4$ squares **left** to $x = -3$.. 1 - 4 = -3",
+      "spokenText": "Step 3. Step Left (negative 4). From A-prime at coordinates 1, 0, jump 4 squares left to x, equals, negative 3. 1 - 4, equals, negative 3",
+      "textHash": "bb668d9c56c484fc"
+    },
+    {
+      "id": "trans-ex-reverse-step-3",
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-reverse-step-3.mp3",
+      "rawText": "Step 4. Step Down ($-2$). Then jump $2$ squares **down** to $y = -2$.. 0 - 2 = -2",
+      "spokenText": "Step 4. Step Down (negative 2). Then jump 2 squares down to y, equals, negative 2. 0 - 2, equals, negative 2",
+      "textHash": "b82f1206c44394b7"
+    },
+    {
+      "id": "trans-ex-reverse-step-4",
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-reverse-step-4.mp3",
+      "rawText": "Step 5. State Original Coordinates. Corner $A$ started at $(-3, -2)$. Check by adding $\\begin{pmatrix} 4 \\\\ 2 \\end{pmatrix}$ back to get $A'(1, 0)$.",
+      "spokenText": "Step 5. State Original Coordinates. Corner A started at negative 3, negative 2. Check by adding column vector 4, 2 back to get A-prime at coordinates 1, 0.",
+      "textHash": "35fd9db0a7b8715e"
+    },
+    {
+      "id": "trans-ex-describe-step-0",
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-describe-step-0.mp3",
+      "rawText": "Step 1. Check Shape & Size. Both triangles are congruent and keep the exact same **orientation**, so it is a **translation**.",
+      "spokenText": "Step 1. Check Shape and Size. Both triangles are congruent and keep the exact same orientation, so it is a translation.",
+      "textHash": "c0a94e692115f201"
+    },
+    {
+      "id": "trans-ex-describe-step-1",
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-describe-step-1.mp3",
+      "rawText": "Step 2. Count Horizontal Step. From $A(-3, 1)$ to $A'(2, -2)$ moves $5$ right ($+5$).",
+      "spokenText": "Step 2. Count Horizontal Step. From A, at coordinates negative 3, 1 to A-prime at coordinates 2, negative 2 moves 5 right (positive 5).",
+      "textHash": "ad1f704deb8047eb"
+    },
+    {
+      "id": "trans-ex-describe-step-2",
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-describe-step-2.mp3",
+      "rawText": "Step 3. Count Vertical Step. From $y = 1$ to $y = -2$ moves $3$ down ($-3$).",
+      "spokenText": "Step 3. Count Vertical Step. From y, equals, 1 to y, equals, negative 2 moves 3 down (negative 3).",
+      "textHash": "d8f4d60cc3c216bd"
+    },
+    {
+      "id": "trans-ex-describe-step-3",
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-describe-step-3.mp3",
+      "rawText": "Step 4. Write Full CSEC Sentence. Name the transformation, BOTH shapes, and the column vector:. \\text{Translation mapping } T \\text{ onto } T' \\text{ by } \\begin{pmatrix} 5 \\\\ -3 \\end{pmatrix}",
+      "spokenText": "Step 4. Write Full see sec Sentence. Name the transformation, B O T H shapes, and the column vector:. Translation mapping T onto T prime by column vector 5, negative 3",
+      "textHash": "adbfd74e6376865c"
+    },
+    {
+      "id": "ref-core-notes",
+      "lessonId": "ref-core",
+      "kind": "notes",
+      "path": "ref-core/ref-core-notes.mp3",
+      "rawText": "Understanding Reflections, Axes & Diagonal Mirror Lines. A **reflection** acts like looking into a flat mirror. The shape flips onto the opposite side of the **mirror line**. Every point and its matching image sit the exact same distance from the mirror line, measured at a right angle ($90^\\circ$).. Mirror Line (Line of Reflection): The fixed straight line across which the shape flips. Any point sitting **on** the mirror line stays in the exact same place (invariant).. Equal Perpendicular Distance: Join any object corner $A$ to its image $A'$. The mirror line cuts that segment exactly in half at a $90^\\circ$ right angle.",
+      "spokenText": "Understanding Reflections, Axes and Diagonal Mirror Lines. A reflection acts like looking into a flat mirror. The shape flips onto the opposite side of the mirror line. Every point and its matching image sit the exact same distance from the mirror line, measured at a right angle (ninety degrees). Mirror Line (Line of Reflection): The fixed straight line across which the shape flips. Any point sitting on the mirror line stays in the exact same place (invariant). Equal Perpendicular Distance: Join any object corner A, to its image A-prime. The mirror line cuts that segment exactly in half at a ninety degrees right angle.",
+      "textHash": "0645d3be468ff16c"
+    },
+    {
+      "id": "ref-core-tips",
+      "lessonId": "ref-core",
+      "kind": "tips",
+      "path": "ref-core/ref-core-tips.mp3",
+      "rawText": "CSEC Exam Tips. The equation of the **$x$-axis is $y = 0$**; the equation of the **$y$-axis is $x = 0$**. Never swap them!. Count squares perpendicular to the mirror line to double-check every single corner.",
+      "spokenText": "see sec Exam Tips. The equation of the x -axis is y, equals, 0; the equation of the y -axis is x, equals, 0. Never swap them!. Count squares perpendicular to the mirror line to double-check every single corner.",
+      "textHash": "013f4ef4d2900f41"
+    },
+    {
+      "id": "ref-core-quiz",
+      "lessonId": "ref-core",
+      "kind": "quiz",
+      "path": "ref-core/ref-core-quiz.mp3",
+      "rawText": "Question 1. What is the image of $(-2, 5)$ when reflected in the line $y = x$?. Question 2. Which rule gives a reflection in the $x$-axis?",
+      "spokenText": "Question 1. What is the image of negative 2, 5 when reflected in the line y, equals, x?. Question 2. Which rule gives a reflection in the x -axis?",
+      "textHash": "561bcf9666183bea"
+    },
+    {
+      "id": "ref-ex-yaxis-step-0",
+      "lessonId": "ref-core",
+      "kind": "step",
+      "path": "ref-core/ref-ex-yaxis-step-0.mp3",
+      "rawText": "Step 1. Start with Object $T$. Notice $A(1, 1)$ is $1$ unit right of the $y$-axis and $B(4, 1)$ is $4$ units right.",
+      "spokenText": "Step 1. Start with Object T. Notice A, at coordinates 1, 1 is 1 unit right of the y -axis and B at coordinates 4, 1 is 4 units right.",
+      "textHash": "76ade5ba0b10029c"
+    },
+    {
+      "id": "ref-ex-yaxis-step-1",
+      "lessonId": "ref-core",
+      "kind": "step",
+      "path": "ref-core/ref-ex-yaxis-step-1.mp3",
+      "rawText": "Step 2. Identify the Mirror Line. The $y$-axis is the vertical line $x = 0$.",
+      "spokenText": "Step 2. Identify the Mirror Line. The y -axis is the vertical line x, equals, 0.",
+      "textHash": "bdcfb503208721a4"
+    },
+    {
+      "id": "ref-ex-yaxis-step-2",
+      "lessonId": "ref-core",
+      "kind": "step",
+      "path": "ref-core/ref-ex-yaxis-step-2.mp3",
+      "rawText": "Step 3. Watch the Flip. Every corner flips straight across the $y$-axis onto the left side. Only the sign of $x$ changes.. (x, y) \\longrightarrow (-x, y)",
+      "spokenText": "Step 3. Watch the Flip. Every corner flips straight across the y -axis onto the left side. Only the sign of x changes. x, y maps to -x, y",
+      "textHash": "49f1622b59a0a8a5"
+    },
+    {
+      "id": "ref-ex-yaxis-step-3",
+      "lessonId": "ref-core",
+      "kind": "step",
+      "path": "ref-core/ref-ex-yaxis-step-3.mp3",
+      "rawText": "Step 4. Check Equal Distances. Notice the right-angle markers: $A$ is $1$ unit right and $A'$ is $1$ unit left; $B$ is $4$ units right and $B'$ is $4$ units left!",
+      "spokenText": "Step 4. Check Equal Distances. Notice the right-angle markers: A, is 1 unit right and A-prime is 1 unit left; B is 4 units right and B prime is 4 units left!",
+      "textHash": "56a8d0b4cee35949"
+    },
+    {
+      "id": "ref-ex-xaxis-step-0",
+      "lessonId": "ref-core",
+      "kind": "step",
+      "path": "ref-core/ref-ex-xaxis-step-0.mp3",
+      "rawText": "Step 1. Start with Object $T$. Triangle $T$ sits above the $x$-axis in Quadrant I.",
+      "spokenText": "Step 1. Start with Object T. Triangle T sits above the x -axis in Quadrant I.",
+      "textHash": "542318450e13a003"
+    },
+    {
+      "id": "ref-ex-xaxis-step-1",
+      "lessonId": "ref-core",
+      "kind": "step",
+      "path": "ref-core/ref-ex-xaxis-step-1.mp3",
+      "rawText": "Step 2. Highlight the Mirror Line. The $x$-axis has equation $y = 0$.",
+      "spokenText": "Step 2. Highlight the Mirror Line. The x -axis has equation y, equals, 0.",
+      "textHash": "2e5cea946201d8ee"
+    },
+    {
+      "id": "ref-ex-xaxis-step-2",
+      "lessonId": "ref-core",
+      "kind": "step",
+      "path": "ref-core/ref-ex-xaxis-step-2.mp3",
+      "rawText": "Step 3. Flip Over the x-axis. Keep every $x$-coordinate the same and negate every $y$-coordinate.. (x, y) \\longrightarrow (x, -y)",
+      "spokenText": "Step 3. Flip Over the x-axis. Keep every x -coordinate the same and negate every y -coordinate. x, y maps to x, -y",
+      "textHash": "373663113551ba8a"
+    },
+    {
+      "id": "ref-ex-xaxis-step-3",
+      "lessonId": "ref-core",
+      "kind": "step",
+      "path": "ref-core/ref-ex-xaxis-step-3.mp3",
+      "rawText": "Step 4. Confirm Equal Distances. Each corner and its image sit at the same vertical distance above and below $y = 0$.",
+      "spokenText": "Step 4. Confirm Equal Distances. Each corner and its image sit at the same vertical distance above and below y, equals, 0.",
+      "textHash": "45d159ac95714814"
+    },
+    {
+      "id": "ref-ex-yx-step-0",
+      "lessonId": "ref-core",
+      "kind": "step",
+      "path": "ref-core/ref-ex-yx-step-0.mp3",
+      "rawText": "Step 1. Locate Object $T$. Corner $A$ is at $(1, 3)$, $B$ is at $(4, 3)$, and $C$ is at $(2, 5)$.",
+      "spokenText": "Step 1. Locate Object T. Corner A, is at 1, 3, B is at 4, 3, and C is at 2, 5.",
+      "textHash": "2f12c9bc4e5d047b"
+    },
+    {
+      "id": "ref-ex-yx-step-1",
+      "lessonId": "ref-core",
+      "kind": "step",
+      "path": "ref-core/ref-ex-yx-step-1.mp3",
+      "rawText": "Step 2. Draw Diagonal Mirror Line. The line $y = x$ runs through $(0, 0), (1, 1), (2, 2), (3, 3)$ at $45^\\circ$.",
+      "spokenText": "Step 2. Draw Diagonal Mirror Line. The line y, equals, x runs through 0, 0, 1, 1, 2, 2, 3, 3 at forty minus five degrees.",
+      "textHash": "0661013b4d37b331"
+    },
+    {
+      "id": "ref-ex-yx-step-2",
+      "lessonId": "ref-core",
+      "kind": "step",
+      "path": "ref-core/ref-ex-yx-step-2.mp3",
+      "rawText": "Step 3. Swap Coordinates. Each $(x, y)$ flips to $(y, x)$: $A'(3, 1)$, $B'(3, 4)$, $C'(5, 2)$.. (x, y) \\longrightarrow (y, x)",
+      "spokenText": "Step 3. Swap Coordinates. Each x, y flips to y, x: A-prime at coordinates 3, 1, B prime at coordinates 3, 4, C prime at coordinates 5, 2. x, y maps to y, x",
+      "textHash": "8acf5fc8efb11873"
+    },
+    {
+      "id": "ref-ex-yx-step-3",
+      "lessonId": "ref-core",
+      "kind": "step",
+      "path": "ref-core/ref-ex-yx-step-3.mp3",
+      "rawText": "Step 4. Verify Right-Angle Symmetry. Every segment $AA'$, $BB'$, $CC'$ crosses $y = x$ at its exact midpoint at $90^\\circ$.",
+      "spokenText": "Step 4. Verify Right-Angle Symmetry. Every segment A, A-prime, B B prime, C C prime crosses y, equals, x at its exact midpoint at ninety degrees.",
+      "textHash": "b87ca5c36cf70766"
+    },
+    {
+      "id": "ref-ex-ynegx-step-0",
+      "lessonId": "ref-core",
+      "kind": "step",
+      "path": "ref-core/ref-ex-ynegx-step-0.mp3",
+      "rawText": "Step 1. Locate Object $T$. We start with $A(1, 2)$, $B(4, 2)$, and $C(2, 4)$.",
+      "spokenText": "Step 1. Locate Object T. We start with A, at coordinates 1, 2, B at coordinates 4, 2, and C at coordinates 2, 4.",
+      "textHash": "60083ef788af97a7"
+    },
+    {
+      "id": "ref-ex-ynegx-step-1",
+      "lessonId": "ref-core",
+      "kind": "step",
+      "path": "ref-core/ref-ex-ynegx-step-1.mp3",
+      "rawText": "Step 2. Draw Line $y = -x$. This diagonal slopes downwards through $(-3, 3), (0, 0), (3, -3)$.",
+      "spokenText": "Step 2. Draw Line y, equals, negative x. This diagonal slopes downwards through negative 3, 3, 0, 0, 3, negative 3.",
+      "textHash": "0b773ecd01906671"
+    },
+    {
+      "id": "ref-ex-ynegx-step-2",
+      "lessonId": "ref-core",
+      "kind": "step",
+      "path": "ref-core/ref-ex-ynegx-step-2.mp3",
+      "rawText": "Step 3. Swap & Change Both Signs. Apply $(x, y) \\to (-y, -x)$ to get $A'(-2, -1)$, $B'(-2, -4)$, $C'(-4, -2)$.. (x, y) \\longrightarrow (-y, -x)",
+      "spokenText": "Step 3. Swap and Change Both Signs. Apply x, y maps to negative y, negative x to get A-prime at coordinates negative 2, negative 1, B prime at coordinates negative 2, negative 4, C prime at coordinates negative 4, negative 2. x, y maps to -y, -x",
+      "textHash": "da8a4143244ba9d4"
+    },
+    {
+      "id": "ref-ex-ynegx-step-3",
+      "lessonId": "ref-core",
+      "kind": "step",
+      "path": "ref-core/ref-ex-ynegx-step-3.mp3",
+      "rawText": "Step 4. Check Equal Distances. Every matching pair sits equally far from $y = -x$ at a right angle.",
+      "spokenText": "Step 4. Check Equal Distances. Every matching pair sits equally far from y, equals, negative x at a right angle.",
+      "textHash": "d74854c50c87af18"
+    },
+    {
+      "id": "ref-lines-notes",
+      "lessonId": "ref-lines",
+      "kind": "notes",
+      "path": "ref-lines/ref-lines-notes.mp3",
+      "rawText": "Parallel Lines & Describing Reflections. In exams, mirror lines are often shifted away from the axes, such as $x = 2$ or $y = -1$. You do not need to memorise complicated formulas: just count how many squares the point is from the mirror line, then step the **exact same number of squares** onto the other side!. Vertical Line $x = a$: Every point on this line has $x$-coordinate $a$. It runs straight up and down, parallel to the $y$-axis.. Horizontal Line $y = b$: Every point on this line has $y$-coordinate $b$. It runs straight left and right, parallel to the $x$-axis.. Finding the Mirror Line: Find the midpoint halfway between a matching pair of corners. Vertical flips share $x$; horizontal flips share $y$.. Self-Inverse Property (Working Backwards): Reflecting an image back across the **exact same mirror line** returns the original object!",
+      "spokenText": "Parallel Lines and Describing Reflections. In exams, mirror lines are often shifted away from the axes, such as x, equals, 2 or y, equals, negative 1. You do not need to memorise complicated formulas: just count how many squares the point is from the mirror line, then step the exact same number of squares onto the other side!. Vertical Line x, equals, a: Every point on this line has x -coordinate a. It runs straight up and down, parallel to the y -axis. Horizontal Line y, equals, b: Every point on this line has y -coordinate b. It runs straight left and right, parallel to the x -axis. Finding the Mirror Line: Find the midpoint halfway between a matching pair of corners. Vertical flips share x; horizontal flips share y. Self-Inverse Property (Working Backwards): Reflecting an image back across the exact same mirror line returns the original object!",
+      "textHash": "9d854fab61440645"
+    },
+    {
+      "id": "ref-lines-tips",
+      "lessonId": "ref-lines",
+      "kind": "tips",
+      "path": "ref-lines/ref-lines-tips.mp3",
+      "rawText": "CSEC Exam Tips. A full reflection description **always** states: **\"Reflection\"**, **object and image**, and the **exact equation of the mirror line** (e.g. $x = 2$ or $y = -1$).. Don't confuse $x = 2$ (vertical!) with $y = 2$ (horizontal!).",
+      "spokenText": "see sec Exam Tips. A full reflection description always states: \"Reflection\", object and image, and the exact equation of the mirror line (e.g. x, equals, 2 or y, equals, negative 1). Don't confuse x, equals, 2 (vertical!) with y, equals, 2 (horizontal!).",
+      "textHash": "d59cc7bcf1487bdd"
+    },
+    {
+      "id": "ref-lines-quiz",
+      "lessonId": "ref-lines",
+      "kind": "quiz",
+      "path": "ref-lines/ref-lines-quiz.mp3",
+      "rawText": "Question 1. Point $A(2, 1)$ is reflected onto $A'(6, 1)$. What is the equation of the mirror line?. Question 2. Point $(3, 4)$ is reflected in the horizontal line $y = 1$. Where is its image?",
+      "spokenText": "Question 1. Point A, at coordinates 2, 1 is reflected onto A-prime at coordinates 6, 1. What is the equation of the mirror line?. Question 2. Point 3, 4 is reflected in the horizontal line y, equals, 1. Where is its image?",
+      "textHash": "c2216962d4b87c43"
+    },
+    {
+      "id": "ref-lines-vertical-step-0",
+      "lessonId": "ref-lines",
+      "kind": "step",
+      "path": "ref-lines/ref-lines-vertical-step-0.mp3",
+      "rawText": "Step 1. Start with Object $T$. Locate $A(-2, 1)$, $B(-1, 1)$, and $C(-2, 4)$ on the left side.",
+      "spokenText": "Step 1. Start with Object T. Locate A, at coordinates negative 2, 1, B at coordinates negative 1, 1, and C at coordinates negative 2, 4 on the left side.",
+      "textHash": "607f42c05a3aeec2"
+    },
+    {
+      "id": "ref-lines-vertical-step-1",
+      "lessonId": "ref-lines",
+      "kind": "step",
+      "path": "ref-lines/ref-lines-vertical-step-1.mp3",
+      "rawText": "Step 2. Draw the Line $x = 1$. Draw a vertical dashed line through every point where $x = 1$.",
+      "spokenText": "Step 2. Draw the Line x, equals, 1. Draw a vertical dashed line through every point where x, equals, 1.",
+      "textHash": "e8f5ad3dbf4dfc57"
+    },
+    {
+      "id": "ref-lines-vertical-step-2",
+      "lessonId": "ref-lines",
+      "kind": "step",
+      "path": "ref-lines/ref-lines-vertical-step-2.mp3",
+      "rawText": "Step 3. Flip Across $x = 1$. Step the same distance past $x = 1$. Notice $B(-1, 1)$ is $2$ units left, so $B'$ lands $2$ units right at $(3, 1)$.",
+      "spokenText": "Step 3. Flip Across x, equals, 1. Step the same distance past x, equals, 1. Notice B at coordinates negative 1, 1 is 2 units left, so B prime lands 2 units right at 3, 1.",
+      "textHash": "a43707589ad12dc1"
+    },
+    {
+      "id": "ref-lines-vertical-step-3",
+      "lessonId": "ref-lines",
+      "kind": "step",
+      "path": "ref-lines/ref-lines-vertical-step-3.mp3",
+      "rawText": "Step 4. Verify Equal Distances. Every corner sits equally far left and right of $x = 1$ with unchanged $y$-values.",
+      "spokenText": "Step 4. Verify Equal Distances. Every corner sits equally far left and right of x, equals, 1 with unchanged y -values.",
+      "textHash": "92816c72929e8e83"
+    },
+    {
+      "id": "ref-lines-horiz-step-0",
+      "lessonId": "ref-lines",
+      "kind": "step",
+      "path": "ref-lines/ref-lines-horiz-step-0.mp3",
+      "rawText": "Step 1. Start Above the Line. Corner $A(1, 3)$ is $2$ units above $y = 1$.",
+      "spokenText": "Step 1. Start Above the Line. Corner A, at coordinates 1, 3 is 2 units above y, equals, 1.",
+      "textHash": "56ff1f0247f3f62b"
+    },
+    {
+      "id": "ref-lines-horiz-step-1",
+      "lessonId": "ref-lines",
+      "kind": "step",
+      "path": "ref-lines/ref-lines-horiz-step-1.mp3",
+      "rawText": "Step 2. Draw the Line $y = 1$. Draw a horizontal dashed line crossing the $y$-axis at $1$.",
+      "spokenText": "Step 2. Draw the Line y, equals, 1. Draw a horizontal dashed line crossing the y -axis at 1.",
+      "textHash": "1636ff9b2646122f"
+    },
+    {
+      "id": "ref-lines-horiz-step-2",
+      "lessonId": "ref-lines",
+      "kind": "step",
+      "path": "ref-lines/ref-lines-horiz-step-2.mp3",
+      "rawText": "Step 3. Flip Down Across $y = 1$. Move $2$ units below $y = 1$ to $A'(1, -1)$. Do the same for $B$ and $C$.",
+      "spokenText": "Step 3. Flip Down Across y, equals, 1. Move 2 units below y, equals, 1 to A-prime at coordinates 1, negative 1. Do the same for B and C.",
+      "textHash": "8191fb88a0d66503"
+    },
+    {
+      "id": "ref-lines-horiz-step-3",
+      "lessonId": "ref-lines",
+      "kind": "step",
+      "path": "ref-lines/ref-lines-horiz-step-3.mp3",
+      "rawText": "Step 4. Confirm Equal Distances. Above distance equals below distance for every corner pair!",
+      "spokenText": "Step 4. Confirm Equal Distances. Above distance, equals, below distance for every corner pair!",
+      "textHash": "7330a062309d61c3"
+    },
+    {
+      "id": "ref-lines-find-step-0",
+      "lessonId": "ref-lines",
+      "kind": "step",
+      "path": "ref-lines/ref-lines-find-step-0.mp3",
+      "rawText": "Step 1. Compare Object $T$ & Image $T'$. Notice the mirror line is hidden. Join matching pairs: $A(-1, 1)$ to $A'(5, 1)$ and $B(0, 1)$ to $B'(4, 1)$.",
+      "spokenText": "Step 1. Compare Object T and Image T prime. Notice the mirror line is hidden. Join matching pairs: A, at coordinates negative 1, 1 to A-prime at coordinates 5, 1 and B at coordinates 0, 1 to B prime at coordinates 4, 1.",
+      "textHash": "48956fa3ed276c1e"
+    },
+    {
+      "id": "ref-lines-find-step-1",
+      "lessonId": "ref-lines",
+      "kind": "step",
+      "path": "ref-lines/ref-lines-find-step-1.mp3",
+      "rawText": "Step 2. Locate Midpoints. Midpoint of $A$ and $A'$ has $x = \\frac{-1 + 5}{2} = 2$. Midpoint of $B$ and $B'$ also has $x = \\frac{0 + 4}{2} = 2$.. x = \\frac{-1 + 5}{2} = 2",
+      "spokenText": "Step 2. Locate Midpoints. Midpoint of A, and A-prime has x, equals, the fraction with numerator negative 1 plus 5 and denominator 2, equals, 2. Midpoint of B and B prime also has x, equals, the fraction with numerator 0 plus 4 and denominator 2, equals, 2. x, equals, negative 1 plus 5 over 2, equals, 2",
+      "textHash": "674446643358dc5b"
+    },
+    {
+      "id": "ref-lines-find-step-2",
+      "lessonId": "ref-lines",
+      "kind": "step",
+      "path": "ref-lines/ref-lines-find-step-2.mp3",
+      "rawText": "Step 3. Draw the Mirror Line. Every midpoint lies on the vertical line $x = 2$.",
+      "spokenText": "Step 3. Draw the Mirror Line. Every midpoint lies on the vertical line x, equals, 2.",
+      "textHash": "258d51b9decff3b8"
+    },
+    {
+      "id": "ref-lines-find-step-3",
+      "lessonId": "ref-lines",
+      "kind": "step",
+      "path": "ref-lines/ref-lines-find-step-3.mp3",
+      "rawText": "Step 4. Write Full CSEC Description. State Reflection, both shapes, and the exact mirror line equation:. \\text{Reflection mapping } T \\text{ onto } T' \\text{ in the line } x = 2",
+      "spokenText": "Step 4. Write Full see sec Description. State Reflection, both shapes, and the exact mirror line equation:. Reflection mapping T onto T prime in the line x, equals, 2",
+      "textHash": "acdef21f7572749c"
+    },
+    {
+      "id": "ref-lines-reverse-step-0",
+      "lessonId": "ref-lines",
+      "kind": "step",
+      "path": "ref-lines/ref-lines-reverse-step-0.mp3",
+      "rawText": "Step 1. Remember Reflections Are Reversible. Reflecting an image across the SAME mirror line returns the exact object.",
+      "spokenText": "Step 1. Remember Reflections Are Reversible. Reflecting an image across the SAME mirror line returns the exact object.",
+      "textHash": "82a24df358e05102"
+    },
+    {
+      "id": "ref-lines-reverse-step-1",
+      "lessonId": "ref-lines",
+      "kind": "step",
+      "path": "ref-lines/ref-lines-reverse-step-1.mp3",
+      "rawText": "Step 2. Measure Distance to $x = -1$. Count squares perpendicular to $x = -1$ for every corner.",
+      "spokenText": "Step 2. Measure Distance to x, equals, negative 1. Count squares perpendicular to x, equals, negative 1 for every corner.",
+      "textHash": "65865d00bc19cd50"
+    },
+    {
+      "id": "ref-lines-reverse-step-2",
+      "lessonId": "ref-lines",
+      "kind": "step",
+      "path": "ref-lines/ref-lines-reverse-step-2.mp3",
+      "rawText": "Step 3. Flip Back to Recover Object. Stepping the equal distance across $x = -1$ places $T$ and $T'$ symmetrically on opposite sides.",
+      "spokenText": "Step 3. Flip Back to Recover Object. Stepping the equal distance across x, equals, negative 1 places T and T prime symmetrically on opposite sides.",
+      "textHash": "5a915f4d017ce5c8"
+    },
+    {
+      "id": "rot-core-notes",
+      "lessonId": "rot-core",
+      "kind": "notes",
+      "path": "rot-core/rot-core-notes.mp3",
+      "rawText": "Understanding Rotations, Properties & Origin Turns. A **rotation** turns a shape around one fixed pin called the **centre of rotation**. In CSEC Mathematics, you will almost always rotate through **$90^\\circ$ clockwise**, **$90^\\circ$ anticlockwise**, or **$180^\\circ$** (note that $270^\\circ$ clockwise is the exact same turn as $90^\\circ$ anticlockwise!). In **this** lesson, the centre is always the origin $(0, 0)$.. Centre of Rotation: The fixed point that does not move as the shape turns, like placing a compass pin or finger on tracing paper.. Angle of Rotation: How far the shape turns, measured in degrees ($90^\\circ$ quarter turn, $180^\\circ$ half turn, $270^\\circ$ three-quarter turn).. Direction (CW or ACW): **Clockwise (CW)** turns the same way as clock hands. **Anticlockwise (ACW)** turns the opposite way. For $180^\\circ$, both directions give the exact same result!",
+      "spokenText": "Understanding Rotations, Properties and Origin Turns. A rotation turns a shape around one fixed pin called the centre of rotation. In see sec Mathematics, you will almost always rotate through ninety degrees clockwise, ninety degrees anticlockwise, or one hundred and eighty degrees (note that two hundred and seventy degrees clockwise is the exact same turn as ninety degrees anticlockwise!). In this lesson, the centre is always the origin 0, 0. Centre of Rotation: The fixed point that does not move as the shape turns, like placing a compass pin or finger on tracing paper. Angle of Rotation: How far the shape turns, measured in degrees (ninety degrees quarter turn, one hundred and eighty degrees half turn, two hundred and seventy degrees three-quarter turn). Direction (clockwise or anticlockwise): Clockwise (clockwise) turns the same way as clock hands. Anticlockwise (anticlockwise) turns the opposite way. For one hundred and eighty degrees, both directions give the exact same result!",
+      "textHash": "f7c121f1fda3b70a"
+    },
+    {
+      "id": "rot-core-tips",
+      "lessonId": "rot-core",
+      "kind": "tips",
+      "path": "rot-core/rot-core-tips.mp3",
+      "rawText": "CSEC Exam Tips. Memorise the **three essentials** for a rotation: **Centre**, **Angle**, and **Direction** (direction optional only for $180^\\circ$).. Always double-check whether $270^\\circ$ CW equals $90^\\circ$ ACW: they land on the exact same coordinates!",
+      "spokenText": "see sec Exam Tips. Memorise the three essentials for a rotation: Centre, Angle, and Direction (direction optional only for one hundred and eighty degrees). Always double-check whether two hundred and seventy degrees clockwise, equals, ninety degrees anticlockwise: they land on the exact same coordinates!",
+      "textHash": "9071ee451a4d7a4a"
+    },
+    {
+      "id": "rot-core-quiz",
+      "lessonId": "rot-core",
+      "kind": "quiz",
+      "path": "rot-core/rot-core-quiz.mp3",
+      "rawText": "Question 1. Point $(3, 1)$ is rotated $90^\\circ$ anticlockwise about $(0, 0)$. What is its image?. Question 2. Which rotation gives the exact same result as $270^\\circ$ clockwise?",
+      "spokenText": "Question 1. Point 3, 1 is rotated ninety degrees anticlockwise about 0, 0. What is its image?. Question 2. Which rotation gives the exact same result as two hundred and seventy degrees clockwise?",
+      "textHash": "92a5487ff5aa584f"
+    },
+    {
+      "id": "rot-ex-90acw-step-0",
+      "lessonId": "rot-core",
+      "kind": "step",
+      "path": "rot-core/rot-ex-90acw-step-0.mp3",
+      "rawText": "Step 1. Locate Object $T$ & Centre. Green triangle $T$ sits in Quadrant I, and our centre is the origin $(0, 0)$.",
+      "spokenText": "Step 1. Locate Object T and Centre. Green triangle T sits in Quadrant I, and our centre is the origin 0, 0.",
+      "textHash": "d3236b65c84dd740"
+    },
+    {
+      "id": "rot-ex-90acw-step-1",
+      "lessonId": "rot-core",
+      "kind": "step",
+      "path": "rot-core/rot-ex-90acw-step-1.mp3",
+      "rawText": "Step 2. Draw Radius Arm to $A$. Join the centre $(0, 0)$ to corner $A(1, 1)$. This arm stays the exact same length as it swings.",
+      "spokenText": "Step 2. Draw Radius Arm to A. Join the centre 0, 0 to corner A, at coordinates 1, 1. This arm stays the exact same length as it swings.",
+      "textHash": "cd9d2e34564945c8"
+    },
+    {
+      "id": "rot-ex-90acw-step-2",
+      "lessonId": "rot-core",
+      "kind": "step",
+      "path": "rot-core/rot-ex-90acw-step-2.mp3",
+      "rawText": "Step 3. Turn $90^\\circ$ Anticlockwise. Sweep the triangle $90^\\circ$ anticlockwise (same as $270^\\circ$ clockwise). Corner $A(1, 1)$ swings to $A'(-1, 1)$.. (x, y) \\longrightarrow (-y, x)",
+      "spokenText": "Step 3. Turn ninety degrees Anticlockwise. Sweep the triangle ninety degrees anticlockwise (same as two hundred and seventy degrees clockwise). Corner A, at coordinates 1, 1 swings to A-prime at coordinates negative 1, 1. x, y maps to -y, x",
+      "textHash": "4cc1eab3a92a6b9f"
+    },
+    {
+      "id": "rot-ex-90acw-step-3",
+      "lessonId": "rot-core",
+      "kind": "step",
+      "path": "rot-core/rot-ex-90acw-step-3.mp3",
+      "rawText": "Step 4. Write Full Description. Always include all three details: angle, direction, and centre.. \\text{Rotation of } 90^\\circ \\text{ ACW about } (0, 0)",
+      "spokenText": "Step 4. Write Full Description. Always include all three details: angle, direction, and centre. Rotation of 90^ anticlockwise about 0, 0",
+      "textHash": "eab9ade53d0cc9aa"
+    },
+    {
+      "id": "rot-ex-90cw-step-0",
+      "lessonId": "rot-core",
+      "kind": "step",
+      "path": "rot-core/rot-ex-90cw-step-0.mp3",
+      "rawText": "Step 1. Locate Object $T$. Start in Quadrant I with $A(1, 1)$, $B(4, 1)$, $C(1, 3)$.",
+      "spokenText": "Step 1. Locate Object T. Start in Quadrant I with A, at coordinates 1, 1, B at coordinates 4, 1, C at coordinates 1, 3.",
+      "textHash": "71d1be20e03225d8"
+    },
+    {
+      "id": "rot-ex-90cw-step-1",
+      "lessonId": "rot-core",
+      "kind": "step",
+      "path": "rot-core/rot-ex-90cw-step-1.mp3",
+      "rawText": "Step 2. Connect Centre to $A$. Draw the radius arm from $(0, 0)$ to $A$.",
+      "spokenText": "Step 2. Connect Centre to A. Draw the radius arm from 0, 0 to A.",
+      "textHash": "23f05cbc1c6a2754"
+    },
+    {
+      "id": "rot-ex-90cw-step-2",
+      "lessonId": "rot-core",
+      "kind": "step",
+      "path": "rot-core/rot-ex-90cw-step-2.mp3",
+      "rawText": "Step 3. Turn $90^\\circ$ Clockwise. Swing $90^\\circ$ clockwise (same as $270^\\circ$ anticlockwise) into Quadrant IV.. (x, y) \\longrightarrow (y, -x)",
+      "spokenText": "Step 3. Turn ninety degrees Clockwise. Swing ninety degrees clockwise (same as two hundred and seventy degrees anticlockwise into Quadrant IV. x, y maps to y, -x",
+      "textHash": "8c10d2624f327a84"
+    },
+    {
+      "id": "rot-ex-90cw-step-3",
+      "lessonId": "rot-core",
+      "kind": "step",
+      "path": "rot-core/rot-ex-90cw-step-3.mp3",
+      "rawText": "Step 4. Full Description. Name the rotation, shapes, angle, direction, and centre:. \\text{Rotation of } 90^\\circ \\text{ CW about } (0, 0)",
+      "spokenText": "Step 4. Full Description. Name the rotation, shapes, angle, direction, and centre:. Rotation of 90^ clockwise about 0, 0",
+      "textHash": "677b90232a98ba60"
+    },
+    {
+      "id": "rot-ex-180-step-0",
+      "lessonId": "rot-core",
+      "kind": "step",
+      "path": "rot-core/rot-ex-180-step-0.mp3",
+      "rawText": "Step 1. Start with Object $T$. Object $T$ sits in Quadrant I.",
+      "spokenText": "Step 1. Start with Object T. Object T sits in Quadrant I.",
+      "textHash": "c833ff8d2684bdf4"
+    },
+    {
+      "id": "rot-ex-180-step-1",
+      "lessonId": "rot-core",
+      "kind": "step",
+      "path": "rot-core/rot-ex-180-step-1.mp3",
+      "rawText": "Step 2. Draw Arm from $(0, 0)$. The radius arm connects the centre to $A(1, 1)$.",
+      "spokenText": "Step 2. Draw Arm from 0, 0. The radius arm connects the centre to A, at coordinates 1, 1.",
+      "textHash": "d31fb8f9446cea1f"
+    },
+    {
+      "id": "rot-ex-180-step-2",
+      "lessonId": "rot-core",
+      "kind": "step",
+      "path": "rot-core/rot-ex-180-step-2.mp3",
+      "rawText": "Step 3. Swing $180^\\circ$. Negate both coordinates to land in Quadrant III: $A'(-1, -1)$, $B'(-4, -1)$, $C'(-1, -3)$.. (x, y) \\longrightarrow (-x, -y)",
+      "spokenText": "Step 3. Swing one hundred and eighty degrees. Negate both coordinates to land in Quadrant III: A-prime at coordinates negative 1, negative 1, B prime at coordinates negative 4, negative 1, C prime at coordinates negative 1, negative 3. x, y maps to -x, -y",
+      "textHash": "5562b85ad9000077"
+    },
+    {
+      "id": "rot-ex-180-step-3",
+      "lessonId": "rot-core",
+      "kind": "step",
+      "path": "rot-core/rot-ex-180-step-3.mp3",
+      "rawText": "Step 4. Full Description. Direction is optional for $180^\\circ$ because clockwise and anticlockwise give the same shape!. \\text{Rotation of } 180^\\circ \\text{ about } (0, 0)",
+      "spokenText": "Step 4. Full Description. Direction is optional for one hundred and eighty degrees because clockwise and anticlockwise give the same shape!. Rotation of 180^ about 0, 0",
+      "textHash": "a2315a4f45d9a50b"
+    },
+    {
+      "id": "rot-centres-notes",
+      "lessonId": "rot-centres",
+      "kind": "notes",
+      "path": "rot-centres/rot-centres-notes.mp3",
+      "rawText": "Perpendicular Bisectors & Finding the Centre of Rotation. When the centre of rotation is **not** $(0, 0)$, you can find it accurately using a compass and ruler! Every object point and its image sit the same distance from the centre, which means the centre must lie on the **perpendicular bisector** of every segment joining matching corners.. Perpendicular Bisector: A straight line that cuts a line segment exactly in **half** (bisects it) at a **$90^\\circ$ right angle** (perpendicular).. Compass Construction Method: Set your compass wider than half the segment length. Draw arcs from both endpoints without changing the compass width, then draw the straight line through where the two arcs cross.. Intersection = Centre: Construct the perpendicular bisector for **two** matching pairs (such as $AA'$ and $BB'$). The exact point where those two bisectors cross is the **centre of rotation**!",
+      "spokenText": "Perpendicular Bisectors and Finding the Centre of Rotation. When the centre of rotation is not 0, 0, you can find it accurately using a compass and ruler! Every object point and its image sit the same distance from the centre, which means the centre must lie on the perpendicular bisector of every segment joining matching corners. Perpendicular Bisector: A straight line that cuts a line segment exactly in half (bisects it) at a ninety degrees right angle (perpendicular). Compass Construction Method: Set your compass wider than half the segment length. Draw arcs from both endpoints without changing the compass width, then draw the straight line through where the two arcs cross. Intersection, equals, Centre: Construct the perpendicular bisector for two matching pairs (such as A, A-prime and B B prime). The exact point where those two bisectors cross is the centre of rotation!",
+      "textHash": "d12c798c91871f7a"
+    },
+    {
+      "id": "rot-centres-tips",
+      "lessonId": "rot-centres",
+      "kind": "tips",
+      "path": "rot-centres/rot-centres-tips.mp3",
+      "rawText": "CSEC Exam Tips. Always leave your **compass construction arcs visible**. CXC examiners award method marks for them!. Construct the bisector of a **third pair** ($CC'$) as a quick check: all three lines should cross at the exact same point.",
+      "spokenText": "see sec Exam Tips. Always leave your compass construction arcs visible. CXC examiners award method marks for them!. Construct the bisector of a third pair (C C prime) as a quick check: all three lines should cross at the exact same point.",
+      "textHash": "79bfe398160ee549"
+    },
+    {
+      "id": "rot-centres-quiz",
+      "lessonId": "rot-centres",
+      "kind": "quiz",
+      "path": "rot-centres/rot-centres-quiz.mp3",
+      "rawText": "Question 1. How many perpendicular bisectors do you need at minimum to locate an unknown centre of rotation?",
+      "spokenText": "Question 1. How many perpendicular bisectors do you need at minimum to locate an unknown centre of rotation?",
+      "textHash": "45e96e4c5990d66e"
+    },
+    {
+      "id": "rot-bisector-ex1-step-0",
+      "lessonId": "rot-centres",
+      "kind": "step",
+      "path": "rot-centres/rot-bisector-ex1-step-0.mp3",
+      "rawText": "Step 1. Join Matching Pair $AA'$. Use a ruler to lightly join corner $A(3, 1)$ on $T$ to its matching image corner $A'(1, 3)$ on $T'$.",
+      "spokenText": "Step 1. Join Matching Pair A, A-prime. Use a ruler to lightly join corner A, at coordinates 3, 1 on T to its matching image corner A-prime at coordinates 1, 3 on T prime.",
+      "textHash": "17cb1a6e25a9e674"
+    },
+    {
+      "id": "rot-bisector-ex1-step-1",
+      "lessonId": "rot-centres",
+      "kind": "step",
+      "path": "rot-centres/rot-bisector-ex1-step-1.mp3",
+      "rawText": "Step 2. Draw First Compass Arc at $A$. Place the compass pin on $A$ with radius wider than half of $AA'$, and sweep a smooth arc.",
+      "spokenText": "Step 2. Draw First Compass Arc at A. Place the compass pin on A with radius wider than half of A, A-prime, and sweep a smooth arc.",
+      "textHash": "8dc211492213f23f"
+    },
+    {
+      "id": "rot-bisector-ex1-step-2",
+      "lessonId": "rot-centres",
+      "kind": "step",
+      "path": "rot-centres/rot-bisector-ex1-step-2.mp3",
+      "rawText": "Step 3. Draw Matching Arc at $A'$. Keep the **exact same** compass width! Place the pin on $A'$ and sweep a second arc so it crosses the first arc at two points.",
+      "spokenText": "Step 3. Draw Matching Arc at A-prime. Keep the exact same compass width! Place the pin on A-prime and sweep a second arc so it crosses the first arc at two points.",
+      "textHash": "c6b84faca4616d14"
+    },
+    {
+      "id": "rot-bisector-ex1-step-3",
+      "lessonId": "rot-centres",
+      "kind": "step",
+      "path": "rot-centres/rot-bisector-ex1-step-3.mp3",
+      "rawText": "Step 4. Draw Perpendicular Bisector of $AA'$. Draw a straight line through the two arc intersections. It cuts $AA'$ in half at $90^\\circ$ (the line $y = x$).",
+      "spokenText": "Step 4. Draw Perpendicular Bisector of A, A-prime. Draw a straight line through the two arc intersections. It cuts A, A-prime in half at ninety degrees (the line y, equals, x).",
+      "textHash": "1f1f677619250b17"
+    },
+    {
+      "id": "rot-bisector-ex1-step-4",
+      "lessonId": "rot-centres",
+      "kind": "step",
+      "path": "rot-centres/rot-bisector-ex1-step-4.mp3",
+      "rawText": "Step 5. Repeat for Pair $BB'$. Construct the perpendicular bisector of $B(5, 2)B'(0, 5)$ the exact same way. Notice it has a clearly different slope so it crosses cleanly!",
+      "spokenText": "Step 5. Repeat for Pair B B prime. Construct the perpendicular bisector of B at coordinates 5, 2 B prime at coordinates 0, 5 the exact same way. Notice it has a clearly different slope so it crosses cleanly!",
+      "textHash": "dfecb5c68df46e40"
+    },
+    {
+      "id": "rot-bisector-ex1-step-5",
+      "lessonId": "rot-centres",
+      "kind": "step",
+      "path": "rot-centres/rot-bisector-ex1-step-5.mp3",
+      "rawText": "Step 6. Read the Intersection = Centre!. Where the two distinct bisectors cross is the exact centre of rotation: **$(1, 1)$**!",
+      "spokenText": "Step 6. Read the Intersection, equals, Centre!. Where the two distinct bisectors cross is the exact centre of rotation: 1, 1!",
+      "textHash": "2a8ec68dbda35616"
+    },
+    {
+      "id": "rot-bisector-ex2-step-0",
+      "lessonId": "rot-centres",
+      "kind": "step",
+      "path": "rot-centres/rot-bisector-ex2-step-0.mp3",
+      "rawText": "Step 1. Mark Centre $(1, 1)$. Place your compass pin on $(1, 1)$, where the bisectors crossed.",
+      "spokenText": "Step 1. Mark Centre 1, 1. Place your compass pin on 1, 1, where the bisectors crossed.",
+      "textHash": "cbd3498490570295"
+    },
+    {
+      "id": "rot-bisector-ex2-step-1",
+      "lessonId": "rot-centres",
+      "kind": "step",
+      "path": "rot-centres/rot-bisector-ex2-step-1.mp3",
+      "rawText": "Step 2. Draw Arm to $A$. Measure the distance from $(1, 1)$ to $A(3, 1)$: it is $2$ units right.",
+      "spokenText": "Step 2. Draw Arm to A. Measure the distance from 1, 1 to A, at coordinates 3, 1: it is 2 units right.",
+      "textHash": "b6bcba4bb864e2dc"
+    },
+    {
+      "id": "rot-bisector-ex2-step-2",
+      "lessonId": "rot-centres",
+      "kind": "step",
+      "path": "rot-centres/rot-bisector-ex2-step-2.mp3",
+      "rawText": "Step 3. Rotate $90^\\circ$ Anticlockwise. Turning $90^\\circ$ anticlockwise swings $A(3, 1)$ onto $A'(1, 3)$, an exact match!",
+      "spokenText": "Step 3. Rotate ninety degrees Anticlockwise. Turning ninety degrees anticlockwise swings A, at coordinates 3, 1 onto A-prime at coordinates 1, 3, an exact match!",
+      "textHash": "7634e434920e9ce2"
+    },
+    {
+      "id": "rot-bisector-ex2-step-3",
+      "lessonId": "rot-centres",
+      "kind": "step",
+      "path": "rot-centres/rot-bisector-ex2-step-3.mp3",
+      "rawText": "Step 4. Write Full Description. State everything clearly for full marks:. \\text{Rotation of } 90^\\circ \\text{ ACW about } (1, 1)",
+      "spokenText": "Step 4. Write Full Description. State everything clearly for full marks:. Rotation of 90^ anticlockwise about 1, 1",
+      "textHash": "f1d2e25dfa05ee97"
+    },
+    {
+      "id": "enl-core-notes",
+      "lessonId": "enl-core",
+      "kind": "notes",
+      "path": "enl-core/enl-core-notes.mp3",
+      "rawText": "Enlargements, Positive Scale Factors (k > 0) & Centres. An **enlargement** is the only CSEC transformation that changes the **size** of a shape. When $k > 1$ the image grows larger; when $0 < k < 1$ (like $\\frac{1}{2}$ or $\\frac{1}{3}$), maths still calls it an enlargement even though the shape shrinks (a **reduction**)!. Scale Factor ($k$): The number every side length (and every distance from the centre) is multiplied by.. Centre of Enlargement: The fixed point where straight **construction rays** joining every pair of matching vertices ($AA'$, $BB'$, $CC'$) intersect.. Positive Enlargement ($k > 1$): The image is **larger** than the object and lies **further from the centre** on the same side.. Fractional Enlargement ($0 < k < 1$): The image is **smaller** (a reduction) and lies **closer to the centre** on the same side.",
+      "spokenText": "Enlargements, Positive Scale Factors (k 0) and Centres. An enlargement is the only see sec transformation that changes the size of a shape. When k is greater than 1 the image grows larger; when 0 is less than k is less than 1 (like one half or one third), maths still calls it an enlargement even though the shape shrinks (a reduction)!. Scale Factor (k): The number every side length (and every distance from the centre) is multiplied by. Centre of Enlargement: The fixed point where straight construction rays joining every pair of matching vertices (A, A-prime, B B prime, C C prime) intersect. Positive Enlargement (k is greater than 1): The image is larger than the object and lies further from the centre on the same side. Fractional Enlargement (0 is less than k is less than 1): The image is smaller (a reduction) and lies closer to the centre on the same side.",
+      "textHash": "d848a821825af505"
+    },
+    {
+      "id": "enl-core-tips",
+      "lessonId": "enl-core",
+      "kind": "tips",
+      "path": "enl-core/enl-core-tips.mp3",
+      "rawText": "CSEC Exam Tips. Always use a sharp pencil and ruler to extend rays straight through matching corners; where they cross is your centre!. To find $k$, divide **Image length ÷ Object length**, never the other way around.",
+      "spokenText": "see sec Exam Tips. Always use a sharp pencil and ruler to extend rays straight through matching corners; where they cross is your centre!. To find k, divide Image length divided by Object length, never the other way around.",
+      "textHash": "6c46ed9a6bc7c603"
+    },
+    {
+      "id": "enl-core-quiz",
+      "lessonId": "enl-core",
+      "kind": "quiz",
+      "path": "enl-core/enl-core-quiz.mp3",
+      "rawText": "Question 1. A triangle has base $3\\text{ cm}$. Its image after an enlargement has base $9\\text{ cm}$ on the same side of the centre. What is the scale factor $k$?. Question 2. A square of area $5\\text{ cm}^2$ is enlarged by scale factor $k = 2$. What is the image area?",
+      "spokenText": "Question 1. A triangle has base 3 cm. Its image after an enlargement has base 9 cm on the same side of the centre. What is the scale factor k?. Question 2. A square of area 5 cm squared is enlarged by scale factor k, equals, 2. What is the image area?",
+      "textHash": "d759091a9f107a9b"
+    },
+    {
+      "id": "enl-ex-k2-step-0",
+      "lessonId": "enl-core",
+      "kind": "step",
+      "path": "enl-core/enl-ex-k2-step-0.mp3",
+      "rawText": "Step 1. Start with Object $T$ & Centre. Green triangle $T$ has base $2$ units and height $1$ unit. Our centre is $(0, 0)$.",
+      "spokenText": "Step 1. Start with Object T and Centre. Green triangle T has base 2 units and height 1 unit. Our centre is 0, 0.",
+      "textHash": "fd1c2daa4bb00742"
+    },
+    {
+      "id": "enl-ex-k2-step-1",
+      "lessonId": "enl-core",
+      "kind": "step",
+      "path": "enl-core/enl-ex-k2-step-1.mp3",
+      "rawText": "Step 2. Draw Construction Rays. Draw straight dashed rays starting at centre $(0, 0)$ passing through corners $A$, $B$, and $C$.",
+      "spokenText": "Step 2. Draw Construction Rays. Draw straight dashed rays starting at centre 0, 0 passing through corners A, B, and C.",
+      "textHash": "930c109e1d67224f"
+    },
+    {
+      "id": "enl-ex-k2-step-2",
+      "lessonId": "enl-core",
+      "kind": "step",
+      "path": "enl-core/enl-ex-k2-step-2.mp3",
+      "rawText": "Step 3. Scale Along the Rays ($k = 2$). Multiply every distance from $(0, 0)$ by $2$: $A(1,1) \\to A'(2,2)$, $B(3,1) \\to B'(6,2)$, $C(1,2) \\to C'(2,4)$.. (x', y') = (2x, 2y)",
+      "spokenText": "Step 3. Scale Along the Rays (k, equals, 2). Multiply every distance from 0, 0 by 2: A, at coordinates 1, 1 maps to A-prime at coordinates 2, 2, B at coordinates 3, 1 maps to B prime at coordinates 6, 2, C at coordinates 1, 2 maps to C prime at coordinates 2, 4. (x prime, y prime), equals, (2x, 2y)",
+      "textHash": "6ad4d4036ec4f9ac"
+    },
+    {
+      "id": "enl-ex-k2-step-3",
+      "lessonId": "enl-core",
+      "kind": "step",
+      "path": "enl-core/enl-ex-k2-step-3.mp3",
+      "rawText": "Step 4. Check Side & Area Ratios. Base grew from $2$ to $4$ ($\\times 2$). Area grew by $k^2 = 2^2 = 4$!",
+      "spokenText": "Step 4. Check Side and Area Ratios. Base grew from 2 to 4 (times 2). Area grew by k squared, equals, 2 squared, equals, 4!",
+      "textHash": "e1e1b3b4b324f513"
+    },
+    {
+      "id": "enl-ex-half-step-0",
+      "lessonId": "enl-core",
+      "kind": "step",
+      "path": "enl-core/enl-ex-half-step-0.mp3",
+      "rawText": "Step 1. Start with Larger Object $T$. Notice $T$ sits further out: $A(2, 2)$, $B(6, 2)$, $C(2, 6)$.",
+      "spokenText": "Step 1. Start with Larger Object T. Notice T sits further out: A, at coordinates 2, 2, B at coordinates 6, 2, C at coordinates 2, 6.",
+      "textHash": "cdf5ddb4ea338a1e"
+    },
+    {
+      "id": "enl-ex-half-step-1",
+      "lessonId": "enl-core",
+      "kind": "step",
+      "path": "enl-core/enl-ex-half-step-1.mp3",
+      "rawText": "Step 2. Draw Rays from Centre. Straight rays connect $(0, 0)$ to each object corner.",
+      "spokenText": "Step 2. Draw Rays from Centre. Straight rays connect 0, 0 to each object corner.",
+      "textHash": "fa0238ecbf32b334"
+    },
+    {
+      "id": "enl-ex-half-step-2",
+      "lessonId": "enl-core",
+      "kind": "step",
+      "path": "enl-core/enl-ex-half-step-2.mp3",
+      "rawText": "Step 3. Halve Every Distance ($k = \\frac{1}{2}$). The image pulls halfway back toward the centre: $A'(1, 1)$, $B'(3, 1)$, $C'(1, 3)$.. k = \\frac{1}{2} \\implies \\text{divide lengths by } 2",
+      "spokenText": "Step 3. Halve Every Distance (k, equals, one half). The image pulls halfway back toward the centre: A-prime at coordinates 1, 1, B prime at coordinates 3, 1, C prime at coordinates 1, 3. k, equals, 1 over 2 maps to divide lengths by 2",
+      "textHash": "18dc12904946c1cd"
+    },
+    {
+      "id": "enl-ex-half-step-3",
+      "lessonId": "enl-core",
+      "kind": "step",
+      "path": "enl-core/enl-ex-half-step-3.mp3",
+      "rawText": "Step 4. Full Description. Even though it got smaller, always call it an **Enlargement**:. \\text{Enlargement, centre } (0, 0), \\text{ scale factor } \\frac{1}{2}",
+      "spokenText": "Step 4. Full Description. Even though it got smaller, always call it an Enlargement:. Enlargement, centre 0, 0, scale factor 1 over 2",
+      "textHash": "8f3788ea96620ee8"
+    },
+    {
+      "id": "enl-ex-other-centre-step-0",
+      "lessonId": "enl-core",
+      "kind": "step",
+      "path": "enl-core/enl-ex-other-centre-step-0.mp3",
+      "rawText": "Step 1. Locate Centre $(1, 1)$. From $(1, 1)$ to $A(2, 2)$ is $1$ right and $1$ up.",
+      "spokenText": "Step 1. Locate Centre 1, 1. From 1, 1 to A, at coordinates 2, 2 is 1 right and 1 up.",
+      "textHash": "540bf77d47791aac"
+    },
+    {
+      "id": "enl-ex-other-centre-step-1",
+      "lessonId": "enl-core",
+      "kind": "step",
+      "path": "enl-core/enl-ex-other-centre-step-1.mp3",
+      "rawText": "Step 2. Draw Rays from $(1, 1)$. Extend straight rays starting at $(1, 1)$ through $A$, $B$, and $C$.",
+      "spokenText": "Step 2. Draw Rays from 1, 1. Extend straight rays starting at 1, 1 through A, B, and C.",
+      "textHash": "fff61336087302c5"
+    },
+    {
+      "id": "enl-ex-other-centre-step-2",
+      "lessonId": "enl-core",
+      "kind": "step",
+      "path": "enl-core/enl-ex-other-centre-step-2.mp3",
+      "rawText": "Step 3. Double the Steps from Centre. For $A$: double $(1\\text{ right}, 1\\text{ up})$ to $(2\\text{ right}, 2\\text{ up})$ from $(1, 1) \\implies A'(3, 3)$.. A' = (1+2,\\; 1+2) = (3, 3)",
+      "spokenText": "Step 3. Double the Steps from Centre. For A: double 1 right, 1 up to 2 right, 2 up from 1, 1 gives A-prime at coordinates 3, 3. A-prime, equals, (1 plus 2, 1 plus 2), equals, the point with coordinates 3, 3",
+      "textHash": "e87f0f00ac568633"
+    },
+    {
+      "id": "enl-ex-other-centre-step-3",
+      "lessonId": "enl-core",
+      "kind": "step",
+      "path": "enl-core/enl-ex-other-centre-step-3.mp3",
+      "rawText": "Step 4. Confirm Centre & Scale Factor. All rays intersect cleanly at $(1, 1)$ and side lengths doubled ($k = 2$).",
+      "spokenText": "Step 4. Confirm Centre and Scale Factor. All rays intersect cleanly at 1, 1 and side lengths doubled (k, equals, 2).",
+      "textHash": "9c2aa9cffdb69f30"
+    },
+    {
+      "id": "enl-negative-notes",
+      "lessonId": "enl-negative",
+      "kind": "notes",
+      "path": "enl-negative/enl-negative-notes.mp3",
+      "rawText": "Negative Scale Factors & Describing Enlargements. A **negative scale factor** sends the image straight **through the centre of enlargement** to the **opposite side**! The minus sign turns the shape upside down (just like a $180^\\circ$ turn), while the number itself $|k|$ still scales every side length.. Negative Scale Factor ($k < 0$): The centre sits **between** the object and the image. Count steps backwards through the centre and multiply each distance by $|k|$.. Special Case: $k = -1$: The shape stays the exact same size ($|-1| = 1$) and reverses **orientation** on the opposite side, identical to a **$180^\\circ$ rotation** about the same centre!. What Changes vs Stays the Same: Side lengths multiply by $|k|$. Perimeter multiplies by $|k|$. Area multiplies by $k^2$ (always positive!). Interior angles never change.",
+      "spokenText": "Negative Scale Factors and Describing Enlargements. A negative scale factor sends the image straight through the centre of enlargement to the opposite side! The minus sign turns the shape upside down (just like a one hundred and eighty degrees turn), while the number itself the absolute value of k still scales every side length. Negative Scale Factor (k is less than 0): The centre sits between the object and the image. Count steps backwards through the centre and multiply each distance by the absolute value of k. Special Case: k, equals, negative 1: The shape stays the exact same size (the absolute value of negative 1, equals, 1) and reverses orientation on the opposite side, identical to a one hundred and eighty degrees rotation about the same centre!. What Changes vs Stays the Same: Side lengths multiply by the absolute value of k. Perimeter multiplies by the absolute value of k. Area multiplies by k squared (always positive!). Interior angles never change.",
+      "textHash": "b2dbbd238619e74b"
+    },
+    {
+      "id": "enl-negative-tips",
+      "lessonId": "enl-negative",
+      "kind": "tips",
+      "path": "enl-negative/enl-negative-tips.mp3",
+      "rawText": "CSEC Exam Tips. If the **centre sits between** the object and the image, your scale factor $k$ is **definitely negative**!. A full enlargement description requires: **\"Enlargement\"**, **object and image**, **centre $(h, k)$**, and **signed scale factor $k$**.",
+      "spokenText": "see sec Exam Tips. If the centre sits between the object and the image, your scale factor k is definitely negative!. A full enlargement description requires: \"Enlargement\", object and image, centre h, k, and signed scale factor k.",
+      "textHash": "49346844218e19df"
+    },
+    {
+      "id": "enl-negative-quiz",
+      "lessonId": "enl-negative",
+      "kind": "quiz",
+      "path": "enl-negative/enl-negative-quiz.mp3",
+      "rawText": "Question 1. Point $A(2, -1)$ is enlarged from centre $(0, 0)$ with scale factor $k = -3$. What is $A'$?. Question 2. If a shape of area $4\\text{ cm}^2$ is enlarged with $k = -2$, what is the area of the image?",
+      "spokenText": "Question 1. Point A, at coordinates 2, negative 1 is enlarged from centre 0, 0 with scale factor k, equals, negative 3. What is A-prime?. Question 2. If a shape of area 4 cm squared is enlarged with k, equals, negative 2, what is the area of the image?",
+      "textHash": "81c8f79c2416335b"
+    },
+    {
+      "id": "enl-neg-k2-step-0",
+      "lessonId": "enl-negative",
+      "kind": "step",
+      "path": "enl-negative/enl-neg-k2-step-0.mp3",
+      "rawText": "Step 1. Start with Object $T$. Triangle $T$ sits in Quadrant I with $A(1, 1)$, $B(3, 1)$, $C(1, 2)$.",
+      "spokenText": "Step 1. Start with Object T. Triangle T sits in Quadrant I with A, at coordinates 1, 1, B at coordinates 3, 1, C at coordinates 1, 2.",
+      "textHash": "f9e02ecfcd079fe8"
+    },
+    {
+      "id": "enl-neg-k2-step-1",
+      "lessonId": "enl-negative",
+      "kind": "step",
+      "path": "enl-negative/enl-neg-k2-step-1.mp3",
+      "rawText": "Step 2. Extend Rays Backwards Through Centre. Draw straight dashed rays from every vertex straight **through** $(0, 0)$ into Quadrant III.",
+      "spokenText": "Step 2. Extend Rays Backwards Through Centre. Draw straight dashed rays from every vertex straight through 0, 0 into Quadrant III.",
+      "textHash": "4d4bfff13bc10641"
+    },
+    {
+      "id": "enl-neg-k2-step-2",
+      "lessonId": "enl-negative",
+      "kind": "step",
+      "path": "enl-negative/enl-neg-k2-step-2.mp3",
+      "rawText": "Step 3. Scale by $k = -2$. Multiply every coordinate by $-2$: $A'(-2, -2)$, $B'(-6, -2)$, $C'(-2, -4)$. Notice it is upside down and twice as wide!. (x', y') = (-2x, -2y)",
+      "spokenText": "Step 3. Scale by k, equals, negative 2. Multiply every coordinate by negative 2: A-prime at coordinates negative 2, negative 2, B prime at coordinates negative 6, negative 2, C prime at coordinates negative 2, negative 4. Notice it is upside down and twice as wide!. (x prime, y prime), equals, (negative 2x, negative 2y)",
+      "textHash": "aec8d391fdc5861d"
+    },
+    {
+      "id": "enl-neg-k2-step-3",
+      "lessonId": "enl-negative",
+      "kind": "step",
+      "path": "enl-negative/enl-neg-k2-step-3.mp3",
+      "rawText": "Step 4. Write Full Description. Always include the minus sign in the scale factor!. \\text{Enlargement mapping } T \\text{ onto } T', \\text{ centre } (0, 0), \\text{ } k = -2",
+      "spokenText": "Step 4. Write Full Description. Always include the minus sign in the scale factor!. Enlargement mapping T onto T prime, centre 0, 0, k, equals, negative 2",
+      "textHash": "52aeb1ab267a8612"
+    },
+    {
+      "id": "enl-neg-k1-step-0",
+      "lessonId": "enl-negative",
+      "kind": "step",
+      "path": "enl-negative/enl-neg-k1-step-0.mp3",
+      "rawText": "Step 1. Start with Object $T$. Triangle $T$ lies in Quadrant I.",
+      "spokenText": "Step 1. Start with Object T. Triangle T lies in Quadrant I.",
+      "textHash": "57742139bdf62a72"
+    },
+    {
+      "id": "enl-neg-k1-step-1",
+      "lessonId": "enl-negative",
+      "kind": "step",
+      "path": "enl-negative/enl-neg-k1-step-1.mp3",
+      "rawText": "Step 2. Draw Rays Through $(0, 0)$. Each ray passes straight through the centre to the opposite side.",
+      "spokenText": "Step 2. Draw Rays Through 0, 0. Each ray passes straight through the centre to the opposite side.",
+      "textHash": "feeaa275b3bd8ee0"
+    },
+    {
+      "id": "enl-neg-k1-step-2",
+      "lessonId": "enl-negative",
+      "kind": "step",
+      "path": "enl-negative/enl-neg-k1-step-2.mp3",
+      "rawText": "Step 3. Scale by $k = -1$. Every coordinate negates: $(x, y) \\to (-x, -y)$. Size stays identical!",
+      "spokenText": "Step 3. Scale by k, equals, negative 1. Every coordinate negates: x, y maps to negative x, negative y. Size stays identical!",
+      "textHash": "f2c6a084737e992a"
+    },
+    {
+      "id": "enl-neg-k1-step-3",
+      "lessonId": "enl-negative",
+      "kind": "step",
+      "path": "enl-negative/enl-neg-k1-step-3.mp3",
+      "rawText": "Step 4. Compare With Rotation. An enlargement of $k = -1$ about $(0, 0)$ is identical to a $180^\\circ$ rotation about $(0, 0)$.",
+      "spokenText": "Step 4. Compare With Rotation. An enlargement of k, equals, negative 1 about 0, 0 is identical to a one hundred and eighty degrees rotation about 0, 0.",
+      "textHash": "c75e3f065b4cda0d"
+    }
+  ]
+}

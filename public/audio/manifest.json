@@ -1,0 +1,960 @@
+{
+  "version": "1.0.0",
+  "generatedAt": "2026-12-20T02:10:19.748Z",
+  "engine": "onnx-community/Kokoro-82M-v1.0-ONNX",
+  "engineLicence": "Apache-2.0",
+  "format": "audio/mpeg (mono 24000 Hz, 32k MP3)",
+  "expectedClipCount": 148,
+  "clips": {
+    "settings-voice-preview": {
+      "lessonId": "settings",
+      "kind": "preview",
+      "path": "settings/settings-voice-preview.mp3",
+      "textHash": "a8b0e73d6ac48bbf"
+    },
+    "intro-overview-notes": {
+      "lessonId": "intro-overview",
+      "kind": "notes",
+      "path": "intro-overview/intro-overview-notes.mp3",
+      "textHash": "7847f7fc06e78dfe"
+    },
+    "intro-overview-tips": {
+      "lessonId": "intro-overview",
+      "kind": "tips",
+      "path": "intro-overview/intro-overview-tips.mp3",
+      "textHash": "f1e03ea465273843"
+    },
+    "intro-overview-quiz": {
+      "lessonId": "intro-overview",
+      "kind": "quiz",
+      "path": "intro-overview/intro-overview-quiz.mp3",
+      "textHash": "a7a8d8b910362ac6"
+    },
+    "intro-overview-ex1-step-0": {
+      "lessonId": "intro-overview",
+      "kind": "step",
+      "path": "intro-overview/intro-overview-ex1-step-0.mp3",
+      "textHash": "f86f0ac14805dba8"
+    },
+    "intro-overview-ex1-step-1": {
+      "lessonId": "intro-overview",
+      "kind": "step",
+      "path": "intro-overview/intro-overview-ex1-step-1.mp3",
+      "textHash": "49e926b29c05e264"
+    },
+    "intro-overview-ex1-step-2": {
+      "lessonId": "intro-overview",
+      "kind": "step",
+      "path": "intro-overview/intro-overview-ex1-step-2.mp3",
+      "textHash": "f42496a230e26c61"
+    },
+    "intro-overview-ex1-step-3": {
+      "lessonId": "intro-overview",
+      "kind": "step",
+      "path": "intro-overview/intro-overview-ex1-step-3.mp3",
+      "textHash": "8926f09b08a53063"
+    },
+    "intro-overview-ex1-step-4": {
+      "lessonId": "intro-overview",
+      "kind": "step",
+      "path": "intro-overview/intro-overview-ex1-step-4.mp3",
+      "textHash": "203ac6faad5990ca"
+    },
+    "intro-overview-ex1-step-5": {
+      "lessonId": "intro-overview",
+      "kind": "step",
+      "path": "intro-overview/intro-overview-ex1-step-5.mp3",
+      "textHash": "8868ca0b73b90a27"
+    },
+    "intro-grid-notes": {
+      "lessonId": "intro-grid",
+      "kind": "notes",
+      "path": "intro-grid/intro-grid-notes.mp3",
+      "textHash": "832e69d1f524164b"
+    },
+    "intro-grid-tips": {
+      "lessonId": "intro-grid",
+      "kind": "tips",
+      "path": "intro-grid/intro-grid-tips.mp3",
+      "textHash": "3105b5945d5a653b"
+    },
+    "intro-grid-quiz": {
+      "lessonId": "intro-grid",
+      "kind": "quiz",
+      "path": "intro-grid/intro-grid-quiz.mp3",
+      "textHash": "04b615f987415566"
+    },
+    "grid-ex-quadrants-step-0": {
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-quadrants-step-0.mp3",
+      "textHash": "0b097ee9156ff44f"
+    },
+    "grid-ex-quadrants-step-1": {
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-quadrants-step-1.mp3",
+      "textHash": "ec6de2cb9356c9a5"
+    },
+    "grid-ex-quadrants-step-2": {
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-quadrants-step-2.mp3",
+      "textHash": "0f2f6d054f3f2966"
+    },
+    "grid-ex-quadrants-step-3": {
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-quadrants-step-3.mp3",
+      "textHash": "feb4d2af72290d5f"
+    },
+    "grid-ex-quadrants-step-4": {
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-quadrants-step-4.mp3",
+      "textHash": "80d26874cccdc2dd"
+    },
+    "grid-ex-quadrants-step-5": {
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-quadrants-step-5.mp3",
+      "textHash": "523e45a1a28ae900"
+    },
+    "grid-ex-plot-pos-step-0": {
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-plot-pos-step-0.mp3",
+      "textHash": "67c68e48d2ae1c41"
+    },
+    "grid-ex-plot-pos-step-1": {
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-plot-pos-step-1.mp3",
+      "textHash": "ce8cec32b8ac6acb"
+    },
+    "grid-ex-plot-pos-step-2": {
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-plot-pos-step-2.mp3",
+      "textHash": "d2557c1dea582ac7"
+    },
+    "grid-ex-plot-pos-step-3": {
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-plot-pos-step-3.mp3",
+      "textHash": "4c1e6db27e6e9866"
+    },
+    "grid-ex-plot-neg-step-0": {
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-plot-neg-step-0.mp3",
+      "textHash": "7e552d6ea71197c3"
+    },
+    "grid-ex-plot-neg-step-1": {
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-plot-neg-step-1.mp3",
+      "textHash": "716ba431b0f7f95b"
+    },
+    "grid-ex-plot-neg-step-2": {
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-plot-neg-step-2.mp3",
+      "textHash": "a0ed8c02ed438eb7"
+    },
+    "grid-ex-plot-neg-step-3": {
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-plot-neg-step-3.mp3",
+      "textHash": "34c84f74691c1fbd"
+    },
+    "grid-ex-polygon-step-0": {
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-polygon-step-0.mp3",
+      "textHash": "6ddc08cf8aac01f7"
+    },
+    "grid-ex-polygon-step-1": {
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-polygon-step-1.mp3",
+      "textHash": "b63cdff10be2318d"
+    },
+    "grid-ex-polygon-step-2": {
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-polygon-step-2.mp3",
+      "textHash": "767a134432851a70"
+    },
+    "grid-ex-polygon-step-3": {
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-polygon-step-3.mp3",
+      "textHash": "ac8ab108308afaae"
+    },
+    "grid-ex-polygon-step-4": {
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-polygon-step-4.mp3",
+      "textHash": "ac4868b3a929dcc0"
+    },
+    "grid-ex-count-step-0": {
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-count-step-0.mp3",
+      "textHash": "56b5532d388e00a3"
+    },
+    "grid-ex-count-step-1": {
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-count-step-1.mp3",
+      "textHash": "11c0db46c25da4b3"
+    },
+    "grid-ex-count-step-2": {
+      "lessonId": "intro-grid",
+      "kind": "step",
+      "path": "intro-grid/grid-ex-count-step-2.mp3",
+      "textHash": "f591d40eacf240de"
+    },
+    "trans-core-notes": {
+      "lessonId": "trans-core",
+      "kind": "notes",
+      "path": "trans-core/trans-core-notes.mp3",
+      "textHash": "8dbf6e7d6efeeeb9"
+    },
+    "trans-core-tips": {
+      "lessonId": "trans-core",
+      "kind": "tips",
+      "path": "trans-core/trans-core-tips.mp3",
+      "textHash": "9f1e426d508a28fa"
+    },
+    "trans-core-quiz": {
+      "lessonId": "trans-core",
+      "kind": "quiz",
+      "path": "trans-core/trans-core-quiz.mp3",
+      "textHash": "b5a9a602372e66db"
+    },
+    "trans-ex-forward-step-0": {
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-forward-step-0.mp3",
+      "textHash": "56f5c4c455131fa1"
+    },
+    "trans-ex-forward-step-1": {
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-forward-step-1.mp3",
+      "textHash": "388e4a36499326b4"
+    },
+    "trans-ex-forward-step-2": {
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-forward-step-2.mp3",
+      "textHash": "ae73ae1c29824852"
+    },
+    "trans-ex-forward-step-3": {
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-forward-step-3.mp3",
+      "textHash": "a9f72bec3c05cf4d"
+    },
+    "trans-ex-forward-step-4": {
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-forward-step-4.mp3",
+      "textHash": "b772055a65fc5615"
+    },
+    "trans-ex-find-vector-step-0": {
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-find-vector-step-0.mp3",
+      "textHash": "dca1099eca1d5dc7"
+    },
+    "trans-ex-find-vector-step-1": {
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-find-vector-step-1.mp3",
+      "textHash": "b444bf964a09eeb6"
+    },
+    "trans-ex-find-vector-step-2": {
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-find-vector-step-2.mp3",
+      "textHash": "aa261c27f5a0834a"
+    },
+    "trans-ex-find-vector-step-3": {
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-find-vector-step-3.mp3",
+      "textHash": "9bacd5ca044a887d"
+    },
+    "trans-ex-find-vector-step-4": {
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-find-vector-step-4.mp3",
+      "textHash": "acc9e8dfc02bd7a0"
+    },
+    "trans-ex-reverse-step-0": {
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-reverse-step-0.mp3",
+      "textHash": "59bccceec758b2ca"
+    },
+    "trans-ex-reverse-step-1": {
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-reverse-step-1.mp3",
+      "textHash": "87ac655f6fada825"
+    },
+    "trans-ex-reverse-step-2": {
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-reverse-step-2.mp3",
+      "textHash": "bb668d9c56c484fc"
+    },
+    "trans-ex-reverse-step-3": {
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-reverse-step-3.mp3",
+      "textHash": "b82f1206c44394b7"
+    },
+    "trans-ex-reverse-step-4": {
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-reverse-step-4.mp3",
+      "textHash": "35fd9db0a7b8715e"
+    },
+    "trans-ex-describe-step-0": {
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-describe-step-0.mp3",
+      "textHash": "c0a94e692115f201"
+    },
+    "trans-ex-describe-step-1": {
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-describe-step-1.mp3",
+      "textHash": "ad1f704deb8047eb"
+    },
+    "trans-ex-describe-step-2": {
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-describe-step-2.mp3",
+      "textHash": "d8f4d60cc3c216bd"
+    },
+    "trans-ex-describe-step-3": {
+      "lessonId": "trans-core",
+      "kind": "step",
+      "path": "trans-core/trans-ex-describe-step-3.mp3",
+      "textHash": "adbfd74e6376865c"
+    },
+    "ref-core-notes": {
+      "lessonId": "ref-core",
+      "kind": "notes",
+      "path": "ref-core/ref-core-notes.mp3",
+      "textHash": "0645d3be468ff16c"
+    },
+    "ref-core-tips": {
+      "lessonId": "ref-core",
+      "kind": "tips",
+      "path": "ref-core/ref-core-tips.mp3",
+      "textHash": "013f4ef4d2900f41"
+    },
+    "ref-core-quiz": {
+      "lessonId": "ref-core",
+      "kind": "quiz",
+      "path": "ref-core/ref-core-quiz.mp3",
+      "textHash": "561bcf9666183bea"
+    },
+    "ref-ex-yaxis-step-0": {
+      "lessonId": "ref-core",
+      "kind": "step",
+      "path": "ref-core/ref-ex-yaxis-step-0.mp3",
+      "textHash": "76ade5ba0b10029c"
+    },
+    "ref-ex-yaxis-step-1": {
+      "lessonId": "ref-core",
+      "kind": "step",
+      "path": "ref-core/ref-ex-yaxis-step-1.mp3",
+      "textHash": "bdcfb503208721a4"
+    },
+    "ref-ex-yaxis-step-2": {
+      "lessonId": "ref-core",
+      "kind": "step",
+      "path": "ref-core/ref-ex-yaxis-step-2.mp3",
+      "textHash": "49f1622b59a0a8a5"
+    },
+    "ref-ex-yaxis-step-3": {
+      "lessonId": "ref-core",
+      "kind": "step",
+      "path": "ref-core/ref-ex-yaxis-step-3.mp3",
+      "textHash": "56a8d0b4cee35949"
+    },
+    "ref-ex-xaxis-step-0": {
+      "lessonId": "ref-core",
+      "kind": "step",
+      "path": "ref-core/ref-ex-xaxis-step-0.mp3",
+      "textHash": "542318450e13a003"
+    },
+    "ref-ex-xaxis-step-1": {
+      "lessonId": "ref-core",
+      "kind": "step",
+      "path": "ref-core/ref-ex-xaxis-step-1.mp3",
+      "textHash": "2e5cea946201d8ee"
+    },
+    "ref-ex-xaxis-step-2": {
+      "lessonId": "ref-core",
+      "kind": "step",
+      "path": "ref-core/ref-ex-xaxis-step-2.mp3",
+      "textHash": "373663113551ba8a"
+    },
+    "ref-ex-xaxis-step-3": {
+      "lessonId": "ref-core",
+      "kind": "step",
+      "path": "ref-core/ref-ex-xaxis-step-3.mp3",
+      "textHash": "45d159ac95714814"
+    },
+    "ref-ex-yx-step-0": {
+      "lessonId": "ref-core",
+      "kind": "step",
+      "path": "ref-core/ref-ex-yx-step-0.mp3",
+      "textHash": "2f12c9bc4e5d047b"
+    },
+    "ref-ex-yx-step-1": {
+      "lessonId": "ref-core",
+      "kind": "step",
+      "path": "ref-core/ref-ex-yx-step-1.mp3",
+      "textHash": "0661013b4d37b331"
+    },
+    "ref-ex-yx-step-2": {
+      "lessonId": "ref-core",
+      "kind": "step",
+      "path": "ref-core/ref-ex-yx-step-2.mp3",
+      "textHash": "8acf5fc8efb11873"
+    },
+    "ref-ex-yx-step-3": {
+      "lessonId": "ref-core",
+      "kind": "step",
+      "path": "ref-core/ref-ex-yx-step-3.mp3",
+      "textHash": "b87ca5c36cf70766"
+    },
+    "ref-ex-ynegx-step-0": {
+      "lessonId": "ref-core",
+      "kind": "step",
+      "path": "ref-core/ref-ex-ynegx-step-0.mp3",
+      "textHash": "60083ef788af97a7"
+    },
+    "ref-ex-ynegx-step-1": {
+      "lessonId": "ref-core",
+      "kind": "step",
+      "path": "ref-core/ref-ex-ynegx-step-1.mp3",
+      "textHash": "0b773ecd01906671"
+    },
+    "ref-ex-ynegx-step-2": {
+      "lessonId": "ref-core",
+      "kind": "step",
+      "path": "ref-core/ref-ex-ynegx-step-2.mp3",
+      "textHash": "da8a4143244ba9d4"
+    },
+    "ref-ex-ynegx-step-3": {
+      "lessonId": "ref-core",
+      "kind": "step",
+      "path": "ref-core/ref-ex-ynegx-step-3.mp3",
+      "textHash": "d74854c50c87af18"
+    },
+    "ref-lines-notes": {
+      "lessonId": "ref-lines",
+      "kind": "notes",
+      "path": "ref-lines/ref-lines-notes.mp3",
+      "textHash": "9d854fab61440645"
+    },
+    "ref-lines-tips": {
+      "lessonId": "ref-lines",
+      "kind": "tips",
+      "path": "ref-lines/ref-lines-tips.mp3",
+      "textHash": "d59cc7bcf1487bdd"
+    },
+    "ref-lines-quiz": {
+      "lessonId": "ref-lines",
+      "kind": "quiz",
+      "path": "ref-lines/ref-lines-quiz.mp3",
+      "textHash": "c2216962d4b87c43"
+    },
+    "ref-lines-vertical-step-0": {
+      "lessonId": "ref-lines",
+      "kind": "step",
+      "path": "ref-lines/ref-lines-vertical-step-0.mp3",
+      "textHash": "607f42c05a3aeec2"
+    },
+    "ref-lines-vertical-step-1": {
+      "lessonId": "ref-lines",
+      "kind": "step",
+      "path": "ref-lines/ref-lines-vertical-step-1.mp3",
+      "textHash": "e8f5ad3dbf4dfc57"
+    },
+    "ref-lines-vertical-step-2": {
+      "lessonId": "ref-lines",
+      "kind": "step",
+      "path": "ref-lines/ref-lines-vertical-step-2.mp3",
+      "textHash": "a43707589ad12dc1"
+    },
+    "ref-lines-vertical-step-3": {
+      "lessonId": "ref-lines",
+      "kind": "step",
+      "path": "ref-lines/ref-lines-vertical-step-3.mp3",
+      "textHash": "92816c72929e8e83"
+    },
+    "ref-lines-horiz-step-0": {
+      "lessonId": "ref-lines",
+      "kind": "step",
+      "path": "ref-lines/ref-lines-horiz-step-0.mp3",
+      "textHash": "56ff1f0247f3f62b"
+    },
+    "ref-lines-horiz-step-1": {
+      "lessonId": "ref-lines",
+      "kind": "step",
+      "path": "ref-lines/ref-lines-horiz-step-1.mp3",
+      "textHash": "1636ff9b2646122f"
+    },
+    "ref-lines-horiz-step-2": {
+      "lessonId": "ref-lines",
+      "kind": "step",
+      "path": "ref-lines/ref-lines-horiz-step-2.mp3",
+      "textHash": "8191fb88a0d66503"
+    },
+    "ref-lines-horiz-step-3": {
+      "lessonId": "ref-lines",
+      "kind": "step",
+      "path": "ref-lines/ref-lines-horiz-step-3.mp3",
+      "textHash": "7330a062309d61c3"
+    },
+    "ref-lines-find-step-0": {
+      "lessonId": "ref-lines",
+      "kind": "step",
+      "path": "ref-lines/ref-lines-find-step-0.mp3",
+      "textHash": "48956fa3ed276c1e"
+    },
+    "ref-lines-find-step-1": {
+      "lessonId": "ref-lines",
+      "kind": "step",
+      "path": "ref-lines/ref-lines-find-step-1.mp3",
+      "textHash": "674446643358dc5b"
+    },
+    "ref-lines-find-step-2": {
+      "lessonId": "ref-lines",
+      "kind": "step",
+      "path": "ref-lines/ref-lines-find-step-2.mp3",
+      "textHash": "258d51b9decff3b8"
+    },
+    "ref-lines-find-step-3": {
+      "lessonId": "ref-lines",
+      "kind": "step",
+      "path": "ref-lines/ref-lines-find-step-3.mp3",
+      "textHash": "acdef21f7572749c"
+    },
+    "ref-lines-reverse-step-0": {
+      "lessonId": "ref-lines",
+      "kind": "step",
+      "path": "ref-lines/ref-lines-reverse-step-0.mp3",
+      "textHash": "82a24df358e05102"
+    },
+    "ref-lines-reverse-step-1": {
+      "lessonId": "ref-lines",
+      "kind": "step",
+      "path": "ref-lines/ref-lines-reverse-step-1.mp3",
+      "textHash": "65865d00bc19cd50"
+    },
+    "ref-lines-reverse-step-2": {
+      "lessonId": "ref-lines",
+      "kind": "step",
+      "path": "ref-lines/ref-lines-reverse-step-2.mp3",
+      "textHash": "5a915f4d017ce5c8"
+    },
+    "rot-core-notes": {
+      "lessonId": "rot-core",
+      "kind": "notes",
+      "path": "rot-core/rot-core-notes.mp3",
+      "textHash": "f7c121f1fda3b70a"
+    },
+    "rot-core-tips": {
+      "lessonId": "rot-core",
+      "kind": "tips",
+      "path": "rot-core/rot-core-tips.mp3",
+      "textHash": "9071ee451a4d7a4a"
+    },
+    "rot-core-quiz": {
+      "lessonId": "rot-core",
+      "kind": "quiz",
+      "path": "rot-core/rot-core-quiz.mp3",
+      "textHash": "92a5487ff5aa584f"
+    },
+    "rot-ex-90acw-step-0": {
+      "lessonId": "rot-core",
+      "kind": "step",
+      "path": "rot-core/rot-ex-90acw-step-0.mp3",
+      "textHash": "d3236b65c84dd740"
+    },
+    "rot-ex-90acw-step-1": {
+      "lessonId": "rot-core",
+      "kind": "step",
+      "path": "rot-core/rot-ex-90acw-step-1.mp3",
+      "textHash": "cd9d2e34564945c8"
+    },
+    "rot-ex-90acw-step-2": {
+      "lessonId": "rot-core",
+      "kind": "step",
+      "path": "rot-core/rot-ex-90acw-step-2.mp3",
+      "textHash": "4cc1eab3a92a6b9f"
+    },
+    "rot-ex-90acw-step-3": {
+      "lessonId": "rot-core",
+      "kind": "step",
+      "path": "rot-core/rot-ex-90acw-step-3.mp3",
+      "textHash": "eab9ade53d0cc9aa"
+    },
+    "rot-ex-90cw-step-0": {
+      "lessonId": "rot-core",
+      "kind": "step",
+      "path": "rot-core/rot-ex-90cw-step-0.mp3",
+      "textHash": "71d1be20e03225d8"
+    },
+    "rot-ex-90cw-step-1": {
+      "lessonId": "rot-core",
+      "kind": "step",
+      "path": "rot-core/rot-ex-90cw-step-1.mp3",
+      "textHash": "23f05cbc1c6a2754"
+    },
+    "rot-ex-90cw-step-2": {
+      "lessonId": "rot-core",
+      "kind": "step",
+      "path": "rot-core/rot-ex-90cw-step-2.mp3",
+      "textHash": "8c10d2624f327a84"
+    },
+    "rot-ex-90cw-step-3": {
+      "lessonId": "rot-core",
+      "kind": "step",
+      "path": "rot-core/rot-ex-90cw-step-3.mp3",
+      "textHash": "677b90232a98ba60"
+    },
+    "rot-ex-180-step-0": {
+      "lessonId": "rot-core",
+      "kind": "step",
+      "path": "rot-core/rot-ex-180-step-0.mp3",
+      "textHash": "c833ff8d2684bdf4"
+    },
+    "rot-ex-180-step-1": {
+      "lessonId": "rot-core",
+      "kind": "step",
+      "path": "rot-core/rot-ex-180-step-1.mp3",
+      "textHash": "d31fb8f9446cea1f"
+    },
+    "rot-ex-180-step-2": {
+      "lessonId": "rot-core",
+      "kind": "step",
+      "path": "rot-core/rot-ex-180-step-2.mp3",
+      "textHash": "5562b85ad9000077"
+    },
+    "rot-ex-180-step-3": {
+      "lessonId": "rot-core",
+      "kind": "step",
+      "path": "rot-core/rot-ex-180-step-3.mp3",
+      "textHash": "a2315a4f45d9a50b"
+    },
+    "rot-centres-notes": {
+      "lessonId": "rot-centres",
+      "kind": "notes",
+      "path": "rot-centres/rot-centres-notes.mp3",
+      "textHash": "d12c798c91871f7a"
+    },
+    "rot-centres-tips": {
+      "lessonId": "rot-centres",
+      "kind": "tips",
+      "path": "rot-centres/rot-centres-tips.mp3",
+      "textHash": "79bfe398160ee549"
+    },
+    "rot-centres-quiz": {
+      "lessonId": "rot-centres",
+      "kind": "quiz",
+      "path": "rot-centres/rot-centres-quiz.mp3",
+      "textHash": "45e96e4c5990d66e"
+    },
+    "rot-bisector-ex1-step-0": {
+      "lessonId": "rot-centres",
+      "kind": "step",
+      "path": "rot-centres/rot-bisector-ex1-step-0.mp3",
+      "textHash": "17cb1a6e25a9e674"
+    },
+    "rot-bisector-ex1-step-1": {
+      "lessonId": "rot-centres",
+      "kind": "step",
+      "path": "rot-centres/rot-bisector-ex1-step-1.mp3",
+      "textHash": "8dc211492213f23f"
+    },
+    "rot-bisector-ex1-step-2": {
+      "lessonId": "rot-centres",
+      "kind": "step",
+      "path": "rot-centres/rot-bisector-ex1-step-2.mp3",
+      "textHash": "c6b84faca4616d14"
+    },
+    "rot-bisector-ex1-step-3": {
+      "lessonId": "rot-centres",
+      "kind": "step",
+      "path": "rot-centres/rot-bisector-ex1-step-3.mp3",
+      "textHash": "1f1f677619250b17"
+    },
+    "rot-bisector-ex1-step-4": {
+      "lessonId": "rot-centres",
+      "kind": "step",
+      "path": "rot-centres/rot-bisector-ex1-step-4.mp3",
+      "textHash": "dfecb5c68df46e40"
+    },
+    "rot-bisector-ex1-step-5": {
+      "lessonId": "rot-centres",
+      "kind": "step",
+      "path": "rot-centres/rot-bisector-ex1-step-5.mp3",
+      "textHash": "2a8ec68dbda35616"
+    },
+    "rot-bisector-ex2-step-0": {
+      "lessonId": "rot-centres",
+      "kind": "step",
+      "path": "rot-centres/rot-bisector-ex2-step-0.mp3",
+      "textHash": "cbd3498490570295"
+    },
+    "rot-bisector-ex2-step-1": {
+      "lessonId": "rot-centres",
+      "kind": "step",
+      "path": "rot-centres/rot-bisector-ex2-step-1.mp3",
+      "textHash": "b6bcba4bb864e2dc"
+    },
+    "rot-bisector-ex2-step-2": {
+      "lessonId": "rot-centres",
+      "kind": "step",
+      "path": "rot-centres/rot-bisector-ex2-step-2.mp3",
+      "textHash": "7634e434920e9ce2"
+    },
+    "rot-bisector-ex2-step-3": {
+      "lessonId": "rot-centres",
+      "kind": "step",
+      "path": "rot-centres/rot-bisector-ex2-step-3.mp3",
+      "textHash": "f1d2e25dfa05ee97"
+    },
+    "enl-core-notes": {
+      "lessonId": "enl-core",
+      "kind": "notes",
+      "path": "enl-core/enl-core-notes.mp3",
+      "textHash": "d848a821825af505"
+    },
+    "enl-core-tips": {
+      "lessonId": "enl-core",
+      "kind": "tips",
+      "path": "enl-core/enl-core-tips.mp3",
+      "textHash": "6c46ed9a6bc7c603"
+    },
+    "enl-core-quiz": {
+      "lessonId": "enl-core",
+      "kind": "quiz",
+      "path": "enl-core/enl-core-quiz.mp3",
+      "textHash": "d759091a9f107a9b"
+    },
+    "enl-ex-k2-step-0": {
+      "lessonId": "enl-core",
+      "kind": "step",
+      "path": "enl-core/enl-ex-k2-step-0.mp3",
+      "textHash": "fd1c2daa4bb00742"
+    },
+    "enl-ex-k2-step-1": {
+      "lessonId": "enl-core",
+      "kind": "step",
+      "path": "enl-core/enl-ex-k2-step-1.mp3",
+      "textHash": "930c109e1d67224f"
+    },
+    "enl-ex-k2-step-2": {
+      "lessonId": "enl-core",
+      "kind": "step",
+      "path": "enl-core/enl-ex-k2-step-2.mp3",
+      "textHash": "6ad4d4036ec4f9ac"
+    },
+    "enl-ex-k2-step-3": {
+      "lessonId": "enl-core",
+      "kind": "step",
+      "path": "enl-core/enl-ex-k2-step-3.mp3",
+      "textHash": "e1e1b3b4b324f513"
+    },
+    "enl-ex-half-step-0": {
+      "lessonId": "enl-core",
+      "kind": "step",
+      "path": "enl-core/enl-ex-half-step-0.mp3",
+      "textHash": "cdf5ddb4ea338a1e"
+    },
+    "enl-ex-half-step-1": {
+      "lessonId": "enl-core",
+      "kind": "step",
+      "path": "enl-core/enl-ex-half-step-1.mp3",
+      "textHash": "fa0238ecbf32b334"
+    },
+    "enl-ex-half-step-2": {
+      "lessonId": "enl-core",
+      "kind": "step",
+      "path": "enl-core/enl-ex-half-step-2.mp3",
+      "textHash": "18dc12904946c1cd"
+    },
+    "enl-ex-half-step-3": {
+      "lessonId": "enl-core",
+      "kind": "step",
+      "path": "enl-core/enl-ex-half-step-3.mp3",
+      "textHash": "8f3788ea96620ee8"
+    },
+    "enl-ex-other-centre-step-0": {
+      "lessonId": "enl-core",
+      "kind": "step",
+      "path": "enl-core/enl-ex-other-centre-step-0.mp3",
+      "textHash": "540bf77d47791aac"
+    },
+    "enl-ex-other-centre-step-1": {
+      "lessonId": "enl-core",
+      "kind": "step",
+      "path": "enl-core/enl-ex-other-centre-step-1.mp3",
+      "textHash": "fff61336087302c5"
+    },
+    "enl-ex-other-centre-step-2": {
+      "lessonId": "enl-core",
+      "kind": "step",
+      "path": "enl-core/enl-ex-other-centre-step-2.mp3",
+      "textHash": "e87f0f00ac568633"
+    },
+    "enl-ex-other-centre-step-3": {
+      "lessonId": "enl-core",
+      "kind": "step",
+      "path": "enl-core/enl-ex-other-centre-step-3.mp3",
+      "textHash": "9c2aa9cffdb69f30"
+    },
+    "enl-negative-notes": {
+      "lessonId": "enl-negative",
+      "kind": "notes",
+      "path": "enl-negative/enl-negative-notes.mp3",
+      "textHash": "b2dbbd238619e74b"
+    },
+    "enl-negative-tips": {
+      "lessonId": "enl-negative",
+      "kind": "tips",
+      "path": "enl-negative/enl-negative-tips.mp3",
+      "textHash": "49346844218e19df"
+    },
+    "enl-negative-quiz": {
+      "lessonId": "enl-negative",
+      "kind": "quiz",
+      "path": "enl-negative/enl-negative-quiz.mp3",
+      "textHash": "81c8f79c2416335b"
+    },
+    "enl-neg-k2-step-0": {
+      "lessonId": "enl-negative",
+      "kind": "step",
+      "path": "enl-negative/enl-neg-k2-step-0.mp3",
+      "textHash": "f9e02ecfcd079fe8"
+    },
+    "enl-neg-k2-step-1": {
+      "lessonId": "enl-negative",
+      "kind": "step",
+      "path": "enl-negative/enl-neg-k2-step-1.mp3",
+      "textHash": "4d4bfff13bc10641"
+    },
+    "enl-neg-k2-step-2": {
+      "lessonId": "enl-negative",
+      "kind": "step",
+      "path": "enl-negative/enl-neg-k2-step-2.mp3",
+      "textHash": "aec8d391fdc5861d"
+    },
+    "enl-neg-k2-step-3": {
+      "lessonId": "enl-negative",
+      "kind": "step",
+      "path": "enl-negative/enl-neg-k2-step-3.mp3",
+      "textHash": "52aeb1ab267a8612"
+    },
+    "enl-neg-k1-step-0": {
+      "lessonId": "enl-negative",
+      "kind": "step",
+      "path": "enl-negative/enl-neg-k1-step-0.mp3",
+      "textHash": "57742139bdf62a72"
+    },
+    "enl-neg-k1-step-1": {
+      "lessonId": "enl-negative",
+      "kind": "step",
+      "path": "enl-negative/enl-neg-k1-step-1.mp3",
+      "textHash": "feeaa275b3bd8ee0"
+    },
+    "enl-neg-k1-step-2": {
+      "lessonId": "enl-negative",
+      "kind": "step",
+      "path": "enl-negative/enl-neg-k1-step-2.mp3",
+      "textHash": "f2c6a084737e992a"
+    },
+    "enl-neg-k1-step-3": {
+      "lessonId": "enl-negative",
+      "kind": "step",
+      "path": "enl-negative/enl-neg-k1-step-3.mp3",
+      "textHash": "c75e3f065b4cda0d"
+    }
+  },
+  "voices": {
+    "female": {
+      "voiceId": "af_heart",
+      "label": "Female (Heart, US English)",
+      "licence": "Apache-2.0",
+      "complete": false,
+      "clipCount": 2,
+      "expectedClipCount": 148,
+      "totalBytes": 311994,
+      "totalDurationSec": 77.8,
+      "files": [
+        {
+          "id": "settings-voice-preview",
+          "lessonId": "settings",
+          "path": "settings/settings-voice-preview.mp3",
+          "bytes": 62157,
+          "sha256": "00a2f429c6eca0f6f99c2abfaeaa71f9f1305c2b078c273407f084a25b91806a",
+          "textHash": "a8b0e73d6ac48bbf",
+          "durationSec": 15.43
+        },
+        {
+          "id": "intro-overview-notes",
+          "lessonId": "intro-overview",
+          "path": "intro-overview/intro-overview-notes.mp3",
+          "bytes": 249837,
+          "sha256": "621a9272b995279f23a76a6417753bf61fb60e572468e2b00b957941130c59f6",
+          "textHash": "7847f7fc06e78dfe",
+          "durationSec": 62.34
+        }
+      ]
+    },
+    "male": {
+      "voiceId": "am_puck",
+      "label": "Male (Puck, US English)",
+      "licence": "Apache-2.0",
+      "complete": false,
+      "clipCount": 2,
+      "expectedClipCount": 148,
+      "totalBytes": 301722,
+      "totalDurationSec": 75.2,
+      "files": [
+        {
+          "id": "settings-voice-preview",
+          "lessonId": "settings",
+          "path": "settings/settings-voice-preview.mp3",
+          "bytes": 59085,
+          "sha256": "8dcf1c30e60aefa57f84c528d4fb5f6c4176aee3e08eb7f21a0d711b862ca70c",
+          "textHash": "a8b0e73d6ac48bbf",
+          "durationSec": 14.65
+        },
+        {
+          "id": "intro-overview-notes",
+          "lessonId": "intro-overview",
+          "path": "intro-overview/intro-overview-notes.mp3",
+          "bytes": 242637,
+          "sha256": "2ec24076953c2ad70f50ff9a54fa57b9464f806c9d8f27d7fffba65839500cb0",
+          "textHash": "7847f7fc06e78dfe",
+          "durationSec": 60.53
+        }
+      ]
+    }
+  }
+}
