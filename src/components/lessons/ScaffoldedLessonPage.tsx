@@ -216,7 +216,8 @@ export const ScaffoldedLessonPage: React.FC<ScaffoldedLessonPageProps> = ({
 
         <div className="grid md:grid-cols-2 gap-4">
           {lesson.definitions.map((def, idx) => {
-            const isActiveDef = speechPlayer.activeClipId === `def-${idx}`;
+            const defClipId = `${lesson.lessonId}-def-${idx}`;
+            const isActiveDef = speechPlayer.activeClipId === defClipId;
             return (
             <article
               key={idx}
@@ -231,7 +232,7 @@ export const ScaffoldedLessonPage: React.FC<ScaffoldedLessonPageProps> = ({
                   <RichMathText text={def.term} />
                 </h3>
                 {renderListenButton(
-                  `def-${idx}`,
+                  defClipId,
                   `${def.term}. ${def.definition}${def.example ? `. For example, ${def.example}` : ''}`,
                   'Hear'
                 )}

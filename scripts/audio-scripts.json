@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "extractedAt": "2026-12-20T02:09:58.173Z",
-  "clipCount": 148,
-  "totalWords": 5027,
-  "estMinutesPerVoice": 34.7,
+  "extractedAt": "2026-12-20T18:23:20.757Z",
+  "clipCount": 179,
+  "totalWords": 6237,
+  "estMinutesPerVoice": 43,
   "clips": [
     {
       "id": "settings-voice-preview",
@@ -22,6 +22,42 @@
       "rawText": "Understanding Transformations, Object & Image. Think of a transformation like moving a sticker or photo on a sheet of graph paper. You start with one shape, apply a single clear rule, and end up with a shape in a new position or size. Remember: matrix methods are NOT used in this course.. Transformation: A rule that maps every point of a shape from its starting position to a new position on the coordinate plane.. Object: The original shape before any transformation is applied. Questions often label it with capital letters like $T$, $P$, or $ABC$.. Image: The new shape produced after the transformation. Matching corners are often marked with a prime symbol ($A'$, $B'$, $C'$) or given new letters ($PQR$).. Corresponding Vertices: Corners that match up between the object and the image. Always pair matching letters in order ($A \\to A'$, $B \\to B'$, $C \\to C'$).",
       "spokenText": "Understanding Transformations, Object and Image. Think of a transformation like moving a sticker or photo on a sheet of graph paper. You start with one shape, apply a single clear rule, and end up with a shape in a new position or size. Remember: matrix methods are NOT used in this course. Transformation: A rule that maps every point of a shape from its starting position to a new position on the coordinate plane. Object: The original shape before any transformation is applied. Questions often label it with capital letters like T, P, or A B C. Image: The new shape produced after the transformation. Matching corners are often marked with a prime symbol (A-prime, B prime, C prime) or given new letters (P Q R). Corresponding Vertices: Corners that match up between the object and the image. Always pair matching letters in order (A, maps to A-prime, B maps to B prime, C maps to C prime).",
       "textHash": "7847f7fc06e78dfe"
+    },
+    {
+      "id": "intro-overview-def-0",
+      "lessonId": "intro-overview",
+      "kind": "definition",
+      "path": "intro-overview/intro-overview-def-0.mp3",
+      "rawText": "Transformation. A rule that maps every point of a shape from its starting position to a new position on the coordinate plane.. For example, Sliding triangle $T$ three units right and two units up.",
+      "spokenText": "Transformation. A rule that maps every point of a shape from its starting position to a new position on the coordinate plane. For example, Sliding triangle T three units right and two units up.",
+      "textHash": "0bb681360d26b2de"
+    },
+    {
+      "id": "intro-overview-def-1",
+      "lessonId": "intro-overview",
+      "kind": "definition",
+      "path": "intro-overview/intro-overview-def-1.mp3",
+      "rawText": "Object. The original shape before any transformation is applied. Questions often label it with capital letters like $T$, $P$, or $ABC$.. For example, Triangle $ABC$ is the object if the question says \"maps $ABC$ onto $A'B'C'$\".",
+      "spokenText": "Object. The original shape before any transformation is applied. Questions often label it with capital letters like T, P, or A B C. For example, Triangle A B C is the object if the question says \"maps A B C onto A-prime B prime C prime \".",
+      "textHash": "cd78c678dec52350"
+    },
+    {
+      "id": "intro-overview-def-2",
+      "lessonId": "intro-overview",
+      "kind": "definition",
+      "path": "intro-overview/intro-overview-def-2.mp3",
+      "rawText": "Image. The new shape produced after the transformation. Matching corners are often marked with a prime symbol ($A'$, $B'$, $C'$) or given new letters ($PQR$).. For example, If a second transformation follows, the second image is labelled $A''B''C''$.",
+      "spokenText": "Image. The new shape produced after the transformation. Matching corners are often marked with a prime symbol (A-prime, B prime, C prime) or given new letters (P Q R). For example, If a second transformation follows, the second image is labelled A-prime prime B prime prime C prime prime.",
+      "textHash": "10c4e105e2b465a7"
+    },
+    {
+      "id": "intro-overview-def-3",
+      "lessonId": "intro-overview",
+      "kind": "definition",
+      "path": "intro-overview/intro-overview-def-3.mp3",
+      "rawText": "Corresponding Vertices. Corners that match up between the object and the image. Always pair matching letters in order ($A \\to A'$, $B \\to B'$, $C \\to C'$).. For example, Never compare corner $A$ on the object with corner $B'$ on the image.",
+      "spokenText": "Corresponding Vertices. Corners that match up between the object and the image. Always pair matching letters in order (A, maps to A-prime, B maps to B prime, C maps to C prime). For example, Never compare corner A on the object with corner B prime on the image.",
+      "textHash": "d0a0cefecad33e94"
     },
     {
       "id": "intro-overview-tips",
@@ -103,6 +139,42 @@
       "rawText": "The Coordinate Grid & Quadrants. Every transformation question happens on a coordinate grid made by crossing a horizontal $x$-axis and a vertical $y$-axis at the origin $(0, 0)$. Once you can read the four quadrants and count squares left/right and up/down confidently, every transformation becomes straightforward.. Origin: The centre point where the $x$-axis and $y$-axis cross at right angles.. Coordinates $(x, y)$: An ordered pair telling you where a point sits: $x$ moves across (left or right), then $y$ moves up or down.. The Four Quadrants: The two axes split the grid into four quarters numbered anticlockwise using Roman numerals I, II, III, and IV.. Positive & Negative Moves: Right ($+$) and left ($-$) describe horizontal moves; up ($+$) and down ($-$) describe vertical moves.",
       "spokenText": "The Coordinate Grid and Quadrants. Every transformation question happens on a coordinate grid made by crossing a horizontal x -axis and a vertical y -axis at the origin 0, 0. Once you can read the four quadrants and count squares left/right and up/down confidently, every transformation becomes straightforward. Origin: The centre point where the x -axis and y -axis cross at right angles. Coordinates x, y: An ordered pair telling you where a point sits: x moves across (left or right), then y moves up or down. The Four Quadrants: The two axes split the grid into four quarters numbered anticlockwise using Roman numerals I, II, III, and IV. Positive and Negative Moves: Right (plus) and left (minus) describe horizontal moves; up (plus) and down (minus) describe vertical moves.",
       "textHash": "832e69d1f524164b"
+    },
+    {
+      "id": "intro-grid-def-0",
+      "lessonId": "intro-grid",
+      "kind": "definition",
+      "path": "intro-grid/intro-grid-def-0.mp3",
+      "rawText": "Origin. The centre point where the $x$-axis and $y$-axis cross at right angles.. For example, You always start counting from $(0, 0)$ when plotting a point.",
+      "spokenText": "Origin. The centre point where the x -axis and y -axis cross at right angles. For example, You always start counting from 0, 0 when plotting a point.",
+      "textHash": "6cc17c9983782497"
+    },
+    {
+      "id": "intro-grid-def-1",
+      "lessonId": "intro-grid",
+      "kind": "definition",
+      "path": "intro-grid/intro-grid-def-1.mp3",
+      "rawText": "Coordinates $(x, y)$. An ordered pair telling you where a point sits: $x$ moves across (left or right), then $y$ moves up or down.. For example, Think \"along the corridor ($x$), then up or down the stairs ($y$)\".",
+      "spokenText": "Coordinates x, y. An ordered pair telling you where a point sits: x moves across (left or right), then y moves up or down. For example, Think \"along the corridor (x), then up or down the stairs (y)\".",
+      "textHash": "f1396b47a16ec6fa"
+    },
+    {
+      "id": "intro-grid-def-2",
+      "lessonId": "intro-grid",
+      "kind": "definition",
+      "path": "intro-grid/intro-grid-def-2.mp3",
+      "rawText": "The Four Quadrants. The two axes split the grid into four quarters numbered anticlockwise using Roman numerals I, II, III, and IV.. For example, Quadrant I is top-right where both $x$ and $y$ are positive.",
+      "spokenText": "The Four Quadrants. The two axes split the grid into four quarters numbered anticlockwise using Roman numerals I, II, III, and IV. For example, Quadrant I is top-right where both x and y are positive.",
+      "textHash": "865e1dc6feae43a0"
+    },
+    {
+      "id": "intro-grid-def-3",
+      "lessonId": "intro-grid",
+      "kind": "definition",
+      "path": "intro-grid/intro-grid-def-3.mp3",
+      "rawText": "Positive & Negative Moves. Right ($+$) and left ($-$) describe horizontal moves; up ($+$) and down ($-$) describe vertical moves.. For example, 3 spaces left and 2 spaces up is $-3$ horizontally and $+2$ vertically.",
+      "spokenText": "Positive and Negative Moves. Right (plus) and left (minus) describe horizontal moves; up (plus) and down (minus) describe vertical moves. For example, 3 spaces left and 2 spaces up is negative 3 horizontally and positive 2 vertically.",
+      "textHash": "3a28af197add8cb2"
     },
     {
       "id": "intro-grid-tips",
@@ -330,6 +402,42 @@
       "textHash": "8dbf6e7d6efeeeb9"
     },
     {
+      "id": "trans-core-def-0",
+      "lessonId": "trans-core",
+      "kind": "definition",
+      "path": "trans-core/trans-core-def-0.mp3",
+      "rawText": "Column Vector. Two numbers stacked vertically inside brackets. The top number $a$ gives horizontal movement ($+$ right, $-$ left). The bottom number $b$ gives vertical movement ($+$ up, $-$ down).. For example, $\\begin{pmatrix} 4 \\\\ -3 \\end{pmatrix}$ means $4$ right and $3$ down.",
+      "spokenText": "Column Vector. Two numbers stacked vertically inside brackets. The top number a gives horizontal movement (plus right, minus left). The bottom number b gives vertical movement (plus up, minus down). For example, column vector 4, negative 3 means 4 right and 3 down.",
+      "textHash": "2e301d4ce368f001"
+    },
+    {
+      "id": "trans-core-def-1",
+      "lessonId": "trans-core",
+      "kind": "definition",
+      "path": "trans-core/trans-core-def-1.mp3",
+      "rawText": "Finding the Image (Forward). Add the translation vector to every object coordinate.. For example, Point $(1, 2)$ moved by $\\begin{pmatrix} 3 \\\\ -1 \\end{pmatrix}$ goes to $(4, 1)$.",
+      "spokenText": "Finding the Image (Forward). Add the translation vector to every object coordinate. For example, Point 1, 2 moved by column vector 3, negative 1 goes to 4, 1.",
+      "textHash": "5cd4d606b5fa5082"
+    },
+    {
+      "id": "trans-core-def-2",
+      "lessonId": "trans-core",
+      "kind": "definition",
+      "path": "trans-core/trans-core-def-2.mp3",
+      "rawText": "Finding the Vector. Subtract the object coordinates from the matching image coordinates.. For example, From $A(2, -1)$ to $A'(-2, 2)$ gives $\\begin{pmatrix} -4 \\\\ 3 \\end{pmatrix}$.",
+      "spokenText": "Finding the Vector. Subtract the object coordinates from the matching image coordinates. For example, From A, at coordinates 2, negative 1 to A-prime at coordinates negative 2, 2 gives column vector negative 4, 3.",
+      "textHash": "2154bcd21c987fce"
+    },
+    {
+      "id": "trans-core-def-3",
+      "lessonId": "trans-core",
+      "kind": "definition",
+      "path": "trans-core/trans-core-def-3.mp3",
+      "rawText": "Finding the Object (Reverse). Subtract the translation vector from the image coordinates, or add the opposite vector $\\begin{pmatrix} -a \\\\ -b \\end{pmatrix}$.",
+      "spokenText": "Finding the Object (Reverse). Subtract the translation vector from the image coordinates, or add the opposite the vector minus a, -b.",
+      "textHash": "b09adf0e6876c3e7"
+    },
+    {
       "id": "trans-core-tips",
       "lessonId": "trans-core",
       "kind": "tips",
@@ -352,45 +460,45 @@
       "lessonId": "trans-core",
       "kind": "step",
       "path": "trans-core/trans-ex-forward-step-0.mp3",
-      "rawText": "Step 1. Read the Object $T$. Locate vertex $A(-4, -2)$ on green triangle $T$.",
-      "spokenText": "Step 1. Read the Object T. Locate vertex A, at coordinates negative 4, negative 2 on green triangle T.",
-      "textHash": "56f5c4c455131fa1"
+      "rawText": "Step 1. Start with Object $T$. Begin with green triangle $T$ on the grid with corners $A(-4, -2)$, $B(-1, -2)$, and $C(-3, 1)$.",
+      "spokenText": "Step 1. Start with Object T. Begin with green triangle T on the grid with corners A, at coordinates negative 4, negative 2, B at coordinates negative 1, negative 2, and C at coordinates negative 3, 1.",
+      "textHash": "234fc02e500fefd8"
     },
     {
       "id": "trans-ex-forward-step-1",
       "lessonId": "trans-core",
       "kind": "step",
       "path": "trans-core/trans-ex-forward-step-1.mp3",
-      "rawText": "Step 2. Slide Every Vertex Together. Watch $T$ glide along dotted parallel tracks to $T'$. The dotted tracks fade once it arrives.",
-      "spokenText": "Step 2. Slide Every Vertex Together. Watch T glide along dotted parallel tracks to T prime. The dotted tracks fade once it arrives.",
-      "textHash": "388e4a36499326b4"
+      "rawText": "Step 2. Analyse the Column Vector. The top number $+4$ means move **$4$ squares right**. The bottom number $+3$ means move **$3$ squares up**. Start at corner $A(-4, -2)$.. \\begin{pmatrix} 4 \\\\ 3 \\end{pmatrix}",
+      "spokenText": "Step 2. Analyse the Column Vector. The top number positive 4 means move 4 squares right. The bottom number positive 3 means move 3 squares up. Start at corner A, at coordinates negative 4, negative 2. column vector 4, 3",
+      "textHash": "7b7eab2867b29363"
     },
     {
       "id": "trans-ex-forward-step-2",
       "lessonId": "trans-core",
       "kind": "step",
       "path": "trans-core/trans-ex-forward-step-2.mp3",
-      "rawText": "Step 3. Count Horizontal Jumps. From $A(-4, -2)$, count $4$ squares **right** ($+4$) to $x = 0$.",
-      "spokenText": "Step 3. Count Horizontal Jumps. From A, at coordinates negative 4, negative 2, count 4 squares right (positive 4) to x, equals, 0.",
-      "textHash": "ae73ae1c29824852"
+      "rawText": "Step 3. Count Jumps & Plot $A'$. From $A(-4, -2)$, jump $4$ squares **right** to $x = 0$, then $3$ squares **up** to $y = 1$. Plot image point $A'(0, 1)$.. (-4 + 4,\\; -2 + 3) = A'(0, 1)",
+      "spokenText": "Step 3. Count Jumps and Plot A-prime. From A, at coordinates negative 4, negative 2, jump 4 squares right to x, equals, 0, then 3 squares up to y, equals, 1. Plot image point A-prime at coordinates 0, 1. (negative 4 plus 4, negative 2 plus 3), equals, A-prime at coordinates 0, 1",
+      "textHash": "e21141f2bae95f05"
     },
     {
       "id": "trans-ex-forward-step-3",
       "lessonId": "trans-core",
       "kind": "step",
       "path": "trans-core/trans-ex-forward-step-3.mp3",
-      "rawText": "Step 4. Count Vertical Jumps. Now count $3$ squares **up** ($+3$) from $y = -2$ to $y = 1$.",
-      "spokenText": "Step 4. Count Vertical Jumps. Now count 3 squares up (positive 3) from y, equals, negative 2 to y, equals, 1.",
-      "textHash": "a9f72bec3c05cf4d"
+      "rawText": "Step 4. Repeat for $B'$ and $C'$. Use the same $+4$ right and $+3$ up jumps on the other corners: $B(-1, -2)$ moves to $B'(3, 1)$, and $C(-3, 1)$ moves to $C'(1, 4)$.. B'(3, 1), \\quad C'(1, 4)",
+      "spokenText": "Step 4. Repeat for B prime and C prime. Use the same positive 4 right and positive 3 up jumps on the other corners: B at coordinates negative 1, negative 2 moves to B prime at coordinates 3, 1, and C at coordinates negative 3, 1 moves to C prime at coordinates 1, 4. B prime at coordinates 3, 1, C prime at coordinates 1, 4",
+      "textHash": "619f3f9abda52c5e"
     },
     {
       "id": "trans-ex-forward-step-4",
       "lessonId": "trans-core",
       "kind": "step",
       "path": "trans-core/trans-ex-forward-step-4.mp3",
-      "rawText": "Step 5. Draw the Vector Arrow. As counting finishes, we draw the column vector arrow directly from $A$ to $A'$.. \\begin{pmatrix} 4 \\\\ 3 \\end{pmatrix}",
-      "spokenText": "Step 5. Draw the Vector Arrow. As counting finishes, we draw the column vector arrow directly from A, to A-prime. column vector 4, 3",
-      "textHash": "b772055a65fc5615"
+      "rawText": "Step 5. Connect the Dots for $T'$. Join $A' \\to B' \\to C' \\to A'$ with straight lines to complete the image triangle $T'$.. \\text{Image } T':\\; A'(0, 1),\\; B'(3, 1),\\; C'(1, 4)",
+      "spokenText": "Step 5. Connect the Dots for T prime. Join A-prime maps to B prime maps to C prime maps to A-prime with straight lines to complete the image triangle T prime. Image T prime: A-prime 0, 1, B prime 3, 1, C prime 1, 4",
+      "textHash": "4109015b05050e6a"
     },
     {
       "id": "trans-ex-find-vector-step-0",
@@ -526,6 +634,24 @@
       "rawText": "Understanding Reflections, Axes & Diagonal Mirror Lines. A **reflection** acts like looking into a flat mirror. The shape flips onto the opposite side of the **mirror line**. Every point and its matching image sit the exact same distance from the mirror line, measured at a right angle ($90^\\circ$).. Mirror Line (Line of Reflection): The fixed straight line across which the shape flips. Any point sitting **on** the mirror line stays in the exact same place (invariant).. Equal Perpendicular Distance: Join any object corner $A$ to its image $A'$. The mirror line cuts that segment exactly in half at a $90^\\circ$ right angle.",
       "spokenText": "Understanding Reflections, Axes and Diagonal Mirror Lines. A reflection acts like looking into a flat mirror. The shape flips onto the opposite side of the mirror line. Every point and its matching image sit the exact same distance from the mirror line, measured at a right angle (ninety degrees). Mirror Line (Line of Reflection): The fixed straight line across which the shape flips. Any point sitting on the mirror line stays in the exact same place (invariant). Equal Perpendicular Distance: Join any object corner A, to its image A-prime. The mirror line cuts that segment exactly in half at a ninety degrees right angle.",
       "textHash": "0645d3be468ff16c"
+    },
+    {
+      "id": "ref-core-def-0",
+      "lessonId": "ref-core",
+      "kind": "definition",
+      "path": "ref-core/ref-core-def-0.mp3",
+      "rawText": "Mirror Line (Line of Reflection). The fixed straight line across which the shape flips. Any point sitting **on** the mirror line stays in the exact same place (invariant).. For example, The $x$-axis has equation $y = 0$; the $y$-axis has equation $x = 0$.",
+      "spokenText": "Mirror Line (Line of Reflection). The fixed straight line across which the shape flips. Any point sitting on the mirror line stays in the exact same place (invariant). For example, The x -axis has equation y, equals, 0; the y -axis has equation x, equals, 0.",
+      "textHash": "34b9f7a87923b93d"
+    },
+    {
+      "id": "ref-core-def-1",
+      "lessonId": "ref-core",
+      "kind": "definition",
+      "path": "ref-core/ref-core-def-1.mp3",
+      "rawText": "Equal Perpendicular Distance. Join any object corner $A$ to its image $A'$. The mirror line cuts that segment exactly in half at a $90^\\circ$ right angle.",
+      "spokenText": "Equal Perpendicular Distance. Join any object corner A, to its image A-prime. The mirror line cuts that segment exactly in half at a ninety degrees right angle.",
+      "textHash": "463ec4b29be882ce"
     },
     {
       "id": "ref-core-tips",
@@ -699,6 +825,42 @@
       "textHash": "9d854fab61440645"
     },
     {
+      "id": "ref-lines-def-0",
+      "lessonId": "ref-lines",
+      "kind": "definition",
+      "path": "ref-lines/ref-lines-def-0.mp3",
+      "rawText": "Vertical Line $x = a$. Every point on this line has $x$-coordinate $a$. It runs straight up and down, parallel to the $y$-axis.. For example, $x = 2$ passes through $(2, -3), (2, 0), (2, 4)$.",
+      "spokenText": "Vertical Line x, equals, a. Every point on this line has x -coordinate a. It runs straight up and down, parallel to the y -axis. For example, x, equals, 2 passes through 2, negative 3, 2, 0, 2, 4.",
+      "textHash": "0fe9f66c05001c55"
+    },
+    {
+      "id": "ref-lines-def-1",
+      "lessonId": "ref-lines",
+      "kind": "definition",
+      "path": "ref-lines/ref-lines-def-1.mp3",
+      "rawText": "Horizontal Line $y = b$. Every point on this line has $y$-coordinate $b$. It runs straight left and right, parallel to the $x$-axis.. For example, $y = 1$ passes through $(-3, 1), (0, 1), (4, 1)$.",
+      "spokenText": "Horizontal Line y, equals, b. Every point on this line has y -coordinate b. It runs straight left and right, parallel to the x -axis. For example, y, equals, 1 passes through negative 3, 1, 0, 1, 4, 1.",
+      "textHash": "88fd5cbb2e6635c1"
+    },
+    {
+      "id": "ref-lines-def-2",
+      "lessonId": "ref-lines",
+      "kind": "definition",
+      "path": "ref-lines/ref-lines-def-2.mp3",
+      "rawText": "Finding the Mirror Line. Find the midpoint halfway between a matching pair of corners. Vertical flips share $x$; horizontal flips share $y$.",
+      "spokenText": "Finding the Mirror Line. Find the midpoint halfway between a matching pair of corners. Vertical flips share x; horizontal flips share y.",
+      "textHash": "f128157c9b107059"
+    },
+    {
+      "id": "ref-lines-def-3",
+      "lessonId": "ref-lines",
+      "kind": "definition",
+      "path": "ref-lines/ref-lines-def-3.mp3",
+      "rawText": "Self-Inverse Property (Working Backwards). Reflecting an image back across the **exact same mirror line** returns the original object!",
+      "spokenText": "Self-Inverse Property (Working Backwards). Reflecting an image back across the exact same mirror line returns the original object!",
+      "textHash": "257e1b0eb435d845"
+    },
+    {
       "id": "ref-lines-tips",
       "lessonId": "ref-lines",
       "kind": "tips",
@@ -861,6 +1023,33 @@
       "textHash": "f7c121f1fda3b70a"
     },
     {
+      "id": "rot-core-def-0",
+      "lessonId": "rot-core",
+      "kind": "definition",
+      "path": "rot-core/rot-core-def-0.mp3",
+      "rawText": "Centre of Rotation. The fixed point that does not move as the shape turns, like placing a compass pin or finger on tracing paper.. For example, Always $(0, 0)$ in this lesson; other centres are covered next!",
+      "spokenText": "Centre of Rotation. The fixed point that does not move as the shape turns, like placing a compass pin or finger on tracing paper. For example, Always 0, 0 in this lesson; other centres are covered next!",
+      "textHash": "36734cb5091f7d12"
+    },
+    {
+      "id": "rot-core-def-1",
+      "lessonId": "rot-core",
+      "kind": "definition",
+      "path": "rot-core/rot-core-def-1.mp3",
+      "rawText": "Angle of Rotation. How far the shape turns, measured in degrees ($90^\\circ$ quarter turn, $180^\\circ$ half turn, $270^\\circ$ three-quarter turn).",
+      "spokenText": "Angle of Rotation. How far the shape turns, measured in degrees (ninety degrees quarter turn, one hundred and eighty degrees half turn, two hundred and seventy degrees three-quarter turn).",
+      "textHash": "3036a1e52dea8fec"
+    },
+    {
+      "id": "rot-core-def-2",
+      "lessonId": "rot-core",
+      "kind": "definition",
+      "path": "rot-core/rot-core-def-2.mp3",
+      "rawText": "Direction (CW or ACW). **Clockwise (CW)** turns the same way as clock hands. **Anticlockwise (ACW)** turns the opposite way. For $180^\\circ$, both directions give the exact same result!",
+      "spokenText": "Direction (clockwise or anticlockwise). Clockwise (clockwise) turns the same way as clock hands. Anticlockwise (anticlockwise) turns the opposite way. For one hundred and eighty degrees, both directions give the exact same result!",
+      "textHash": "9779f4ef67a12bf8"
+    },
+    {
       "id": "rot-core-tips",
       "lessonId": "rot-core",
       "kind": "tips",
@@ -996,6 +1185,33 @@
       "textHash": "d12c798c91871f7a"
     },
     {
+      "id": "rot-centres-def-0",
+      "lessonId": "rot-centres",
+      "kind": "definition",
+      "path": "rot-centres/rot-centres-def-0.mp3",
+      "rawText": "Perpendicular Bisector. A straight line that cuts a line segment exactly in **half** (bisects it) at a **$90^\\circ$ right angle** (perpendicular).",
+      "spokenText": "Perpendicular Bisector. A straight line that cuts a line segment exactly in half (bisects it) at a ninety degrees right angle (perpendicular).",
+      "textHash": "a6ce4137b10df0ef"
+    },
+    {
+      "id": "rot-centres-def-1",
+      "lessonId": "rot-centres",
+      "kind": "definition",
+      "path": "rot-centres/rot-centres-def-1.mp3",
+      "rawText": "Compass Construction Method. Set your compass wider than half the segment length. Draw arcs from both endpoints without changing the compass width, then draw the straight line through where the two arcs cross.",
+      "spokenText": "Compass Construction Method. Set your compass wider than half the segment length. Draw arcs from both endpoints without changing the compass width, then draw the straight line through where the two arcs cross.",
+      "textHash": "bdbf91c1399625ff"
+    },
+    {
+      "id": "rot-centres-def-2",
+      "lessonId": "rot-centres",
+      "kind": "definition",
+      "path": "rot-centres/rot-centres-def-2.mp3",
+      "rawText": "Intersection = Centre. Construct the perpendicular bisector for **two** matching pairs (such as $AA'$ and $BB'$). The exact point where those two bisectors cross is the **centre of rotation**!",
+      "spokenText": "Intersection, equals, Centre. Construct the perpendicular bisector for two matching pairs (such as A, A-prime and B B prime). The exact point where those two bisectors cross is the centre of rotation!",
+      "textHash": "44f23ddc4ecf60ad"
+    },
+    {
       "id": "rot-centres-tips",
       "lessonId": "rot-centres",
       "kind": "tips",
@@ -1111,6 +1327,42 @@
       "rawText": "Enlargements, Positive Scale Factors (k > 0) & Centres. An **enlargement** is the only CSEC transformation that changes the **size** of a shape. When $k > 1$ the image grows larger; when $0 < k < 1$ (like $\\frac{1}{2}$ or $\\frac{1}{3}$), maths still calls it an enlargement even though the shape shrinks (a **reduction**)!. Scale Factor ($k$): The number every side length (and every distance from the centre) is multiplied by.. Centre of Enlargement: The fixed point where straight **construction rays** joining every pair of matching vertices ($AA'$, $BB'$, $CC'$) intersect.. Positive Enlargement ($k > 1$): The image is **larger** than the object and lies **further from the centre** on the same side.. Fractional Enlargement ($0 < k < 1$): The image is **smaller** (a reduction) and lies **closer to the centre** on the same side.",
       "spokenText": "Enlargements, Positive Scale Factors (k 0) and Centres. An enlargement is the only see sec transformation that changes the size of a shape. When k is greater than 1 the image grows larger; when 0 is less than k is less than 1 (like one half or one third), maths still calls it an enlargement even though the shape shrinks (a reduction)!. Scale Factor (k): The number every side length (and every distance from the centre) is multiplied by. Centre of Enlargement: The fixed point where straight construction rays joining every pair of matching vertices (A, A-prime, B B prime, C C prime) intersect. Positive Enlargement (k is greater than 1): The image is larger than the object and lies further from the centre on the same side. Fractional Enlargement (0 is less than k is less than 1): The image is smaller (a reduction) and lies closer to the centre on the same side.",
       "textHash": "d848a821825af505"
+    },
+    {
+      "id": "enl-core-def-0",
+      "lessonId": "enl-core",
+      "kind": "definition",
+      "path": "enl-core/enl-core-def-0.mp3",
+      "rawText": "Scale Factor ($k$). The number every side length (and every distance from the centre) is multiplied by.. For example, If object base is $2$ and image base is $6$, then $k = \\frac{6}{2} = 3$.",
+      "spokenText": "Scale Factor (k). The number every side length (and every distance from the centre) is multiplied by. For example, If object base is 2 and image base is 6, then k, equals, six halves, equals, 3.",
+      "textHash": "3c3f2a7f679806d1"
+    },
+    {
+      "id": "enl-core-def-1",
+      "lessonId": "enl-core",
+      "kind": "definition",
+      "path": "enl-core/enl-core-def-1.mp3",
+      "rawText": "Centre of Enlargement. The fixed point where straight **construction rays** joining every pair of matching vertices ($AA'$, $BB'$, $CC'$) intersect.",
+      "spokenText": "Centre of Enlargement. The fixed point where straight construction rays joining every pair of matching vertices (A, A-prime, B B prime, C C prime) intersect.",
+      "textHash": "36e6085aa91791ff"
+    },
+    {
+      "id": "enl-core-def-2",
+      "lessonId": "enl-core",
+      "kind": "definition",
+      "path": "enl-core/enl-core-def-2.mp3",
+      "rawText": "Positive Enlargement ($k > 1$). The image is **larger** than the object and lies **further from the centre** on the same side.",
+      "spokenText": "Positive Enlargement (k is greater than 1). The image is larger than the object and lies further from the centre on the same side.",
+      "textHash": "3c26b7c24e3837fc"
+    },
+    {
+      "id": "enl-core-def-3",
+      "lessonId": "enl-core",
+      "kind": "definition",
+      "path": "enl-core/enl-core-def-3.mp3",
+      "rawText": "Fractional Enlargement ($0 < k < 1$). The image is **smaller** (a reduction) and lies **closer to the centre** on the same side.. For example, With $k = \\frac{1}{2}$, every side length and ray distance is halved.",
+      "spokenText": "Fractional Enlargement (0 is less than k is less than 1). The image is smaller (a reduction) and lies closer to the centre on the same side. For example, With k, equals, one half, every side length and ray distance is halved.",
+      "textHash": "45f4ffeec27f3a19"
     },
     {
       "id": "enl-core-tips",
@@ -1246,6 +1498,33 @@
       "rawText": "Negative Scale Factors & Describing Enlargements. A **negative scale factor** sends the image straight **through the centre of enlargement** to the **opposite side**! The minus sign turns the shape upside down (just like a $180^\\circ$ turn), while the number itself $|k|$ still scales every side length.. Negative Scale Factor ($k < 0$): The centre sits **between** the object and the image. Count steps backwards through the centre and multiply each distance by $|k|$.. Special Case: $k = -1$: The shape stays the exact same size ($|-1| = 1$) and reverses **orientation** on the opposite side, identical to a **$180^\\circ$ rotation** about the same centre!. What Changes vs Stays the Same: Side lengths multiply by $|k|$. Perimeter multiplies by $|k|$. Area multiplies by $k^2$ (always positive!). Interior angles never change.",
       "spokenText": "Negative Scale Factors and Describing Enlargements. A negative scale factor sends the image straight through the centre of enlargement to the opposite side! The minus sign turns the shape upside down (just like a one hundred and eighty degrees turn), while the number itself the absolute value of k still scales every side length. Negative Scale Factor (k is less than 0): The centre sits between the object and the image. Count steps backwards through the centre and multiply each distance by the absolute value of k. Special Case: k, equals, negative 1: The shape stays the exact same size (the absolute value of negative 1, equals, 1) and reverses orientation on the opposite side, identical to a one hundred and eighty degrees rotation about the same centre!. What Changes vs Stays the Same: Side lengths multiply by the absolute value of k. Perimeter multiplies by the absolute value of k. Area multiplies by k squared (always positive!). Interior angles never change.",
       "textHash": "b2dbbd238619e74b"
+    },
+    {
+      "id": "enl-negative-def-0",
+      "lessonId": "enl-negative",
+      "kind": "definition",
+      "path": "enl-negative/enl-negative-def-0.mp3",
+      "rawText": "Negative Scale Factor ($k < 0$). The centre sits **between** the object and the image. Count steps backwards through the centre and multiply each distance by $|k|$.. For example, With $k = -2$, if $A$ is $1$ right and $1$ up from centre, $A'$ is $2$ **left** and $2$ **down** from centre.",
+      "spokenText": "Negative Scale Factor (k is less than 0). The centre sits between the object and the image. Count steps backwards through the centre and multiply each distance by the absolute value of k. For example, With k, equals, negative 2, if A, is 1 right and 1 up from centre, A-prime is 2 left and 2 down from centre.",
+      "textHash": "cda09353dab8159a"
+    },
+    {
+      "id": "enl-negative-def-1",
+      "lessonId": "enl-negative",
+      "kind": "definition",
+      "path": "enl-negative/enl-negative-def-1.mp3",
+      "rawText": "Special Case: $k = -1$. The shape stays the exact same size ($|-1| = 1$) and reverses **orientation** on the opposite side, identical to a **$180^\\circ$ rotation** about the same centre!",
+      "spokenText": "Special Case: k, equals, negative 1. The shape stays the exact same size (the absolute value of negative 1, equals, 1) and reverses orientation on the opposite side, identical to a one hundred and eighty degrees rotation about the same centre!",
+      "textHash": "5b1d1978711d8221"
+    },
+    {
+      "id": "enl-negative-def-2",
+      "lessonId": "enl-negative",
+      "kind": "definition",
+      "path": "enl-negative/enl-negative-def-2.mp3",
+      "rawText": "What Changes vs Stays the Same. Side lengths multiply by $|k|$. Perimeter multiplies by $|k|$. Area multiplies by $k^2$ (always positive!). Interior angles never change.",
+      "spokenText": "What Changes vs Stays the Same. Side lengths multiply by the absolute value of k. Perimeter multiplies by the absolute value of k. Area multiplies by k squared (always positive!). Interior angles never change.",
+      "textHash": "e3392024dc037e12"
     },
     {
       "id": "enl-negative-tips",

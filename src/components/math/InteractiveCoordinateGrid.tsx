@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useRef, useEffect, useId } from 'react';
+import React, { useState, useRef, useEffect, useId, useMemo } from 'react';
 import { Point, Polygon } from '../../engine/mathEngine';
 import { useTheme } from '../../context/ThemeContext';
 
@@ -112,8 +112,8 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
   const [zoom, setZoom] = useState(1);
   const [panOffset, setPanOffset] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [isPanning, setIsPanning] = useState(false);
-  const [aspectMode, setAspectMode] = useState<'1:1' | '2:1' | '1:2' | 'auto'>('1:1');
-  const [labelAllIntegers, setLabelAllIntegers] = useState(false);
+  const [scaleMode, setScaleMode] = useState<'1:1' | '2:1' | '1:2'>('1:1');
+  const [labelAllIntegers, setLabelAllIntegers] = useState(true);
   const [showVector, setShowVector] = useState(defaultShowVector);
   const [showGridLines, setShowGridLines] = useState(defaultShowGridLines);
   const [showGridNumbers, setShowGridNumbers] = useState(defaultShowGridNumbers);
@@ -148,21 +148,26 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
     };
   }, []);
 
-  // Keep the same coordinate scale on both axes while allowing different canvas shapes and pan offsets.
+  // Default 1 square = 1 unit on both axes; scaleMode adjusts how many units each square jumps per axis without distorting the grid.
   const baseCentre = (gridMin + gridMax) / 2;
-  const aspectRatio = aspectMode === '2:1' ? 2 : aspectMode === '1:2' ? 0.5 : aspectMode === 'auto' ? width / height : 1;
   const baseRange = (gridMax - gridMin) / zoom;
-  const rangeX = baseRange * Math.max(1, aspectRatio);
-  const rangeY = baseRange * Math.max(1, 1 / aspectRatio);
+  const computeBaseUnitStep = (range: number): number => {
+    if (range >= 6.5 && range <= 16) return 1;
+    return Math.pow(2, Math.floor(Math.log2(Math.max(range / 11, 0.125))));
+  };
+  const baseStep = computeBaseUnitStep(baseRange);
+  const xScaleMultiplier = scaleMode === '2:1' ? 2 : 1;
+  const yScaleMultiplier = scaleMode === '1:2' ? 2 : 1;
+
+  const rangeX = baseRange * xScaleMultiplier;
+  const rangeY = baseRange * yScaleMultiplier;
   const viewMinX = baseCentre + panOffset.x - rangeX / 2;
   const viewMaxX = baseCentre + panOffset.x + rangeX / 2;
   const viewMinY = baseCentre + panOffset.y - rangeY / 2;
   const viewMaxY = baseCentre + panOffset.y + rangeY / 2;
 
-  const autoStepX = Math.pow(2, Math.floor(Math.log2(Math.max(rangeX / 12, 0.125))));
-  const autoStepY = Math.pow(2, Math.floor(Math.log2(Math.max(rangeY / 12, 0.125))));
-  const gridStepX = labelAllIntegers && rangeX <= 26 ? Math.min(autoStepX, 1) : autoStepX;
-  const gridStepY = labelAllIntegers && rangeY <= 26 ? Math.min(autoStepY, 1) : autoStepY;
+  const gridStepX = baseStep * xScaleMultiplier;
+  const gridStepY = baseStep * yScaleMultiplier;
 
   const firstGridValueX = Math.ceil(viewMinX / gridStepX - 1e-9) * gridStepX;
   const firstGridValueY = Math.ceil(viewMinY / gridStepY - 1e-9) * gridStepY;
@@ -532,6 +537,118 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
         : 'border-[var(--border)] bg-[var(--surface-hover)] text-[var(--muted)] hover:text-[var(--text)]'
     }`;
 
+  const memoizedGridLines = useMemo(() => {
+    const gridStroke = colorMode === 'dark' ? '#475569' : '#cbd5e1';
+    const originStroke = colorMode === 'dark' ? '#cbd5e1' : '#334155';
+    return Array.from({ length: gridLineCount }).map((_, i) => {
+      const xValue = Math.round((firstGridValueX + i * gridStepX) * 10000) / 10000;
+      const yValue = Math.round((firstGridValueY + i * gridStepY) * 10000) / 10000;
+      const hasXLine = i < gridLineCountX;
+      const hasYLine = i < gridLineCountY;
+      const xIsOrigin = Math.abs(xValue) < 1e-7;
+      const yIsOrigin = Math.abs(yValue) < 1e-7;
+      const sx = padding + ((xValue - viewMinX) / rangeX) * effectiveWidth;
+      const sy = height - (padding + ((yValue - viewMinY) / rangeY) * effectiveHeight);
+
+      const drawX = hasXLine && ((xIsOrigin && showAxes) || (!xIsOrigin && showGridLines));
+      const drawY = hasYLine && ((yIsOrigin && showAxes) || (!yIsOrigin && showGridLines));
+
+      return (
+        <g key={i}>
+          {drawX && (
+            <line
+              x1={sx}
+              y1={padding}
+              x2={sx}
+              y2={height - padding}
+              stroke={xIsOrigin ? originStroke : gridStroke}
+              strokeWidth={xIsOrigin ? 2.5 : 1.15}
+            />
+          )}
+          {drawY && (
+            <line
+              x1={padding}
+              y1={sy}
+              x2={width - padding}
+              y2={sy}
+              stroke={yIsOrigin ? originStroke : gridStroke}
+              strokeWidth={yIsOrigin ? 2.5 : 1.15}
+            />
+          )}
+        </g>
+      );
+    });
+  }, [
+    colorMode, gridLineCount, firstGridValueX, firstGridValueY, gridStepX, gridStepY,
+    gridLineCountX, gridLineCountY, viewMinX, rangeX, viewMinY, rangeY,
+    effectiveWidth, effectiveHeight, width, height, showAxes, showGridLines,
+  ]);
+
+  const memoizedAxisLabels = useMemo(() => {
+    if (!showGridNumbers || !showAxes) return null;
+    const labelIntervalX = labelAllIntegers ? gridStepX : gridStepX * 2;
+    const labelIntervalY = labelAllIntegers ? gridStepY : gridStepY * 2;
+    const labelClass = `${labelAllIntegers ? 'text-[9px]' : 'text-[10px]'} fill-[var(--muted)] font-mono font-bold pointer-events-none select-none`;
+
+    return Array.from({ length: gridLineCount }).map((_, i) => {
+      const xValue = Math.round((firstGridValueX + i * gridStepX) * 10000) / 10000;
+      const yValue = Math.round((firstGridValueY + i * gridStepY) * 10000) / 10000;
+      const hasXLine = i < gridLineCountX;
+      const hasYLine = i < gridLineCountY;
+      const xIsOrigin = Math.abs(xValue) < 1e-7;
+      const yIsOrigin = Math.abs(yValue) < 1e-7;
+      const sx = padding + ((xValue - viewMinX) / rangeX) * effectiveWidth;
+      const sy = height - (padding + ((yValue - viewMinY) / rangeY) * effectiveHeight);
+
+      const shouldLabelX = hasXLine && !xIsOrigin && (
+        Math.abs(xValue / labelIntervalX - Math.round(xValue / labelIntervalX)) < 1e-6
+      );
+      const shouldLabelY = hasYLine && !yIsOrigin && (
+        Math.abs(yValue / labelIntervalY - Math.round(yValue / labelIntervalY)) < 1e-6
+      );
+
+      return (
+        <g key={`lbl-${i}`}>
+          {shouldLabelX && sx >= padding + 4 && sx <= width - padding - 4 && (
+            <text
+              data-testid={`x-axis-label-${Number(xValue.toFixed(2))}`}
+              x={sx}
+              y={axisTickY}
+              textAnchor="middle"
+              dominantBaseline="middle"
+              paintOrder="stroke"
+              stroke="var(--surface)"
+              strokeWidth="4"
+              className={labelClass}
+            >
+              {Number(xValue.toFixed(2))}
+            </text>
+          )}
+          {shouldLabelY && sy >= padding + 4 && sy <= height - padding - 4 && (
+            <text
+              data-testid={`y-axis-label-${Number(yValue.toFixed(2))}`}
+              x={axisTickX}
+              y={sy + 1}
+              textAnchor="end"
+              dominantBaseline="middle"
+              paintOrder="stroke"
+              stroke="var(--surface)"
+              strokeWidth="4"
+              className={labelClass}
+            >
+              {Number(yValue.toFixed(2))}
+            </text>
+          )}
+        </g>
+      );
+    });
+  }, [
+    showGridNumbers, showAxes, labelAllIntegers, gridStepX, gridStepY,
+    gridLineCount, firstGridValueX, firstGridValueY, gridLineCountX, gridLineCountY,
+    viewMinX, rangeX, viewMinY, rangeY, effectiveWidth, effectiveHeight,
+    width, height, axisTickX, axisTickY,
+  ]);
+
   return (
     <div className="w-full flex flex-col items-center select-none">
       {/* Legend & Grid Controls */}
@@ -596,7 +713,7 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
             type="button"
             onClick={() => setLabelAllIntegers(value => !value)}
             aria-pressed={labelAllIntegers}
-            title="Show every integer along the axes"
+            title="Show numbers on every grid square or every two squares"
             className={toggleBtnClass(labelAllIntegers)}
           >
             1, 2, 3
@@ -607,18 +724,24 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
             <button type="button" onClick={() => setZoom(value => Math.min(4, Math.round((value + 0.25) * 100) / 100))} disabled={zoom >= 4} aria-label="Zoom in" className="w-7 h-7 rounded-md text-[var(--text)] disabled:opacity-40 hover:bg-[var(--surface)] cursor-pointer">+</button>
             <button type="button" onClick={handleResetView} disabled={isDefaultView} aria-label="Reset view" className="px-2 h-7 rounded-md text-[10px] text-[var(--muted)] disabled:opacity-40 hover:bg-[var(--surface)] cursor-pointer">Reset</button>
           </div>
-          <label className="sr-only" htmlFor={`graph-aspect-${arrowId}`}>Graph shape</label>
-          <select id={`graph-aspect-${arrowId}`} value={aspectMode} onChange={event => setAspectMode(event.target.value as typeof aspectMode)} aria-label="Graph shape" className="rounded-lg border border-[var(--border)] bg-[var(--surface-hover)] px-2 py-1.5 text-[10px] font-semibold text-[var(--text)]">
-            <option value="1:1">1:1</option>
-            <option value="2:1">2:1</option>
-            <option value="1:2">1:2</option>
-            <option value="auto">Auto</option>
+          <label className="sr-only" htmlFor={`graph-scale-${arrowId}`}>Axis scale</label>
+          <select
+            id={`graph-scale-${arrowId}`}
+            value={scaleMode}
+            onChange={event => setScaleMode(event.target.value as typeof scaleMode)}
+            aria-label="Axis scale"
+            title="Units per square on x-axis : y-axis"
+            className="rounded-lg border border-[var(--border)] bg-[var(--surface-hover)] px-2 py-1.5 text-[10px] font-semibold text-[var(--text)] cursor-pointer"
+          >
+            <option value="1:1">Scale 1:1</option>
+            <option value="2:1">Scale 2:1</option>
+            <option value="1:2">Scale 1:2</option>
           </select>
         </div>
       </div>
 
       {/* SVG Canvas */}
-      <div className="w-full max-w-[620px] rounded-3xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] shadow-sm relative" style={{ aspectRatio: aspectMode === '2:1' ? '2 / 1' : aspectMode === '1:2' ? '1 / 2' : aspectMode === 'auto' ? `${width} / ${height}` : '1 / 1' }}>
+      <div className="w-full max-w-[620px] rounded-3xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] shadow-sm relative" style={{ aspectRatio: `${width} / ${height}` }}>
         <svg
           ref={svgRef}
           viewBox={`0 0 ${width} ${height}`}
@@ -649,44 +772,7 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
           {/* Clipped interior plot area */}
           <g clipPath={`url(#plot-clip-${arrowId})`}>
             {/* Grid lines & Principal axes */}
-            {Array.from({ length: gridLineCount }).map((_, i) => {
-              const xValue = Math.round((firstGridValueX + i * gridStepX) * 10000) / 10000;
-              const yValue = Math.round((firstGridValueY + i * gridStepY) * 10000) / 10000;
-              const hasXLine = i < gridLineCountX;
-              const hasYLine = i < gridLineCountY;
-              const xIsOrigin = Math.abs(xValue) < 1e-7;
-              const yIsOrigin = Math.abs(yValue) < 1e-7;
-              const sx = toScreenX(xValue);
-              const sy = toScreenY(yValue);
-
-              const drawX = hasXLine && ((xIsOrigin && showAxes) || (!xIsOrigin && showGridLines));
-              const drawY = hasYLine && ((yIsOrigin && showAxes) || (!yIsOrigin && showGridLines));
-
-              return (
-                <g key={i}>
-                  {drawX && (
-                    <line
-                      x1={sx}
-                      y1={padding}
-                      x2={sx}
-                      y2={height - padding}
-                      stroke={xIsOrigin ? (colorMode === 'dark' ? '#cbd5e1' : '#334155') : (colorMode === 'dark' ? '#475569' : '#cbd5e1')}
-                      strokeWidth={xIsOrigin ? 2.5 : 1.15}
-                    />
-                  )}
-                  {drawY && (
-                    <line
-                      x1={padding}
-                      y1={sy}
-                      x2={width - padding}
-                      y2={sy}
-                      stroke={yIsOrigin ? (colorMode === 'dark' ? '#cbd5e1' : '#334155') : (colorMode === 'dark' ? '#475569' : '#cbd5e1')}
-                      strokeWidth={yIsOrigin ? 2.5 : 1.15}
-                    />
-                  )}
-                </g>
-              );
-            })}
+            {memoizedGridLines}
 
             {/* Four Quadrant Labels (ONLY when showQuadrants is true) */}
             {showQ1 && (
@@ -1000,62 +1086,7 @@ export const InteractiveCoordinateGrid: React.FC<InteractiveCoordinateGridProps>
           </g>
 
           {/* Axis Labels */}
-          {showGridNumbers && showAxes && Array.from({ length: gridLineCount }).map((_, i) => {
-            const xValue = Math.round((firstGridValueX + i * gridStepX) * 10000) / 10000;
-            const yValue = Math.round((firstGridValueY + i * gridStepY) * 10000) / 10000;
-            const hasXLine = i < gridLineCountX;
-            const hasYLine = i < gridLineCountY;
-            const xIsOrigin = Math.abs(xValue) < 1e-7;
-            const yIsOrigin = Math.abs(yValue) < 1e-7;
-            const sx = toScreenX(xValue);
-            const sy = toScreenY(yValue);
-
-            const shouldLabelX = hasXLine && !xIsOrigin && (
-              labelAllIntegers && rangeX <= 26
-                ? Math.abs(xValue - Math.round(xValue)) < 1e-6
-                : Math.abs(xValue / Math.max(2, gridStepX * 2) - Math.round(xValue / Math.max(2, gridStepX * 2))) < 1e-6
-            );
-            const shouldLabelY = hasYLine && !yIsOrigin && (
-              labelAllIntegers && rangeY <= 26
-                ? Math.abs(yValue - Math.round(yValue)) < 1e-6
-                : Math.abs(yValue / Math.max(2, gridStepY * 2) - Math.round(yValue / Math.max(2, gridStepY * 2))) < 1e-6
-            );
-
-            return (
-              <g key={`lbl-${i}`}>
-                {shouldLabelX && sx >= padding + 4 && sx <= width - padding - 4 && (
-                  <text
-                    data-testid={`x-axis-label-${Number(xValue.toFixed(2))}`}
-                    x={sx}
-                    y={axisTickY}
-                    textAnchor="middle"
-                    dominantBaseline="middle"
-                    paintOrder="stroke"
-                    stroke="var(--surface)"
-                    strokeWidth="4"
-                    className={`${labelAllIntegers ? 'text-[9px]' : 'text-[10px]'} fill-[var(--muted)] font-mono font-bold pointer-events-none select-none`}
-                  >
-                    {Number(xValue.toFixed(2))}
-                  </text>
-                )}
-                {shouldLabelY && sy >= padding + 4 && sy <= height - padding - 4 && (
-                  <text
-                    data-testid={`y-axis-label-${Number(yValue.toFixed(2))}`}
-                    x={axisTickX}
-                    y={sy + 1}
-                    textAnchor="end"
-                    dominantBaseline="middle"
-                    paintOrder="stroke"
-                    stroke="var(--surface)"
-                    strokeWidth="4"
-                    className={`${labelAllIntegers ? 'text-[9px]' : 'text-[10px]'} fill-[var(--muted)] font-mono font-bold pointer-events-none select-none`}
-                  >
-                    {Number(yValue.toFixed(2))}
-                  </text>
-                )}
-              </g>
-            );
-          })}
+          {memoizedAxisLabels}
 
           {/* Origin Indicator */}
           {showGridNumbers && showAxes && axisX >= padding && axisX <= width - padding && axisY >= padding && axisY <= height - padding && (

@@ -9,7 +9,7 @@ import { useProgress } from '../../context/ProgressContext';
 import {
   Settings, Download, Upload, Trash2, Sun, Moon,
   Palette, Laptop, BookOpen, ShieldCheck, Check,
-  HardDrive, Volume2, Copy
+  HardDrive, Volume2, Copy, ArrowLeft
 } from 'lucide-react';
 import { themes, ThemeId } from '../../themes/themeConfig';
 import { useCelebration } from '../common/CelebrationContext';
@@ -23,7 +23,7 @@ import {
   useMathSpeechPlayer,
   VoiceChoice,
 } from '../../services/mathSpeechService';
-import { MathSpeechControls } from '../common/MathSpeechControls';
+import { MathSpeechControls, SpeechSpeedPill } from '../common/MathSpeechControls';
 
 function encodeSyncCode(json: string): string {
   try {
@@ -48,7 +48,11 @@ function decodeSyncCode(input: string): string {
   }
 }
 
-export const SettingsPage: React.FC = () => {
+interface SettingsPageProps {
+  onBack?: () => void;
+}
+
+export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
   const { themeId, setThemeId, displayPreference, setDisplayPreference } = useTheme();
   const { clearProgress, exportProgress, importProgress } = useProgress();
   const { soundEnabled, setSoundEnabled } = useCelebration();
@@ -57,6 +61,9 @@ export const SettingsPage: React.FC = () => {
   const [importInput, setImportInput] = useState('');
   const [importStatus, setImportStatus] = useState<{ ok: boolean; msg: string } | null>(null);
   const [copyStatus, setCopyStatus] = useState<string | null>(null);
+  const [resetStatus, setResetStatus] = useState<string | null>(null);
+  const [confirmingResetProgress, setConfirmingResetProgress] = useState(false);
+  const [confirmingClearCache, setConfirmingClearCache] = useState(false);
   const [appStatusMessage, setAppStatusMessage] = useState<string | null>(null);
   const [isOnline, setIsOnline] = useState<boolean>(typeof navigator !== 'undefined' ? navigator.onLine : true);
 
@@ -200,29 +207,46 @@ export const SettingsPage: React.FC = () => {
   };
 
   const handleClearAppCache = async () => {
-    if (window.confirm('Clear saved offline app files? Your progress, scores and downloaded voice packs stay saved.')) {
-      if ('caches' in window) {
-        try {
-          const keys = await caches.keys();
-          await Promise.all(
-            keys
-              .filter(k => !k.startsWith('csec-audio-'))
-              .map(k => caches.delete(k))
-          );
-          setAppStatusMessage('Offline app files cleared. Your progress and voice packs are still saved.');
-        } catch {
-          setAppStatusMessage('Offline app files cleared.');
-        }
-      } else {
-        setAppStatusMessage('Cache reset completed.');
+    setConfirmingClearCache(false);
+    if ('caches' in window) {
+      try {
+        const keys = await caches.keys();
+        await Promise.all(
+          keys
+            .filter(k => !k.startsWith('csec-audio-'))
+            .map(k => caches.delete(k))
+        );
+        setAppStatusMessage('Offline app files cleared. Your progress and voice packs are still saved.');
+      } catch {
+        setAppStatusMessage('Offline app files cleared.');
       }
+    } else {
+      setAppStatusMessage('Cache reset completed.');
     }
+  };
+
+  const handleConfirmResetProgress = () => {
+    clearProgress();
+    setConfirmingResetProgress(false);
+    setCopyStatus(null);
+    setImportStatus(null);
+    setResetStatus('All syllabus progress, scores, bookmarks, and review items have been reset.');
   };
 
   return (
     <div className="space-y-10 max-w-4xl mx-auto pb-28 px-2 sm:px-4">
       {/* Page Title */}
       <div className="border-b border-[var(--border)] pb-6">
+        {onBack && (
+          <button
+            type="button"
+            onClick={onBack}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 mb-4 rounded-xl text-xs font-bold bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors cursor-pointer"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Back</span>
+          </button>
+        )}
         <div className="flex items-center space-x-3 mb-2">
           <div className="w-10 h-10 rounded-2xl bg-[var(--primary)]/10 text-[var(--primary)] flex items-center justify-center">
             <Settings className="w-5 h-5" />
@@ -376,11 +400,9 @@ export const SettingsPage: React.FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <Volume2 className="w-4 h-4 text-[var(--primary)]" />
-              <h3 className="text-sm font-black text-[var(--text)]">Narrator Voice</h3>
+              <h3 className="text-sm font-black text-[var(--text)]">Narrator Voice &amp; Speed</h3>
             </div>
-            <span className="text-[11px] font-semibold text-[var(--muted)]">
-              3 voices only
-            </span>
+            <SpeechSpeedPill compact />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -578,15 +600,42 @@ export const SettingsPage: React.FC = () => {
             <span className="text-xs font-mono font-bold px-2 py-1 rounded-md bg-[var(--surface-hover)] text-[var(--primary)]">
               Version 2.0
             </span>
-            <button
-              type="button"
-              onClick={handleClearAppCache}
-              className="flex items-center space-x-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[var(--surface-hover)] border border-[var(--border)] hover:bg-[var(--border)] text-[var(--text)] transition-colors cursor-pointer"
-            >
-              <Trash2 className="w-3.5 h-3.5 text-amber-500" />
-              <span>Clear offline files</span>
-            </button>
+            {!confirmingClearCache ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setAppStatusMessage(null);
+                  setConfirmingClearCache(true);
+                }}
+                className="flex items-center space-x-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[var(--surface-hover)] border border-[var(--border)] hover:bg-[var(--border)] text-[var(--text)] transition-colors cursor-pointer"
+              >
+                <Trash2 className="w-3.5 h-3.5 text-amber-500" />
+                <span>Clear offline files</span>
+              </button>
+            ) : (
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => void handleClearAppCache()}
+                  className="px-3 py-2 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white transition-colors cursor-pointer"
+                >
+                  Clear Files
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setConfirmingClearCache(false)}
+                  className="px-3 py-2 rounded-xl text-xs font-semibold bg-[var(--surface-hover)] border border-[var(--border)] hover:bg-[var(--border)] text-[var(--text)] transition-colors cursor-pointer"
+                >
+                  Cancel
+                </button>
+              </div>
+            )}
           </div>
+          {confirmingClearCache && (
+            <p className="w-full text-xs font-semibold text-amber-700 dark:text-amber-300 pt-1">
+              Clear saved offline app files? Your progress, scores and downloaded voice packs stay saved.
+            </p>
+          )}
           {appStatusMessage && (
             <p className="w-full text-xs font-bold text-[var(--primary)] pt-1">
               {appStatusMessage}
@@ -730,20 +779,54 @@ export const SettingsPage: React.FC = () => {
           <button
             type="button"
             onClick={() => {
-              if (window.confirm('Are you sure you want to reset all syllabus progress and scores? This cannot be undone.')) {
-                clearProgress();
-              }
+              setResetStatus(null);
+              setConfirmingResetProgress(true);
             }}
-            className="flex items-center space-x-2 px-4 py-2.5 rounded-2xl font-bold text-xs bg-rose-600 hover:bg-rose-700 text-white shadow-md transition-all cursor-pointer"
+            disabled={confirmingResetProgress}
+            className="flex items-center space-x-2 px-4 py-2.5 rounded-2xl font-bold text-xs bg-rose-600 hover:bg-rose-700 disabled:opacity-50 disabled:cursor-not-allowed text-white shadow-md transition-all cursor-pointer"
           >
             <Trash2 className="w-4 h-4" />
             <span>Reset All Progress</span>
           </button>
         </div>
 
+        {confirmingResetProgress && (
+          <div
+            role="alertdialog"
+            aria-label="Confirm reset all progress"
+            className="p-4 rounded-2xl border border-rose-500/40 bg-rose-500/10 flex flex-wrap items-center justify-between gap-3"
+          >
+            <p className="text-xs font-semibold text-rose-800 dark:text-rose-200">
+              Reset all syllabus progress, quiz scores, bookmarks, and review items? This cannot be undone.
+            </p>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={handleConfirmResetProgress}
+                className="px-3.5 py-2 rounded-xl font-bold text-xs bg-rose-600 hover:bg-rose-700 text-white transition-colors cursor-pointer"
+              >
+                Yes, Reset Everything
+              </button>
+              <button
+                type="button"
+                onClick={() => setConfirmingResetProgress(false)}
+                className="px-3.5 py-2 rounded-xl font-bold text-xs bg-[var(--surface)] border border-[var(--border)] hover:bg-[var(--surface-hover)] text-[var(--text)] transition-colors cursor-pointer"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        )}
+
         {copyStatus && (
           <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
             {copyStatus}
+          </p>
+        )}
+
+        {resetStatus && (
+          <p role="status" className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+            {resetStatus}
           </p>
         )}
 

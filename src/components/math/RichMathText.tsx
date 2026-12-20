@@ -77,7 +77,7 @@ const renderBoldAndVectors = (segment: string, formatBarePairs: boolean, keyPref
   });
 };
 
-export const RichMathText: React.FC<RichMathTextProps> = ({
+export const RichMathText: React.FC<RichMathTextProps> = React.memo(({
   text,
   formatBarePairs = false,
   className,
@@ -98,4 +98,6 @@ export const RichMathText: React.FC<RichMathTextProps> = ({
   });
 
   return className ? <span className={className}>{content}</span> : <>{content}</>;
-};
+});
+RichMathText.displayName = 'RichMathText';
+

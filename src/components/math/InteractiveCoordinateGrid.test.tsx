@@ -131,20 +131,47 @@ describe('InteractiveCoordinateGrid Interaction Tests', () => {
     expect(container.querySelector('[data-testid="quadrant-label-IV"]')?.textContent).toBe('IV');
   });
 
-  it('toggles integer labels on both axes when clicking the 1, 2, 3 button', () => {
+  it('defaults to 1 square = 1 unit labels and toggles compact axis numbering with 1, 2, 3', () => {
     const { getByRole, container } = render(
       <ThemeProvider>
         <InteractiveCoordinateGrid />
       </ThemeProvider>
     );
     const toggle = getByRole('button', { name: '1, 2, 3' });
-    expect(toggle).toHaveAttribute('aria-pressed', 'false');
-    expect(container.querySelector('[data-testid="x-axis-label-1"]')).toBeNull();
-
-    fireEvent.click(toggle);
     expect(toggle).toHaveAttribute('aria-pressed', 'true');
     expect(container.querySelector('[data-testid="x-axis-label-1"]')).toBeInTheDocument();
     expect(container.querySelector('[data-testid="y-axis-label--1"]')).toBeInTheDocument();
+
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    expect(container.querySelector('[data-testid="x-axis-label-1"]')).toBeNull();
+    expect(container.querySelector('[data-testid="x-axis-label-2"]')).toBeInTheDocument();
+  });
+
+  it('changes axis number jumps per square under 1:1, 2:1, and 1:2 without stretching the graph', () => {
+    const { getByLabelText, container } = render(
+      <ThemeProvider>
+        <InteractiveCoordinateGrid width={400} height={400} />
+      </ThemeProvider>
+    );
+    const scaleSelect = getByLabelText('Axis scale') as HTMLSelectElement;
+    const canvasBox = container.querySelector('svg')?.parentElement as HTMLElement;
+    expect(scaleSelect.value).toBe('1:1');
+    expect(canvasBox.style.aspectRatio).toBe('400 / 400');
+
+    // Switch to 2:1 -> x jumps by 2 units per square (1 hidden, 8 visible), y still jumps by 1
+    fireEvent.change(scaleSelect, { target: { value: '2:1' } });
+    expect(canvasBox.style.aspectRatio).toBe('400 / 400');
+    expect(container.querySelector('[data-testid="x-axis-label-1"]')).toBeNull();
+    expect(container.querySelector('[data-testid="x-axis-label-8"]')).toBeInTheDocument();
+    expect(container.querySelector('[data-testid="y-axis-label-1"]')).toBeInTheDocument();
+
+    // Switch to 1:2 -> x jumps by 1 unit per square, y jumps by 2 units per square
+    fireEvent.change(scaleSelect, { target: { value: '1:2' } });
+    expect(canvasBox.style.aspectRatio).toBe('400 / 400');
+    expect(container.querySelector('[data-testid="x-axis-label-1"]')).toBeInTheDocument();
+    expect(container.querySelector('[data-testid="y-axis-label-1"]')).toBeNull();
+    expect(container.querySelector('[data-testid="y-axis-label-8"]')).toBeInTheDocument();
   });
 
   it('pans the viewing area when dragging the graph background and resets cleanly', () => {

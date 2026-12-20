@@ -380,11 +380,11 @@ export const scaffoldedLessons: Record<string, ScaffoldedLessonConfig> = {
         imageVertexLabels: ["A'", "B'", "C'"],
         vector: [4, 3],
         steps: [
-          { title: 'Read the Object $T$', explanation: 'Locate vertex $A(-4, -2)$ on green triangle $T$.', phase: 'start' },
-          { title: 'Slide Every Vertex Together', explanation: 'Watch $T$ glide along dotted parallel tracks to $T\'$. The dotted tracks fade once it arrives.', callout: 'Slide', phase: 'slide' },
-          { title: 'Count Horizontal Jumps', explanation: 'From $A(-4, -2)$, count $4$ squares **right** ($+4$) to $x = 0$.', callout: '+4 right', phase: 'count-x' },
-          { title: 'Count Vertical Jumps', explanation: 'Now count $3$ squares **up** ($+3$) from $y = -2$ to $y = 1$.', callout: '+3 up', phase: 'count-y' },
-          { title: 'Draw the Vector Arrow', explanation: 'As counting finishes, we draw the column vector arrow directly from $A$ to $A\'$.', math: '\\begin{pmatrix} 4 \\\\ 3 \\end{pmatrix}', phase: 'vector' },
+          { title: 'Start with Object $T$', explanation: 'Begin with green triangle $T$ on the grid with corners $A(-4, -2)$, $B(-1, -2)$, and $C(-3, 1)$.', phase: 'start' },
+          { title: 'Analyse the Column Vector', explanation: 'The top number $+4$ means move **$4$ squares right**. The bottom number $+3$ means move **$3$ squares up**. Start at corner $A(-4, -2)$.', callout: '+4 right, +3 up', math: '\\begin{pmatrix} 4 \\\\ 3 \\end{pmatrix}', phase: 'analyze' },
+          { title: 'Count Jumps & Plot $A\'$', explanation: 'From $A(-4, -2)$, jump $4$ squares **right** to $x = 0$, then $3$ squares **up** to $y = 1$. Plot image point $A\'(0, 1)$.', callout: "A'(0, 1)", math: "(-4 + 4,\\; -2 + 3) = A'(0, 1)", phase: 'count-a' },
+          { title: 'Repeat for $B\'$ and $C\'$', explanation: 'Use the same $+4$ right and $+3$ up jumps on the other corners: $B(-1, -2)$ moves to $B\'(3, 1)$, and $C(-3, 1)$ moves to $C\'(1, 4)$.', callout: "Plot B' & C'", math: "B'(3, 1), \\quad C'(1, 4)", phase: 'count-others' },
+          { title: 'Connect the Dots for $T\'$', explanation: 'Join $A\' \\to B\' \\to C\' \\to A\'$ with straight lines to complete the image triangle $T\'$.', callout: "Image T'", math: "\\text{Image } T':\\; A'(0, 1),\\; B'(3, 1),\\; C'(1, 4)", phase: 'connect' },
         ],
       },
       {

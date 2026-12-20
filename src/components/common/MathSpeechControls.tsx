@@ -4,8 +4,8 @@
  */
 
 import React from 'react';
-import { Loader2, Pause, Play, RotateCcw, Volume2 } from 'lucide-react';
-import { useMathSpeechPlayer } from '../../services/mathSpeechService';
+import { ChevronLeft, ChevronRight, Loader2, Pause, Play, RotateCcw, Volume2 } from 'lucide-react';
+import { SPEECH_SPEED_OPTIONS, SpeechSpeed, useMathSpeechPlayer } from '../../services/mathSpeechService';
 
 interface MathSpeechControlsProps {
   clipId: string;
@@ -14,6 +14,68 @@ interface MathSpeechControlsProps {
   compact?: boolean;
   className?: string;
 }
+
+interface SpeechSpeedPillProps {
+  compact?: boolean;
+  className?: string;
+}
+
+export const SpeechSpeedPill: React.FC<SpeechSpeedPillProps> = ({
+  compact = false,
+  className = '',
+}) => {
+  const player = useMathSpeechPlayer(undefined, '__speed-pill__');
+  const currentSpeed: SpeechSpeed = player.prefs.speed ?? 1;
+  const currentIdx = Math.max(
+    0,
+    SPEECH_SPEED_OPTIONS.findIndex(s => s === currentSpeed)
+  );
+
+  const changeSpeed = (delta: -1 | 1) => {
+    const nextIdx = Math.min(
+      SPEECH_SPEED_OPTIONS.length - 1,
+      Math.max(0, currentIdx + delta)
+    );
+    if (nextIdx !== currentIdx) {
+      player.updatePrefs({ speed: SPEECH_SPEED_OPTIONS[nextIdx] });
+    }
+  };
+
+  return (
+    <div
+      role="group"
+      aria-label="Narration speed"
+      className={`inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--surface)] shadow-2xs shrink-0 ${
+        compact ? 'px-1 py-0.5 text-[10px]' : 'px-1.5 py-0.5 text-[11px]'
+      } ${className}`}
+    >
+      <button
+        type="button"
+        onClick={() => changeSpeed(-1)}
+        disabled={currentIdx <= 0}
+        aria-label="Decrease narration speed"
+        title="Slower"
+        className="p-1 rounded-full text-[var(--muted)] hover:text-[var(--primary)] hover:bg-[var(--surface-hover)] disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+      >
+        <ChevronLeft className="w-3.5 h-3.5" />
+      </button>
+      <span className="px-1.5 font-bold whitespace-nowrap select-none flex items-center gap-1">
+        <span className="text-[var(--muted)] font-semibold">Speed</span>
+        <span className="text-[var(--primary)] font-black tabular-nums">{currentSpeed}x</span>
+      </span>
+      <button
+        type="button"
+        onClick={() => changeSpeed(1)}
+        disabled={currentIdx >= SPEECH_SPEED_OPTIONS.length - 1}
+        aria-label="Increase narration speed"
+        title="Faster"
+        className="p-1 rounded-full text-[var(--muted)] hover:text-[var(--primary)] hover:bg-[var(--surface-hover)] disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+      >
+        <ChevronRight className="w-3.5 h-3.5" />
+      </button>
+    </div>
+  );
+};
 
 function formatTime(sec: number): string {
   if (!Number.isFinite(sec) || sec <= 0) return '0:00';
@@ -24,9 +86,8 @@ function formatTime(sec: number): string {
 }
 
 /**
- * Minimal student audio controls:
- * ONLY Play/Pause, Replay, and a simple playback progress indicator.
- * Zero speed controls, zero style toggles, zero per-clip downloads.
+ * Student audio controls:
+ * Play/Pause, Replay, Speed multiplier pill, and a simple playback progress indicator.
  */
 export const MathSpeechControls: React.FC<MathSpeechControlsProps> = ({
   clipId,
@@ -35,7 +96,7 @@ export const MathSpeechControls: React.FC<MathSpeechControlsProps> = ({
   compact = false,
   className = '',
 }) => {
-  const player = useMathSpeechPlayer();
+  const player = useMathSpeechPlayer(undefined, clipId);
 
   const isThisClip = player.activeClipId === clipId;
   const isPlaying = isThisClip && player.status === 'playing';
@@ -161,6 +222,8 @@ export const MathSpeechControls: React.FC<MathSpeechControlsProps> = ({
           <span>Replay</span>
         </button>
 
+        <SpeechSpeedPill compact />
+
         {isThisClip && player.duration > 0 && (
           <span className="ml-auto text-[11px] font-mono font-semibold text-[var(--muted)]">
             {formatTime(player.currentTime)} / {formatTime(player.duration)}
@@ -193,3 +256,4 @@ export const MathSpeechControls: React.FC<MathSpeechControlsProps> = ({
     </div>
   );
 };
+

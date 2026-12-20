@@ -28,7 +28,7 @@ export const SETTINGS_PREVIEW_TEXT =
 interface ExtractedClip {
   id: string;
   lessonId: string;
-  kind: 'preview' | 'notes' | 'tips' | 'quiz' | 'step';
+  kind: 'preview' | 'notes' | 'definition' | 'tips' | 'quiz' | 'step';
   path: string; // relative to public/audio/<voice>/
   rawText: string;
   spokenText: string;
@@ -75,6 +75,12 @@ async function main() {
       .map(d => `${d.term}: ${d.definition}`)
       .join('. ')}`;
     await addClip(`${lesson.lessonId}-notes`, lesson.lessonId, 'notes', notesRaw);
+
+    for (let idx = 0; idx < lesson.definitions.length; idx++) {
+      const def = lesson.definitions[idx];
+      const defRaw = `${def.term}. ${def.definition}${def.example ? `. For example, ${def.example}` : ''}`;
+      await addClip(`${lesson.lessonId}-def-${idx}`, lesson.lessonId, 'definition', defRaw);
+    }
 
     const tipsRaw = `CSEC Exam Tips. ${lesson.examTips.join('. ')}`;
     await addClip(`${lesson.lessonId}-tips`, lesson.lessonId, 'tips', tipsRaw);

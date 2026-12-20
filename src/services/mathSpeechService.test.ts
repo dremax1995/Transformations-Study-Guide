@@ -135,4 +135,24 @@ describe('mathSpeechService — Stage 1 Math-to-Speech Normalization', () => {
     localStorage.setItem('csec_voice_prefs_v1', JSON.stringify({ gender: 'male' }));
     expect(getMathSpeechPreferences().voice).toBe('male');
   });
+
+  it('defaults narration speed to 1x and validates/persists 0.5x through 2x speeds', async () => {
+    const {
+      SPEECH_SPEED_OPTIONS,
+      normalizeSpeechSpeed,
+      saveMathSpeechPreferences,
+    } = await import('./mathSpeechService');
+
+    expect([...SPEECH_SPEED_OPTIONS]).toEqual([0.5, 0.75, 1, 1.25, 1.5, 2]);
+    expect(getMathSpeechPreferences().speed).toBe(1);
+
+    expect(normalizeSpeechSpeed(1.5)).toBe(1.5);
+    expect(normalizeSpeechSpeed(3.5)).toBe(1);
+
+    saveMathSpeechPreferences({ voice: 'female', speed: 1.25 });
+    expect(getMathSpeechPreferences()).toEqual({ voice: 'female', speed: 1.25 });
+
+    localStorage.setItem('csec_voice_prefs_v1', JSON.stringify({ voice: 'male', speed: 99 }));
+    expect(getMathSpeechPreferences()).toEqual({ voice: 'male', speed: 1 });
+  });
 });

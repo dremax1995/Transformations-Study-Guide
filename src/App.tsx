@@ -3,97 +3,219 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import { ThemeProvider } from './context/ThemeContext';
 import { ProgressProvider } from './context/ProgressContext';
 import { CelebrationProvider } from './components/common/CelebrationContext';
 import { AppShell } from './components/layout/AppShell';
 import { Dashboard } from './components/dashboard/Dashboard';
-import { InteractiveLab } from './components/labs/InteractiveLab';
-import { CombinedTransformations } from './components/labs/CombinedTransformations';
-import { DescribeFullyBuilder } from './components/tools/DescribeFullyBuilder';
-import { ObjectVsImageChallenge } from './components/tools/ObjectVsImageChallenge';
-import { QuickRevision } from './components/tools/QuickRevision';
-import { DictionaryPage } from './components/tools/DictionaryPage';
-import { PastPapersPage } from './components/tools/PastPapersPage';
-import { FinalAssessment } from './components/assessment/FinalAssessment';
-import { SettingsPage } from './components/settings/SettingsPage';
-import { ProgressDashboard } from './components/progress/ProgressDashboard';
-import { LessonTemplate } from './components/common/LessonTemplate';
-import { ScaffoldedLessonPage } from './components/lessons/ScaffoldedLessonPage';
-import { TopicPracticePage } from './components/lessons/TopicPracticePage';
 import { InteractiveCoordinateGrid } from './components/math/InteractiveCoordinateGrid';
-import { CongruencySimilarityVisuals } from './components/math/CongruencySimilarityVisuals';
 import { scaffoldedLessons } from './data/scaffoldedLessons';
 import { subtopicsData } from './data/subtopicsData';
+
+const InteractiveLab = lazy(() =>
+  import('./components/labs/InteractiveLab').then(m => ({ default: m.InteractiveLab }))
+);
+const CombinedTransformations = lazy(() =>
+  import('./components/labs/CombinedTransformations').then(m => ({ default: m.CombinedTransformations }))
+);
+const DescribeFullyBuilder = lazy(() =>
+  import('./components/tools/DescribeFullyBuilder').then(m => ({ default: m.DescribeFullyBuilder }))
+);
+const ObjectVsImageChallenge = lazy(() =>
+  import('./components/tools/ObjectVsImageChallenge').then(m => ({ default: m.ObjectVsImageChallenge }))
+);
+const QuickRevision = lazy(() =>
+  import('./components/tools/QuickRevision').then(m => ({ default: m.QuickRevision }))
+);
+const DictionaryPage = lazy(() =>
+  import('./components/tools/DictionaryPage').then(m => ({ default: m.DictionaryPage }))
+);
+const PastPapersPage = lazy(() =>
+  import('./components/tools/PastPapersPage').then(m => ({ default: m.PastPapersPage }))
+);
+const FinalAssessment = lazy(() =>
+  import('./components/assessment/FinalAssessment').then(m => ({ default: m.FinalAssessment }))
+);
+const SettingsPage = lazy(() =>
+  import('./components/settings/SettingsPage').then(m => ({ default: m.SettingsPage }))
+);
+const ProgressDashboard = lazy(() =>
+  import('./components/progress/ProgressDashboard').then(m => ({ default: m.ProgressDashboard }))
+);
+const LessonTemplate = lazy(() =>
+  import('./components/common/LessonTemplate').then(m => ({ default: m.LessonTemplate }))
+);
+const ScaffoldedLessonPage = lazy(() =>
+  import('./components/lessons/ScaffoldedLessonPage').then(m => ({ default: m.ScaffoldedLessonPage }))
+);
+const TopicPracticePage = lazy(() =>
+  import('./components/lessons/TopicPracticePage').then(m => ({ default: m.TopicPracticePage }))
+);
+const CongruencySimilarityVisuals = lazy(() =>
+  import('./components/math/CongruencySimilarityVisuals').then(m => ({ default: m.CongruencySimilarityVisuals }))
+);
+
+const RouteLoadingFallback: React.FC = () => (
+  <div className="max-w-5xl mx-auto py-16 px-4 flex items-center justify-center">
+    <div className="px-5 py-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] text-xs font-bold text-[var(--muted)] shadow-xs">
+      Loading workspace...
+    </div>
+  </div>
+);
 
 export default function App() {
   const [currentPath, setCurrentPath] = useState<string>(() => {
     const hash = window.location.hash.replace('#', '');
     return hash || '/';
   });
+  const currentPathRef = useRef<string>(currentPath);
+  const [lastNonSettingsPath, setLastNonSettingsPath] = useState<string>(() => {
+    const hash = window.location.hash.replace('#', '');
+    return hash && hash !== '/settings' ? hash : '/';
+  });
+
+  const applyRouteChange = useCallback((nextPath: string) => {
+    const prev = currentPathRef.current;
+    if (prev !== '/settings' && nextPath !== prev) {
+      setLastNonSettingsPath(prev);
+    }
+    currentPathRef.current = nextPath;
+    setCurrentPath(nextPath);
+  }, []);
 
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '');
-      setCurrentPath(hash || '/');
+      applyRouteChange(hash || '/');
     };
     window.addEventListener('hashchange', handleHashChange);
     if (!window.location.hash) {
       window.location.hash = '#/';
     }
     return () => window.removeEventListener('hashchange', handleHashChange);
+  }, [applyRouteChange]);
+
+  const closeSettings = useCallback(() => {
+    const target = lastNonSettingsPath || '/';
+    window.location.hash = '#' + target;
+    applyRouteChange(target);
+  }, [applyRouteChange, lastNonSettingsPath]);
+
+  const navigateTo = useCallback((path: string) => {
+    const prev = currentPathRef.current;
+    if (prev === '/settings' && path === '/settings') {
+      closeSettings();
+      return;
+    }
+    window.location.hash = '#' + path;
+    applyRouteChange(path);
+    if (prev !== '/settings' && path !== '/settings') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [applyRouteChange, closeSettings]);
+
+  const isSettingsOpen = currentPath === '/settings';
+  const activePagePath = isSettingsOpen ? lastNonSettingsPath : currentPath;
+
+  // Warm lazy route chunks on idle while online so fast initial load doesn't sacrifice offline PWA coverage
+  useEffect(() => {
+    if (typeof window === 'undefined' || navigator.onLine === false) return;
+    let cancelled = false;
+    const warmChunks = () => {
+      if (cancelled || navigator.onLine === false) return;
+      void Promise.allSettled([
+        import('./components/lessons/ScaffoldedLessonPage'),
+        import('./components/common/LessonTemplate'),
+        import('./components/labs/CombinedTransformations'),
+        import('./components/labs/InteractiveLab'),
+        import('./components/lessons/TopicPracticePage'),
+        import('./components/assessment/FinalAssessment'),
+        import('./components/tools/QuickRevision'),
+        import('./components/tools/DescribeFullyBuilder'),
+        import('./components/tools/ObjectVsImageChallenge'),
+        import('./components/progress/ProgressDashboard'),
+        import('./components/settings/SettingsPage'),
+        import('./components/tools/DictionaryPage'),
+        import('./components/tools/PastPapersPage'),
+        import('./components/math/CongruencySimilarityVisuals'),
+      ]);
+    };
+
+    const ric = (window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
+    const cic = (window as Window & { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback;
+    if (typeof ric === 'function') {
+      const idleId = ric(warmChunks, { timeout: 2500 });
+      return () => {
+        cancelled = true;
+        cic?.(idleId);
+      };
+    }
+    const timer = window.setTimeout(warmChunks, 1800);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
   }, []);
 
-  const navigateTo = (path: string) => {
-    window.location.hash = '#' + path;
-    setCurrentPath(path);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  // Lock background page scroll and allow Escape to close Settings overlay cleanly
+  useEffect(() => {
+    if (!isSettingsOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
 
-  // Render correct page content based on currentPath
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        closeSettings();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isSettingsOpen, closeSettings]);
+
+  // Render underlying page content based on activePagePath so state & scroll stay preserved behind Settings
   const renderPageContent = () => {
-    if (currentPath === '/') {
+    if (activePagePath === '/') {
       return <Dashboard onNavigate={navigateTo} />;
     }
-    if (currentPath === '/progress') {
+    if (activePagePath === '/progress') {
       return <ProgressDashboard onNavigate={navigateTo} view="overview" />;
     }
-    if (currentPath === '/mistakes') {
+    if (activePagePath === '/mistakes') {
       return <ProgressDashboard onNavigate={navigateTo} view="mistakes" />;
     }
-    if (currentPath === '/saved') {
+    if (activePagePath === '/saved') {
       return <ProgressDashboard onNavigate={navigateTo} view="saved" />;
     }
-    if (currentPath === '/lab') {
+    if (activePagePath === '/lab') {
       return <InteractiveLab />;
     }
-    if (currentPath === '/describe-builder' || currentPath === '/identification') {
+    if (activePagePath === '/describe-builder' || activePagePath === '/identification') {
       return <DescribeFullyBuilder />;
     }
-    if (currentPath === '/object-vs-image') {
+    if (activePagePath === '/object-vs-image') {
       return <ObjectVsImageChallenge />;
     }
-    if (currentPath === '/reference') {
+    if (activePagePath === '/reference') {
       return <QuickRevision initialTab="table" />;
     }
-    if (currentPath === '/intro/approach') {
+    if (activePagePath === '/intro/approach') {
       return <QuickRevision initialTab="approach" />;
     }
-    if (currentPath === '/revision') {
+    if (activePagePath === '/revision') {
       return <QuickRevision initialTab="guide" />;
     }
-    if (currentPath === '/dictionary') {
+    if (activePagePath === '/dictionary') {
       return <DictionaryPage />;
     }
-    if (currentPath === '/past-papers') {
+    if (activePagePath === '/past-papers') {
       return <PastPapersPage />;
     }
-    if (currentPath === '/assessment') {
+    if (activePagePath === '/assessment') {
       return <FinalAssessment />;
-    }
-    if (currentPath === '/settings') {
-      return <SettingsPage />;
     }
 
     // Dedicated randomised practice pages
@@ -104,8 +226,8 @@ export default function App() {
       '/enl/practice': 'enlargements',
       '/enlargements/practice': 'enlargements',
     };
-    if (practiceRouteMap[currentPath]) {
-      return <TopicPracticePage topic={practiceRouteMap[currentPath]} onNavigate={navigateTo} />;
+    if (practiceRouteMap[activePagePath]) {
+      return <TopicPracticePage topic={practiceRouteMap[activePagePath]} onNavigate={navigateTo} />;
     }
 
     // Legacy route aliases mapping cleanly onto the condensed curriculum
@@ -140,19 +262,19 @@ export default function App() {
       '/enlargements/negative': '/enl/negative',
       '/enlargements/properties': '/enl/negative',
     };
-    const resolvedPath = legacyRouteMap[currentPath] ?? currentPath;
+    const resolvedPath = legacyRouteMap[activePagePath] ?? activePagePath;
     const scaffolded = scaffoldedLessons[resolvedPath];
     if (scaffolded) {
       return <ScaffoldedLessonPage key={scaffolded.lessonId} lesson={scaffolded} onNavigate={navigateTo} />;
     }
 
     // 6. Combined Transformations
-    if (currentPath === '/combinations') {
+    if (activePagePath === '/combinations') {
       return <CombinedTransformations />;
     }
 
     // Check dictionary of structured CSEC subtopic lessons
-    const subtopic = subtopicsData[currentPath];
+    const subtopic = subtopicsData[activePagePath];
     if (subtopic) {
       return (
         <LessonTemplate
@@ -197,7 +319,7 @@ export default function App() {
     // General fallback for any other subtopic route
     return (
       <LessonTemplate
-        lessonId={currentPath.replace(/\//g, '_')}
+        lessonId={activePagePath.replace(/\//g, '_')}
         title="CSEC Maths Practice"
         subtitle="Learn this topic with examples and a coordinate grid."
         whatYouWillLearn={[
@@ -240,9 +362,26 @@ export default function App() {
     <ThemeProvider>
       <ProgressProvider>
         <CelebrationProvider>
-          <AppShell currentPath={currentPath} onNavigate={navigateTo}>
-            {renderPageContent()}
+          <AppShell currentPath={activePagePath} onNavigate={navigateTo}>
+            <Suspense fallback={<RouteLoadingFallback />}>
+              {renderPageContent()}
+            </Suspense>
           </AppShell>
+
+          {isSettingsOpen && (
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Settings"
+              className="fixed inset-0 z-50 overflow-y-auto bg-[var(--background)]/95 backdrop-blur-xs animate-fadeIn"
+            >
+              <div className="min-h-full py-6 px-3 sm:px-6 lg:px-8">
+                <Suspense fallback={<RouteLoadingFallback />}>
+                  <SettingsPage onBack={closeSettings} />
+                </Suspense>
+              </div>
+            </div>
+          )}
         </CelebrationProvider>
       </ProgressProvider>
     </ThemeProvider>

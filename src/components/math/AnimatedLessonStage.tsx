@@ -27,6 +27,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { MathText } from './MathText';
 import { RichMathText } from './RichMathText';
 import { isSpeechSupported, speakText, stopSpeech } from '../../utils/speech';
+import { SpeechSpeedPill } from '../common/MathSpeechControls';
 
 export type MirrorLineSpec =
   | { kind: 'x-axis'; label?: string }
@@ -233,7 +234,13 @@ export const AnimatedLessonStage: React.FC<AnimatedLessonStageProps> = ({
     }
     setAnimProgress(0);
     const startTime = performance.now();
-    const duration = 1150;
+    const activePhase = config.steps[stepIndex]?.phase ?? '';
+    const duration =
+      activePhase === 'count-others'
+        ? 2100
+        : activePhase === 'count-a' || activePhase === 'connect'
+        ? 1550
+        : 1150;
 
     const tick = (now: number) => {
       const p = clamp01((now - startTime) / duration);
@@ -246,7 +253,7 @@ export const AnimatedLessonStage: React.FC<AnimatedLessonStageProps> = ({
     };
     rafRef.current = requestAnimationFrame(tick);
     return () => stopAnimation();
-  }, [stepIndex, config.id, stopAnimation]);
+  }, [stepIndex, config.id, config.steps, stopAnimation]);
 
   // Advance / speak loop starting from ANY current step
   const playStep = useCallback(
@@ -301,7 +308,7 @@ export const AnimatedLessonStage: React.FC<AnimatedLessonStageProps> = ({
         timerRef.current = window.setTimeout(advanceAfterStep, 3600);
       }
     },
-    [clearScheduledAdvance, config.steps, speechAvailable, stopAll]
+    [clearScheduledAdvance, config.id, config.steps, speechAvailable, stopAll]
   );
 
   const handleTogglePlay = () => {
@@ -986,27 +993,15 @@ export const AnimatedLessonStage: React.FC<AnimatedLessonStageProps> = ({
       );
     }
 
-    // 5. Counting Squares Between Two Points
+    // 5. Counting Squares Between Two Points (no vector arrow drawn)
     if (config.mode === 'grid-count' && config.targetPoint && config.endPoint) {
       const a = config.targetPoint;
       const b = config.endPoint;
       const showH = phase === 'count-x' || phase === 'count-y' || phase === 'vector';
       const showV = phase === 'count-y' || phase === 'vector';
-      const showArrow = phase === 'vector';
       return (
         <>
           {showH && renderJumpArcs(a, b, phase === 'count-x' ? eased : 1, phase === 'count-y' ? eased : showV ? 1 : 0)}
-          {showArrow && (
-            <line
-              x1={toX(a.x)}
-              y1={toY(a.y)}
-              x2={toX(a.x + (b.x - a.x) * eased)}
-              y2={toY(a.y + (b.y - a.y) * eased)}
-              stroke="#8b5cf6"
-              strokeWidth={3.2}
-              markerEnd={`url(#arrow-v-${uid})`}
-            />
-          )}
           <circle cx={toX(a.x)} cy={toY(a.y)} r={6.5} fill="#10b981" stroke="var(--surface)" strokeWidth={2} />
           <text x={toX(a.x) + (a.x > b.x ? 10 : -10)} y={toY(a.y) + 18} textAnchor={a.x > b.x ? 'start' : 'end'} paintOrder="stroke" stroke="var(--surface)" strokeWidth={4} fill="#059669" className="text-xs font-black">
             {config.targetLabel ?? `A(${a.x}, ${a.y})`}
@@ -1019,9 +1014,198 @@ export const AnimatedLessonStage: React.FC<AnimatedLessonStageProps> = ({
       );
     }
 
-    // 6. TRANSLATION (slide + fading dotted trace + jump arcs + vector arrow)
+    // 6. TRANSLATION (point-by-point count & plot OR find-vector/reverse/describe — never draws a vector arrow)
     if (config.mode === 'translation' && config.vector && objectPoly.length) {
       const [vx, vy] = config.vector;
+      const isPointByPoint = config.steps.some(s => s.phase === 'connect');
+
+      if (isPointByPoint) {
+        const imagePoly = computedImagePoly;
+        const pA = objectPoly[0];
+        const pAEnd = imagePoly[0];
+        const pB = objectPoly[1];
+        const pBEnd = imagePoly[1];
+        const pC = objectPoly[2];
+        const pCEnd = imagePoly[2];
+
+        const renderPlottedImageVertex = (pt: Point | undefined, label: string, visible: boolean) => {
+          if (!pt || !visible) return null;
+          const centroid = polygonCentroid(imagePoly);
+          const dx = pt.x >= centroid.x ? 9 : -9;
+          const dy = pt.y >= centroid.y ? -9 : 14;
+          const anchor = dx >= 0 ? 'start' : 'end';
+          return (
+            <g key={`img-pt-${label}`}>
+              <circle cx={toX(pt.x)} cy={toY(pt.y)} r={8.5} fill="rgba(244,63,94,0.22)" />
+              <circle cx={toX(pt.x)} cy={toY(pt.y)} r={5.2} fill="#f43f5e" stroke="var(--surface)" strokeWidth={2} />
+              <text
+                x={toX(pt.x) + dx}
+                y={toY(pt.y) + dy}
+                textAnchor={anchor}
+                paintOrder="stroke"
+                stroke="var(--surface)"
+                strokeWidth={3.5}
+                fill="#f43f5e"
+                className="text-[11px] font-black select-none"
+              >
+                {label}({round(pt.x, 1)}, {round(pt.y, 1)})
+              </text>
+            </g>
+          );
+        };
+
+        const hText = vx > 0 ? `+${vx} right` : vx < 0 ? `${vx} left` : '0 across';
+        const vText = vy > 0 ? `+${vy} up` : vy < 0 ? `${vy} down` : '0 up/down';
+
+        // Phase: count-a (jump across then up from A to A', then plot A')
+        const aHorizP = phase === 'count-a' ? clamp01(eased / 0.52) : 0;
+        const aVertP = phase === 'count-a' ? clamp01((eased - 0.48) / 0.44) : 0;
+        const showDotA =
+          (phase === 'count-a' && aVertP > 0.85) ||
+          phase === 'count-others' ||
+          phase === 'connect';
+
+        // Phase: count-others (jump B -> B' first half, then C -> C' second half)
+        const bHorizP = phase === 'count-others' ? clamp01(eased / 0.25) : 0;
+        const bVertP = phase === 'count-others' ? clamp01((eased - 0.23) / 0.23) : 0;
+        const showDotB =
+          (phase === 'count-others' && eased >= 0.44) || phase === 'connect';
+
+        const cHorizP = phase === 'count-others' ? clamp01((eased - 0.5) / 0.25) : 0;
+        const cVertP = phase === 'count-others' ? clamp01((eased - 0.73) / 0.23) : 0;
+        const showDotC =
+          (phase === 'count-others' && eased >= 0.92) || phase === 'connect';
+
+        // Moving dot tracker for count-a
+        const trackerPos =
+          phase === 'count-a'
+            ? {
+                x: pA.x + (pAEnd.x - pA.x) * aHorizP,
+                y: pA.y + (pAEnd.y - pA.y) * aVertP,
+              }
+            : null;
+
+        const fillOpacity = phase === 'connect' ? clamp01((eased - 0.62) / 0.35) : 0;
+
+        return (
+          <>
+            {/* Object T */}
+            {renderPolygonGroup(objectPoly, {
+              stroke: '#10b981',
+              fill: 'rgba(16,185,129,0.2)',
+              shapeLabel: objShapeLabel,
+              shapeLabelColor: 'fill-emerald-700 dark:fill-emerald-300',
+              vertexLabels: objLabels,
+              showCoords: phase === 'start' || phase === 'analyze',
+            })}
+
+            {/* Vector breakdown label during Analyse phase (no vector arrow) */}
+            {phase === 'analyze' && (
+              <g opacity={eased}>
+                <circle
+                  cx={toX(pA.x)}
+                  cy={toY(pA.y)}
+                  r={11 + 3 * Math.sin(eased * Math.PI)}
+                  fill="rgba(14,165,233,0.18)"
+                  stroke="#0ea5e9"
+                  strokeWidth={2}
+                />
+                <rect
+                  x={padding + 10}
+                  y={padding + 10}
+                  width={176}
+                  height={44}
+                  rx={10}
+                  fill="var(--surface)"
+                  stroke="var(--primary)"
+                  strokeWidth={1.6}
+                  opacity={0.96}
+                />
+                <text x={padding + 20} y={padding + 28} fill="var(--primary)" className="text-[11px] font-black select-none">
+                  Vector move: {hText}, {vText}
+                </text>
+                <text x={padding + 20} y={padding + 44} fill="var(--muted)" className="text-[10px] font-bold select-none">
+                  Start counting from {objLabels[0]}({pA.x}, {pA.y})
+                </text>
+              </g>
+            )}
+
+            {/* Jump arcs for A -> A' */}
+            {phase === 'count-a' && pA && pAEnd && renderJumpArcs(pA, pAEnd, aHorizP, aVertP)}
+            {trackerPos && aVertP <= 0.85 && (
+              <circle
+                cx={toX(trackerPos.x)}
+                cy={toY(trackerPos.y)}
+                r={5.5}
+                fill="#0ea5e9"
+                stroke="var(--surface)"
+                strokeWidth={2}
+              />
+            )}
+
+            {/* Jump arcs for B -> B' and C -> C' */}
+            {phase === 'count-others' && pB && pBEnd && (
+              <g opacity={eased >= 0.5 ? 0.35 : 1}>
+                {renderJumpArcs(pB, pBEnd, bHorizP, bVertP)}
+              </g>
+            )}
+            {phase === 'count-others' && eased >= 0.48 && pC && pCEnd && (
+              <g>{renderJumpArcs(pC, pCEnd, cHorizP, cVertP)}</g>
+            )}
+
+            {/* Connect-the-dots fill & edges in phase === 'connect' */}
+            {phase === 'connect' && fillOpacity > 0.02 && (
+              <polygon
+                points={imagePoly.map(p => `${toX(p.x)},${toY(p.y)}`).join(' ')}
+                fill="rgba(244,63,94,0.2)"
+                stroke="none"
+                opacity={fillOpacity}
+              />
+            )}
+            {phase === 'connect' &&
+              imagePoly.map((p, i) => {
+                const next = imagePoly[(i + 1) % imagePoly.length];
+                const edgeFrac = clamp01((eased / 0.72) * imagePoly.length - i);
+                if (edgeFrac <= 0) return null;
+                return (
+                  <line
+                    key={`conn-edge-${i}`}
+                    x1={toX(p.x)}
+                    y1={toY(p.y)}
+                    x2={toX(p.x + (next.x - p.x) * edgeFrac)}
+                    y2={toY(p.y + (next.y - p.y) * edgeFrac)}
+                    stroke="#f43f5e"
+                    strokeWidth={2.6}
+                    strokeLinecap="round"
+                  />
+                );
+              })}
+
+            {/* Plotted Image Points A', B', C' */}
+            {renderPlottedImageVertex(pAEnd, imgLabels[0] ?? "A'", showDotA)}
+            {renderPlottedImageVertex(pBEnd, imgLabels[1] ?? "B'", showDotB)}
+            {renderPlottedImageVertex(pCEnd, imgLabels[2] ?? "C'", showDotC)}
+
+            {/* Image Shape Label T' */}
+            {phase === 'connect' && fillOpacity > 0.2 && (
+              <text
+                x={toX(polygonCentroid(imagePoly).x)}
+                y={toY(polygonCentroid(imagePoly).y)}
+                textAnchor="middle"
+                dominantBaseline="middle"
+                paintOrder="stroke"
+                stroke="var(--surface)"
+                strokeWidth={4}
+                opacity={fillOpacity}
+                className="text-sm font-black select-none fill-rose-700 dark:fill-rose-300"
+              >
+                {imgShapeLabel}
+              </text>
+            )}
+          </>
+        );
+      }
+
       const isReverse = config.reverseMode;
       const startPoly = isReverse ? computedImagePoly : objectPoly;
       const finishPoly = isReverse ? objectPoly : computedImagePoly;
@@ -1044,7 +1228,6 @@ export const AnimatedLessonStage: React.FC<AnimatedLessonStageProps> = ({
       const showJumps = phase === 'count-x' || phase === 'count-y' || phase === 'vector';
       const horizP = phase === 'count-x' ? eased : showJumps ? 1 : 0;
       const vertP = phase === 'count-y' ? eased : phase === 'vector' ? 1 : 0;
-      const showVectorArrow = phase === 'vector' || phase === 'describe';
 
       return (
         <>
@@ -1090,21 +1273,6 @@ export const AnimatedLessonStage: React.FC<AnimatedLessonStageProps> = ({
               vertexLabels: isReverse ? objLabels : imgLabels,
               showCoords: phase === 'vector' || phase === 'describe',
             })}
-
-          {/* Resultant vector arrow drawn once counting finishes */}
-          {showVectorArrow && (
-            <g>
-              <line
-                x1={toX(pA.x)}
-                y1={toY(pA.y)}
-                x2={toX(pA.x + activeVec[0] * (phase === 'vector' ? eased : 1))}
-                y2={toY(pA.y + activeVec[1] * (phase === 'vector' ? eased : 1))}
-                stroke="#8b5cf6"
-                strokeWidth={3.6}
-                markerEnd={`url(#arrow-v-${uid})`}
-              />
-            </g>
-          )}
         </>
       );
     }
@@ -1552,9 +1720,6 @@ export const AnimatedLessonStage: React.FC<AnimatedLessonStageProps> = ({
                 <clipPath id={`stage-clip-${uid}`}>
                   <rect x={padding} y={padding} width={innerW} height={innerH} />
                 </clipPath>
-                <marker id={`arrow-v-${uid}`} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#8b5cf6" />
-                </marker>
                 <marker id={`arrow-arc-${uid}`} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
                   <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" />
                 </marker>
@@ -1746,9 +1911,12 @@ export const AnimatedLessonStage: React.FC<AnimatedLessonStageProps> = ({
               </div>
             </div>
 
-            <div className="text-center text-[11px] font-bold text-[var(--muted)]">
-              Step {stepIndex + 1} of {config.steps.length}
-              {isPlaying && voiceEnabled && speechAvailable ? ' • Playing with voiceover' : ''}
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-[11px] font-bold text-[var(--muted)]">
+              <span>
+                Step {stepIndex + 1} of {config.steps.length}
+                {isPlaying && voiceEnabled && speechAvailable ? ' • Playing with voiceover' : ''}
+              </span>
+              <SpeechSpeedPill compact />
             </div>
           </div>
         </div>

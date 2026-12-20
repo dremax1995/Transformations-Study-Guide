@@ -33,8 +33,10 @@ export function getVoicePreferences(): VoicePreferences {
 }
 
 export function saveVoicePreferences(prefs: VoicePreferences): void {
+  const current = getMathSpeechPreferences();
   const next: MathSpeechPreferences = {
     voice: (prefs.gender === 'auto' ? 'system' : prefs.gender) as VoiceChoice,
+    speed: current.speed,
   };
   saveMathSpeechPreferences(next);
   updateMathSpeechPreferences(next);
@@ -81,7 +83,7 @@ export function speakText(
   void playMathSpeech(callbacks?.clipId ?? `direct-${Date.now()}`, rawText, {
     onEnd: callbacks?.onEnd,
     onError: callbacks?.onError,
-    prefsOverride: { voice },
+    prefsOverride: { voice, speed: current.speed },
   });
   return true;
 }

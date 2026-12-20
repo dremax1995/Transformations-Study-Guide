@@ -26,7 +26,7 @@
  *    Removing one voice pack NEVER affects the other or essential app files.
  */
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   applyPronunciationDictionary,
   CUSTOM_PRONUNCIATION_RULES,
@@ -57,8 +57,19 @@ export type PreGeneratedVoice = 'female' | 'male';
 export type PlaybackStatus = 'idle' | 'loading' | 'playing' | 'paused';
 export type PackStatus = 'not-downloaded' | 'downloading' | 'verified' | 'error';
 
+export const SPEECH_SPEED_OPTIONS = [0.5, 0.75, 1, 1.25, 1.5, 2] as const;
+export type SpeechSpeed = (typeof SPEECH_SPEED_OPTIONS)[number];
+
 export interface MathSpeechPreferences {
   voice: VoiceChoice;
+  speed: SpeechSpeed;
+}
+
+export function normalizeSpeechSpeed(raw: unknown): SpeechSpeed {
+  const num = typeof raw === 'number' ? raw : Number(raw);
+  return (SPEECH_SPEED_OPTIONS as readonly number[]).includes(num)
+    ? (num as SpeechSpeed)
+    : 1;
 }
 
 export interface AudioManifestFile {
@@ -164,6 +175,7 @@ export function formatBytes(bytes: number): string {
 
 const DEFAULT_PREFS: MathSpeechPreferences = {
   voice: 'system',
+  speed: 1,
 };
 
 function makeInitialPackState(): VoicePackState {
@@ -181,7 +193,7 @@ function makeInitialPackState(): VoicePackState {
 }
 
 // =============================================================================
-// 1. Preferences (localStorage — strictly VoiceChoice only, NO speed/style)
+// 1. Preferences (localStorage — VoiceChoice & playback speed multiplier)
 // =============================================================================
 
 export function getMathSpeechPreferences(): MathSpeechPreferences {
@@ -200,7 +212,8 @@ export function getMathSpeechPreferences(): MathSpeechPreferences {
     } else if (parsed.gender === 'auto') {
       voice = 'system';
     }
-    return { voice };
+    const speed = normalizeSpeechSpeed(parsed.speed);
+    return { voice, speed };
   } catch {
     return DEFAULT_PREFS;
   }
@@ -209,7 +222,13 @@ export function getMathSpeechPreferences(): MathSpeechPreferences {
 export function saveMathSpeechPreferences(prefs: MathSpeechPreferences): void {
   try {
     if (typeof window !== 'undefined') {
-      localStorage.setItem(VOICE_PREFS_KEY, JSON.stringify({ voice: prefs.voice }));
+      localStorage.setItem(
+        VOICE_PREFS_KEY,
+        JSON.stringify({
+          voice: prefs.voice,
+          speed: normalizeSpeechSpeed(prefs.speed),
+        })
+      );
     }
   } catch {
     // Ignore storage restrictions
@@ -329,9 +348,30 @@ export async function verifyPackCache(
       ) {
         return { verified: false, verifiedAt: null };
       }
-      for (const file of voiceInfo.files) {
-        const hit = await cache.match(getClipUrl(voice, file.path));
-        if (!hit) {
+      const cacheWithKeys = cache as Cache & { keys?: () => Promise<readonly Request[]> };
+      if (typeof cacheWithKeys.keys === 'function' && typeof window !== 'undefined') {
+        const cachedReqs = await cacheWithKeys.keys();
+        const baseHref = window.location.href;
+        const cachedUrlSet = new Set(
+          cachedReqs.map(req => {
+            try {
+              return new URL(req.url, baseHref).href;
+            } catch {
+              return req.url;
+            }
+          })
+        );
+        for (const file of voiceInfo.files) {
+          const expectedUrl = new URL(getClipUrl(voice, file.path), baseHref).href;
+          if (!cachedUrlSet.has(expectedUrl)) {
+            return { verified: false, verifiedAt: null };
+          }
+        }
+      } else {
+        const hits = await Promise.all(
+          voiceInfo.files.map(file => cache.match(getClipUrl(voice, file.path)))
+        );
+        if (hits.some(hit => !hit)) {
           return { verified: false, verifiedAt: null };
         }
       }
@@ -703,8 +743,17 @@ export function stopAllMathSpeech(): void {
 export function updateMathSpeechPreferences(
   next: Partial<MathSpeechPreferences>
 ): MathSpeechPreferences {
-  prefsState = { voice: next.voice ?? prefsState.voice };
+  const nextVoice = next.voice ?? prefsState.voice;
+  const nextSpeed = next.speed !== undefined ? normalizeSpeechSpeed(next.speed) : prefsState.speed;
+  prefsState = { voice: nextVoice, speed: nextSpeed };
   saveMathSpeechPreferences(prefsState);
+  if (activeAudioEl) {
+    try {
+      activeAudioEl.playbackRate = nextSpeed;
+    } catch {
+      // Ignore browser playbackRate quirks
+    }
+  }
   errorMessage = null;
   noticeMessage = null;
   notifySubscribers();
@@ -720,6 +769,7 @@ export function clearMathSpeechNotice(): void {
 function playViaSystemVoice(
   spokenText: string,
   runToken: number,
+  speed: SpeechSpeed,
   onEnd?: () => void,
   onError?: () => void
 ): boolean {
@@ -742,12 +792,13 @@ function playViaSystemVoice(
     } else {
       utterance.lang = 'en-US';
     }
-    utterance.rate = OPTIMAL_SYSTEM_RATE;
+    const clampedRate = Math.min(2, Math.max(0.5, Math.round(OPTIMAL_SYSTEM_RATE * speed * 100) / 100));
+    utterance.rate = clampedRate;
     utterance.pitch = 1.0;
 
     // Estimate simple duration so progress indicator still advances cleanly for System Default
     const estWords = spokenText.split(/\s+/).filter(Boolean).length;
-    const estDuration = Math.max(2, estWords / 2.4);
+    const estDuration = Math.max(1.2, estWords / (2.4 * speed));
     playbackDuration = estDuration;
     playbackCurrentTime = 0;
     playbackProgress = 0;
@@ -799,6 +850,7 @@ function playAudioSource(
   src: string,
   expectedDuration: number,
   runToken: number,
+  speed: SpeechSpeed,
   onEnd?: () => void,
   onError?: (errMsg: string) => void
 ): boolean {
@@ -810,6 +862,7 @@ function playAudioSource(
   cleanupAudioElement();
   const audio = new Audio();
   audio.preload = 'auto';
+  audio.playbackRate = speed;
   activeAudioEl = audio;
   activeOnEnd = onEnd;
   playbackDuration = expectedDuration || 0;
@@ -818,6 +871,7 @@ function playAudioSource(
 
   audio.onloadedmetadata = () => {
     if (runToken !== activeRunToken) return;
+    audio.playbackRate = prefsState.speed;
     if (Number.isFinite(audio.duration) && audio.duration > 0) {
       playbackDuration = audio.duration;
       notifySubscribers();
@@ -855,6 +909,7 @@ function playAudioSource(
     .play()
     .then(() => {
       if (runToken !== activeRunToken) return;
+      audio.playbackRate = prefsState.speed;
       playbackStatus = 'playing';
       notifySubscribers();
     })
@@ -936,7 +991,13 @@ export async function playMathSpeech(
 ): Promise<boolean> {
   stopAllMathSpeech();
   const runToken = ++activeRunToken;
-  const prefs = options?.prefsOverride ?? prefsState;
+  const rawPrefs = options?.prefsOverride;
+  const prefs: MathSpeechPreferences = rawPrefs
+    ? {
+        voice: rawPrefs.voice ?? prefsState.voice,
+        speed: normalizeSpeechSpeed(rawPrefs.speed ?? prefsState.speed),
+      }
+    : prefsState;
 
   activeClipId = clipId;
   lastClipId = clipId;
@@ -953,7 +1014,7 @@ export async function playMathSpeech(
   if (prefs.voice === 'system') {
     const normalized = await normalizeMathToSpeech(rawText, OPTIMAL_MATH_STYLE);
     if (runToken !== activeRunToken) return false;
-    return playViaSystemVoice(normalized, runToken, options?.onEnd, options?.onError);
+    return playViaSystemVoice(normalized, runToken, prefs.speed, options?.onEnd, options?.onError);
   }
 
   // Pre-generated Female / Male voice
@@ -971,7 +1032,7 @@ export async function playMathSpeech(
       if (runToken !== activeRunToken) return false;
       noticeMessage = resolved.message;
       notifySubscribers();
-      return playViaSystemVoice(normalized, runToken, options?.onEnd, options?.onError);
+      return playViaSystemVoice(normalized, runToken, prefs.speed, options?.onEnd, options?.onError);
     }
 
     activeClipId = null;
@@ -987,7 +1048,7 @@ export async function playMathSpeech(
     activeObjectUrl = resolved.objectUrl;
   }
 
-  return playAudioSource(resolved.url, resolved.durationSec, runToken, options?.onEnd, () => {
+  return playAudioSource(resolved.url, resolved.durationSec, runToken, prefs.speed, options?.onEnd, () => {
     options?.onError?.();
   });
 }
@@ -1058,12 +1119,61 @@ export function subscribeMathSpeech(fn: Subscriber): () => void {
   };
 }
 
-export function useMathSpeechPlayer(resetKey?: string) {
+export function useMathSpeechPlayer(resetKey?: string, watchClipId?: string) {
   const [snapshot, setSnapshot] = useState<MathSpeechSnapshot>(() => getSnapshot());
+  const prevWatchedRef = useRef<{
+    activeClipId: string | null;
+    voice: VoiceChoice;
+    speed: SpeechSpeed;
+    manifestLoaded: boolean;
+    femaleStatus: PackStatus;
+    maleStatus: PackStatus;
+    femaleProgress: number;
+    maleProgress: number;
+  }>({
+    activeClipId: snapshot.activeClipId,
+    voice: snapshot.prefs.voice,
+    speed: snapshot.prefs.speed,
+    manifestLoaded: snapshot.manifestLoaded,
+    femaleStatus: snapshot.packStates.female.status,
+    maleStatus: snapshot.packStates.male.status,
+    femaleProgress: snapshot.packStates.female.progress,
+    maleProgress: snapshot.packStates.male.progress,
+  });
 
   useEffect(() => {
-    return subscribeMathSpeech(setSnapshot);
-  }, []);
+    return subscribeMathSpeech(next => {
+      if (watchClipId !== undefined) {
+        const prev = prevWatchedRef.current;
+        const wasActive = prev.activeClipId === watchClipId;
+        const isActive = next.activeClipId === watchClipId;
+        const metaChanged =
+          prev.voice !== next.prefs.voice ||
+          prev.speed !== next.prefs.speed ||
+          prev.manifestLoaded !== next.manifestLoaded ||
+          prev.femaleStatus !== next.packStates.female.status ||
+          prev.maleStatus !== next.packStates.male.status ||
+          prev.femaleProgress !== next.packStates.female.progress ||
+          prev.maleProgress !== next.packStates.male.progress;
+
+        prevWatchedRef.current = {
+          activeClipId: next.activeClipId,
+          voice: next.prefs.voice,
+          speed: next.prefs.speed,
+          manifestLoaded: next.manifestLoaded,
+          femaleStatus: next.packStates.female.status,
+          maleStatus: next.packStates.male.status,
+          femaleProgress: next.packStates.female.progress,
+          maleProgress: next.packStates.male.progress,
+        };
+
+        if (!wasActive && !isActive && !metaChanged) {
+          return;
+        }
+      }
+      setSnapshot(next);
+    });
+  }, [watchClipId]);
 
   useEffect(() => {
     if (resetKey !== undefined) {

@@ -100,7 +100,6 @@ function generateQuestion(topic: PracticeTopic): PracticeQuestion {
         options,
         correctIndex,
         explanation: `Add the vector to the object: $x' = ${ax} + (${vx}) = ${target.x}$ and $y' = ${ay} + (${vy}) = ${target.y}$, giving $A'(${target.x}, ${target.y})$.`,
-        grid: { objectPolygon: tri, imagePolygon: imgTri, objectLabel: 'T', imageLabel: "T'", vector: [vx, vy], showConstructionRays: true },
       };
     }
 
@@ -135,7 +134,6 @@ function generateQuestion(topic: PracticeTopic): PracticeQuestion {
         options,
         correctIndex,
         explanation: `Subtract the vector from the image: $x = ${ix} - (${vx}) = ${ax}$ and $y = ${iy} - (${vy}) = ${ay}$, so $A(${ax}, ${ay})$.`,
-        grid: { objectPolygon: tri, imagePolygon: imgTri, objectLabel: 'T', imageLabel: "T'", vector: [vx, vy], showConstructionRays: true },
       };
     }
 
@@ -205,7 +203,6 @@ function generateQuestion(topic: PracticeTopic): PracticeQuestion {
       options,
       correctIndex,
       explanation: `Reflecting $P(${p.x}, ${p.y})$ across ${chosen.label} keeps equal perpendicular distance on the opposite side, landing at $P'(${imgP.x}, ${imgP.y})$.`,
-      grid: { objectPolygon: tri, imagePolygon: imgTri, objectLabel: 'T', imageLabel: "T'", mirrorLine: chosen.mirror, showConstructionRays: true },
     };
   }
 
@@ -251,7 +248,6 @@ function generateQuestion(topic: PracticeTopic): PracticeQuestion {
       options,
       correctIndex,
       explanation: `Apply the origin rotation rule ${chosen.rule}: $A(${p.x}, ${p.y}) \\to A'(${imgP.x}, ${imgP.y})$.`,
-      grid: { objectPolygon: tri, imagePolygon: imgTri, objectLabel: 'T', imageLabel: "T'", centrePoint: { x: 0, y: 0 }, centreLabel: 'Centre (0, 0)', showConstructionRays: false },
     };
   }
 
@@ -283,7 +279,6 @@ function generateQuestion(topic: PracticeTopic): PracticeQuestion {
       options,
       correctIndex,
       explanation: `Area scales by $k^2 = (${k === 0.5 ? '\\frac{1}{2}' : k})^2 = ${round(k * k, 2)}$. So image area $= ${baseArea} \\times ${round(k * k, 2)} = ${ansArea}\\text{ cm}^2$.`,
-      grid: { objectPolygon: tri, imagePolygon: imgTri, objectLabel: 'T', imageLabel: "T'", centrePoint: { x: 0, y: 0 }, centreLabel: 'Centre (0, 0)', showConstructionRays: true },
     };
   }
 
@@ -318,7 +313,6 @@ function generateQuestion(topic: PracticeTopic): PracticeQuestion {
     options,
     correctIndex,
     explanation: `Multiply both coordinates by $k$: $B' = (${k === 0.5 ? '\\frac{1}{2}' : k} \\times ${p.x},\\; ${k === 0.5 ? '\\frac{1}{2}' : k} \\times ${p.y}) = (${q.x}, ${q.y})$.`,
-    grid: { objectPolygon: tri, imagePolygon: imgTri, objectLabel: 'T', imageLabel: "T'", centrePoint: { x: 0, y: 0 }, centreLabel: 'Centre (0, 0)', showConstructionRays: true },
   };
 }
 
@@ -419,8 +413,8 @@ export const TopicPracticePage: React.FC<TopicPracticePageProps> = ({ topic, onN
         </div>
       </header>
 
-      <div className="grid lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-6 p-6 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs space-y-5">
+      <div className={question.grid ? 'grid lg:grid-cols-12 gap-6 items-start' : 'max-w-2xl mx-auto'}>
+        <div className={`${question.grid ? 'lg:col-span-6 ' : ''}p-6 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs space-y-5`}>
           <div className="flex items-center justify-between gap-2">
             <span className="px-3 py-1 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300 text-xs font-black">
               {question.tag}
@@ -519,42 +513,29 @@ export const TopicPracticePage: React.FC<TopicPracticePageProps> = ({ topic, onN
           </div>
         </div>
 
-        <div className="lg:col-span-6 p-6 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs space-y-3">
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-black text-[var(--text)]">Visual Reference Grid</h2>
-            <span className="text-xs font-bold text-[var(--muted)]">
-              {submitted ? 'Solution shown' : 'Shown after checking'}
-            </span>
+        {question.grid && (
+          <div className="lg:col-span-6 p-6 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xs space-y-3">
+            <div className="flex items-center justify-between">
+              <h2 className="text-sm font-black text-[var(--text)]">Visual Reference Grid</h2>
+              <span className="text-xs font-bold text-[var(--muted)]">
+                {submitted ? 'Solution guides shown' : 'Read shapes from grid'}
+              </span>
+            </div>
+            <InteractiveCoordinateGrid
+              objectPolygon={question.grid.objectPolygon}
+              imagePolygon={question.grid.imagePolygon}
+              objectLabel={question.grid.objectLabel}
+              imageLabel={question.grid.imageLabel}
+              vector={submitted ? question.grid.vector : undefined}
+              mirrorLine={submitted ? question.grid.mirrorLine : undefined}
+              centrePoint={submitted ? question.grid.centrePoint : undefined}
+              centreLabel={question.grid.centreLabel}
+              showConstructionRays={submitted ? question.grid.showConstructionRays : false}
+              width={420}
+              height={420}
+            />
           </div>
-          {question.grid && (() => {
-            const isWorkBackwards = question.tag === 'Work Backwards';
-            const showImageBeforeSubmit =
-              isWorkBackwards ||
-              question.tag.includes('Describe') ||
-              question.tag.includes('Mirror') ||
-              question.tag.includes('Vector') ||
-              question.tag.includes('Identify');
-            const objectPoly =
-              !submitted && isWorkBackwards ? [] : question.grid.objectPolygon;
-            const imagePoly =
-              submitted || showImageBeforeSubmit ? question.grid.imagePolygon : undefined;
-            return (
-              <InteractiveCoordinateGrid
-                objectPolygon={objectPoly}
-                imagePolygon={imagePoly}
-                objectLabel={question.grid.objectLabel}
-                imageLabel={question.grid.imageLabel}
-                vector={submitted ? question.grid.vector : undefined}
-                mirrorLine={submitted ? question.grid.mirrorLine : undefined}
-                centrePoint={submitted ? question.grid.centrePoint : undefined}
-                centreLabel={question.grid.centreLabel}
-                showConstructionRays={submitted ? question.grid.showConstructionRays : false}
-                width={420}
-                height={420}
-              />
-            );
-          })()}
-        </div>
+        )}
       </div>
 
       <footer className="p-5 rounded-3xl bg-[var(--surface)] border border-[var(--border)] flex items-center justify-between gap-3">

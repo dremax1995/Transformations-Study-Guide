@@ -83,4 +83,42 @@ describe('Lesson, Math Formatting, Speech, and Progress Regression Tests', () =>
     expect(screen.queryByText(/App request checklist/i)).toBeNull();
     expect(screen.getByText(/Lesson Checklist/i)).toBeInTheDocument();
   });
+
+  it('steps narration speed up and down across 0.5x to 2x via SpeechSpeedPill', async () => {
+    const { SpeechSpeedPill } = await import('./MathSpeechControls');
+    const { updateMathSpeechPreferences } = await import('../../services/mathSpeechService');
+    updateMathSpeechPreferences({ speed: 1 });
+
+    const { unmount } = render(<SpeechSpeedPill />);
+    expect(screen.getByText('1x')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Increase narration speed/i }));
+    expect(screen.getByText('1.25x')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Decrease narration speed/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Decrease narration speed/i }));
+    expect(screen.getByText('0.75x')).toBeInTheDocument();
+
+    unmount();
+    updateMathSpeechPreferences({ speed: 1 });
+  });
+
+  it('renders CombinedTransformations step badges with KaTeX math separated from prose and animates without stalling', async () => {
+    const { ThemeProvider } = await import('../../context/ThemeContext');
+    const { CombinedTransformations } = await import('../labs/CombinedTransformations');
+
+    const { container } = render(
+      <ThemeProvider>
+        <CombinedTransformations />
+      </ThemeProvider>
+    );
+
+    const row = screen.getByLabelText('Transformations taking place');
+    expect(row.textContent).toContain('Translation by');
+    expect(row.textContent).toContain('Reflection in the');
+    // Plain English words should stay outside .katex math spans
+    const katexTexts = Array.from(row.querySelectorAll('.katex')).map(el => el.textContent);
+    expect(katexTexts.every(t => !t?.includes('Translationby'))).toBe(true);
+    expect(katexTexts.every(t => !t?.includes('Reflectionin'))).toBe(true);
+  });
 });

@@ -320,18 +320,14 @@ export const FinalAssessment: React.FC = () => {
               )}
             </div>
 
-            {/* Optional diagram / interactive plotting grid */}
-            {(currentQ.objectPolygon || currentQ.format === 'plot-point') && (
+            {/* Optional interactive plotting grid */}
+            {currentQ.format === 'plot-point' && (
               <div className="flex flex-col items-center p-4 bg-[var(--surface-hover)] rounded-2xl border border-[var(--border)] gap-2">
                 <InteractiveCoordinateGrid
                   objectPolygon={currentQ.objectPolygon}
-                  imagePolygon={
-                    currentQ.format === 'plot-point'
-                      ? currentAns.plotted ? [currentAns.plotted] : undefined
-                      : currentQ.imagePolygon
-                  }
+                  imagePolygon={currentAns.plotted ? [currentAns.plotted] : undefined}
                   objectLabel={currentQ.objectLabel}
-                  imageLabel={currentQ.format === 'plot-point' ? 'Your Point' : currentQ.imageLabel}
+                  imageLabel="Your Point"
                   objectVertexLabels={currentQ.objectVertexLabels}
                   imageVertexLabels={currentQ.imageVertexLabels}
                   mirrorLine={currentQ.mirrorLine}
