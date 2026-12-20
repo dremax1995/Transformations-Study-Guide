@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-20T02:10:19.748Z",
+  "generatedAt": "2026-12-20T03:51:38.092Z",
   "engine": "onnx-community/Kokoro-82M-v1.0-ONNX",
   "engineLicence": "Apache-2.0",
   "format": "audio/mpeg (mono 24000 Hz, 32k MP3)",
@@ -900,11 +900,11 @@
       "voiceId": "af_heart",
       "label": "Female (Heart, US English)",
       "licence": "Apache-2.0",
-      "complete": false,
-      "clipCount": 2,
+      "complete": true,
+      "clipCount": 148,
       "expectedClipCount": 148,
-      "totalBytes": 311994,
-      "totalDurationSec": 77.8,
+      "totalBytes": 8535108,
+      "totalDurationSec": 2116.3,
       "files": [
         {
           "id": "settings-voice-preview",
@@ -923,6 +923,1320 @@
           "sha256": "621a9272b995279f23a76a6417753bf61fb60e572468e2b00b957941130c59f6",
           "textHash": "7847f7fc06e78dfe",
           "durationSec": 62.34
+        },
+        {
+          "id": "intro-overview-tips",
+          "lessonId": "intro-overview",
+          "path": "intro-overview/intro-overview-tips.mp3",
+          "bytes": 70701,
+          "sha256": "caea8a7c17faefadf960ca2a4b31c5d8e6d8c597588effc09296cbaaa4434cfb",
+          "textHash": "f1e03ea465273843",
+          "durationSec": 17.55
+        },
+        {
+          "id": "intro-overview-quiz",
+          "lessonId": "intro-overview",
+          "path": "intro-overview/intro-overview-quiz.mp3",
+          "bytes": 59373,
+          "sha256": "a8d594377989a5d68761cffe75e9c00b909a18f54286a770295abcd08286775f",
+          "textHash": "a7a8d8b910362ac6",
+          "durationSec": 14.72
+        },
+        {
+          "id": "intro-overview-ex1-step-0",
+          "lessonId": "intro-overview",
+          "path": "intro-overview/intro-overview-ex1-step-0.mp3",
+          "bytes": 37485,
+          "sha256": "85b15a530aebadb7b19f5935b5df69bb0af50936dc9764174e379530e8c4b53c",
+          "textHash": "f86f0ac14805dba8",
+          "durationSec": 9.25
+        },
+        {
+          "id": "intro-overview-ex1-step-1",
+          "lessonId": "intro-overview",
+          "path": "intro-overview/intro-overview-ex1-step-1.mp3",
+          "bytes": 56205,
+          "sha256": "302f5e13e006dbcca4fde78e7a4175fa56db5fb0c66f8ff84d6e8e70b0687789",
+          "textHash": "49e926b29c05e264",
+          "durationSec": 13.93
+        },
+        {
+          "id": "intro-overview-ex1-step-2",
+          "lessonId": "intro-overview",
+          "path": "intro-overview/intro-overview-ex1-step-2.mp3",
+          "bytes": 40269,
+          "sha256": "0d78c2028f294c95ce8b08c84d547c1d922accb10a8e9bbc007fd6a517b84c3a",
+          "textHash": "f42496a230e26c61",
+          "durationSec": 9.95
+        },
+        {
+          "id": "intro-overview-ex1-step-3",
+          "lessonId": "intro-overview",
+          "path": "intro-overview/intro-overview-ex1-step-3.mp3",
+          "bytes": 40077,
+          "sha256": "9accf2d530dc074be1f13c38e489ad2acb92009adf3ca5194667449ad5be7fef",
+          "textHash": "8926f09b08a53063",
+          "durationSec": 9.9
+        },
+        {
+          "id": "intro-overview-ex1-step-4",
+          "lessonId": "intro-overview",
+          "path": "intro-overview/intro-overview-ex1-step-4.mp3",
+          "bytes": 41421,
+          "sha256": "0850c7ef078f44df3ead87a03adaf0824402e1a1562e358e61f3508b86de6e00",
+          "textHash": "203ac6faad5990ca",
+          "durationSec": 10.22
+        },
+        {
+          "id": "intro-overview-ex1-step-5",
+          "lessonId": "intro-overview",
+          "path": "intro-overview/intro-overview-ex1-step-5.mp3",
+          "bytes": 37389,
+          "sha256": "05bd46d3d5b3a9d7835c2d4691f2ccf77366ec232fdb0e88033a31b48576f3cf",
+          "textHash": "8868ca0b73b90a27",
+          "durationSec": 9.22
+        },
+        {
+          "id": "intro-grid-notes",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/intro-grid-notes.mp3",
+          "bytes": 229101,
+          "sha256": "6bc43f2fa4cdf73129c583278a60a467746454e59498825f1d59992d12438d1a",
+          "textHash": "832e69d1f524164b",
+          "durationSec": 57.16
+        },
+        {
+          "id": "intro-grid-tips",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/intro-grid-tips.mp3",
+          "bytes": 51981,
+          "sha256": "875a0b0baf32c993a36a664230bb37c2660415543345ee9781971bdf98d9fef1",
+          "textHash": "3105b5945d5a653b",
+          "durationSec": 12.88
+        },
+        {
+          "id": "intro-grid-quiz",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/intro-grid-quiz.mp3",
+          "bytes": 50349,
+          "sha256": "a9dc3f62d70ff755aba2f9faed66ff904fa3d36e0c06b7cb7f676933e02f4288",
+          "textHash": "04b615f987415566",
+          "durationSec": 12.47
+        },
+        {
+          "id": "grid-ex-quadrants-step-0",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-quadrants-step-0.mp3",
+          "bytes": 31341,
+          "sha256": "28a5817a3daef4b43f253e1007019ce620538509a0494bb0f4260678f5ede444",
+          "textHash": "0b097ee9156ff44f",
+          "durationSec": 7.72
+        },
+        {
+          "id": "grid-ex-quadrants-step-1",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-quadrants-step-1.mp3",
+          "bytes": 31341,
+          "sha256": "6ee554b487a906ecb259ab8e08af36c3da6e42d858eb99325adc663e799c90c6",
+          "textHash": "ec6de2cb9356c9a5",
+          "durationSec": 7.72
+        },
+        {
+          "id": "grid-ex-quadrants-step-2",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-quadrants-step-2.mp3",
+          "bytes": 37005,
+          "sha256": "3e3003db71ec2fc6aad20ab05a8072e205b289699bba3a85129e2dc51a953f0f",
+          "textHash": "0f2f6d054f3f2966",
+          "durationSec": 9.13
+        },
+        {
+          "id": "grid-ex-quadrants-step-3",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-quadrants-step-3.mp3",
+          "bytes": 32685,
+          "sha256": "09f9718d784af72c804c034d707852102f01b40dace99e2a062bc7efc050c67b",
+          "textHash": "feb4d2af72290d5f",
+          "durationSec": 8.05
+        },
+        {
+          "id": "grid-ex-quadrants-step-4",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-quadrants-step-4.mp3",
+          "bytes": 35757,
+          "sha256": "a27653098f26de22882f7437642043279f319dc4679fdef1523b710d520fef39",
+          "textHash": "80d26874cccdc2dd",
+          "durationSec": 8.82
+        },
+        {
+          "id": "grid-ex-quadrants-step-5",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-quadrants-step-5.mp3",
+          "bytes": 32973,
+          "sha256": "07dbbd50947c41b07933ff85558c76e8c85c1f1d5c56512aa75d1e5754fcda87",
+          "textHash": "523e45a1a28ae900",
+          "durationSec": 8.13
+        },
+        {
+          "id": "grid-ex-plot-pos-step-0",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-plot-pos-step-0.mp3",
+          "bytes": 26253,
+          "sha256": "2f1982cc58e2a93b2b312ae7f2583653b186454bf41994b83d810685ad19fc1f",
+          "textHash": "67c68e48d2ae1c41",
+          "durationSec": 6.45
+        },
+        {
+          "id": "grid-ex-plot-pos-step-1",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-plot-pos-step-1.mp3",
+          "bytes": 37293,
+          "sha256": "3c61fe48aafd3c8a3d878deac7e233d8ffc122dc006dc233d0a2e1c76d81718e",
+          "textHash": "ce8cec32b8ac6acb",
+          "durationSec": 9.2
+        },
+        {
+          "id": "grid-ex-plot-pos-step-2",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-plot-pos-step-2.mp3",
+          "bytes": 43533,
+          "sha256": "b50cadc190071a80efe3d8c0f9250945a228455fe0bef4cd3140b9ca9843c228",
+          "textHash": "d2557c1dea582ac7",
+          "durationSec": 10.78
+        },
+        {
+          "id": "grid-ex-plot-pos-step-3",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-plot-pos-step-3.mp3",
+          "bytes": 39309,
+          "sha256": "fa9b38315844b7bc4cf5f11996805320b05eec62f6b98f98b4fdffb757396496",
+          "textHash": "4c1e6db27e6e9866",
+          "durationSec": 9.7
+        },
+        {
+          "id": "grid-ex-plot-neg-step-0",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-plot-neg-step-0.mp3",
+          "bytes": 25005,
+          "sha256": "b0164a0ffe131592e4e9bca5756719069d40d3184e443b7e6673af04b6cff175",
+          "textHash": "7e552d6ea71197c3",
+          "durationSec": 6.13
+        },
+        {
+          "id": "grid-ex-plot-neg-step-1",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-plot-neg-step-1.mp3",
+          "bytes": 35469,
+          "sha256": "0df97bd372958fae42029c8ec94ee128394c7925d92d72dd088d011d021cbfce",
+          "textHash": "716ba431b0f7f95b",
+          "durationSec": 8.75
+        },
+        {
+          "id": "grid-ex-plot-neg-step-2",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-plot-neg-step-2.mp3",
+          "bytes": 37293,
+          "sha256": "424ba7584671aee1a170c7bab9d5f0324938a54855f46f26e9d770d2804a964b",
+          "textHash": "a0ed8c02ed438eb7",
+          "durationSec": 9.2
+        },
+        {
+          "id": "grid-ex-plot-neg-step-3",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-plot-neg-step-3.mp3",
+          "bytes": 47277,
+          "sha256": "577fb08222e9a32a3ae0e9a44802edd86859d3093860d775147eb21764d088b7",
+          "textHash": "34c84f74691c1fbd",
+          "durationSec": 11.7
+        },
+        {
+          "id": "grid-ex-polygon-step-0",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-polygon-step-0.mp3",
+          "bytes": 33165,
+          "sha256": "f8c7ac8d4d212cf41ee56c4d3a508c23020c50886ddda35e08a912684fb0d8cf",
+          "textHash": "6ddc08cf8aac01f7",
+          "durationSec": 8.18
+        },
+        {
+          "id": "grid-ex-polygon-step-1",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-polygon-step-1.mp3",
+          "bytes": 38829,
+          "sha256": "4c1c8c536af1552e75d3afb76c24170ace5ea5b42b925deb053dc3cad94ec6b6",
+          "textHash": "b63cdff10be2318d",
+          "durationSec": 9.6
+        },
+        {
+          "id": "grid-ex-polygon-step-2",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-polygon-step-2.mp3",
+          "bytes": 27213,
+          "sha256": "9f483bc077f16e1e02173f09de49e807f7397277184129cfb3510e2c1aa836d1",
+          "textHash": "767a134432851a70",
+          "durationSec": 6.67
+        },
+        {
+          "id": "grid-ex-polygon-step-3",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-polygon-step-3.mp3",
+          "bytes": 29613,
+          "sha256": "95bd095735e2ac3a715cd0ec1f0ec0c8e2261c195fbb0a3c8d9dccc1a3dc7fb4",
+          "textHash": "ac8ab108308afaae",
+          "durationSec": 7.28
+        },
+        {
+          "id": "grid-ex-polygon-step-4",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-polygon-step-4.mp3",
+          "bytes": 24909,
+          "sha256": "16216eb278c7ffb44c88df57f729326e2b332937e81fc40327a1d79e549fc298",
+          "textHash": "ac4868b3a929dcc0",
+          "durationSec": 6.1
+        },
+        {
+          "id": "grid-ex-count-step-0",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-count-step-0.mp3",
+          "bytes": 48045,
+          "sha256": "27d422b64ffd5c552515d296cb33c626e6d36760b5793885eddc88c54c0efc25",
+          "textHash": "56b5532d388e00a3",
+          "durationSec": 11.9
+        },
+        {
+          "id": "grid-ex-count-step-1",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-count-step-1.mp3",
+          "bytes": 42189,
+          "sha256": "47d0751993035d66c7fca9603234b2419dadec203771870af6ae0756133d8e5d",
+          "textHash": "11c0db46c25da4b3",
+          "durationSec": 10.43
+        },
+        {
+          "id": "grid-ex-count-step-2",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-count-step-2.mp3",
+          "bytes": 66477,
+          "sha256": "8c89ff707650b91c10e24753165acf505ab132d7ee4491afc056320cbb04a64e",
+          "textHash": "f591d40eacf240de",
+          "durationSec": 16.5
+        },
+        {
+          "id": "trans-core-notes",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-core-notes.mp3",
+          "bytes": 216237,
+          "sha256": "d1ad045a5d05755b3518f6f249206066e074450f67dfa7e8025056a24ef8c400",
+          "textHash": "8dbf6e7d6efeeeb9",
+          "durationSec": 53.94
+        },
+        {
+          "id": "trans-core-tips",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-core-tips.mp3",
+          "bytes": 56973,
+          "sha256": "d7ba21c06ec87593920cdb4fed8ab42e42159ae75d3f675835a9b1c6e738f921",
+          "textHash": "9f1e426d508a28fa",
+          "durationSec": 14.13
+        },
+        {
+          "id": "trans-core-quiz",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-core-quiz.mp3",
+          "bytes": 71373,
+          "sha256": "8ad1c4a87fcd136d52cf2657ffb7ef62535b3821b0a9589f49e778a7e104b0b8",
+          "textHash": "b5a9a602372e66db",
+          "durationSec": 17.73
+        },
+        {
+          "id": "trans-ex-forward-step-0",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-forward-step-0.mp3",
+          "bytes": 37101,
+          "sha256": "8c1f39edd51e130b570ba856e32657b154c3e06225dca39e79e527d49df51892",
+          "textHash": "56f5c4c455131fa1",
+          "durationSec": 9.15
+        },
+        {
+          "id": "trans-ex-forward-step-1",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-forward-step-1.mp3",
+          "bytes": 39309,
+          "sha256": "7a7774455c3128d66fe2f657158bd94fdbb6a8f7a40bcaadaeca5a1a49d40d14",
+          "textHash": "388e4a36499326b4",
+          "durationSec": 9.7
+        },
+        {
+          "id": "trans-ex-forward-step-2",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-forward-step-2.mp3",
+          "bytes": 43437,
+          "sha256": "4e99e741825f0b9d065271ccabef5070c9b71e70b2c4aceaeca49b3601b3188c",
+          "textHash": "ae73ae1c29824852",
+          "durationSec": 10.75
+        },
+        {
+          "id": "trans-ex-forward-step-3",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-forward-step-3.mp3",
+          "bytes": 36237,
+          "sha256": "1f7d1df9ec02d8e91068e203485cd1a3f2850a1363a4cd07d70354a9392fbf94",
+          "textHash": "a9f72bec3c05cf4d",
+          "durationSec": 8.95
+        },
+        {
+          "id": "trans-ex-forward-step-4",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-forward-step-4.mp3",
+          "bytes": 40557,
+          "sha256": "302f18eb87e74bfbec8a99220453ad83a04139d81ca3e08edc74e41eb56614d3",
+          "textHash": "b772055a65fc5615",
+          "durationSec": 10.03
+        },
+        {
+          "id": "trans-ex-find-vector-step-0",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-find-vector-step-0.mp3",
+          "bytes": 61101,
+          "sha256": "9c73247f1278624b7ff376f2a4afa3eec76d2ebb381f64f78f568d7c799b2342",
+          "textHash": "dca1099eca1d5dc7",
+          "durationSec": 15.15
+        },
+        {
+          "id": "trans-ex-find-vector-step-1",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-find-vector-step-1.mp3",
+          "bytes": 29805,
+          "sha256": "82ad1e8f5ac772e0de400e171979ec232841dc15b105bd50a6ec6966b3c54334",
+          "textHash": "b444bf964a09eeb6",
+          "durationSec": 7.33
+        },
+        {
+          "id": "trans-ex-find-vector-step-2",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-find-vector-step-2.mp3",
+          "bytes": 54285,
+          "sha256": "1e765c097c223f7b60d1b09fc6ebb70ba010ec4e500626395428da03f811f649",
+          "textHash": "aa261c27f5a0834a",
+          "durationSec": 13.45
+        },
+        {
+          "id": "trans-ex-find-vector-step-3",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-find-vector-step-3.mp3",
+          "bytes": 49869,
+          "sha256": "5a42aa6d6c257335f4433a96aeb2f65aa2693f4b4403fab411b8fd9afb555d9b",
+          "textHash": "9bacd5ca044a887d",
+          "durationSec": 12.35
+        },
+        {
+          "id": "trans-ex-find-vector-step-4",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-find-vector-step-4.mp3",
+          "bytes": 34029,
+          "sha256": "64f657cbe1cdd83ef0353a7e1fd3673dc57ed719e877ed48f6bed80e310c9999",
+          "textHash": "acc9e8dfc02bd7a0",
+          "durationSec": 8.4
+        },
+        {
+          "id": "trans-ex-reverse-step-0",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-reverse-step-0.mp3",
+          "bytes": 58797,
+          "sha256": "a447c42c1cd7fa55dfaa32d831bcb4da4fd4a7e024e8e6cd2d782ee65f79b249",
+          "textHash": "59bccceec758b2ca",
+          "durationSec": 14.57
+        },
+        {
+          "id": "trans-ex-reverse-step-1",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-reverse-step-1.mp3",
+          "bytes": 33549,
+          "sha256": "c890e483ea0678a703a12903f8aa4c147f49857ead77ac0ee96b48394791cb2a",
+          "textHash": "87ac655f6fada825",
+          "durationSec": 8.28
+        },
+        {
+          "id": "trans-ex-reverse-step-2",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-reverse-step-2.mp3",
+          "bytes": 46605,
+          "sha256": "0e11b50426a0774b1364ad4ab0b4f1bb1e96964d4a28a8718840eb600c84fcc0",
+          "textHash": "bb668d9c56c484fc",
+          "durationSec": 11.53
+        },
+        {
+          "id": "trans-ex-reverse-step-3",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-reverse-step-3.mp3",
+          "bytes": 37965,
+          "sha256": "3af053d402e9de49d1960e182ff6bdc3b07bce5adb19c232d112161c1398a227",
+          "textHash": "b82f1206c44394b7",
+          "durationSec": 9.38
+        },
+        {
+          "id": "trans-ex-reverse-step-4",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-reverse-step-4.mp3",
+          "bytes": 50637,
+          "sha256": "605d3ef83691fc8782351e969bf30f62cab2888cecc72bf509364d0b98ad2c09",
+          "textHash": "35fd9db0a7b8715e",
+          "durationSec": 12.55
+        },
+        {
+          "id": "trans-ex-describe-step-0",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-describe-step-0.mp3",
+          "bytes": 35565,
+          "sha256": "4e43269ecf83356b76bd572c3bff5e3a38f9fe82bb13c83cd036e3b37fac48d6",
+          "textHash": "c0a94e692115f201",
+          "durationSec": 8.78
+        },
+        {
+          "id": "trans-ex-describe-step-1",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-describe-step-1.mp3",
+          "bytes": 45453,
+          "sha256": "13c1aba2134294fcb1a063ac71addb6cfcba61f35012c9a8d02798ba1d29716e",
+          "textHash": "ad1f704deb8047eb",
+          "durationSec": 11.25
+        },
+        {
+          "id": "trans-ex-describe-step-2",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-describe-step-2.mp3",
+          "bytes": 34029,
+          "sha256": "f7b4e6997d1778d8c8eeee0e850e68dffc2be8c2ac4f8729ddd5b52f9605164a",
+          "textHash": "d8f4d60cc3c216bd",
+          "durationSec": 8.4
+        },
+        {
+          "id": "trans-ex-describe-step-3",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-describe-step-3.mp3",
+          "bytes": 53997,
+          "sha256": "001a6c4f28ed941185b127753584a98e3f6b2d541ef7962a63c4a18c2d66e312",
+          "textHash": "adbfd74e6376865c",
+          "durationSec": 13.38
+        },
+        {
+          "id": "ref-core-notes",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-core-notes.mp3",
+          "bytes": 167373,
+          "sha256": "2d57719a2bf27aae1e9aada9b5f16f8eeae639436ca14cec510d5bd3fee3f87d",
+          "textHash": "0645d3be468ff16c",
+          "durationSec": 41.72
+        },
+        {
+          "id": "ref-core-tips",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-core-tips.mp3",
+          "bytes": 64077,
+          "sha256": "d6dbcf1d608f4bae5797f8ce38df18f366304e89ca4d8ca4e17293f20f8efae3",
+          "textHash": "013f4ef4d2900f41",
+          "durationSec": 15.9
+        },
+        {
+          "id": "ref-core-quiz",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-core-quiz.mp3",
+          "bytes": 45837,
+          "sha256": "256a485c1918a551f2f86426a0ec699f134f8b4d322419d5b23dba731fc88250",
+          "textHash": "561bcf9666183bea",
+          "durationSec": 11.35
+        },
+        {
+          "id": "ref-ex-yaxis-step-0",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-ex-yaxis-step-0.mp3",
+          "bytes": 43533,
+          "sha256": "68ab2b7099e7bba77e1b438a3576a8004a3fb1947e880aa917dade5f88bd7d77",
+          "textHash": "76ade5ba0b10029c",
+          "durationSec": 10.78
+        },
+        {
+          "id": "ref-ex-yaxis-step-1",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-ex-yaxis-step-1.mp3",
+          "bytes": 27117,
+          "sha256": "7676fa2fc6b045cc403dac33f251425c6d7b83a38fc92bb075a2438f95f33950",
+          "textHash": "bdcfb503208721a4",
+          "durationSec": 6.65
+        },
+        {
+          "id": "ref-ex-yaxis-step-2",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-ex-yaxis-step-2.mp3",
+          "bytes": 44589,
+          "sha256": "22ee52e293be27d69cb5387e2ac3b4e883189a7ef986e23d3c58c86f00d823cf",
+          "textHash": "49f1622b59a0a8a5",
+          "durationSec": 11.03
+        },
+        {
+          "id": "ref-ex-yaxis-step-3",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-ex-yaxis-step-3.mp3",
+          "bytes": 52365,
+          "sha256": "04e8f3f79ad5be86154a7a5e479f321b9fa396e1472a41c8e8479f13d77198ac",
+          "textHash": "56a8d0b4cee35949",
+          "durationSec": 12.97
+        },
+        {
+          "id": "ref-ex-xaxis-step-0",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-ex-xaxis-step-0.mp3",
+          "bytes": 27117,
+          "sha256": "6e26197082628d6f34aa6a018b7fa60bd2c60f7e38f5af6146d5436312c55f5e",
+          "textHash": "542318450e13a003",
+          "durationSec": 6.65
+        },
+        {
+          "id": "ref-ex-xaxis-step-1",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-ex-xaxis-step-1.mp3",
+          "bytes": 25389,
+          "sha256": "51505b09bd444c16c8238fe2aa92502b35f6437cd1ee54abc04ee06a908e1366",
+          "textHash": "2e5cea946201d8ee",
+          "durationSec": 6.22
+        },
+        {
+          "id": "ref-ex-xaxis-step-2",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-ex-xaxis-step-2.mp3",
+          "bytes": 38637,
+          "sha256": "e50fd2338b79daa012fea9ec0d106474c047819cd21751c51bf199c5400f7a62",
+          "textHash": "373663113551ba8a",
+          "durationSec": 9.55
+        },
+        {
+          "id": "ref-ex-xaxis-step-3",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-ex-xaxis-step-3.mp3",
+          "bytes": 39981,
+          "sha256": "e5b4126104bd76b9334b32bc581e52a628490a98402912d3e08be4fc5a1fe0b8",
+          "textHash": "45d159ac95714814",
+          "durationSec": 9.88
+        },
+        {
+          "id": "ref-ex-yx-step-0",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-ex-yx-step-0.mp3",
+          "bytes": 31245,
+          "sha256": "f89e73f4f97ddd949810528b74e871e81d55af4125ae2fd511a5da5084bfae9d",
+          "textHash": "2f12c9bc4e5d047b",
+          "durationSec": 7.7
+        },
+        {
+          "id": "ref-ex-yx-step-1",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-ex-yx-step-1.mp3",
+          "bytes": 44013,
+          "sha256": "076780ee824c95432980aeaf1cf24a18e26d5f952fb3c6ff053663478c4de381",
+          "textHash": "0661013b4d37b331",
+          "durationSec": 10.88
+        },
+        {
+          "id": "ref-ex-yx-step-2",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-ex-yx-step-2.mp3",
+          "bytes": 56397,
+          "sha256": "1130067a0b6a6719aaa8277cb9163d988bbe44eb5ecb424c3c178a0c4a48d314",
+          "textHash": "8acf5fc8efb11873",
+          "durationSec": 13.97
+        },
+        {
+          "id": "ref-ex-yx-step-3",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-ex-yx-step-3.mp3",
+          "bytes": 49869,
+          "sha256": "f576e074f4155105da2c4c714f15851e5a5fc0bcd0f4c0ba5d8ee1d7774021a5",
+          "textHash": "b87ca5c36cf70766",
+          "durationSec": 12.35
+        },
+        {
+          "id": "ref-ex-ynegx-step-0",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-ex-ynegx-step-0.mp3",
+          "bytes": 39405,
+          "sha256": "965cf79539ce3d4b2e2d6b2d2c921df2e25c77f56098557a5e86c0343eb3f5c9",
+          "textHash": "60083ef788af97a7",
+          "durationSec": 9.72
+        },
+        {
+          "id": "ref-ex-ynegx-step-1",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-ex-ynegx-step-1.mp3",
+          "bytes": 42381,
+          "sha256": "221abfdfad36d34c6094de87ee25d823dc9b23b458d27963ca3c39b49605659d",
+          "textHash": "0b773ecd01906671",
+          "durationSec": 10.47
+        },
+        {
+          "id": "ref-ex-ynegx-step-2",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-ex-ynegx-step-2.mp3",
+          "bytes": 81837,
+          "sha256": "60d8c45bae05e8f3c54b2ab22cb5f1901d49376b432ae96aa48cf5200da32f43",
+          "textHash": "da8a4143244ba9d4",
+          "durationSec": 20.35
+        },
+        {
+          "id": "ref-ex-ynegx-step-3",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-ex-ynegx-step-3.mp3",
+          "bytes": 35661,
+          "sha256": "a8abd6ae500bd74e44e79d97052965174f9d54fd1b12e0ba0fb1ad171ff74a5a",
+          "textHash": "d74854c50c87af18",
+          "durationSec": 8.8
+        },
+        {
+          "id": "ref-lines-notes",
+          "lessonId": "ref-lines",
+          "path": "ref-lines/ref-lines-notes.mp3",
+          "bytes": 244557,
+          "sha256": "75d7669e24d772a8a23015f214b841491f71938f6e93b7891dca13409d63d7cf",
+          "textHash": "9d854fab61440645",
+          "durationSec": 61.03
+        },
+        {
+          "id": "ref-lines-tips",
+          "lessonId": "ref-lines",
+          "path": "ref-lines/ref-lines-tips.mp3",
+          "bytes": 76941,
+          "sha256": "372ebcf0ec830d723491a457b2400a7aff5d5dffe198ee293c5bac4f96ca8dec",
+          "textHash": "d59cc7bcf1487bdd",
+          "durationSec": 19.13
+        },
+        {
+          "id": "ref-lines-quiz",
+          "lessonId": "ref-lines",
+          "path": "ref-lines/ref-lines-quiz.mp3",
+          "bytes": 68973,
+          "sha256": "a8920d322e9143ebdfd36c58ca3bb33fecd09ad029241f17da8235a854bc80ae",
+          "textHash": "c2216962d4b87c43",
+          "durationSec": 17.13
+        },
+        {
+          "id": "ref-lines-vertical-step-0",
+          "lessonId": "ref-lines",
+          "path": "ref-lines/ref-lines-vertical-step-0.mp3",
+          "bytes": 52557,
+          "sha256": "f4ddba14bceac448c5c77deac961a4ad6534f155e533605e5789fd3e7536d822",
+          "textHash": "607f42c05a3aeec2",
+          "durationSec": 13.03
+        },
+        {
+          "id": "ref-lines-vertical-step-1",
+          "lessonId": "ref-lines",
+          "path": "ref-lines/ref-lines-vertical-step-1.mp3",
+          "bytes": 30957,
+          "sha256": "108a89f48459c3521d0dc761923dbd714608cb9546010af218f2162745ee156d",
+          "textHash": "e8f5ad3dbf4dfc57",
+          "durationSec": 7.63
+        },
+        {
+          "id": "ref-lines-vertical-step-2",
+          "lessonId": "ref-lines",
+          "path": "ref-lines/ref-lines-vertical-step-2.mp3",
+          "bytes": 57165,
+          "sha256": "d1d1359943d983619c3d5d2fc33eb5850d380339b8bdf826c66fedb8d02c472f",
+          "textHash": "a43707589ad12dc1",
+          "durationSec": 14.18
+        },
+        {
+          "id": "ref-lines-vertical-step-3",
+          "lessonId": "ref-lines",
+          "path": "ref-lines/ref-lines-vertical-step-3.mp3",
+          "bytes": 39309,
+          "sha256": "bd384bb60f495814441c570a453b9f1d96e8de5dd20405d6b5254661e1165d87",
+          "textHash": "92816c72929e8e83",
+          "durationSec": 9.7
+        },
+        {
+          "id": "ref-lines-horiz-step-0",
+          "lessonId": "ref-lines",
+          "path": "ref-lines/ref-lines-horiz-step-0.mp3",
+          "bytes": 30669,
+          "sha256": "7440db660ab8608fae06b936d5b9c81a97676d237b3c50383f99ee4f3ce1e353",
+          "textHash": "56ff1f0247f3f62b",
+          "durationSec": 7.55
+        },
+        {
+          "id": "ref-lines-horiz-step-1",
+          "lessonId": "ref-lines",
+          "path": "ref-lines/ref-lines-horiz-step-1.mp3",
+          "bytes": 30093,
+          "sha256": "0e6c16d52345ff3eab070c2497324c131c9f72a98ee5d945740795d1ec3c4a15",
+          "textHash": "1636ff9b2646122f",
+          "durationSec": 7.4
+        },
+        {
+          "id": "ref-lines-horiz-step-2",
+          "lessonId": "ref-lines",
+          "path": "ref-lines/ref-lines-horiz-step-2.mp3",
+          "bytes": 46701,
+          "sha256": "8d5dd958c42febf851abac843d1a07b83529f6a7cb53b2a35119180eb5bf8575",
+          "textHash": "8191fb88a0d66503",
+          "durationSec": 11.55
+        },
+        {
+          "id": "ref-lines-horiz-step-3",
+          "lessonId": "ref-lines",
+          "path": "ref-lines/ref-lines-horiz-step-3.mp3",
+          "bytes": 29133,
+          "sha256": "3925ac7144f0ce2d955117ba6a3568a21f5b98309e5c5be575b8a0241fbe717d",
+          "textHash": "7330a062309d61c3",
+          "durationSec": 7.17
+        },
+        {
+          "id": "ref-lines-find-step-0",
+          "lessonId": "ref-lines",
+          "path": "ref-lines/ref-lines-find-step-0.mp3",
+          "bytes": 71757,
+          "sha256": "36abbeba42e90f66e65fcc5a6a5f21cfabded8c21c9f0fa04e99285d928e81cc",
+          "textHash": "48956fa3ed276c1e",
+          "durationSec": 17.82
+        },
+        {
+          "id": "ref-lines-find-step-1",
+          "lessonId": "ref-lines",
+          "path": "ref-lines/ref-lines-find-step-1.mp3",
+          "bytes": 102477,
+          "sha256": "ea28a551af0d1ddb64d0073912111f6286d4c43e7334586993e8a45643bcad87",
+          "textHash": "674446643358dc5b",
+          "durationSec": 25.5
+        },
+        {
+          "id": "ref-lines-find-step-2",
+          "lessonId": "ref-lines",
+          "path": "ref-lines/ref-lines-find-step-2.mp3",
+          "bytes": 25869,
+          "sha256": "abbc7fa936fa8b47ac5917723c599b1be1119fe5614c7b63497dcdeeac6362ac",
+          "textHash": "258d51b9decff3b8",
+          "durationSec": 6.35
+        },
+        {
+          "id": "ref-lines-find-step-3",
+          "lessonId": "ref-lines",
+          "path": "ref-lines/ref-lines-find-step-3.mp3",
+          "bytes": 49581,
+          "sha256": "0702c82f87e3a4bb58dda2fc6f9b06b349669175e591e1ce26dc1de8a5533ab0",
+          "textHash": "acdef21f7572749c",
+          "durationSec": 12.28
+        },
+        {
+          "id": "ref-lines-reverse-step-0",
+          "lessonId": "ref-lines",
+          "path": "ref-lines/ref-lines-reverse-step-0.mp3",
+          "bytes": 35757,
+          "sha256": "226f65889cd06ff429d23f4bd0fc2a0671dc07d13fe324808b624daaf844d684",
+          "textHash": "82a24df358e05102",
+          "durationSec": 8.82
+        },
+        {
+          "id": "ref-lines-reverse-step-1",
+          "lessonId": "ref-lines",
+          "path": "ref-lines/ref-lines-reverse-step-1.mp3",
+          "bytes": 38829,
+          "sha256": "d0c1dd0752d3e4c35bc450cb41e5d49b66f9c3edb44030d4aec39ec6a981b79e",
+          "textHash": "65865d00bc19cd50",
+          "durationSec": 9.6
+        },
+        {
+          "id": "ref-lines-reverse-step-2",
+          "lessonId": "ref-lines",
+          "path": "ref-lines/ref-lines-reverse-step-2.mp3",
+          "bytes": 46605,
+          "sha256": "033d8a705ed7f402e1c192fccb077bb727c1e9f629b08e8ea00dbb1307d29622",
+          "textHash": "5a915f4d017ce5c8",
+          "durationSec": 11.53
+        },
+        {
+          "id": "rot-core-notes",
+          "lessonId": "rot-core",
+          "path": "rot-core/rot-core-notes.mp3",
+          "bytes": 276621,
+          "sha256": "986b158f049fbed4faf3779278ca5b4480627bb9edf5f7e6d8633f1044a85a29",
+          "textHash": "f7c121f1fda3b70a",
+          "durationSec": 69.03
+        },
+        {
+          "id": "rot-core-tips",
+          "lessonId": "rot-core",
+          "path": "rot-core/rot-core-tips.mp3",
+          "bytes": 85197,
+          "sha256": "3913a66bccf3925a13003cee182ff20ecceaa82617f9260ecc535793c0745647",
+          "textHash": "9071ee451a4d7a4a",
+          "durationSec": 21.17
+        },
+        {
+          "id": "rot-core-quiz",
+          "lessonId": "rot-core",
+          "path": "rot-core/rot-core-quiz.mp3",
+          "bytes": 59949,
+          "sha256": "15a15643f2032f8a028d4938502ca087fcddb48362d806b4d00798e034776a78",
+          "textHash": "92a5487ff5aa584f",
+          "durationSec": 14.88
+        },
+        {
+          "id": "rot-ex-90acw-step-0",
+          "lessonId": "rot-core",
+          "path": "rot-core/rot-ex-90acw-step-0.mp3",
+          "bytes": 38157,
+          "sha256": "d83f2b066ff8dade182d071ec427b46f973f9d23196ad764b67878f5d6557bb3",
+          "textHash": "d3236b65c84dd740",
+          "durationSec": 9.43
+        },
+        {
+          "id": "rot-ex-90acw-step-1",
+          "lessonId": "rot-core",
+          "path": "rot-core/rot-ex-90acw-step-1.mp3",
+          "bytes": 46413,
+          "sha256": "1c501a6848f5a11f7a7abe80841f069dd0f4741be9720b01d3c4bddf8bea6c48",
+          "textHash": "cd9d2e34564945c8",
+          "durationSec": 11.47
+        },
+        {
+          "id": "rot-ex-90acw-step-2",
+          "lessonId": "rot-core",
+          "path": "rot-core/rot-ex-90acw-step-2.mp3",
+          "bytes": 73293,
+          "sha256": "5a7819a2ea9cbcd3527803bdcd865bdf26d6bad4f2c8bd3bc414782a15ed2320",
+          "textHash": "4cc1eab3a92a6b9f",
+          "durationSec": 18.2
+        },
+        {
+          "id": "rot-ex-90acw-step-3",
+          "lessonId": "rot-core",
+          "path": "rot-core/rot-ex-90acw-step-3.mp3",
+          "bytes": 44013,
+          "sha256": "dc54a9e4bfa92d52c998de66563161f2c88c4e25481d41ac3e6a721ca93223a5",
+          "textHash": "eab9ade53d0cc9aa",
+          "durationSec": 10.88
+        },
+        {
+          "id": "rot-ex-90cw-step-0",
+          "lessonId": "rot-core",
+          "path": "rot-core/rot-ex-90cw-step-0.mp3",
+          "bytes": 42477,
+          "sha256": "554e1098c357f3a40e18054e6ee502a51d613f28ff8535c3d8586214172ba6ad",
+          "textHash": "71d1be20e03225d8",
+          "durationSec": 10.5
+        },
+        {
+          "id": "rot-ex-90cw-step-1",
+          "lessonId": "rot-core",
+          "path": "rot-core/rot-ex-90cw-step-1.mp3",
+          "bytes": 22797,
+          "sha256": "b5689ece7c576281c53b2d32d704d8375b4e6ece358aaf7e4d8a45b229612b4b",
+          "textHash": "23f05cbc1c6a2754",
+          "durationSec": 5.58
+        },
+        {
+          "id": "rot-ex-90cw-step-2",
+          "lessonId": "rot-core",
+          "path": "rot-core/rot-ex-90cw-step-2.mp3",
+          "bytes": 50541,
+          "sha256": "e753255a18e368788d055df010e49ad10c0dd5892349668cb737f0cc1705720e",
+          "textHash": "8c10d2624f327a84",
+          "durationSec": 12.53
+        },
+        {
+          "id": "rot-ex-90cw-step-3",
+          "lessonId": "rot-core",
+          "path": "rot-core/rot-ex-90cw-step-3.mp3",
+          "bytes": 40269,
+          "sha256": "8fbbf6bb25f02a7b16228c2278f6ce7c0aa332bc2d45fe07f699fea2b333f68b",
+          "textHash": "677b90232a98ba60",
+          "durationSec": 9.95
+        },
+        {
+          "id": "rot-ex-180-step-0",
+          "lessonId": "rot-core",
+          "path": "rot-core/rot-ex-180-step-0.mp3",
+          "bytes": 20877,
+          "sha256": "e197e8dcd4a009df5d4d7dae02a76c780f83ecb7f07c3fb40b42acf59ac7162c",
+          "textHash": "c833ff8d2684bdf4",
+          "durationSec": 5.1
+        },
+        {
+          "id": "rot-ex-180-step-1",
+          "lessonId": "rot-core",
+          "path": "rot-core/rot-ex-180-step-1.mp3",
+          "bytes": 31629,
+          "sha256": "185952323d47d59d0dc835b227ef790afeb40916567c387328bdb093b44cbccc",
+          "textHash": "d31fb8f9446cea1f",
+          "durationSec": 7.8
+        },
+        {
+          "id": "rot-ex-180-step-2",
+          "lessonId": "rot-core",
+          "path": "rot-core/rot-ex-180-step-2.mp3",
+          "bytes": 77805,
+          "sha256": "30b3648f6b0df6fbe6b795b787449aebb4d282f73f3bf2c7cd391826ff829b24",
+          "textHash": "5562b85ad9000077",
+          "durationSec": 19.32
+        },
+        {
+          "id": "rot-ex-180-step-3",
+          "lessonId": "rot-core",
+          "path": "rot-core/rot-ex-180-step-3.mp3",
+          "bytes": 52557,
+          "sha256": "45f62b54a1873f70c1e47cef2c69bc698a944efa7134be739b1edafa3a06f0c5",
+          "textHash": "a2315a4f45d9a50b",
+          "durationSec": 13.03
+        },
+        {
+          "id": "rot-centres-notes",
+          "lessonId": "rot-centres",
+          "path": "rot-centres/rot-centres-notes.mp3",
+          "bytes": 240717,
+          "sha256": "15771f9ea75433dc80ab3a61f1cd21059905ad57128f64fc7fea6bcc41bfce30",
+          "textHash": "d12c798c91871f7a",
+          "durationSec": 60.05
+        },
+        {
+          "id": "rot-centres-tips",
+          "lessonId": "rot-centres",
+          "path": "rot-centres/rot-centres-tips.mp3",
+          "bytes": 67629,
+          "sha256": "29e04fa41833970bda6c891959037c6eae2ab3966f14cc87c69394f704fed0a6",
+          "textHash": "79bfe398160ee549",
+          "durationSec": 16.8
+        },
+        {
+          "id": "rot-centres-quiz",
+          "lessonId": "rot-centres",
+          "path": "rot-centres/rot-centres-quiz.mp3",
+          "bytes": 32493,
+          "sha256": "3476e1751da536bc294ddc20f2ed355d5fb308263a3c313304556b77734f4e3e",
+          "textHash": "45e96e4c5990d66e",
+          "durationSec": 8
+        },
+        {
+          "id": "rot-bisector-ex1-step-0",
+          "lessonId": "rot-centres",
+          "path": "rot-centres/rot-bisector-ex1-step-0.mp3",
+          "bytes": 56589,
+          "sha256": "b45ffab7e4f86e7e7c885fbeb4cfad904a02421fc786ff95aea21910ca5d3adb",
+          "textHash": "17cb1a6e25a9e674",
+          "durationSec": 14.03
+        },
+        {
+          "id": "rot-bisector-ex1-step-1",
+          "lessonId": "rot-centres",
+          "path": "rot-centres/rot-bisector-ex1-step-1.mp3",
+          "bytes": 35661,
+          "sha256": "e9ca3266b2593922ad77b76a95d54727176fcb5efe98bc1cddad0051c0a41d12",
+          "textHash": "8dc211492213f23f",
+          "durationSec": 8.8
+        },
+        {
+          "id": "rot-bisector-ex1-step-2",
+          "lessonId": "rot-centres",
+          "path": "rot-centres/rot-bisector-ex1-step-2.mp3",
+          "bytes": 45357,
+          "sha256": "1ebfad1f416e086f55775a3fe934f23fd0ed0bf5d88ef274fa60980138047acb",
+          "textHash": "c6b84faca4616d14",
+          "durationSec": 11.22
+        },
+        {
+          "id": "rot-bisector-ex1-step-3",
+          "lessonId": "rot-centres",
+          "path": "rot-centres/rot-bisector-ex1-step-3.mp3",
+          "bytes": 49965,
+          "sha256": "4d3d8d834b55136284419b0f5e02767b9af3fc9d95aa8879bac9df34451bc48b",
+          "textHash": "1f1f677619250b17",
+          "durationSec": 12.38
+        },
+        {
+          "id": "rot-bisector-ex1-step-4",
+          "lessonId": "rot-centres",
+          "path": "rot-centres/rot-bisector-ex1-step-4.mp3",
+          "bytes": 63885,
+          "sha256": "a4aa45bb7a1da5b6a12a0f1384efb9b78d962bb7dcc44c340598577395c50815",
+          "textHash": "dfecb5c68df46e40",
+          "durationSec": 15.85
+        },
+        {
+          "id": "rot-bisector-ex1-step-5",
+          "lessonId": "rot-centres",
+          "path": "rot-centres/rot-bisector-ex1-step-5.mp3",
+          "bytes": 39597,
+          "sha256": "808a140dd70a1735d1f1b6d57b13e00237e9ab6700b06d5ca91c6b9b74e11c1c",
+          "textHash": "2a8ec68dbda35616",
+          "durationSec": 9.78
+        },
+        {
+          "id": "rot-bisector-ex2-step-0",
+          "lessonId": "rot-centres",
+          "path": "rot-centres/rot-bisector-ex2-step-0.mp3",
+          "bytes": 27405,
+          "sha256": "85b680dcea7fd1b8a02283bc4ee00affc9714567069b7b99ec26ee70ed8357aa",
+          "textHash": "cbd3498490570295",
+          "durationSec": 6.72
+        },
+        {
+          "id": "rot-bisector-ex2-step-1",
+          "lessonId": "rot-centres",
+          "path": "rot-centres/rot-bisector-ex2-step-1.mp3",
+          "bytes": 33453,
+          "sha256": "f9e2464241e14f949ef7b121ac6a10f6febeebb84a363c4fd4080f0b713304a3",
+          "textHash": "b6bcba4bb864e2dc",
+          "durationSec": 8.25
+        },
+        {
+          "id": "rot-bisector-ex2-step-2",
+          "lessonId": "rot-centres",
+          "path": "rot-centres/rot-bisector-ex2-step-2.mp3",
+          "bytes": 50637,
+          "sha256": "bfd58be0ed6db30921fe09d881024922691ab3cbc0d5cc9fb3b3fe4b417d7097",
+          "textHash": "7634e434920e9ce2",
+          "durationSec": 12.55
+        },
+        {
+          "id": "rot-bisector-ex2-step-3",
+          "lessonId": "rot-centres",
+          "path": "rot-centres/rot-bisector-ex2-step-3.mp3",
+          "bytes": 35757,
+          "sha256": "a3f4525d310009b683024f012dc2007697b452236227980fcab410ae411e4a05",
+          "textHash": "f1d2e25dfa05ee97",
+          "durationSec": 8.82
+        },
+        {
+          "id": "enl-core-notes",
+          "lessonId": "enl-core",
+          "path": "enl-core/enl-core-notes.mp3",
+          "bytes": 243981,
+          "sha256": "b11ad2cd171dad9995d3ec5bc65530b86991ef8b826499149587f2a9afa7b4df",
+          "textHash": "d848a821825af505",
+          "durationSec": 60.88
+        },
+        {
+          "id": "enl-core-tips",
+          "lessonId": "enl-core",
+          "path": "enl-core/enl-core-tips.mp3",
+          "bytes": 63117,
+          "sha256": "63e4c388cb452a86afc7b21a0ed855aa93a3d08d19e8a5f5beca9c2248e8aee2",
+          "textHash": "6c46ed9a6bc7c603",
+          "durationSec": 15.65
+        },
+        {
+          "id": "enl-core-quiz",
+          "lessonId": "enl-core",
+          "path": "enl-core/enl-core-quiz.mp3",
+          "bytes": 78285,
+          "sha256": "944d9e59a95b221e1e7cf7d6a077620bc53686ec23193e1054daab053091a369",
+          "textHash": "d759091a9f107a9b",
+          "durationSec": 19.45
+        },
+        {
+          "id": "enl-ex-k2-step-0",
+          "lessonId": "enl-core",
+          "path": "enl-core/enl-ex-k2-step-0.mp3",
+          "bytes": 37485,
+          "sha256": "c576370d307135d30da3fb715aa48f0c905e744a453ee03156cfb382f30762dc",
+          "textHash": "fd1c2daa4bb00742",
+          "durationSec": 9.25
+        },
+        {
+          "id": "enl-ex-k2-step-1",
+          "lessonId": "enl-core",
+          "path": "enl-core/enl-ex-k2-step-1.mp3",
+          "bytes": 36045,
+          "sha256": "493a846193c7a40f573c3661ec20ed474cc227c0230551483c17c3eacf9f9a14",
+          "textHash": "930c109e1d67224f",
+          "durationSec": 8.9
+        },
+        {
+          "id": "enl-ex-k2-step-2",
+          "lessonId": "enl-core",
+          "path": "enl-core/enl-ex-k2-step-2.mp3",
+          "bytes": 98349,
+          "sha256": "623241f73b858d0a237e5065260533300afab0788b91e4cc831277ff0dcce9a2",
+          "textHash": "6ad4d4036ec4f9ac",
+          "durationSec": 24.47
+        },
+        {
+          "id": "enl-ex-k2-step-3",
+          "lessonId": "enl-core",
+          "path": "enl-core/enl-ex-k2-step-3.mp3",
+          "bytes": 40077,
+          "sha256": "dfae212606a2b16de863e841afaac7bd777c667e9af622253d22244824b6fd44",
+          "textHash": "e1e1b3b4b324f513",
+          "durationSec": 9.9
+        },
+        {
+          "id": "enl-ex-half-step-0",
+          "lessonId": "enl-core",
+          "path": "enl-core/enl-ex-half-step-0.mp3",
+          "bytes": 44973,
+          "sha256": "06784b8675b33a268a09fe71921626c8a5af6cf98b5c24d8b1eea03f1ee40640",
+          "textHash": "cdf5ddb4ea338a1e",
+          "durationSec": 11.13
+        },
+        {
+          "id": "enl-ex-half-step-1",
+          "lessonId": "enl-core",
+          "path": "enl-core/enl-ex-half-step-1.mp3",
+          "bytes": 27597,
+          "sha256": "de8a4753ee19dad56fae1ffb985df27d8c0bfa9b39f862ed29292e725258ace3",
+          "textHash": "fa0238ecbf32b334",
+          "durationSec": 6.78
+        },
+        {
+          "id": "enl-ex-half-step-2",
+          "lessonId": "enl-core",
+          "path": "enl-core/enl-ex-half-step-2.mp3",
+          "bytes": 72429,
+          "sha256": "93c0bcdef0a61cb8851e0a31822a89eb5f5f1b13fa47f2c0d5aca09cde6d9aa1",
+          "textHash": "18dc12904946c1cd",
+          "durationSec": 18
+        },
+        {
+          "id": "enl-ex-half-step-3",
+          "lessonId": "enl-core",
+          "path": "enl-core/enl-ex-half-step-3.mp3",
+          "bytes": 42285,
+          "sha256": "08c9de85a78f77af1b1c937f34bc85b220111da18f1bdd129c2cb32973044d40",
+          "textHash": "8f3788ea96620ee8",
+          "durationSec": 10.45
+        },
+        {
+          "id": "enl-ex-other-centre-step-0",
+          "lessonId": "enl-core",
+          "path": "enl-core/enl-ex-other-centre-step-0.mp3",
+          "bytes": 30477,
+          "sha256": "7ac9cb13e62d5fee2634544d87a5fe39c795e9f277550767717a078dc2791667",
+          "textHash": "540bf77d47791aac",
+          "durationSec": 7.5
+        },
+        {
+          "id": "enl-ex-other-centre-step-1",
+          "lessonId": "enl-core",
+          "path": "enl-core/enl-ex-other-centre-step-1.mp3",
+          "bytes": 29709,
+          "sha256": "766e0ed7d05c708d48704628f5ee6b5de19d403c953b54329879dbd70641c4c0",
+          "textHash": "fff61336087302c5",
+          "durationSec": 7.3
+        },
+        {
+          "id": "enl-ex-other-centre-step-2",
+          "lessonId": "enl-core",
+          "path": "enl-core/enl-ex-other-centre-step-2.mp3",
+          "bytes": 64269,
+          "sha256": "c4db3cbc9307216bef850f55b581a93163bf1d467e76490b4d3d1254fb71f113",
+          "textHash": "e87f0f00ac568633",
+          "durationSec": 15.95
+        },
+        {
+          "id": "enl-ex-other-centre-step-3",
+          "lessonId": "enl-core",
+          "path": "enl-core/enl-ex-other-centre-step-3.mp3",
+          "bytes": 37485,
+          "sha256": "cdf2d8342835ec7ab3375ebaa46914d044368a9ce9134aa7324e56574c336c31",
+          "textHash": "9c2aa9cffdb69f30",
+          "durationSec": 9.25
+        },
+        {
+          "id": "enl-negative-notes",
+          "lessonId": "enl-negative",
+          "path": "enl-negative/enl-negative-notes.mp3",
+          "bytes": 277581,
+          "sha256": "8218aa0967f4502df8d0f195c2578804bd47453682a1af401ada78bd0573d02e",
+          "textHash": "b2dbbd238619e74b",
+          "durationSec": 69.28
+        },
+        {
+          "id": "enl-negative-tips",
+          "lessonId": "enl-negative",
+          "path": "enl-negative/enl-negative-tips.mp3",
+          "bytes": 66765,
+          "sha256": "3ed103973f759ee48bcd935adfb6c87d4e51fb23f2e170477e5a92fc110256cb",
+          "textHash": "49346844218e19df",
+          "durationSec": 16.57
+        },
+        {
+          "id": "enl-negative-quiz",
+          "lessonId": "enl-negative",
+          "path": "enl-negative/enl-negative-quiz.mp3",
+          "bytes": 78285,
+          "sha256": "8ff61b3627680ad1ae103002d847744d0e0ed965d763b3a3eeeb41370073cb69",
+          "textHash": "81c8f79c2416335b",
+          "durationSec": 19.45
+        },
+        {
+          "id": "enl-neg-k2-step-0",
+          "lessonId": "enl-negative",
+          "path": "enl-negative/enl-neg-k2-step-0.mp3",
+          "bytes": 46989,
+          "sha256": "6857510a8ae254f2a2c42b32e3a349907d135c411745edeb4a14a8116fd3bbac",
+          "textHash": "f9e02ecfcd079fe8",
+          "durationSec": 11.63
+        },
+        {
+          "id": "enl-neg-k2-step-1",
+          "lessonId": "enl-negative",
+          "path": "enl-negative/enl-neg-k2-step-1.mp3",
+          "bytes": 39693,
+          "sha256": "8fe4e729496f428968919e794ad1f2a58dd2c85fe913022fabe994b862f11258",
+          "textHash": "4d4bfff13bc10641",
+          "durationSec": 9.8
+        },
+        {
+          "id": "enl-neg-k2-step-2",
+          "lessonId": "enl-negative",
+          "path": "enl-negative/enl-neg-k2-step-2.mp3",
+          "bytes": 107277,
+          "sha256": "7190b094dcdb60a708db1b15a3e84d06b63b9e44bb42c5ee87d7b22dd5f3ea3f",
+          "textHash": "aec8d391fdc5861d",
+          "durationSec": 26.7
+        },
+        {
+          "id": "enl-neg-k2-step-3",
+          "lessonId": "enl-negative",
+          "path": "enl-negative/enl-neg-k2-step-3.mp3",
+          "bytes": 50349,
+          "sha256": "d82b98a48e1ff5ab894fa22d1ffa46dac7a85e51e78f6715dcdf8aa1ea065144",
+          "textHash": "52aeb1ab267a8612",
+          "durationSec": 12.47
+        },
+        {
+          "id": "enl-neg-k1-step-0",
+          "lessonId": "enl-negative",
+          "path": "enl-negative/enl-neg-k1-step-0.mp3",
+          "bytes": 22221,
+          "sha256": "92233ef58b38574c8a6983b3086f88eeef535be1d0f6047526d1c217e0270bb1",
+          "textHash": "57742139bdf62a72",
+          "durationSec": 5.42
+        },
+        {
+          "id": "enl-neg-k1-step-1",
+          "lessonId": "enl-negative",
+          "path": "enl-negative/enl-neg-k1-step-1.mp3",
+          "bytes": 28749,
+          "sha256": "23a5761597a9518f98466719fad8d23e9f3dbf9a61af65d613eca8ef46a76e17",
+          "textHash": "feeaa275b3bd8ee0",
+          "durationSec": 7.08
+        },
+        {
+          "id": "enl-neg-k1-step-2",
+          "lessonId": "enl-negative",
+          "path": "enl-negative/enl-neg-k1-step-2.mp3",
+          "bytes": 44781,
+          "sha256": "c1ae367b176f54989b92ed289da268dd53da411785b2495aebf88b8b34c52dcf",
+          "textHash": "f2c6a084737e992a",
+          "durationSec": 11.07
+        },
+        {
+          "id": "enl-neg-k1-step-3",
+          "lessonId": "enl-negative",
+          "path": "enl-negative/enl-neg-k1-step-3.mp3",
+          "bytes": 53133,
+          "sha256": "8f91c8b3e3f8868693363bbf2d48c8942d868dca7582c0aa13128d600d83f1fe",
+          "textHash": "c75e3f065b4cda0d",
+          "durationSec": 13.18
         }
       ]
     },
@@ -930,11 +2244,11 @@
       "voiceId": "am_puck",
       "label": "Male (Puck, US English)",
       "licence": "Apache-2.0",
-      "complete": false,
-      "clipCount": 2,
+      "complete": true,
+      "clipCount": 148,
       "expectedClipCount": 148,
-      "totalBytes": 301722,
-      "totalDurationSec": 75.2,
+      "totalBytes": 8289348,
+      "totalDurationSec": 2054.7,
       "files": [
         {
           "id": "settings-voice-preview",
@@ -953,6 +2267,1320 @@
           "sha256": "2ec24076953c2ad70f50ff9a54fa57b9464f806c9d8f27d7fffba65839500cb0",
           "textHash": "7847f7fc06e78dfe",
           "durationSec": 60.53
+        },
+        {
+          "id": "intro-overview-tips",
+          "lessonId": "intro-overview",
+          "path": "intro-overview/intro-overview-tips.mp3",
+          "bytes": 66573,
+          "sha256": "e5f3f44c0663c3e0eaa79262d86cd780de0e23e28824dadde1246ffab8a380f0",
+          "textHash": "f1e03ea465273843",
+          "durationSec": 16.52
+        },
+        {
+          "id": "intro-overview-quiz",
+          "lessonId": "intro-overview",
+          "path": "intro-overview/intro-overview-quiz.mp3",
+          "bytes": 58413,
+          "sha256": "cdd8402d541ada62dce29b1f61081ac99c418b2304413be9bf2d9c487ef7ea0a",
+          "textHash": "a7a8d8b910362ac6",
+          "durationSec": 14.47
+        },
+        {
+          "id": "intro-overview-ex1-step-0",
+          "lessonId": "intro-overview",
+          "path": "intro-overview/intro-overview-ex1-step-0.mp3",
+          "bytes": 36813,
+          "sha256": "45f87f10288a8706c75851a3f1b0de3d3efd2be7b6d911c7086f46d2ca65eba4",
+          "textHash": "f86f0ac14805dba8",
+          "durationSec": 9.07
+        },
+        {
+          "id": "intro-overview-ex1-step-1",
+          "lessonId": "intro-overview",
+          "path": "intro-overview/intro-overview-ex1-step-1.mp3",
+          "bytes": 55629,
+          "sha256": "4dcecf09ca138c2dec7626ad6d087245e77b1e23d770f8550ceba0e1631fb56e",
+          "textHash": "49e926b29c05e264",
+          "durationSec": 13.8
+        },
+        {
+          "id": "intro-overview-ex1-step-2",
+          "lessonId": "intro-overview",
+          "path": "intro-overview/intro-overview-ex1-step-2.mp3",
+          "bytes": 39405,
+          "sha256": "e4800eb471edf4603d4ed1defd7f80dfa7e2143965b30047e2fd0e517d3f9cd8",
+          "textHash": "f42496a230e26c61",
+          "durationSec": 9.72
+        },
+        {
+          "id": "intro-overview-ex1-step-3",
+          "lessonId": "intro-overview",
+          "path": "intro-overview/intro-overview-ex1-step-3.mp3",
+          "bytes": 38733,
+          "sha256": "5f81ab69eaa7bb56471becd7adf82e480a3bd51c79142e6a787166427fcaabe3",
+          "textHash": "8926f09b08a53063",
+          "durationSec": 9.57
+        },
+        {
+          "id": "intro-overview-ex1-step-4",
+          "lessonId": "intro-overview",
+          "path": "intro-overview/intro-overview-ex1-step-4.mp3",
+          "bytes": 39885,
+          "sha256": "a19bf821f4d34fa9a7403567462a10e30efcfc3e8afa8d886207665489a21403",
+          "textHash": "203ac6faad5990ca",
+          "durationSec": 9.85
+        },
+        {
+          "id": "intro-overview-ex1-step-5",
+          "lessonId": "intro-overview",
+          "path": "intro-overview/intro-overview-ex1-step-5.mp3",
+          "bytes": 36429,
+          "sha256": "ccd31e187740db5388a0fac1caef5cdd1036e3505cc9c28bd2cd5973be1516df",
+          "textHash": "8868ca0b73b90a27",
+          "durationSec": 9
+        },
+        {
+          "id": "intro-grid-notes",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/intro-grid-notes.mp3",
+          "bytes": 218349,
+          "sha256": "567a2ac2e3b64ea6d19a100058a7b3bf09ebac6a89962e6e4666374590ab57c0",
+          "textHash": "832e69d1f524164b",
+          "durationSec": 54.46
+        },
+        {
+          "id": "intro-grid-tips",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/intro-grid-tips.mp3",
+          "bytes": 49677,
+          "sha256": "ef45b8f39662902dd478a53b9eacdb6fce727a48a4141e39245168376a4ac4da",
+          "textHash": "3105b5945d5a653b",
+          "durationSec": 12.3
+        },
+        {
+          "id": "intro-grid-quiz",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/intro-grid-quiz.mp3",
+          "bytes": 48429,
+          "sha256": "b2a3d9dec0a5049e45008e32275d67335fe755f69c063450eeb1cfa1eaefe934",
+          "textHash": "04b615f987415566",
+          "durationSec": 12
+        },
+        {
+          "id": "grid-ex-quadrants-step-0",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-quadrants-step-0.mp3",
+          "bytes": 30381,
+          "sha256": "871ffccbd4a3b8ca4f657ab0f8f7df7d0b333ee7c83fffb1d167ef055d830fff",
+          "textHash": "0b097ee9156ff44f",
+          "durationSec": 7.47
+        },
+        {
+          "id": "grid-ex-quadrants-step-1",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-quadrants-step-1.mp3",
+          "bytes": 30093,
+          "sha256": "0c33002f26ca7ab9525253a026e7dac6d310b2fb2e0ac90b557bb3d3bcb56fe5",
+          "textHash": "ec6de2cb9356c9a5",
+          "durationSec": 7.4
+        },
+        {
+          "id": "grid-ex-quadrants-step-2",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-quadrants-step-2.mp3",
+          "bytes": 34893,
+          "sha256": "fd037a1e5a33498642d7e9a0c3f0e4d788e245ac99132b05366f599db51917f3",
+          "textHash": "0f2f6d054f3f2966",
+          "durationSec": 8.6
+        },
+        {
+          "id": "grid-ex-quadrants-step-3",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-quadrants-step-3.mp3",
+          "bytes": 32301,
+          "sha256": "31dd7a9dcc88d78d4e8b1232b36e510e62e40f931eea892102d5c637c2c0d606",
+          "textHash": "feb4d2af72290d5f",
+          "durationSec": 7.95
+        },
+        {
+          "id": "grid-ex-quadrants-step-4",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-quadrants-step-4.mp3",
+          "bytes": 34317,
+          "sha256": "b916030ba314ff39eff7e850998b9c44bd64e522edace55224e4c96cb5c96685",
+          "textHash": "80d26874cccdc2dd",
+          "durationSec": 8.45
+        },
+        {
+          "id": "grid-ex-quadrants-step-5",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-quadrants-step-5.mp3",
+          "bytes": 33933,
+          "sha256": "8ae5c6a06cada33f94fa5007fb02bece89c9f48518b8f9e4bcb9cff62d09b815",
+          "textHash": "523e45a1a28ae900",
+          "durationSec": 8.38
+        },
+        {
+          "id": "grid-ex-plot-pos-step-0",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-plot-pos-step-0.mp3",
+          "bytes": 25869,
+          "sha256": "d324581bff9d16962037b8d3e924ca89da08e3fffb8401406e3b9e0b263101ac",
+          "textHash": "67c68e48d2ae1c41",
+          "durationSec": 6.35
+        },
+        {
+          "id": "grid-ex-plot-pos-step-1",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-plot-pos-step-1.mp3",
+          "bytes": 36045,
+          "sha256": "2dedbb7ce7563154c9fc6bbde15d6f4b74a28678458a1250072d5343a2886d83",
+          "textHash": "ce8cec32b8ac6acb",
+          "durationSec": 8.9
+        },
+        {
+          "id": "grid-ex-plot-pos-step-2",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-plot-pos-step-2.mp3",
+          "bytes": 40557,
+          "sha256": "a858573d9105857c7b948051cac5cafcac3cfee079c90bd903c14961bb44911d",
+          "textHash": "d2557c1dea582ac7",
+          "durationSec": 10.03
+        },
+        {
+          "id": "grid-ex-plot-pos-step-3",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-plot-pos-step-3.mp3",
+          "bytes": 38061,
+          "sha256": "0e53357ca172f63215069be643138f7b2f434ad77da09a3f93f6d9d657860cd6",
+          "textHash": "4c1e6db27e6e9866",
+          "durationSec": 9.4
+        },
+        {
+          "id": "grid-ex-plot-neg-step-0",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-plot-neg-step-0.mp3",
+          "bytes": 24045,
+          "sha256": "aeac7efd6f109511b6cf097ce3b05542ddb3236a023ff0c39372effc0b7a384c",
+          "textHash": "7e552d6ea71197c3",
+          "durationSec": 5.9
+        },
+        {
+          "id": "grid-ex-plot-neg-step-1",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-plot-neg-step-1.mp3",
+          "bytes": 34701,
+          "sha256": "15119d85e2ba876fc49c19334e98563fce71fa24fb85160f08c7e31b0b33de87",
+          "textHash": "716ba431b0f7f95b",
+          "durationSec": 8.55
+        },
+        {
+          "id": "grid-ex-plot-neg-step-2",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-plot-neg-step-2.mp3",
+          "bytes": 36429,
+          "sha256": "8d8683334848e8ec0c221856f63f4747bb33480646b80a23c20c7b4f0636b25e",
+          "textHash": "a0ed8c02ed438eb7",
+          "durationSec": 9
+        },
+        {
+          "id": "grid-ex-plot-neg-step-3",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-plot-neg-step-3.mp3",
+          "bytes": 45453,
+          "sha256": "f73003d383c46a48cbf0ec45f9b7831db001c7b91f2efbc6cfc711dd77196473",
+          "textHash": "34c84f74691c1fbd",
+          "durationSec": 11.25
+        },
+        {
+          "id": "grid-ex-polygon-step-0",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-polygon-step-0.mp3",
+          "bytes": 32589,
+          "sha256": "c614ac7ce00197653a2c1668ff1e6afcc0c791ad69bd08853df91c3b15605d23",
+          "textHash": "6ddc08cf8aac01f7",
+          "durationSec": 8.03
+        },
+        {
+          "id": "grid-ex-polygon-step-1",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-polygon-step-1.mp3",
+          "bytes": 38637,
+          "sha256": "fd64bd94540e27b0873d50ff49faf74574a7c14fc87e3e900d8c7a9990833fcc",
+          "textHash": "b63cdff10be2318d",
+          "durationSec": 9.55
+        },
+        {
+          "id": "grid-ex-polygon-step-2",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-polygon-step-2.mp3",
+          "bytes": 26829,
+          "sha256": "ae19477c3d9b3c0f25ea1beafda4c31044fd66bef49b928364d739757c052e75",
+          "textHash": "767a134432851a70",
+          "durationSec": 6.6
+        },
+        {
+          "id": "grid-ex-polygon-step-3",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-polygon-step-3.mp3",
+          "bytes": 29037,
+          "sha256": "d8e108cc2ad562509255b51e238e4c634d0e8ddb9761d57dcc389800e20390cc",
+          "textHash": "ac8ab108308afaae",
+          "durationSec": 7.15
+        },
+        {
+          "id": "grid-ex-polygon-step-4",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-polygon-step-4.mp3",
+          "bytes": 23853,
+          "sha256": "411b8969575bf1e6ea84086f87f458a372ba87c8a8506fd4ca123e943cb8cd5e",
+          "textHash": "ac4868b3a929dcc0",
+          "durationSec": 5.85
+        },
+        {
+          "id": "grid-ex-count-step-0",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-count-step-0.mp3",
+          "bytes": 45549,
+          "sha256": "e8635632536fb5e17b4dae49d693015974835e6ad340b6272fce18007ecefe0a",
+          "textHash": "56b5532d388e00a3",
+          "durationSec": 11.28
+        },
+        {
+          "id": "grid-ex-count-step-1",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-count-step-1.mp3",
+          "bytes": 40077,
+          "sha256": "8ce0eea0d450965d5ae4440cb27994ec5d7867dcf8197f97122c46201506dfe8",
+          "textHash": "11c0db46c25da4b3",
+          "durationSec": 9.9
+        },
+        {
+          "id": "grid-ex-count-step-2",
+          "lessonId": "intro-grid",
+          "path": "intro-grid/grid-ex-count-step-2.mp3",
+          "bytes": 63021,
+          "sha256": "d544b214830159646ca865a49cf21dd4cce70e3293232ac93a72cba5276766ba",
+          "textHash": "f591d40eacf240de",
+          "durationSec": 15.63
+        },
+        {
+          "id": "trans-core-notes",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-core-notes.mp3",
+          "bytes": 211821,
+          "sha256": "c47847b7e34c3d33b934d49583138951165e010f48bf68ab9269ce700f5fdc82",
+          "textHash": "8dbf6e7d6efeeeb9",
+          "durationSec": 52.84
+        },
+        {
+          "id": "trans-core-tips",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-core-tips.mp3",
+          "bytes": 54861,
+          "sha256": "74dc053b80767b02832c48ebaa9dbb2bbe445d53932b25b368ec91c8bae2e60b",
+          "textHash": "9f1e426d508a28fa",
+          "durationSec": 13.6
+        },
+        {
+          "id": "trans-core-quiz",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-core-quiz.mp3",
+          "bytes": 66765,
+          "sha256": "27d4d16736d0e397ae48f34853c91c83770627367ecea77e355228a01d58b8ce",
+          "textHash": "b5a9a602372e66db",
+          "durationSec": 16.57
+        },
+        {
+          "id": "trans-ex-forward-step-0",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-forward-step-0.mp3",
+          "bytes": 35565,
+          "sha256": "8894be55b384ead918c435db3a81163d5a51c0fc4323d315d5302a467cb36f83",
+          "textHash": "56f5c4c455131fa1",
+          "durationSec": 8.78
+        },
+        {
+          "id": "trans-ex-forward-step-1",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-forward-step-1.mp3",
+          "bytes": 39309,
+          "sha256": "c3ec0a0a4252f15cd2ed7dee8c254d07a51dc3e18a8065a0b15ceb9deea1088b",
+          "textHash": "388e4a36499326b4",
+          "durationSec": 9.7
+        },
+        {
+          "id": "trans-ex-forward-step-2",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-forward-step-2.mp3",
+          "bytes": 42477,
+          "sha256": "af475bac14b9eeb1e49bf2e3b2529807e9e74e1e057e9cd2b0b242f363fafe9e",
+          "textHash": "ae73ae1c29824852",
+          "durationSec": 10.5
+        },
+        {
+          "id": "trans-ex-forward-step-3",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-forward-step-3.mp3",
+          "bytes": 36333,
+          "sha256": "c0dc7a893775f29ffe48c98f9504a02286ad57cf50c62eea8b8b354d92a7421f",
+          "textHash": "a9f72bec3c05cf4d",
+          "durationSec": 8.97
+        },
+        {
+          "id": "trans-ex-forward-step-4",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-forward-step-4.mp3",
+          "bytes": 40365,
+          "sha256": "792aaa73a4d98332b58298106dda0e3222ac1ca25b145e4ec089ee72801e0c33",
+          "textHash": "b772055a65fc5615",
+          "durationSec": 9.97
+        },
+        {
+          "id": "trans-ex-find-vector-step-0",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-find-vector-step-0.mp3",
+          "bytes": 58797,
+          "sha256": "4e8ca4f83f8f3c6e286a9cef3b4ffaba624e0873db89b381abfaec6a504661fe",
+          "textHash": "dca1099eca1d5dc7",
+          "durationSec": 14.57
+        },
+        {
+          "id": "trans-ex-find-vector-step-1",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-find-vector-step-1.mp3",
+          "bytes": 29901,
+          "sha256": "cf622615bffaa79f5389465f31c2cf840d8ca9f0ffc013136e69ed0815c2478a",
+          "textHash": "b444bf964a09eeb6",
+          "durationSec": 7.35
+        },
+        {
+          "id": "trans-ex-find-vector-step-2",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-find-vector-step-2.mp3",
+          "bytes": 52173,
+          "sha256": "823b34f59c19abdb704db50afde8ad474892623da5905515fec877db5f5b4590",
+          "textHash": "aa261c27f5a0834a",
+          "durationSec": 12.93
+        },
+        {
+          "id": "trans-ex-find-vector-step-3",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-find-vector-step-3.mp3",
+          "bytes": 48813,
+          "sha256": "31ee173bea94110d6085dda4c335700ae099b7760a65fa3c9fcb1f64b357dda3",
+          "textHash": "9bacd5ca044a887d",
+          "durationSec": 12.07
+        },
+        {
+          "id": "trans-ex-find-vector-step-4",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-find-vector-step-4.mp3",
+          "bytes": 34797,
+          "sha256": "6bc7e3e5c56c94d410cfdbae04f97696d57bbf544ba8b7e865f64a34257fb1e5",
+          "textHash": "acc9e8dfc02bd7a0",
+          "durationSec": 8.57
+        },
+        {
+          "id": "trans-ex-reverse-step-0",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-reverse-step-0.mp3",
+          "bytes": 54957,
+          "sha256": "10d7ff1eaae6d250c0a54a24ea64a69758244a97e58475bdb4ecda25524f9ad6",
+          "textHash": "59bccceec758b2ca",
+          "durationSec": 13.63
+        },
+        {
+          "id": "trans-ex-reverse-step-1",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-reverse-step-1.mp3",
+          "bytes": 32589,
+          "sha256": "827a7bfac767e02b240254216584860bdae8bd6a721a0449a6e32f2bc44fbf90",
+          "textHash": "87ac655f6fada825",
+          "durationSec": 8.03
+        },
+        {
+          "id": "trans-ex-reverse-step-2",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-reverse-step-2.mp3",
+          "bytes": 45933,
+          "sha256": "63e3291a1a9f5aa9f2b1da8ed77f714b6c8918c600138c09127c92ef762b4147",
+          "textHash": "bb668d9c56c484fc",
+          "durationSec": 11.38
+        },
+        {
+          "id": "trans-ex-reverse-step-3",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-reverse-step-3.mp3",
+          "bytes": 36813,
+          "sha256": "cc04b49668160d17420fad58eff7ead6a60532d9e2611f234fb1bb67b7c37a98",
+          "textHash": "b82f1206c44394b7",
+          "durationSec": 9.07
+        },
+        {
+          "id": "trans-ex-reverse-step-4",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-reverse-step-4.mp3",
+          "bytes": 49005,
+          "sha256": "ae6e353323b9bd117a52c995bfcb6e873ce1eba26ab769b987f3fa092b916bd0",
+          "textHash": "35fd9db0a7b8715e",
+          "durationSec": 12.13
+        },
+        {
+          "id": "trans-ex-describe-step-0",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-describe-step-0.mp3",
+          "bytes": 35853,
+          "sha256": "8814cc792035cc419dd5f5d8d8c2ebf1276e393c057dc570f36449366a441b7a",
+          "textHash": "c0a94e692115f201",
+          "durationSec": 8.85
+        },
+        {
+          "id": "trans-ex-describe-step-1",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-describe-step-1.mp3",
+          "bytes": 44493,
+          "sha256": "55d9bf290f581cd96ab0577cf897787a28b90b91293dbaaea624112b4ad965da",
+          "textHash": "ad1f704deb8047eb",
+          "durationSec": 11
+        },
+        {
+          "id": "trans-ex-describe-step-2",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-describe-step-2.mp3",
+          "bytes": 33357,
+          "sha256": "f053a3af4c89845662655c082462358e0db4bd96610faa16214385f8c386e653",
+          "textHash": "d8f4d60cc3c216bd",
+          "durationSec": 8.22
+        },
+        {
+          "id": "trans-ex-describe-step-3",
+          "lessonId": "trans-core",
+          "path": "trans-core/trans-ex-describe-step-3.mp3",
+          "bytes": 54093,
+          "sha256": "4bbffe9cec2b5c01cc3ac4ea43542ba590894ae0d80b25f8fc2fa3d99c720503",
+          "textHash": "adbfd74e6376865c",
+          "durationSec": 13.4
+        },
+        {
+          "id": "ref-core-notes",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-core-notes.mp3",
+          "bytes": 164109,
+          "sha256": "13242862eb83d242dae28b794b84e0e44640ccdbf3a75ec47f70f37353954c2c",
+          "textHash": "0645d3be468ff16c",
+          "durationSec": 40.91
+        },
+        {
+          "id": "ref-core-tips",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-core-tips.mp3",
+          "bytes": 61389,
+          "sha256": "37623de6001b0f8c05d3c89d1ec717de90c48f04fff83083a30d04a1ed9db705",
+          "textHash": "013f4ef4d2900f41",
+          "durationSec": 15.22
+        },
+        {
+          "id": "ref-core-quiz",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-core-quiz.mp3",
+          "bytes": 44301,
+          "sha256": "a25b63f8417ef52d91b62f5bb4f1b18ec991c51ec617f38f0f36d102a0816005",
+          "textHash": "561bcf9666183bea",
+          "durationSec": 10.95
+        },
+        {
+          "id": "ref-ex-yaxis-step-0",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-ex-yaxis-step-0.mp3",
+          "bytes": 42861,
+          "sha256": "96820fd4e224023546d86ed0089fca336ea5dfeee5805c3404e0a34f04aeeb18",
+          "textHash": "76ade5ba0b10029c",
+          "durationSec": 10.6
+        },
+        {
+          "id": "ref-ex-yaxis-step-1",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-ex-yaxis-step-1.mp3",
+          "bytes": 27021,
+          "sha256": "90c24af471a571a88b308535e101980de1067645319f80b2ee61943e36149bf8",
+          "textHash": "bdcfb503208721a4",
+          "durationSec": 6.63
+        },
+        {
+          "id": "ref-ex-yaxis-step-2",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-ex-yaxis-step-2.mp3",
+          "bytes": 42957,
+          "sha256": "b30bad580363963697bc78a1ab1a99709480a39b045d3cac8171933988135886",
+          "textHash": "49f1622b59a0a8a5",
+          "durationSec": 10.63
+        },
+        {
+          "id": "ref-ex-yaxis-step-3",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-ex-yaxis-step-3.mp3",
+          "bytes": 50445,
+          "sha256": "a0c7c0765e633143febd7c8c574c2b8d10ca76ac634958c540fb6db04a2e0a60",
+          "textHash": "56a8d0b4cee35949",
+          "durationSec": 12.5
+        },
+        {
+          "id": "ref-ex-xaxis-step-0",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-ex-xaxis-step-0.mp3",
+          "bytes": 26445,
+          "sha256": "40dad7ca0109d0a02a384b195ec2b239b3692a3a3bb910ad8cc531f34ab2c0ac",
+          "textHash": "542318450e13a003",
+          "durationSec": 6.5
+        },
+        {
+          "id": "ref-ex-xaxis-step-1",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-ex-xaxis-step-1.mp3",
+          "bytes": 24717,
+          "sha256": "70fefb5f112915fc9d3fe048350fc5b6982dc71ac7ebe63562037d8a9d8850fd",
+          "textHash": "2e5cea946201d8ee",
+          "durationSec": 6.05
+        },
+        {
+          "id": "ref-ex-xaxis-step-2",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-ex-xaxis-step-2.mp3",
+          "bytes": 37581,
+          "sha256": "0fe992ae2f60c1bb34cf7e94a59f65d4cf3fd13b875ef5ac7c75d0b84f562c88",
+          "textHash": "373663113551ba8a",
+          "durationSec": 9.28
+        },
+        {
+          "id": "ref-ex-xaxis-step-3",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-ex-xaxis-step-3.mp3",
+          "bytes": 39117,
+          "sha256": "170158151f4479eff79a261c25c5329f23c1dd44b4a4ea86aab91388c8218d7b",
+          "textHash": "45d159ac95714814",
+          "durationSec": 9.65
+        },
+        {
+          "id": "ref-ex-yx-step-0",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-ex-yx-step-0.mp3",
+          "bytes": 31053,
+          "sha256": "9dec84d20ba28dd0e23a926bf424801062b65e19ba53051e760c5e887b7a447a",
+          "textHash": "2f12c9bc4e5d047b",
+          "durationSec": 7.65
+        },
+        {
+          "id": "ref-ex-yx-step-1",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-ex-yx-step-1.mp3",
+          "bytes": 44109,
+          "sha256": "be5559ee6a064d590d68d8b761a484ea022d922507de0d50217e582aaf7f8c4d",
+          "textHash": "0661013b4d37b331",
+          "durationSec": 10.9
+        },
+        {
+          "id": "ref-ex-yx-step-2",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-ex-yx-step-2.mp3",
+          "bytes": 54285,
+          "sha256": "eea001803bda3b3c007c7fbf13f94765632d3cc730be09aa78c2d9679dce08fc",
+          "textHash": "8acf5fc8efb11873",
+          "durationSec": 13.45
+        },
+        {
+          "id": "ref-ex-yx-step-3",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-ex-yx-step-3.mp3",
+          "bytes": 47853,
+          "sha256": "31afb4db877c66a2926c0efdd7411f490f534e5dc5bb61e9f1d164d1de30dd37",
+          "textHash": "b87ca5c36cf70766",
+          "durationSec": 11.85
+        },
+        {
+          "id": "ref-ex-ynegx-step-0",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-ex-ynegx-step-0.mp3",
+          "bytes": 38829,
+          "sha256": "ff7b4e7a86a4833dddf53713e4aace5572e2fe8ed4bd944d943da02f3b12ed09",
+          "textHash": "60083ef788af97a7",
+          "durationSec": 9.6
+        },
+        {
+          "id": "ref-ex-ynegx-step-1",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-ex-ynegx-step-1.mp3",
+          "bytes": 43821,
+          "sha256": "8d5623eea633c7dcfaf49785dc5e02f1a89a3a352615d210a25d9f033904ef40",
+          "textHash": "0b773ecd01906671",
+          "durationSec": 10.82
+        },
+        {
+          "id": "ref-ex-ynegx-step-2",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-ex-ynegx-step-2.mp3",
+          "bytes": 72909,
+          "sha256": "7818ae62653850296044ec0525e9f2c415c6384ca3fe7a26369019350304f369",
+          "textHash": "da8a4143244ba9d4",
+          "durationSec": 18.1
+        },
+        {
+          "id": "ref-ex-ynegx-step-3",
+          "lessonId": "ref-core",
+          "path": "ref-core/ref-ex-ynegx-step-3.mp3",
+          "bytes": 35469,
+          "sha256": "75fb4e0e13e7d023281e05aea9090794226ff7584cda0caf520a6fbd4ce6b3af",
+          "textHash": "d74854c50c87af18",
+          "durationSec": 8.75
+        },
+        {
+          "id": "ref-lines-notes",
+          "lessonId": "ref-lines",
+          "path": "ref-lines/ref-lines-notes.mp3",
+          "bytes": 241869,
+          "sha256": "7afe14f63b527e797590ace7458bebb0f6a92bd50b70bfa48fefb384198bf387",
+          "textHash": "9d854fab61440645",
+          "durationSec": 60.35
+        },
+        {
+          "id": "ref-lines-tips",
+          "lessonId": "ref-lines",
+          "path": "ref-lines/ref-lines-tips.mp3",
+          "bytes": 69645,
+          "sha256": "46dc037bd5d1ce0ffe62f734b877799e7bb1451d9844d79c5d2c37c09f7f38cf",
+          "textHash": "d59cc7bcf1487bdd",
+          "durationSec": 17.3
+        },
+        {
+          "id": "ref-lines-quiz",
+          "lessonId": "ref-lines",
+          "path": "ref-lines/ref-lines-quiz.mp3",
+          "bytes": 64941,
+          "sha256": "f215450d368af97838e5f439a1f62fa288f786bacbfcee6d0408979726093727",
+          "textHash": "c2216962d4b87c43",
+          "durationSec": 16.13
+        },
+        {
+          "id": "ref-lines-vertical-step-0",
+          "lessonId": "ref-lines",
+          "path": "ref-lines/ref-lines-vertical-step-0.mp3",
+          "bytes": 49197,
+          "sha256": "0dcca97ff962d4d2618272dcd74eb61003fd9245904f742e1e07c033819c0330",
+          "textHash": "607f42c05a3aeec2",
+          "durationSec": 12.18
+        },
+        {
+          "id": "ref-lines-vertical-step-1",
+          "lessonId": "ref-lines",
+          "path": "ref-lines/ref-lines-vertical-step-1.mp3",
+          "bytes": 30861,
+          "sha256": "ea8ec78675f45b5f0245fd85996e54241bb76414739b3d5342c2d1e467a2bacf",
+          "textHash": "e8f5ad3dbf4dfc57",
+          "durationSec": 7.6
+        },
+        {
+          "id": "ref-lines-vertical-step-2",
+          "lessonId": "ref-lines",
+          "path": "ref-lines/ref-lines-vertical-step-2.mp3",
+          "bytes": 54765,
+          "sha256": "1936a5649a506276af642789e97abcdf5f5a492f78f914d29e065715509f357b",
+          "textHash": "a43707589ad12dc1",
+          "durationSec": 13.57
+        },
+        {
+          "id": "ref-lines-vertical-step-3",
+          "lessonId": "ref-lines",
+          "path": "ref-lines/ref-lines-vertical-step-3.mp3",
+          "bytes": 38445,
+          "sha256": "d1a74a0c26add70fecf55821dfedf20aee61d1252f23fd69e0630ae1cb3196e5",
+          "textHash": "92816c72929e8e83",
+          "durationSec": 9.5
+        },
+        {
+          "id": "ref-lines-horiz-step-0",
+          "lessonId": "ref-lines",
+          "path": "ref-lines/ref-lines-horiz-step-0.mp3",
+          "bytes": 31053,
+          "sha256": "e06aff3c222c667118314d3d53f69b06a729a58eef8f907365dc325242a2650a",
+          "textHash": "56ff1f0247f3f62b",
+          "durationSec": 7.65
+        },
+        {
+          "id": "ref-lines-horiz-step-1",
+          "lessonId": "ref-lines",
+          "path": "ref-lines/ref-lines-horiz-step-1.mp3",
+          "bytes": 30285,
+          "sha256": "0aeb211a179360dce1bb0f7e3add1e658be796b9be3b06fd7174541a8b916978",
+          "textHash": "1636ff9b2646122f",
+          "durationSec": 7.45
+        },
+        {
+          "id": "ref-lines-horiz-step-2",
+          "lessonId": "ref-lines",
+          "path": "ref-lines/ref-lines-horiz-step-2.mp3",
+          "bytes": 45165,
+          "sha256": "b743f0dde7f1b011c6b2c9a0445612a6918508bd27b7967906e3eca48a4f842f",
+          "textHash": "8191fb88a0d66503",
+          "durationSec": 11.18
+        },
+        {
+          "id": "ref-lines-horiz-step-3",
+          "lessonId": "ref-lines",
+          "path": "ref-lines/ref-lines-horiz-step-3.mp3",
+          "bytes": 29421,
+          "sha256": "700fd158434e5252a18dfdc369c16cdad92fde52605a266c7e777ade1195defd",
+          "textHash": "7330a062309d61c3",
+          "durationSec": 7.22
+        },
+        {
+          "id": "ref-lines-find-step-0",
+          "lessonId": "ref-lines",
+          "path": "ref-lines/ref-lines-find-step-0.mp3",
+          "bytes": 65613,
+          "sha256": "9bfe6540be6a4eda4ddeddc562df5f48d56c20618cfa6725bafeded45131e0af",
+          "textHash": "48956fa3ed276c1e",
+          "durationSec": 16.27
+        },
+        {
+          "id": "ref-lines-find-step-1",
+          "lessonId": "ref-lines",
+          "path": "ref-lines/ref-lines-find-step-1.mp3",
+          "bytes": 102093,
+          "sha256": "043405b1c6712ff7fe45f1e19a56c180d7c79ad281c9ebef66c4b7897a8a05f5",
+          "textHash": "674446643358dc5b",
+          "durationSec": 25.39
+        },
+        {
+          "id": "ref-lines-find-step-2",
+          "lessonId": "ref-lines",
+          "path": "ref-lines/ref-lines-find-step-2.mp3",
+          "bytes": 25677,
+          "sha256": "1496586aef6e6ab0c6116c0ee850071fc46747f5faba0ca3b4b59e1bbf331dc5",
+          "textHash": "258d51b9decff3b8",
+          "durationSec": 6.3
+        },
+        {
+          "id": "ref-lines-find-step-3",
+          "lessonId": "ref-lines",
+          "path": "ref-lines/ref-lines-find-step-3.mp3",
+          "bytes": 49197,
+          "sha256": "1424c513d7289468e9f69098593698a97b63c3fc5c517da547f3ca32c54a7c31",
+          "textHash": "acdef21f7572749c",
+          "durationSec": 12.18
+        },
+        {
+          "id": "ref-lines-reverse-step-0",
+          "lessonId": "ref-lines",
+          "path": "ref-lines/ref-lines-reverse-step-0.mp3",
+          "bytes": 35565,
+          "sha256": "26f86df82f4a8afba03f53aaf41d5fcc9d89699b05e8b005a83278f7e033f160",
+          "textHash": "82a24df358e05102",
+          "durationSec": 8.78
+        },
+        {
+          "id": "ref-lines-reverse-step-1",
+          "lessonId": "ref-lines",
+          "path": "ref-lines/ref-lines-reverse-step-1.mp3",
+          "bytes": 37005,
+          "sha256": "6a9663aab71d4cb54ea522219fb06db2bf45749a84ecf79f5bd9c07277bd2b08",
+          "textHash": "65865d00bc19cd50",
+          "durationSec": 9.13
+        },
+        {
+          "id": "ref-lines-reverse-step-2",
+          "lessonId": "ref-lines",
+          "path": "ref-lines/ref-lines-reverse-step-2.mp3",
+          "bytes": 44685,
+          "sha256": "71e04105de94717cf516d92cf8f5ff50c4dd0a6c9e0903fcfd1797ec5da56fa5",
+          "textHash": "5a915f4d017ce5c8",
+          "durationSec": 11.05
+        },
+        {
+          "id": "rot-core-notes",
+          "lessonId": "rot-core",
+          "path": "rot-core/rot-core-notes.mp3",
+          "bytes": 272109,
+          "sha256": "ac9693575393bbd71b8cf31d6166f89078a3e386b93c8016a2f464dedec899d6",
+          "textHash": "f7c121f1fda3b70a",
+          "durationSec": 67.9
+        },
+        {
+          "id": "rot-core-tips",
+          "lessonId": "rot-core",
+          "path": "rot-core/rot-core-tips.mp3",
+          "bytes": 85293,
+          "sha256": "fb455aecd0d3870fda71dee964e2152eaaceb27fe0deefec1d74d31d49cf1b22",
+          "textHash": "9071ee451a4d7a4a",
+          "durationSec": 21.2
+        },
+        {
+          "id": "rot-core-quiz",
+          "lessonId": "rot-core",
+          "path": "rot-core/rot-core-quiz.mp3",
+          "bytes": 58029,
+          "sha256": "aff5410707880e1e15f1f454c1135fb78894c3821cc856d1148632ea92f1feee",
+          "textHash": "92a5487ff5aa584f",
+          "durationSec": 14.4
+        },
+        {
+          "id": "rot-ex-90acw-step-0",
+          "lessonId": "rot-core",
+          "path": "rot-core/rot-ex-90acw-step-0.mp3",
+          "bytes": 37677,
+          "sha256": "2cc2ddbd87a45c37d8a87afd6c31d7e25b4ec6042cd210dad307a2b40ae951ad",
+          "textHash": "d3236b65c84dd740",
+          "durationSec": 9.3
+        },
+        {
+          "id": "rot-ex-90acw-step-1",
+          "lessonId": "rot-core",
+          "path": "rot-core/rot-ex-90acw-step-1.mp3",
+          "bytes": 45837,
+          "sha256": "8aa4e6ddd1ad1f5f0b1100dcb5f48d66756af7ffb23dd4873690d3d33bc66326",
+          "textHash": "cd9d2e34564945c8",
+          "durationSec": 11.35
+        },
+        {
+          "id": "rot-ex-90acw-step-2",
+          "lessonId": "rot-core",
+          "path": "rot-core/rot-ex-90acw-step-2.mp3",
+          "bytes": 69357,
+          "sha256": "892e0bf92e62d9f706a70f5083a6bb4b96cd547a9913d2c6d69301c7eaf43b97",
+          "textHash": "4cc1eab3a92a6b9f",
+          "durationSec": 17.23
+        },
+        {
+          "id": "rot-ex-90acw-step-3",
+          "lessonId": "rot-core",
+          "path": "rot-core/rot-ex-90acw-step-3.mp3",
+          "bytes": 44781,
+          "sha256": "1b59a3c48dcdbb94b36383009e5a2e48ae8746a1d92a5b84f4fc1e6fc418ef3e",
+          "textHash": "eab9ade53d0cc9aa",
+          "durationSec": 11.07
+        },
+        {
+          "id": "rot-ex-90cw-step-0",
+          "lessonId": "rot-core",
+          "path": "rot-core/rot-ex-90cw-step-0.mp3",
+          "bytes": 41229,
+          "sha256": "a1c62a4135f588b99104de3978a51a15edb4e5f72525d197212f6861756f1fe5",
+          "textHash": "71d1be20e03225d8",
+          "durationSec": 10.2
+        },
+        {
+          "id": "rot-ex-90cw-step-1",
+          "lessonId": "rot-core",
+          "path": "rot-core/rot-ex-90cw-step-1.mp3",
+          "bytes": 22221,
+          "sha256": "1fb1e1ab7482a141c1b9d02c2ae3de1f059a6678b7f9e0536c82c9354ff645b5",
+          "textHash": "23f05cbc1c6a2754",
+          "durationSec": 5.42
+        },
+        {
+          "id": "rot-ex-90cw-step-2",
+          "lessonId": "rot-core",
+          "path": "rot-core/rot-ex-90cw-step-2.mp3",
+          "bytes": 49581,
+          "sha256": "7d6729fe3a42a5282fd39c981ffb14abf374e5bdeaf918514f73d5edd79d0575",
+          "textHash": "8c10d2624f327a84",
+          "durationSec": 12.28
+        },
+        {
+          "id": "rot-ex-90cw-step-3",
+          "lessonId": "rot-core",
+          "path": "rot-core/rot-ex-90cw-step-3.mp3",
+          "bytes": 39597,
+          "sha256": "1633ecb299f3a352839e2b5c62bd6d90b4592ba1b18a47fb1977ec3c247874df",
+          "textHash": "677b90232a98ba60",
+          "durationSec": 9.78
+        },
+        {
+          "id": "rot-ex-180-step-0",
+          "lessonId": "rot-core",
+          "path": "rot-core/rot-ex-180-step-0.mp3",
+          "bytes": 20973,
+          "sha256": "3bf4a46da6e912c78ab8062c6b31a4f2d41a8d8f4533d9f23365d221e703412e",
+          "textHash": "c833ff8d2684bdf4",
+          "durationSec": 5.13
+        },
+        {
+          "id": "rot-ex-180-step-1",
+          "lessonId": "rot-core",
+          "path": "rot-core/rot-ex-180-step-1.mp3",
+          "bytes": 31629,
+          "sha256": "433fe3949a65162edde77525b98d141284a7f7738173046f07908e2a6ec2b01f",
+          "textHash": "d31fb8f9446cea1f",
+          "durationSec": 7.8
+        },
+        {
+          "id": "rot-ex-180-step-2",
+          "lessonId": "rot-core",
+          "path": "rot-core/rot-ex-180-step-2.mp3",
+          "bytes": 67629,
+          "sha256": "b8a625d869cfe8449f61f696432f4f10e5849fd2fb5d7fd115c51c1662b7152e",
+          "textHash": "5562b85ad9000077",
+          "durationSec": 16.8
+        },
+        {
+          "id": "rot-ex-180-step-3",
+          "lessonId": "rot-core",
+          "path": "rot-core/rot-ex-180-step-3.mp3",
+          "bytes": 51405,
+          "sha256": "f1054c5cf11408efd2e1d24822ebc5b9dc0a7794d0a03d4f943691a5cc3bb30d",
+          "textHash": "a2315a4f45d9a50b",
+          "durationSec": 12.72
+        },
+        {
+          "id": "rot-centres-notes",
+          "lessonId": "rot-centres",
+          "path": "rot-centres/rot-centres-notes.mp3",
+          "bytes": 236781,
+          "sha256": "f204cf1fa4abb8f92a5de8fb880566ed2904488000b9088de4bc4f3164cc1945",
+          "textHash": "d12c798c91871f7a",
+          "durationSec": 59.08
+        },
+        {
+          "id": "rot-centres-tips",
+          "lessonId": "rot-centres",
+          "path": "rot-centres/rot-centres-tips.mp3",
+          "bytes": 64749,
+          "sha256": "3ed60c7d9fdbf7f8082fb356f21623a58755b035f24abbd27e1d3b3e71777a98",
+          "textHash": "79bfe398160ee549",
+          "durationSec": 16.07
+        },
+        {
+          "id": "rot-centres-quiz",
+          "lessonId": "rot-centres",
+          "path": "rot-centres/rot-centres-quiz.mp3",
+          "bytes": 32013,
+          "sha256": "56d8b5fc18f02e383d550fb8b93a28c9bfa1c7068d0b301bb52494fe2b92569d",
+          "textHash": "45e96e4c5990d66e",
+          "durationSec": 7.88
+        },
+        {
+          "id": "rot-bisector-ex1-step-0",
+          "lessonId": "rot-centres",
+          "path": "rot-centres/rot-bisector-ex1-step-0.mp3",
+          "bytes": 54093,
+          "sha256": "fe4612080dd57624a3d1f8f6c4daa602e73c21a32d2e1e2d983186c8117248bf",
+          "textHash": "17cb1a6e25a9e674",
+          "durationSec": 13.4
+        },
+        {
+          "id": "rot-bisector-ex1-step-1",
+          "lessonId": "rot-centres",
+          "path": "rot-centres/rot-bisector-ex1-step-1.mp3",
+          "bytes": 36333,
+          "sha256": "b9b9af17499a5cabc681324fa4e66ff7b88d60ecd479680bb0e0605ade545fa0",
+          "textHash": "8dc211492213f23f",
+          "durationSec": 8.97
+        },
+        {
+          "id": "rot-bisector-ex1-step-2",
+          "lessonId": "rot-centres",
+          "path": "rot-centres/rot-bisector-ex1-step-2.mp3",
+          "bytes": 45357,
+          "sha256": "37a343756db5504c00f82ec69a2e1511b86da7ac09b11339b7ae31b912e4203a",
+          "textHash": "c6b84faca4616d14",
+          "durationSec": 11.22
+        },
+        {
+          "id": "rot-bisector-ex1-step-3",
+          "lessonId": "rot-centres",
+          "path": "rot-centres/rot-bisector-ex1-step-3.mp3",
+          "bytes": 49005,
+          "sha256": "3bcdbc5a1d5798d48edb9b7b93320359d677fe2a3a9ebe28d8e02e9098ae95f9",
+          "textHash": "1f1f677619250b17",
+          "durationSec": 12.13
+        },
+        {
+          "id": "rot-bisector-ex1-step-4",
+          "lessonId": "rot-centres",
+          "path": "rot-centres/rot-bisector-ex1-step-4.mp3",
+          "bytes": 60909,
+          "sha256": "c72e40b518ece9e0d23af88ce4575e949ee02995ae7edbeaa54035e625ba0372",
+          "textHash": "dfecb5c68df46e40",
+          "durationSec": 15.1
+        },
+        {
+          "id": "rot-bisector-ex1-step-5",
+          "lessonId": "rot-centres",
+          "path": "rot-centres/rot-bisector-ex1-step-5.mp3",
+          "bytes": 38829,
+          "sha256": "ed39c007df139ce4452c4ade524111deb23b68cd6a6d0e3dd4abc7e18e53c857",
+          "textHash": "2a8ec68dbda35616",
+          "durationSec": 9.6
+        },
+        {
+          "id": "rot-bisector-ex2-step-0",
+          "lessonId": "rot-centres",
+          "path": "rot-centres/rot-bisector-ex2-step-0.mp3",
+          "bytes": 26541,
+          "sha256": "b05b081aa13df502beecac44a06669c4577436dd8cf5288182c909875512a753",
+          "textHash": "cbd3498490570295",
+          "durationSec": 6.53
+        },
+        {
+          "id": "rot-bisector-ex2-step-1",
+          "lessonId": "rot-centres",
+          "path": "rot-centres/rot-bisector-ex2-step-1.mp3",
+          "bytes": 32205,
+          "sha256": "23b6f3ed8c4b45b3135f09f155f323011484cddf9a3098f12cd9ba5c7ff39929",
+          "textHash": "b6bcba4bb864e2dc",
+          "durationSec": 7.92
+        },
+        {
+          "id": "rot-bisector-ex2-step-2",
+          "lessonId": "rot-centres",
+          "path": "rot-centres/rot-bisector-ex2-step-2.mp3",
+          "bytes": 50157,
+          "sha256": "facb180083d941880727250e1e76707a17993698a2c36c4bcc143748a2a223e6",
+          "textHash": "7634e434920e9ce2",
+          "durationSec": 12.43
+        },
+        {
+          "id": "rot-bisector-ex2-step-3",
+          "lessonId": "rot-centres",
+          "path": "rot-centres/rot-bisector-ex2-step-3.mp3",
+          "bytes": 36717,
+          "sha256": "1087cee86209f108804fd1f8a5f548d0d0ae7955482caf3f5cec4e3e4fba282e",
+          "textHash": "f1d2e25dfa05ee97",
+          "durationSec": 9.05
+        },
+        {
+          "id": "enl-core-notes",
+          "lessonId": "enl-core",
+          "path": "enl-core/enl-core-notes.mp3",
+          "bytes": 241677,
+          "sha256": "aba244afe681b364f4e9093eb9b6926c7ed8440294f1b0f6a1ebd6ceb58991d0",
+          "textHash": "d848a821825af505",
+          "durationSec": 60.3
+        },
+        {
+          "id": "enl-core-tips",
+          "lessonId": "enl-core",
+          "path": "enl-core/enl-core-tips.mp3",
+          "bytes": 61197,
+          "sha256": "105459c86fd1cdd681b5abae1d2abf5dab57756e9d35208c70de4d0859e36f8e",
+          "textHash": "6c46ed9a6bc7c603",
+          "durationSec": 15.18
+        },
+        {
+          "id": "enl-core-quiz",
+          "lessonId": "enl-core",
+          "path": "enl-core/enl-core-quiz.mp3",
+          "bytes": 73677,
+          "sha256": "eaccb18bcfb1575bf4cdbc6f0e3da10c53e5e89f7c6ee5c7b80bb82af5a2b134",
+          "textHash": "d759091a9f107a9b",
+          "durationSec": 18.3
+        },
+        {
+          "id": "enl-ex-k2-step-0",
+          "lessonId": "enl-core",
+          "path": "enl-core/enl-ex-k2-step-0.mp3",
+          "bytes": 38157,
+          "sha256": "6e5809a8a661161221c76b6edc5ed0e66de45f4cfc483b7e9ec8a09eddcc13ca",
+          "textHash": "fd1c2daa4bb00742",
+          "durationSec": 9.43
+        },
+        {
+          "id": "enl-ex-k2-step-1",
+          "lessonId": "enl-core",
+          "path": "enl-core/enl-ex-k2-step-1.mp3",
+          "bytes": 36909,
+          "sha256": "aa5d626b4f357cc1f21ecefac5915a3a373f915dfbd041ee3d4020739e8b2850",
+          "textHash": "930c109e1d67224f",
+          "durationSec": 9.1
+        },
+        {
+          "id": "enl-ex-k2-step-2",
+          "lessonId": "enl-core",
+          "path": "enl-core/enl-ex-k2-step-2.mp3",
+          "bytes": 88941,
+          "sha256": "20ab18041132afd298d87eaf06916a4b9e2497de5030fec578b6702e0ca5893a",
+          "textHash": "6ad4d4036ec4f9ac",
+          "durationSec": 22.12
+        },
+        {
+          "id": "enl-ex-k2-step-3",
+          "lessonId": "enl-core",
+          "path": "enl-core/enl-ex-k2-step-3.mp3",
+          "bytes": 39597,
+          "sha256": "01d009735a85c3dbb271672097734fa3f0d81333cec7d40e36fe4e8d64dec839",
+          "textHash": "e1e1b3b4b324f513",
+          "durationSec": 9.78
+        },
+        {
+          "id": "enl-ex-half-step-0",
+          "lessonId": "enl-core",
+          "path": "enl-core/enl-ex-half-step-0.mp3",
+          "bytes": 45069,
+          "sha256": "9728ba6a1c21eea6712b8f00df9617d17f80c0256fc1e4d688b4d0d4967d5724",
+          "textHash": "cdf5ddb4ea338a1e",
+          "durationSec": 11.15
+        },
+        {
+          "id": "enl-ex-half-step-1",
+          "lessonId": "enl-core",
+          "path": "enl-core/enl-ex-half-step-1.mp3",
+          "bytes": 27405,
+          "sha256": "1dd112f73c6d85ca55e8266a5d061ab54cce546e53e168b5abe09571cd1f88fc",
+          "textHash": "fa0238ecbf32b334",
+          "durationSec": 6.72
+        },
+        {
+          "id": "enl-ex-half-step-2",
+          "lessonId": "enl-core",
+          "path": "enl-core/enl-ex-half-step-2.mp3",
+          "bytes": 65997,
+          "sha256": "49a3b016c258b82cb861ebccd8b42f6c9e0ede704d99414427b0e2885783e904",
+          "textHash": "18dc12904946c1cd",
+          "durationSec": 16.38
+        },
+        {
+          "id": "enl-ex-half-step-3",
+          "lessonId": "enl-core",
+          "path": "enl-core/enl-ex-half-step-3.mp3",
+          "bytes": 41997,
+          "sha256": "40fe9f20543a336234039b00d1e275c450895dd7d5aa3fd4b429b094e5724b28",
+          "textHash": "8f3788ea96620ee8",
+          "durationSec": 10.38
+        },
+        {
+          "id": "enl-ex-other-centre-step-0",
+          "lessonId": "enl-core",
+          "path": "enl-core/enl-ex-other-centre-step-0.mp3",
+          "bytes": 29709,
+          "sha256": "0641e6fe433a2f23df3a4921a9d2014a16c0235023293ab3dbae88e03a272367",
+          "textHash": "540bf77d47791aac",
+          "durationSec": 7.3
+        },
+        {
+          "id": "enl-ex-other-centre-step-1",
+          "lessonId": "enl-core",
+          "path": "enl-core/enl-ex-other-centre-step-1.mp3",
+          "bytes": 29805,
+          "sha256": "36c52cc7610a3d4a45c39e8ceaa3a86a8210cdda6b73531a04fa8a3caa2ec31a",
+          "textHash": "fff61336087302c5",
+          "durationSec": 7.33
+        },
+        {
+          "id": "enl-ex-other-centre-step-2",
+          "lessonId": "enl-core",
+          "path": "enl-core/enl-ex-other-centre-step-2.mp3",
+          "bytes": 61005,
+          "sha256": "68a7003bd9a713b3fa9775a9687c5931b58f4914ae5363de94d6200c6aa10dc5",
+          "textHash": "e87f0f00ac568633",
+          "durationSec": 15.13
+        },
+        {
+          "id": "enl-ex-other-centre-step-3",
+          "lessonId": "enl-core",
+          "path": "enl-core/enl-ex-other-centre-step-3.mp3",
+          "bytes": 37197,
+          "sha256": "8e770ce4d4e3667036cc3e110303be22ad1db516929634633ddb11636f04feb3",
+          "textHash": "9c2aa9cffdb69f30",
+          "durationSec": 9.18
+        },
+        {
+          "id": "enl-negative-notes",
+          "lessonId": "enl-negative",
+          "path": "enl-negative/enl-negative-notes.mp3",
+          "bytes": 271917,
+          "sha256": "fad312607d5455cdf29c06c95b0b1ca0b4263a881d7894a779e61cabf6966b3f",
+          "textHash": "b2dbbd238619e74b",
+          "durationSec": 67.86
+        },
+        {
+          "id": "enl-negative-tips",
+          "lessonId": "enl-negative",
+          "path": "enl-negative/enl-negative-tips.mp3",
+          "bytes": 62637,
+          "sha256": "a6b89188aab16ad720267e13e5db1074caba5ee0a57bd8f83137acdfb6679495",
+          "textHash": "49346844218e19df",
+          "durationSec": 15.55
+        },
+        {
+          "id": "enl-negative-quiz",
+          "lessonId": "enl-negative",
+          "path": "enl-negative/enl-negative-quiz.mp3",
+          "bytes": 72717,
+          "sha256": "f63a8946f282524faf4c7b8f8d4eaea4d392a55d988b288eb15f48e78962ceaf",
+          "textHash": "81c8f79c2416335b",
+          "durationSec": 18.05
+        },
+        {
+          "id": "enl-neg-k2-step-0",
+          "lessonId": "enl-negative",
+          "path": "enl-negative/enl-neg-k2-step-0.mp3",
+          "bytes": 46317,
+          "sha256": "8a78f62a2bcc82f7d4164fd4b8869b3cd0a998dc6de2ad01901bf20b1d6820a8",
+          "textHash": "f9e02ecfcd079fe8",
+          "durationSec": 11.45
+        },
+        {
+          "id": "enl-neg-k2-step-1",
+          "lessonId": "enl-negative",
+          "path": "enl-negative/enl-neg-k2-step-1.mp3",
+          "bytes": 40557,
+          "sha256": "d9d3ebbd1f15344daa2413c40638a7c60585f8354170081f1b6af2c234c12f0c",
+          "textHash": "4d4bfff13bc10641",
+          "durationSec": 10.03
+        },
+        {
+          "id": "enl-neg-k2-step-2",
+          "lessonId": "enl-negative",
+          "path": "enl-negative/enl-neg-k2-step-2.mp3",
+          "bytes": 101517,
+          "sha256": "0846d7aa117d4f2dd7e499195c57ee600521c63b786ec2bbe17091f0d08e9d5e",
+          "textHash": "aec8d391fdc5861d",
+          "durationSec": 25.27
+        },
+        {
+          "id": "enl-neg-k2-step-3",
+          "lessonId": "enl-negative",
+          "path": "enl-negative/enl-neg-k2-step-3.mp3",
+          "bytes": 49389,
+          "sha256": "116f8079b390a0d5ec83feea97171326cdea1b50ed9528f93fbcd9defb08fda8",
+          "textHash": "52aeb1ab267a8612",
+          "durationSec": 12.22
+        },
+        {
+          "id": "enl-neg-k1-step-0",
+          "lessonId": "enl-negative",
+          "path": "enl-negative/enl-neg-k1-step-0.mp3",
+          "bytes": 21357,
+          "sha256": "4850a8da0f417ea9e8cdaf21f649072eb303d6e3dab7cdbc0d0e102181bf9504",
+          "textHash": "57742139bdf62a72",
+          "durationSec": 5.22
+        },
+        {
+          "id": "enl-neg-k1-step-1",
+          "lessonId": "enl-negative",
+          "path": "enl-negative/enl-neg-k1-step-1.mp3",
+          "bytes": 29133,
+          "sha256": "1877e1f35b7da565de97746296c337df438cd6c771e9705662d3f9297dcc5a04",
+          "textHash": "feeaa275b3bd8ee0",
+          "durationSec": 7.17
+        },
+        {
+          "id": "enl-neg-k1-step-2",
+          "lessonId": "enl-negative",
+          "path": "enl-negative/enl-neg-k1-step-2.mp3",
+          "bytes": 41805,
+          "sha256": "b0c6db2f0b2585b20ff806e3fd3a5a4bd0d31ac32cce6f1a6397ce565a0b4559",
+          "textHash": "f2c6a084737e992a",
+          "durationSec": 10.32
+        },
+        {
+          "id": "enl-neg-k1-step-3",
+          "lessonId": "enl-negative",
+          "path": "enl-negative/enl-neg-k1-step-3.mp3",
+          "bytes": 52077,
+          "sha256": "308dfff1e5b643c95cd8fde6aef91f00cebd2c7882d8ba27c720c2bc223b6501",
+          "textHash": "c75e3f065b4cda0d",
+          "durationSec": 12.9
         }
       ]
     }
