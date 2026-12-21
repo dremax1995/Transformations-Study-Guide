@@ -9,10 +9,13 @@ import {
   ChevronRight,
   Pause,
   Play,
+  RotateCcw,
   SkipBack,
   SkipForward,
   Volume2,
   VolumeX,
+  ZoomIn,
+  ZoomOut,
 } from 'lucide-react';
 import {
   Point,
@@ -173,6 +176,11 @@ export const AnimatedLessonStage: React.FC<AnimatedLessonStageProps> = ({
   const [isPlaying, setIsPlaying] = useState(false);
   const [voiceEnabled, setVoiceEnabled] = useState(true);
   const [animProgress, setAnimProgress] = useState(1);
+  const [viewState, setViewState] = useState<{ zoom: number; panX: number; panY: number }>({
+    zoom: 1,
+    panX: 0,
+    panY: 0,
+  });
 
   const isPlayingRef = useRef(false);
   const stepIndexRef = useRef(0);
@@ -180,6 +188,14 @@ export const AnimatedLessonStage: React.FC<AnimatedLessonStageProps> = ({
   const timerRef = useRef<number | null>(null);
   const rafRef = useRef<number | null>(null);
   const stepListRef = useRef<HTMLDivElement>(null);
+  const svgRef = useRef<SVGSVGElement>(null);
+  const dragPanRef = useRef<{
+    pointerId: number;
+    startClientX: number;
+    startClientY: number;
+    startPanX: number;
+    startPanY: number;
+  } | null>(null);
 
   const clearScheduledAdvance = useCallback(() => {
     if (timerRef.current !== null) {
@@ -221,6 +237,7 @@ export const AnimatedLessonStage: React.FC<AnimatedLessonStageProps> = ({
     stopAnimation();
     setStepIndex(0);
     setAnimProgress(prefersReducedMotion() ? 1 : 0);
+    setViewState({ zoom: 1, panX: 0, panY: 0 });
     return () => {
       stopAll();
       stopAnimation();
@@ -368,6 +385,107 @@ export const AnimatedLessonStage: React.FC<AnimatedLessonStageProps> = ({
   const toY = (y: number) => height - (padding + ((y - gridMin) / range) * innerH);
   const unitPx = innerW / range;
 
+  const MIN_ZOOM = 0.75;
+  const MAX_ZOOM = 3;
+  const clampPan = useCallback((zoom: number, panX: number, panY: number) => {
+    const viewW = width / zoom;
+    const viewH = height / zoom;
+    const maxOffsetX = Math.max(width * 0.35, Math.abs(width - viewW) * 0.65);
+    const maxOffsetY = Math.max(height * 0.35, Math.abs(height - viewH) * 0.65);
+    return {
+      zoom,
+      panX: Math.max(-maxOffsetX, Math.min(maxOffsetX, panX)),
+      panY: Math.max(-maxOffsetY, Math.min(maxOffsetY, panY)),
+    };
+  }, []);
+
+  // Mouse-wheel zoom centered on the cursor (non-passive so scrolling inside the graph does not jump the page)
+  useEffect(() => {
+    const el = svgRef.current;
+    if (!el) return;
+    const handleWheel = (e: WheelEvent) => {
+      if (e.deltaY === 0) return;
+      e.preventDefault();
+      const rect = el.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      const nx = (e.clientX - rect.left) / rect.width;
+      const ny = (e.clientY - rect.top) / rect.height;
+      const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+
+      setViewState(prev => {
+        const nextZoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, Number((prev.zoom * factor).toFixed(3))));
+        if (Math.abs(nextZoom - prev.zoom) < 0.001) return prev;
+        const prevW = width / prev.zoom;
+        const prevH = height / prev.zoom;
+        const prevX = (width - prevW) / 2 + prev.panX;
+        const prevY = (height - prevH) / 2 + prev.panY;
+        const anchorX = prevX + nx * prevW;
+        const anchorY = prevY + ny * prevH;
+
+        const nextW = width / nextZoom;
+        const nextH = height / nextZoom;
+        const nextX = anchorX - nx * nextW;
+        const nextY = anchorY - ny * nextH;
+        const nextPanX = nextX - (width - nextW) / 2;
+        const nextPanY = nextY - (height - nextH) / 2;
+        return clampPan(nextZoom, nextPanX, nextPanY);
+      });
+    };
+    el.addEventListener('wheel', handleWheel, { passive: false });
+    return () => el.removeEventListener('wheel', handleWheel);
+  }, [clampPan]);
+
+  const handleZoomBy = (factor: number) => {
+    setViewState(prev => {
+      const nextZoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, Number((prev.zoom * factor).toFixed(3))));
+      if (Math.abs(nextZoom - 1) < 0.02) return { zoom: 1, panX: 0, panY: 0 };
+      return clampPan(nextZoom, prev.panX, prev.panY);
+    });
+  };
+
+  const handleResetView = () => {
+    setViewState({ zoom: 1, panX: 0, panY: 0 });
+  };
+
+  const handleSvgPointerDown = (e: React.PointerEvent<SVGSVGElement>) => {
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    if (viewState.zoom <= 1.01) return;
+    dragPanRef.current = {
+      pointerId: e.pointerId,
+      startClientX: e.clientX,
+      startClientY: e.clientY,
+      startPanX: viewState.panX,
+      startPanY: viewState.panY,
+    };
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+  };
+
+  const handleSvgPointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
+    const drag = dragPanRef.current;
+    if (!drag || drag.pointerId !== e.pointerId) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    const viewW = width / viewState.zoom;
+    const viewH = height / viewState.zoom;
+    const dx = ((e.clientX - drag.startClientX) / rect.width) * viewW;
+    const dy = ((e.clientY - drag.startClientY) / rect.height) * viewH;
+    setViewState(prev => clampPan(prev.zoom, drag.startPanX - dx, drag.startPanY - dy));
+  };
+
+  const handleSvgPointerUp = (e: React.PointerEvent<SVGSVGElement>) => {
+    if (dragPanRef.current?.pointerId === e.pointerId) {
+      dragPanRef.current = null;
+      e.currentTarget.releasePointerCapture?.(e.pointerId);
+    }
+  };
+
+  const viewBoxW = width / viewState.zoom;
+  const viewBoxH = height / viewState.zoom;
+  const viewBoxX = (width - viewBoxW) / 2 + viewState.panX;
+  const viewBoxY = (height - viewBoxH) / 2 + viewState.panY;
+  const isViewModified =
+    Math.abs(viewState.zoom - 1) > 0.01 || Math.abs(viewState.panX) > 1 || Math.abs(viewState.panY) > 1;
+
   const isDark = colorMode === 'dark';
   const gridStroke = isDark ? '#334155' : '#cbd5e1';
   const axisStroke = isDark ? '#e2e8f0' : '#1e293b';
@@ -452,14 +570,27 @@ export const AnimatedLessonStage: React.FC<AnimatedLessonStageProps> = ({
         {(opts.showVertices ?? true) &&
           poly.map((p, i) => {
             const lbl = opts.vertexLabels?.[i] ?? '';
-            const dx = p.x >= centroid.x ? 9 * sign : -9 * sign;
-            const dy = p.y >= centroid.y ? -9 : 14;
-            const anchor = dx >= 0 ? 'start' : 'end';
+            const coordText = opts.showCoords ? `(${round(p.x, 1)}, ${round(p.y, 1)})` : '';
+            const estW = Math.max(16, `${lbl}${coordText}`.length * 6.4);
+            let dx = p.x >= centroid.x ? 9 * sign : -9 * sign;
+            let anchor: 'start' | 'end' = dx >= 0 ? 'start' : 'end';
+            const px = toX(p.x);
+            const py = toY(p.y);
+            // Flip label inward so near-edge vertices are not clipped by stage-clip
+            if (anchor === 'start' && px + dx + estW > width - padding - 4) {
+              dx = -Math.abs(dx);
+              anchor = 'end';
+            } else if (anchor === 'end' && px + dx - estW < padding + 4) {
+              dx = Math.abs(dx);
+              anchor = 'start';
+            }
+            const rawDy = p.y >= centroid.y ? -9 : 14;
+            const ly = Math.max(padding + 12, Math.min(height - padding - 6, py + rawDy));
             return (
               <g key={`v-${i}`}>
                 <circle
-                  cx={toX(p.x)}
-                  cy={toY(p.y)}
+                  cx={px}
+                  cy={py}
                   r={opts.dotRadius ?? 4.8}
                   fill={opts.stroke}
                   stroke="var(--surface)"
@@ -467,8 +598,8 @@ export const AnimatedLessonStage: React.FC<AnimatedLessonStageProps> = ({
                 />
                 {(lbl || opts.showCoords) && (
                   <text
-                    x={toX(p.x) + dx}
-                    y={toY(p.y) + dy}
+                    x={px + dx}
+                    y={ly}
                     textAnchor={anchor}
                     paintOrder="stroke"
                     stroke="var(--surface)"
@@ -477,7 +608,7 @@ export const AnimatedLessonStage: React.FC<AnimatedLessonStageProps> = ({
                     fill={opts.stroke}
                   >
                     {lbl}
-                    {opts.showCoords ? `(${round(p.x, 1)}, ${round(p.y, 1)})` : ''}
+                    {coordText}
                   </text>
                 )}
               </g>
@@ -1429,15 +1560,16 @@ export const AnimatedLessonStage: React.FC<AnimatedLessonStageProps> = ({
       const pIdx = phaseOrder.indexOf(phase);
       const startAngleRad = Math.atan2(toY(pA.y) - oy, toX(pA.x) - ox);
 
-      const makeArc = (fromDeg: number, toDeg: number) => {
+      const makeArc = (fromDeg: number, toDeg: number, r = rad) => {
         const a1 = startAngleRad - (fromDeg * Math.PI) / 180;
         const a2 = startAngleRad - (toDeg * Math.PI) / 180;
-        const x1 = ox + rad * Math.cos(a1);
-        const y1 = oy + rad * Math.sin(a1);
-        const x2 = ox + rad * Math.cos(a2);
-        const y2 = oy + rad * Math.sin(a2);
+        const x1 = ox + r * Math.cos(a1);
+        const y1 = oy + r * Math.sin(a1);
+        const x2 = ox + r * Math.cos(a2);
+        const y2 = oy + r * Math.sin(a2);
         const sweep = Math.abs(toDeg - fromDeg);
-        return `M ${x1} ${y1} A ${rad} ${rad} 0 ${sweep > 180 ? 1 : 0} 0 ${x2} ${y2}`;
+        const sweepFlag = toDeg >= fromDeg ? 0 : 1;
+        return `M ${x1} ${y1} A ${r} ${r} 0 ${sweep > 180 ? 1 : 0} ${sweepFlag} ${x2} ${y2}`;
       };
 
       const rightAngleCorner = (p1: Point, p2: Point, size = 12) => {
@@ -1604,6 +1736,20 @@ export const AnimatedLessonStage: React.FC<AnimatedLessonStageProps> = ({
             </g>
           )}
 
+          {/* Inner dashed clockwise equivalence arc from A to A3 (90° CW = 270° ACW) */}
+          {(phase === 'turn-270' || phase === 'compare') && (
+            <g opacity={phase === 'turn-270' ? Math.max(0.25, eased * 0.85) : 0.72}>
+              <path
+                d={makeArc(0, -90, rad - 13)}
+                fill="none"
+                stroke="#e11d48"
+                strokeWidth={1.8}
+                strokeDasharray="4 4"
+                markerEnd={`url(#arrow-arc-${uid})`}
+              />
+            </g>
+          )}
+
           {/* Faint compare arcs showing total angle steps */}
           {phase === 'compare' && (
             <g opacity={0.65}>
@@ -1617,8 +1763,9 @@ export const AnimatedLessonStage: React.FC<AnimatedLessonStageProps> = ({
           <g>
             <circle cx={toX(pA.x)} cy={toY(pA.y)} r={5.5} fill="#10b981" stroke="var(--surface)" strokeWidth={2} />
             <text
-              x={toX(pA.x) + 10}
-              y={toY(pA.y) - 10}
+              x={toX(pA.x)}
+              y={toY(pA.y) - 24}
+              textAnchor="middle"
               paintOrder="stroke"
               stroke="var(--surface)"
               strokeWidth={4}
@@ -1627,8 +1774,9 @@ export const AnimatedLessonStage: React.FC<AnimatedLessonStageProps> = ({
               A({pA.x}, {pA.y})
             </text>
             <text
-              x={toX(pA.x) + 10}
-              y={toY(pA.y) + 5}
+              x={toX(pA.x)}
+              y={toY(pA.y) - 11}
+              textAnchor="middle"
               paintOrder="stroke"
               stroke="var(--surface)"
               strokeWidth={4}
@@ -1643,9 +1791,9 @@ export const AnimatedLessonStage: React.FC<AnimatedLessonStageProps> = ({
             <g>
               <circle cx={toX(p90.x)} cy={toY(p90.y)} r={5.5} fill="#0284c7" stroke="var(--surface)" strokeWidth={2} />
               <text
-                x={toX(p90.x) - 10}
-                y={toY(p90.y) - 14}
-                textAnchor="end"
+                x={padding + 8}
+                y={toY(p90.y) + 22}
+                textAnchor="start"
                 paintOrder="stroke"
                 stroke="var(--surface)"
                 strokeWidth={4}
@@ -1654,27 +1802,38 @@ export const AnimatedLessonStage: React.FC<AnimatedLessonStageProps> = ({
                 A₁({p90.x}, {p90.y})
               </text>
               <text
-                x={toX(p90.x) - 10}
-                y={toY(p90.y) + 1}
-                textAnchor="end"
+                x={padding + 8}
+                y={toY(p90.y) + 35}
+                textAnchor="start"
                 paintOrder="stroke"
                 stroke="var(--surface)"
                 strokeWidth={4}
-                className="text-[10px] font-bold fill-sky-600 dark:fill-sky-400"
+                className="text-[9.5px] font-bold fill-sky-600 dark:fill-sky-400"
               >
-                90° ACW: (−y, x)
+                90° ACW / 270° CW
+              </text>
+              <text
+                x={padding + 8}
+                y={toY(p90.y) + 47}
+                textAnchor="start"
+                paintOrder="stroke"
+                stroke="var(--surface)"
+                strokeWidth={4}
+                className="text-[9.5px] font-bold fill-sky-600 dark:fill-sky-400"
+              >
+                Rule: (−y, x)
               </text>
             </g>
           )}
 
-          {/* A2: 180° */}
+          {/* A2: 180° ACW / 180° CW */}
           {show180 && (
             <g>
               <circle cx={toX(p180.x)} cy={toY(p180.y)} r={5.5} fill="#d97706" stroke="var(--surface)" strokeWidth={2} />
               <text
-                x={toX(p180.x) - 10}
-                y={toY(p180.y) + 12}
-                textAnchor="end"
+                x={toX(p180.x)}
+                y={toY(p180.y) + 19}
+                textAnchor="middle"
                 paintOrder="stroke"
                 stroke="var(--surface)"
                 strokeWidth={4}
@@ -1683,15 +1842,26 @@ export const AnimatedLessonStage: React.FC<AnimatedLessonStageProps> = ({
                 A₂({p180.x}, {p180.y})
               </text>
               <text
-                x={toX(p180.x) - 10}
-                y={toY(p180.y) + 27}
-                textAnchor="end"
+                x={toX(p180.x)}
+                y={toY(p180.y) + 32}
+                textAnchor="middle"
                 paintOrder="stroke"
                 stroke="var(--surface)"
                 strokeWidth={4}
-                className="text-[10px] font-bold fill-amber-600 dark:fill-amber-400"
+                className="text-[9.5px] font-bold fill-amber-600 dark:fill-amber-400"
               >
-                180°: (−x, −y)
+                180° ACW / 180° CW
+              </text>
+              <text
+                x={toX(p180.x)}
+                y={toY(p180.y) + 44}
+                textAnchor="middle"
+                paintOrder="stroke"
+                stroke="var(--surface)"
+                strokeWidth={4}
+                className="text-[9.5px] font-bold fill-amber-600 dark:fill-amber-400"
+              >
+                Rule: (−x, −y)
               </text>
             </g>
           )}
@@ -1701,8 +1871,9 @@ export const AnimatedLessonStage: React.FC<AnimatedLessonStageProps> = ({
             <g>
               <circle cx={toX(p270.x)} cy={toY(p270.y)} r={5.5} fill="#e11d48" stroke="var(--surface)" strokeWidth={2} />
               <text
-                x={toX(p270.x) + 10}
-                y={toY(p270.y) + 12}
+                x={width - padding - 8}
+                y={toY(p270.y) - 39}
+                textAnchor="end"
                 paintOrder="stroke"
                 stroke="var(--surface)"
                 strokeWidth={4}
@@ -1711,14 +1882,26 @@ export const AnimatedLessonStage: React.FC<AnimatedLessonStageProps> = ({
                 A₃({p270.x}, {p270.y})
               </text>
               <text
-                x={toX(p270.x) + 10}
-                y={toY(p270.y) + 27}
+                x={width - padding - 8}
+                y={toY(p270.y) - 26}
+                textAnchor="end"
                 paintOrder="stroke"
                 stroke="var(--surface)"
                 strokeWidth={4}
-                className="text-[10px] font-bold fill-rose-600 dark:fill-rose-400"
+                className="text-[9.5px] font-bold fill-rose-600 dark:fill-rose-400"
               >
-                90° CW: (y, −x)
+                270° ACW / 90° CW
+              </text>
+              <text
+                x={width - padding - 8}
+                y={toY(p270.y) - 14}
+                textAnchor="end"
+                paintOrder="stroke"
+                stroke="var(--surface)"
+                strokeWidth={4}
+                className="text-[9.5px] font-bold fill-rose-600 dark:fill-rose-400"
+              >
+                Rule: (y, −x)
               </text>
             </g>
           )}
@@ -1778,16 +1961,23 @@ export const AnimatedLessonStage: React.FC<AnimatedLessonStageProps> = ({
         [computedImagePoly[2], computedImagePoly[0]],
       ];
 
+      const angleEquiv =
+        theta === 180
+          ? '180° ACW / 180° CW'
+          : theta > 0
+          ? `${theta}° ACW / ${360 - theta}° CW`
+          : `${360 + theta}° ACW / ${Math.abs(theta)}° CW`;
       const ruleBadgeLabel = activeVertexIdx >= 0
         ? `${objLabels[activeVertexIdx]}(${objectPoly[activeVertexIdx].x},${objectPoly[activeVertexIdx].y}) → ${imgLabels[activeVertexIdx]}(${computedImagePoly[activeVertexIdx].x},${computedImagePoly[activeVertexIdx].y})`
-        : ruleText;
+        : `${angleEquiv} · ${ruleText}`;
+      const badgeWidth = activeVertexIdx >= 0 ? 196 : 258;
 
       return (
         <>
           {/* Compact rule / live mapping badge in top-left corner (never overlaps vertices) */}
           <g>
-            <rect x={padding + 6} y={padding + 6} width={activeVertexIdx >= 0 ? 196 : 152} height={24} rx={8} fill="var(--surface)" stroke="var(--border)" strokeWidth={1.2} opacity={0.95} />
-            <text x={padding + (activeVertexIdx >= 0 ? 104 : 82)} y={padding + 22} textAnchor="middle" className="text-[11px] font-black fill-[var(--primary)]">
+            <rect x={padding + 6} y={padding + 6} width={badgeWidth} height={24} rx={8} fill="var(--surface)" stroke="var(--border)" strokeWidth={1.2} opacity={0.95} />
+            <text x={padding + 6 + badgeWidth / 2} y={padding + 22} textAnchor="middle" className="text-[11px] font-black fill-[var(--primary)]">
               {ruleBadgeLabel}
             </text>
           </g>
@@ -1840,9 +2030,9 @@ export const AnimatedLessonStage: React.FC<AnimatedLessonStageProps> = ({
             const locked =
               pIdx > i + 1 || (activeVertexIdx === i && eased > 0.85);
             if (!locked) return null;
-            const lx = i === 0 ? toX(pt.x) - 10 : i === 1 ? toX(pt.x) : toX(pt.x) - 6;
-            const ly = i === 0 ? toY(pt.y) + 4 : i === 1 ? toY(pt.y) - 12 : toY(pt.y) + 18;
-            const anchor = i === 1 ? 'middle' : 'end';
+            const lx = i === 0 ? Math.max(padding + 8, toX(pt.x) - 52) : i === 1 ? toX(pt.x) : toX(pt.x) - 6;
+            const ly = i === 0 ? toY(pt.y) + 19 : i === 1 ? toY(pt.y) - 12 : toY(pt.y) + 18;
+            const anchor = i === 0 ? 'start' : i === 1 ? 'middle' : 'end';
             return (
               <g key={`rot-rule-pt-${i}`}>
                 <circle cx={toX(pt.x)} cy={toY(pt.y)} r={5.2} fill="#f43f5e" stroke="var(--surface)" strokeWidth={1.8} />
@@ -2209,8 +2399,15 @@ export const AnimatedLessonStage: React.FC<AnimatedLessonStageProps> = ({
         <div className="lg:col-span-6 flex flex-col items-center">
           <div className="w-full max-w-[460px] rounded-2xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden shadow-inner">
             <svg
-              viewBox={`0 0 ${width} ${height}`}
-              className="w-full h-auto block"
+              ref={svgRef}
+              viewBox={`${viewBoxX} ${viewBoxY} ${viewBoxW} ${viewBoxH}`}
+              onPointerDown={handleSvgPointerDown}
+              onPointerMove={handleSvgPointerMove}
+              onPointerUp={handleSvgPointerUp}
+              onPointerCancel={handleSvgPointerUp}
+              className={`w-full h-auto block select-none ${
+                viewState.zoom > 1.01 ? 'cursor-grab active:cursor-grabbing touch-none' : ''
+              }`}
               role="img"
               aria-label={config.title}
             >
@@ -2313,6 +2510,48 @@ export const AnimatedLessonStage: React.FC<AnimatedLessonStageProps> = ({
                 0
               </text>
             </svg>
+            <div className="px-3 py-1.5 border-t border-[var(--border)] bg-[var(--surface-hover)]/60 flex items-center justify-between gap-2 text-[11px] text-[var(--muted)]">
+              <span className="font-semibold">
+                {viewState.zoom > 1.01 ? 'Scroll to zoom · Drag to pan' : 'Scroll wheel to zoom'}
+              </span>
+              <div className="flex items-center gap-1 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => handleZoomBy(1 / 1.2)}
+                  disabled={viewState.zoom <= MIN_ZOOM + 0.01}
+                  aria-label="Zoom out graph"
+                  title="Zoom out"
+                  className="p-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--primary)] disabled:opacity-40 cursor-pointer"
+                >
+                  <ZoomOut className="w-3.5 h-3.5" />
+                </button>
+                <span className="min-w-[3.1rem] text-center font-mono font-bold text-[var(--text)]">
+                  {Math.round(viewState.zoom * 100)}%
+                </span>
+                <button
+                  type="button"
+                  onClick={() => handleZoomBy(1.2)}
+                  disabled={viewState.zoom >= MAX_ZOOM - 0.01}
+                  aria-label="Zoom in graph"
+                  title="Zoom in"
+                  className="p-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--primary)] disabled:opacity-40 cursor-pointer"
+                >
+                  <ZoomIn className="w-3.5 h-3.5" />
+                </button>
+                {isViewModified && (
+                  <button
+                    type="button"
+                    onClick={handleResetView}
+                    aria-label="Reset graph zoom"
+                    title="Reset zoom"
+                    className="ml-0.5 inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--primary)] font-bold hover:border-[var(--primary)] cursor-pointer"
+                  >
+                    <RotateCcw className="w-3 h-3" />
+                    <span>Reset</span>
+                  </button>
+                )}
+              </div>
+            </div>
           </div>
 
           {/* VCR Control Toolbar */}
