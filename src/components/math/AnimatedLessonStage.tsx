@@ -63,6 +63,8 @@ export interface AnimatedExampleConfig {
     | 'translation'
     | 'reflection'
     | 'rotation'
+    | 'rotation-angles'
+    | 'rotation-rules'
     | 'bisector'
     | 'enlargement';
   gridMin?: number;
@@ -338,17 +340,15 @@ export const AnimatedLessonStage: React.FC<AnimatedLessonStageProps> = ({
   };
 
   const handleToggleVoice = () => {
-    setVoiceEnabled(prev => {
-      const next = !prev;
-      if (!next) {
-        stopSpeech();
-      } else if (isPlayingRef.current) {
-        clearScheduledAdvance();
-        voiceEnabledRef.current = true;
-        playStep(stepIndexRef.current);
-      }
-      return next;
-    });
+    const next = !voiceEnabledRef.current;
+    voiceEnabledRef.current = next;
+    setVoiceEnabled(next);
+    if (!next) {
+      stopSpeech();
+    } else if (isPlayingRef.current) {
+      clearScheduledAdvance();
+      playStep(stepIndexRef.current);
+    }
   };
 
   const currentStep = config.steps[stepIndex] ?? config.steps[0];
@@ -388,7 +388,7 @@ export const AnimatedLessonStage: React.FC<AnimatedLessonStageProps> = ({
       const axis = getMirrorAxis(config.mirrorLine);
       return objectPoly.map(p => reflectPoint(p, axis));
     }
-    if (config.mode === 'rotation' && config.angle !== undefined) {
+    if ((config.mode === 'rotation' || config.mode === 'rotation-rules') && config.angle !== undefined) {
       const c = config.centre ?? { x: 0, y: 0 };
       return objectPoly.map(p => rotatePoint(p, config.angle!, c));
     }
@@ -1409,6 +1409,504 @@ export const AnimatedLessonStage: React.FC<AnimatedLessonStageProps> = ({
             })}
 
           {/* Centre marker (rendered once, no duplicate coordinates) */}
+          {renderCentreMarker(c, config.centreLabel)}
+        </>
+      );
+    }
+
+    // 8b. COMBINED ROTATION ANGLES & RULES (shows 90° ACW, 180°, and 270° ACW / 90° CW together about origin)
+    if (config.mode === 'rotation-angles' && objectPoly.length) {
+      const c = config.centre ?? { x: 0, y: 0 };
+      const ox = toX(c.x);
+      const oy = toY(c.y);
+      const pA = objectPoly[0];
+      const p90 = rotatePoint(pA, 90, c);
+      const p180 = rotatePoint(pA, 180, c);
+      const p270 = rotatePoint(pA, 270, c);
+      const rad = Math.hypot(pA.x - c.x, pA.y - c.y) * unitPx;
+
+      const phaseOrder = ['start', 'arm-a', 'turn-90', 'turn-180', 'turn-270', 'compare'];
+      const pIdx = phaseOrder.indexOf(phase);
+      const startAngleRad = Math.atan2(toY(pA.y) - oy, toX(pA.x) - ox);
+
+      const makeArc = (fromDeg: number, toDeg: number) => {
+        const a1 = startAngleRad - (fromDeg * Math.PI) / 180;
+        const a2 = startAngleRad - (toDeg * Math.PI) / 180;
+        const x1 = ox + rad * Math.cos(a1);
+        const y1 = oy + rad * Math.sin(a1);
+        const x2 = ox + rad * Math.cos(a2);
+        const y2 = oy + rad * Math.sin(a2);
+        const sweep = Math.abs(toDeg - fromDeg);
+        return `M ${x1} ${y1} A ${rad} ${rad} 0 ${sweep > 180 ? 1 : 0} 0 ${x2} ${y2}`;
+      };
+
+      const rightAngleCorner = (p1: Point, p2: Point, size = 12) => {
+        const v1x = toX(p1.x) - ox;
+        const v1y = toY(p1.y) - oy;
+        const v2x = toX(p2.x) - ox;
+        const v2y = toY(p2.y) - oy;
+        const l1 = Math.hypot(v1x, v1y) || 1;
+        const l2 = Math.hypot(v2x, v2y) || 1;
+        const u1x = (v1x / l1) * size;
+        const u1y = (v1y / l1) * size;
+        const u2x = (v2x / l2) * size;
+        const u2y = (v2y / l2) * size;
+        return `${ox + u1x},${oy + u1y} ${ox + u1x + u2x},${oy + u1y + u2y} ${ox + u2x},${oy + u2y}`;
+      };
+
+      const showArmA = pIdx >= 1;
+      const armALen = phase === 'arm-a' ? eased : 1;
+      const activeSweepDeg =
+        phase === 'turn-90'
+          ? 90 * eased
+          : phase === 'turn-180'
+          ? 90 + 90 * eased
+          : phase === 'turn-270'
+          ? 180 + 90 * eased
+          : 0;
+      const isSweeping = phase === 'turn-90' || phase === 'turn-180' || phase === 'turn-270';
+      const sweepPt = isSweeping ? rotatePoint(pA, activeSweepDeg, c) : null;
+      const sweepColor = phase === 'turn-90' ? '#0284c7' : phase === 'turn-180' ? '#d97706' : '#e11d48';
+
+      const show90 = pIdx > 2 || (phase === 'turn-90' && eased > 0.78);
+      const show180 = pIdx > 3 || (phase === 'turn-180' && eased > 0.78);
+      const show270 = pIdx > 4 || (phase === 'turn-270' && eased > 0.78);
+
+      const poly90 = objectPoly.map(p => rotatePoint(p, 90, c));
+      const poly180 = objectPoly.map(p => rotatePoint(p, 180, c));
+      const poly270 = objectPoly.map(p => rotatePoint(p, 270, c));
+
+      return (
+        <>
+          {/* Triangle T (filled on final compare step, dashed outline during single-point steps) */}
+          {objectPoly.length >= 3 && (
+            <g>
+              <polygon
+                points={objectPoly.map(p => `${toX(p.x)},${toY(p.y)}`).join(' ')}
+                fill={phase === 'compare' ? 'rgba(16,185,129,0.22)' : 'rgba(16,185,129,0.08)'}
+                stroke="#10b981"
+                strokeWidth={phase === 'compare' ? 2.4 : 1.5}
+                strokeDasharray={phase === 'compare' ? undefined : '4 4'}
+              />
+              {phase === 'compare' && (
+                <>
+                  {objectPoly.map((pt, idx) => (
+                    <circle key={`orig-dot-${idx}`} cx={toX(pt.x)} cy={toY(pt.y)} r={4} fill="#10b981" stroke="var(--surface)" strokeWidth={1.4} />
+                  ))}
+                  {(() => {
+                    const ctr = polygonCentroid(objectPoly);
+                    return (
+                      <text x={toX(ctr.x)} y={toY(ctr.y) + 4} textAnchor="middle" paintOrder="stroke" stroke="var(--surface)" strokeWidth={3.5} className="text-xs font-black fill-emerald-700 dark:fill-emerald-300">
+                        {objShapeLabel}
+                      </text>
+                    );
+                  })()}
+                </>
+              )}
+            </g>
+          )}
+
+          {/* Full rotated image triangles on the final compare step */}
+          {phase === 'compare' && objectPoly.length >= 3 && (
+            <g>
+              {[
+                { poly: poly90, stroke: '#0284c7', fill: 'rgba(2,132,199,0.2)', label: 'T₁', textClass: 'fill-sky-700 dark:fill-sky-300' },
+                { poly: poly180, stroke: '#d97706', fill: 'rgba(217,119,6,0.2)', label: 'T₂', textClass: 'fill-amber-700 dark:fill-amber-300' },
+                { poly: poly270, stroke: '#e11d48', fill: 'rgba(225,29,72,0.2)', label: 'T₃', textClass: 'fill-rose-700 dark:fill-rose-300' },
+              ].map(shape => {
+                const ctr = polygonCentroid(shape.poly);
+                return (
+                  <g key={shape.label}>
+                    <polygon
+                      points={shape.poly.map(p => `${toX(p.x)},${toY(p.y)}`).join(' ')}
+                      fill={shape.fill}
+                      stroke={shape.stroke}
+                      strokeWidth={2.2}
+                    />
+                    {shape.poly.map((pt, idx) => (
+                      <circle key={`${shape.label}-dot-${idx}`} cx={toX(pt.x)} cy={toY(pt.y)} r={3.8} fill={shape.stroke} stroke="var(--surface)" strokeWidth={1.3} />
+                    ))}
+                    <text
+                      x={toX(ctr.x)}
+                      y={toY(ctr.y) + 4}
+                      textAnchor="middle"
+                      paintOrder="stroke"
+                      stroke="var(--surface)"
+                      strokeWidth={3.5}
+                      className={`text-xs font-black ${shape.textClass}`}
+                    >
+                      {shape.label}
+                    </text>
+                  </g>
+                );
+              })}
+            </g>
+          )}
+
+          {/* Fixed-radius circle guide */}
+          {showArmA && (
+            <circle
+              cx={ox}
+              cy={oy}
+              r={rad}
+              fill="none"
+              stroke="var(--muted)"
+              strokeWidth={1.2}
+              strokeDasharray="4 5"
+              opacity={phase === 'arm-a' ? eased * 0.45 : 0.42}
+            />
+          )}
+
+          {/* Radius arm OA (original) */}
+          {showArmA && (
+            <line
+              x1={ox}
+              y1={oy}
+              x2={ox + (toX(pA.x) - ox) * armALen}
+              y2={oy + (toY(pA.y) - oy) * armALen}
+              stroke="#10b981"
+              strokeWidth={2.4}
+            />
+          )}
+
+          {/* Locked arms & right-angle squares for each turn */}
+          {show90 && (
+            <g opacity={phase === 'turn-90' || phase === 'compare' ? 1 : 0.55}>
+              <line x1={ox} y1={oy} x2={toX(p90.x)} y2={toY(p90.y)} stroke="#0284c7" strokeWidth={2.2} strokeDasharray="5 4" />
+              <polyline points={rightAngleCorner(pA, p90, 12)} fill="none" stroke="#0284c7" strokeWidth={2} />
+            </g>
+          )}
+          {show180 && (
+            <g opacity={phase === 'turn-180' || phase === 'compare' ? 1 : 0.55}>
+              <line x1={ox} y1={oy} x2={toX(p180.x)} y2={toY(p180.y)} stroke="#d97706" strokeWidth={2.2} strokeDasharray="5 4" />
+            </g>
+          )}
+          {show270 && (
+            <g opacity={phase === 'turn-270' || phase === 'compare' ? 1 : 0.55}>
+              <line x1={ox} y1={oy} x2={toX(p270.x)} y2={toY(p270.y)} stroke="#e11d48" strokeWidth={2.2} strokeDasharray="5 4" />
+              <polyline points={rightAngleCorner(pA, p270, 12)} fill="none" stroke="#e11d48" strokeWidth={2} />
+            </g>
+          )}
+
+          {/* Live sweeping arc and arm */}
+          {isSweeping && sweepPt && activeSweepDeg > 1 && (
+            <g>
+              <line x1={ox} y1={oy} x2={toX(sweepPt.x)} y2={toY(sweepPt.y)} stroke={sweepColor} strokeWidth={2.4} />
+              <path
+                d={makeArc(phase === 'turn-90' ? 0 : phase === 'turn-180' ? 90 : 180, activeSweepDeg)}
+                fill="none"
+                stroke={sweepColor}
+                strokeWidth={2.8}
+                markerEnd={`url(#arrow-arc-${uid})`}
+              />
+              <circle cx={toX(sweepPt.x)} cy={toY(sweepPt.y)} r={7} fill={sweepColor} fillOpacity={0.22} />
+              <circle cx={toX(sweepPt.x)} cy={toY(sweepPt.y)} r={4.8} fill={sweepColor} stroke="var(--surface)" strokeWidth={1.8} />
+            </g>
+          )}
+
+          {/* Faint compare arcs showing total angle steps */}
+          {phase === 'compare' && (
+            <g opacity={0.65}>
+              <path d={makeArc(0, 90)} fill="none" stroke="#0284c7" strokeWidth={2} markerEnd={`url(#arrow-arc-${uid})`} />
+              <path d={makeArc(90, 180)} fill="none" stroke="#d97706" strokeWidth={2} markerEnd={`url(#arrow-arc-${uid})`} />
+              <path d={makeArc(180, 270)} fill="none" stroke="#e11d48" strokeWidth={2} markerEnd={`url(#arrow-arc-${uid})`} />
+            </g>
+          )}
+
+          {/* Point A (object) */}
+          <g>
+            <circle cx={toX(pA.x)} cy={toY(pA.y)} r={5.5} fill="#10b981" stroke="var(--surface)" strokeWidth={2} />
+            <text
+              x={toX(pA.x) + 10}
+              y={toY(pA.y) - 10}
+              paintOrder="stroke"
+              stroke="var(--surface)"
+              strokeWidth={4}
+              className="text-xs font-black fill-emerald-700 dark:fill-emerald-300"
+            >
+              A({pA.x}, {pA.y})
+            </text>
+            <text
+              x={toX(pA.x) + 10}
+              y={toY(pA.y) + 5}
+              paintOrder="stroke"
+              stroke="var(--surface)"
+              strokeWidth={4}
+              className="text-[10px] font-bold fill-emerald-600 dark:fill-emerald-400"
+            >
+              Start (x, y)
+            </text>
+          </g>
+
+          {/* A1: 90° ACW / 270° CW */}
+          {show90 && (
+            <g>
+              <circle cx={toX(p90.x)} cy={toY(p90.y)} r={5.5} fill="#0284c7" stroke="var(--surface)" strokeWidth={2} />
+              <text
+                x={toX(p90.x) - 10}
+                y={toY(p90.y) - 14}
+                textAnchor="end"
+                paintOrder="stroke"
+                stroke="var(--surface)"
+                strokeWidth={4}
+                className="text-xs font-black fill-sky-700 dark:fill-sky-300"
+              >
+                A₁({p90.x}, {p90.y})
+              </text>
+              <text
+                x={toX(p90.x) - 10}
+                y={toY(p90.y) + 1}
+                textAnchor="end"
+                paintOrder="stroke"
+                stroke="var(--surface)"
+                strokeWidth={4}
+                className="text-[10px] font-bold fill-sky-600 dark:fill-sky-400"
+              >
+                90° ACW: (−y, x)
+              </text>
+            </g>
+          )}
+
+          {/* A2: 180° */}
+          {show180 && (
+            <g>
+              <circle cx={toX(p180.x)} cy={toY(p180.y)} r={5.5} fill="#d97706" stroke="var(--surface)" strokeWidth={2} />
+              <text
+                x={toX(p180.x) - 10}
+                y={toY(p180.y) + 12}
+                textAnchor="end"
+                paintOrder="stroke"
+                stroke="var(--surface)"
+                strokeWidth={4}
+                className="text-xs font-black fill-amber-700 dark:fill-amber-300"
+              >
+                A₂({p180.x}, {p180.y})
+              </text>
+              <text
+                x={toX(p180.x) - 10}
+                y={toY(p180.y) + 27}
+                textAnchor="end"
+                paintOrder="stroke"
+                stroke="var(--surface)"
+                strokeWidth={4}
+                className="text-[10px] font-bold fill-amber-600 dark:fill-amber-400"
+              >
+                180°: (−x, −y)
+              </text>
+            </g>
+          )}
+
+          {/* A3: 270° ACW / 90° CW */}
+          {show270 && (
+            <g>
+              <circle cx={toX(p270.x)} cy={toY(p270.y)} r={5.5} fill="#e11d48" stroke="var(--surface)" strokeWidth={2} />
+              <text
+                x={toX(p270.x) + 10}
+                y={toY(p270.y) + 12}
+                paintOrder="stroke"
+                stroke="var(--surface)"
+                strokeWidth={4}
+                className="text-xs font-black fill-rose-700 dark:fill-rose-300"
+              >
+                A₃({p270.x}, {p270.y})
+              </text>
+              <text
+                x={toX(p270.x) + 10}
+                y={toY(p270.y) + 27}
+                paintOrder="stroke"
+                stroke="var(--surface)"
+                strokeWidth={4}
+                className="text-[10px] font-bold fill-rose-600 dark:fill-rose-400"
+              >
+                90° CW: (y, −x)
+              </text>
+            </g>
+          )}
+
+          {/* Centre marker */}
+          {renderCentreMarker(c, config.centreLabel)}
+        </>
+      );
+    }
+
+    // 8c. ROTATION USING DERIVED ORIGIN RULES (maps vertex by vertex, then connects the image triangle)
+    if (config.mode === 'rotation-rules' && objectPoly.length >= 3 && computedImagePoly.length >= 3) {
+      const c = config.centre ?? { x: 0, y: 0 };
+      const theta = config.angle ?? 90;
+      const ox = toX(c.x);
+      const oy = toY(c.y);
+
+      const phaseOrder = ['start', 'map-a', 'map-b', 'map-c', 'connect', 'describe'];
+      const pIdx = phaseOrder.indexOf(phase);
+      const activeVertexIdx =
+        phase === 'map-a' ? 0 : phase === 'map-b' ? 1 : phase === 'map-c' ? 2 : -1;
+
+      const makeVertexArc = (from: Point, t: number) => {
+        const r = Math.hypot(from.x - c.x, from.y - c.y) * unitPx;
+        const startRad = Math.atan2(toY(from.y) - oy, toX(from.x) - ox);
+        const sweepDeg = -theta * t;
+        const endRad = startRad + (sweepDeg * Math.PI) / 180;
+        const ex = ox + r * Math.cos(endRad);
+        const ey = oy + r * Math.sin(endRad);
+        return {
+          d: `M ${toX(from.x)} ${toY(from.y)} A ${r} ${r} 0 ${Math.abs(sweepDeg) > 180 ? 1 : 0} ${sweepDeg >= 0 ? 1 : 0} ${ex} ${ey}`,
+          ex,
+          ey,
+        };
+      };
+
+      const ruleText =
+        theta === 180 ? '(x, y) → (−x, −y)' : theta > 0 ? '(x, y) → (−y, x)' : '(x, y) → (y, −x)';
+
+      const rightAngleCorner = (p1: Point, p2: Point, size = 12) => {
+        const v1x = toX(p1.x) - ox;
+        const v1y = toY(p1.y) - oy;
+        const v2x = toX(p2.x) - ox;
+        const v2y = toY(p2.y) - oy;
+        const l1 = Math.hypot(v1x, v1y) || 1;
+        const l2 = Math.hypot(v2x, v2y) || 1;
+        const u1x = (v1x / l1) * size;
+        const u1y = (v1y / l1) * size;
+        const u2x = (v2x / l2) * size;
+        const u2y = (v2y / l2) * size;
+        return `${ox + u1x},${oy + u1y} ${ox + u1x + u2x},${oy + u1y + u2y} ${ox + u2x},${oy + u2y}`;
+      };
+
+      const connectEdges = [
+        [computedImagePoly[0], computedImagePoly[1]],
+        [computedImagePoly[1], computedImagePoly[2]],
+        [computedImagePoly[2], computedImagePoly[0]],
+      ];
+
+      const ruleBadgeLabel = activeVertexIdx >= 0
+        ? `${objLabels[activeVertexIdx]}(${objectPoly[activeVertexIdx].x},${objectPoly[activeVertexIdx].y}) → ${imgLabels[activeVertexIdx]}(${computedImagePoly[activeVertexIdx].x},${computedImagePoly[activeVertexIdx].y})`
+        : ruleText;
+
+      return (
+        <>
+          {/* Compact rule / live mapping badge in top-left corner (never overlaps vertices) */}
+          <g>
+            <rect x={padding + 6} y={padding + 6} width={activeVertexIdx >= 0 ? 196 : 152} height={24} rx={8} fill="var(--surface)" stroke="var(--border)" strokeWidth={1.2} opacity={0.95} />
+            <text x={padding + (activeVertexIdx >= 0 ? 104 : 82)} y={padding + 22} textAnchor="middle" className="text-[11px] font-black fill-[var(--primary)]">
+              {ruleBadgeLabel}
+            </text>
+          </g>
+
+          {/* Optional verification arms at the final step */}
+          {phase === 'describe' && (
+            <g opacity={0.7}>
+              <line x1={ox} y1={oy} x2={toX(objectPoly[0].x)} y2={toY(objectPoly[0].y)} stroke="#8b5cf6" strokeWidth={1.8} strokeDasharray="5 4" />
+              <line x1={ox} y1={oy} x2={toX(computedImagePoly[0].x)} y2={toY(computedImagePoly[0].y)} stroke="#8b5cf6" strokeWidth={1.8} strokeDasharray="5 4" />
+              {Math.abs(theta) === 90 && (
+                <polyline points={rightAngleCorner(objectPoly[0], computedImagePoly[0], 12)} fill="none" stroke="#8b5cf6" strokeWidth={1.8} />
+              )}
+            </g>
+          )}
+
+          {/* Object triangle T */}
+          {renderPolygonGroup(objectPoly, {
+            stroke: '#10b981',
+            fill: 'rgba(16,185,129,0.18)',
+            shapeLabel: objShapeLabel,
+            shapeLabelColor: 'fill-emerald-700 dark:fill-emerald-300',
+            vertexLabels: objLabels,
+            showCoords: true,
+          })}
+
+          {/* Highlight active object vertex & animated mapping arc */}
+          {activeVertexIdx >= 0 && (() => {
+            const from = objectPoly[activeVertexIdx];
+            const arc = makeVertexArc(from, eased);
+            return (
+              <g>
+                <circle cx={toX(from.x)} cy={toY(from.y)} r={10} fill="rgba(245,158,11,0.25)" stroke="#f59e0b" strokeWidth={2} />
+                {eased > 0.02 && (
+                  <path
+                    d={arc.d}
+                    fill="none"
+                    stroke="#f59e0b"
+                    strokeWidth={2.4}
+                    strokeDasharray="5 4"
+                    markerEnd={`url(#arrow-arc-${uid})`}
+                  />
+                )}
+                <circle cx={arc.ex} cy={arc.ey} r={5} fill="#f43f5e" stroke="var(--surface)" strokeWidth={1.8} />
+              </g>
+            );
+          })()}
+
+          {/* Already-plotted image vertices with non-overlapping per-vertex label offsets */}
+          {computedImagePoly.map((pt, i) => {
+            const locked =
+              pIdx > i + 1 || (activeVertexIdx === i && eased > 0.85);
+            if (!locked) return null;
+            const lx = i === 0 ? toX(pt.x) - 10 : i === 1 ? toX(pt.x) : toX(pt.x) - 6;
+            const ly = i === 0 ? toY(pt.y) + 4 : i === 1 ? toY(pt.y) - 12 : toY(pt.y) + 18;
+            const anchor = i === 1 ? 'middle' : 'end';
+            return (
+              <g key={`rot-rule-pt-${i}`}>
+                <circle cx={toX(pt.x)} cy={toY(pt.y)} r={5.2} fill="#f43f5e" stroke="var(--surface)" strokeWidth={1.8} />
+                <text
+                  x={lx}
+                  y={ly}
+                  textAnchor={anchor}
+                  paintOrder="stroke"
+                  stroke="var(--surface)"
+                  strokeWidth={4}
+                  className="text-[11px] font-black fill-rose-700 dark:fill-rose-300"
+                >
+                  {imgLabels[i]}({pt.x},{pt.y})
+                </text>
+              </g>
+            );
+          })}
+
+          {/* Smoothly connected image triangle edges */}
+          {phase === 'connect' && (
+            <g>
+              {connectEdges.map(([p1, p2], idx) => {
+                const segStart = idx / 3;
+                const segT = Math.max(0, Math.min(1, (eased - segStart) * 3));
+                if (segT <= 0) return null;
+                return (
+                  <line
+                    key={`ce-${idx}`}
+                    x1={toX(p1.x)}
+                    y1={toY(p1.y)}
+                    x2={toX(p1.x) + (toX(p2.x) - toX(p1.x)) * segT}
+                    y2={toY(p1.y) + (toY(p2.y) - toY(p1.y)) * segT}
+                    stroke="#f43f5e"
+                    strokeWidth={2.8}
+                    strokeLinecap="round"
+                  />
+                );
+              })}
+              {eased > 0.85 &&
+                renderPolygonGroup(computedImagePoly, {
+                  stroke: '#f43f5e',
+                  fill: 'rgba(244,63,94,0.2)',
+                  shapeLabel: imgShapeLabel,
+                  shapeLabelColor: 'fill-rose-700 dark:fill-rose-300',
+                  vertexLabels: [],
+                  showCoords: false,
+                  showVertices: false,
+                })}
+            </g>
+          )}
+
+          {/* Final triangle T' */}
+          {phase === 'describe' &&
+            renderPolygonGroup(computedImagePoly, {
+              stroke: '#f43f5e',
+              fill: 'rgba(244,63,94,0.22)',
+              shapeLabel: imgShapeLabel,
+              shapeLabelColor: 'fill-rose-700 dark:fill-rose-300',
+              vertexLabels: [],
+              showCoords: false,
+              showVertices: false,
+            })}
+
+          {/* Centre marker */}
           {renderCentreMarker(c, config.centreLabel)}
         </>
       );

@@ -12,6 +12,7 @@ import {
 import { InteractiveCoordinateGrid } from '../math/InteractiveCoordinateGrid';
 import { MathText } from '../math/MathText';
 import { RichMathText } from '../math/RichMathText';
+import { SignedNumberInput } from '../common/SignedNumberInput';
 import {
   Polygon, TransformationStep,
   applyTransformation, Point,
@@ -895,23 +896,29 @@ export const CombinedTransformations: React.FC = () => {
               {/* Step 1 details */}
               {type1 === 'translate' && (
                 <div className="space-y-3 pt-2">
-                  <div className="flex items-center justify-between text-xs">
+                  <div className="flex items-center justify-between gap-2 text-xs">
                     <span className="text-[var(--muted)]">Horizontal (x):</span>
-                    <input
-                      type="number"
-                      value={vec1[0]}
-                      onChange={e => setVec1([Number(e.target.value), vec1[1]])}
-                      className="w-16 px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--surface-hover)] text-center text-xs font-bold"
-                    />
+                    <div className="w-24">
+                      <SignedNumberInput
+                        aria-label="First transformation horizontal x"
+                        value={vec1[0]}
+                        onChange={val => { if (val !== '' && val !== '-' && Number.isFinite(Number(val))) setVec1([Number(val), vec1[1]]); }}
+                        containerClassName="rounded-lg bg-[var(--surface-hover)]"
+                        className="px-2 py-1 text-center text-xs font-bold text-[var(--text)]"
+                      />
+                    </div>
                   </div>
-                  <div className="flex items-center justify-between text-xs">
+                  <div className="flex items-center justify-between gap-2 text-xs">
                     <span className="text-[var(--muted)]">Vertical (y):</span>
-                    <input
-                      type="number"
-                      value={vec1[1]}
-                      onChange={e => setVec1([vec1[0], Number(e.target.value)])}
-                      className="w-16 px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--surface-hover)] text-center text-xs font-bold"
-                    />
+                    <div className="w-24">
+                      <SignedNumberInput
+                        aria-label="First transformation vertical y"
+                        value={vec1[1]}
+                        onChange={val => { if (val !== '' && val !== '-' && Number.isFinite(Number(val))) setVec1([vec1[0], Number(val)]); }}
+                        containerClassName="rounded-lg bg-[var(--surface-hover)]"
+                        className="px-2 py-1 text-center text-xs font-bold text-[var(--text)]"
+                      />
+                    </div>
                   </div>
                 </div>
               )}
@@ -949,15 +956,18 @@ export const CombinedTransformations: React.FC = () => {
 
               {type1 === 'enlarge' && (
                 <div className="space-y-2 pt-2">
-                  <div className="flex items-center justify-between text-xs">
+                  <div className="flex items-center justify-between gap-2 text-xs">
                     <span className="text-[var(--muted)]">Scale Factor k:</span>
-                    <input
-                      type="number"
-                      step="0.5"
-                      value={enlK1}
-                      onChange={e => setEnlK1(Number(e.target.value))}
-                      className="w-16 px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--surface-hover)] text-center text-xs font-bold"
-                    />
+                    <div className="w-24">
+                      <SignedNumberInput
+                        step={0.5}
+                        aria-label="First transformation scale factor k"
+                        value={enlK1}
+                        onChange={val => { if (val !== '' && val !== '-' && Number.isFinite(Number(val))) setEnlK1(Number(val)); }}
+                        containerClassName="rounded-lg bg-[var(--surface-hover)]"
+                        className="px-2 py-1 text-center text-xs font-bold text-[var(--text)]"
+                      />
+                    </div>
                   </div>
                 </div>
               )}
@@ -998,23 +1008,29 @@ export const CombinedTransformations: React.FC = () => {
               {/* Step 2 details */}
               {type2 === 'translate' && (
                 <div className="space-y-3 pt-2">
-                  <div className="flex items-center justify-between text-xs">
+                  <div className="flex items-center justify-between gap-2 text-xs">
                     <span className="text-[var(--muted)]">Horizontal (x):</span>
-                    <input
-                      type="number"
-                      value={vec2[0]}
-                      onChange={e => setVec2([Number(e.target.value), vec2[1]])}
-                      className="w-16 px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--surface-hover)] text-center text-xs font-bold"
-                    />
+                    <div className="w-24">
+                      <SignedNumberInput
+                        aria-label="Second transformation horizontal x"
+                        value={vec2[0]}
+                        onChange={val => { if (val !== '' && val !== '-' && Number.isFinite(Number(val))) setVec2([Number(val), vec2[1]]); }}
+                        containerClassName="rounded-lg bg-[var(--surface-hover)]"
+                        className="px-2 py-1 text-center text-xs font-bold text-[var(--text)]"
+                      />
+                    </div>
                   </div>
-                  <div className="flex items-center justify-between text-xs">
+                  <div className="flex items-center justify-between gap-2 text-xs">
                     <span className="text-[var(--muted)]">Vertical (y):</span>
-                    <input
-                      type="number"
-                      value={vec2[1]}
-                      onChange={e => setVec2([vec2[0], Number(e.target.value)])}
-                      className="w-16 px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--surface-hover)] text-center text-xs font-bold"
-                    />
+                    <div className="w-24">
+                      <SignedNumberInput
+                        aria-label="Second transformation vertical y"
+                        value={vec2[1]}
+                        onChange={val => { if (val !== '' && val !== '-' && Number.isFinite(Number(val))) setVec2([vec2[0], Number(val)]); }}
+                        containerClassName="rounded-lg bg-[var(--surface-hover)]"
+                        className="px-2 py-1 text-center text-xs font-bold text-[var(--text)]"
+                      />
+                    </div>
                   </div>
                 </div>
               )}
@@ -1052,15 +1068,18 @@ export const CombinedTransformations: React.FC = () => {
 
               {type2 === 'enlarge' && (
                 <div className="space-y-2 pt-2">
-                  <div className="flex items-center justify-between text-xs">
+                  <div className="flex items-center justify-between gap-2 text-xs">
                     <span className="text-[var(--muted)]">Scale Factor k:</span>
-                    <input
-                      type="number"
-                      step="0.5"
-                      value={enlK2}
-                      onChange={e => setEnlK2(Number(e.target.value))}
-                      className="w-16 px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--surface-hover)] text-center text-xs font-bold"
-                    />
+                    <div className="w-24">
+                      <SignedNumberInput
+                        step={0.5}
+                        aria-label="Second transformation scale factor k"
+                        value={enlK2}
+                        onChange={val => { if (val !== '' && val !== '-' && Number.isFinite(Number(val))) setEnlK2(Number(val)); }}
+                        containerClassName="rounded-lg bg-[var(--surface-hover)]"
+                        className="px-2 py-1 text-center text-xs font-bold text-[var(--text)]"
+                      />
+                    </div>
                   </div>
                 </div>
               )}

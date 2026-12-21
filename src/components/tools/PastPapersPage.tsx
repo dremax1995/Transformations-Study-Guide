@@ -8,6 +8,7 @@ import { CheckCircle2, FileText, RotateCcw, Undo2 } from 'lucide-react';
 import { Polygon, Point } from '../../engine/mathEngine';
 import { InteractiveCoordinateGrid } from '../math/InteractiveCoordinateGrid';
 import { useCelebration } from '../common/CelebrationContext';
+import { SignedNumberInput } from '../common/SignedNumberInput';
 
 type PaperId = 'may-2024' | 'jan-2016' | 'may-2010' | 'may-2004' | 'jan-2007' | 'jan-2009-enlarge' | 'jan-2009-matrix';
 type PaperPart = 'describe' | 'draw' | 'properties' | 'translate';
@@ -393,8 +394,11 @@ export const PastPapersPage: React.FC = () => {
                   <p className="mt-3 text-xs text-[var(--muted)]">Plot the corners in this order: {imageLabels.join(', ')}. Each point snaps to a grid intersection.</p>
                   {paperId === 'may-2004' && <p className="mt-2 text-xs text-[var(--muted)]">Q is supplied as the starting image for this digital version.</p>}
                   {paperId === 'jan-2016' && (
-                    <label htmlFor="paper-2016-line" className="mt-4 block text-xs font-bold text-[var(--muted)]">Draw the vertical line x =
-                      <input id="paper-2016-line" type="number" value={answerLineX} onChange={event => { setAnswerLineX(event.target.value); setFeedback(null); }} className="ml-2 w-20 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text)]" />
+                    <label htmlFor="paper-2016-line" className="mt-4 flex items-center gap-2 text-xs font-bold text-[var(--muted)]">
+                      <span>Draw the vertical line x =</span>
+                      <div className="w-24">
+                        <SignedNumberInput id="paper-2016-line" aria-label="Vertical mirror line x value" step="any" value={answerLineX} onChange={value => { setAnswerLineX(value); setFeedback(null); }} containerClassName="rounded-lg" className="px-2 py-2 text-center text-sm text-[var(--text)]" />
+                      </div>
                     </label>
                   )}
                   {paperId === 'may-2024' && (
@@ -467,9 +471,9 @@ export const PastPapersPage: React.FC = () => {
                           <div key={vertex.label} className="flex items-center gap-2 text-xs font-semibold">
                             <span className="w-5">{vertex.label}</span>
                             <span aria-hidden="true">(</span>
-                            <input type="number" value={vertexAnswers[vertex.keys[0]] ?? ''} onChange={event => { setVertexAnswers(current => ({ ...current, [vertex.keys[0]]: event.target.value })); setFeedback(null); }} aria-label={vertex.label + ' x-coordinate'} className="min-w-0 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2 py-2 text-center text-sm text-[var(--text)]" />
+                            <SignedNumberInput step="any" value={vertexAnswers[vertex.keys[0]] ?? ''} onChange={value => { setVertexAnswers(current => ({ ...current, [vertex.keys[0]]: value })); setFeedback(null); }} aria-label={vertex.label + ' x-coordinate'} containerClassName="rounded-lg" className="px-1.5 py-2 text-center text-sm text-[var(--text)]" />
                             <span aria-hidden="true">,</span>
-                            <input type="number" value={vertexAnswers[vertex.keys[1]] ?? ''} onChange={event => { setVertexAnswers(current => ({ ...current, [vertex.keys[1]]: event.target.value })); setFeedback(null); }} aria-label={vertex.label + ' y-coordinate'} className="min-w-0 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2 py-2 text-center text-sm text-[var(--text)]" />
+                            <SignedNumberInput step="any" value={vertexAnswers[vertex.keys[1]] ?? ''} onChange={value => { setVertexAnswers(current => ({ ...current, [vertex.keys[1]]: value })); setFeedback(null); }} aria-label={vertex.label + ' y-coordinate'} containerClassName="rounded-lg" className="px-1.5 py-2 text-center text-sm text-[var(--text)]" />
                             <span aria-hidden="true">)</span>
                           </div>
                         ))}
@@ -508,9 +512,9 @@ export const PastPapersPage: React.FC = () => {
                 <label className="mt-4 block text-xs font-bold text-[var(--muted)]">Translation vector</label>
                 <div className="mt-1.5 flex items-center gap-2">
                   <span aria-hidden="true" className="text-3xl leading-none">[</span>
-                  <div className="flex flex-col">
-                    <input type="number" value={vectorX} onChange={event => { setVectorX(event.target.value); setFeedback(null); }} aria-label="Translation vector x component" className="w-20 rounded-t-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-center text-sm text-[var(--text)]" />
-                    <input type="number" value={vectorY} onChange={event => { setVectorY(event.target.value); setFeedback(null); }} aria-label="Translation vector y component" className="-mt-px w-20 rounded-b-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-center text-sm text-[var(--text)]" />
+                  <div className="flex flex-col gap-1 w-24">
+                    <SignedNumberInput step="any" value={vectorX} onChange={value => { setVectorX(value); setFeedback(null); }} aria-label="Translation vector x component" containerClassName="rounded-lg" className="px-2 py-2 text-center text-sm text-[var(--text)]" />
+                    <SignedNumberInput step="any" value={vectorY} onChange={value => { setVectorY(value); setFeedback(null); }} aria-label="Translation vector y component" containerClassName="rounded-lg" className="px-2 py-2 text-center text-sm text-[var(--text)]" />
                   </div>
                   <span aria-hidden="true" className="text-3xl leading-none">]</span>
                 </div>
@@ -521,15 +525,18 @@ export const PastPapersPage: React.FC = () => {
               <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-hover)] p-4">
                 <p className="text-sm font-semibold leading-relaxed">L is mapped onto N by an enlargement. Find the centre of enlargement and state its coordinates and the scale factor.</p>
                 <div className="mt-4 grid grid-cols-2 gap-3">
-                  <label className="text-xs font-bold text-[var(--muted)]">Centre x
-                    <input type="number" value={centreX} onChange={event => { setCentreX(event.target.value); setFeedback(null); }} className="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text)]" />
+                  <label className="text-xs font-bold text-[var(--muted)] space-y-1">
+                    <span>Centre x</span>
+                    <SignedNumberInput aria-label="Enlargement centre x" step="any" value={centreX} onChange={value => { setCentreX(value); setFeedback(null); }} containerClassName="rounded-lg" className="px-2 py-2 text-center text-sm text-[var(--text)]" />
                   </label>
-                  <label className="text-xs font-bold text-[var(--muted)]">Centre y
-                    <input type="number" value={centreY} onChange={event => { setCentreY(event.target.value); setFeedback(null); }} className="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text)]" />
+                  <label className="text-xs font-bold text-[var(--muted)] space-y-1">
+                    <span>Centre y</span>
+                    <SignedNumberInput aria-label="Enlargement centre y" step="any" value={centreY} onChange={value => { setCentreY(value); setFeedback(null); }} containerClassName="rounded-lg" className="px-2 py-2 text-center text-sm text-[var(--text)]" />
                   </label>
                 </div>
-                <label className="mt-3 block text-xs font-bold text-[var(--muted)]">Scale factor
-                  <input type="number" value={scaleFactor} onChange={event => { setScaleFactor(event.target.value); setFeedback(null); }} className="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text)]" />
+                <label className="mt-3 block text-xs font-bold text-[var(--muted)] space-y-1">
+                  <span>Scale factor</span>
+                  <SignedNumberInput aria-label="Scale factor" step="any" value={scaleFactor} onChange={value => { setScaleFactor(value); setFeedback(null); }} containerClassName="rounded-lg" className="px-3 py-2 text-center text-sm text-[var(--text)]" />
                 </label>
               </div>
             )}
@@ -562,11 +569,13 @@ export const PastPapersPage: React.FC = () => {
                 <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-hover)] p-4">
                   <p className="text-sm font-semibold leading-relaxed">Describe the rotation FULLY by stating the centre, angle and direction.</p>
                   <div className="mt-4 grid grid-cols-2 gap-3">
-                    <label className="text-xs font-bold text-[var(--muted)]">Centre x
-                      <input type="number" value={centreX} onChange={event => { setCentreX(event.target.value); setFeedback(null); }} className="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text)]" />
+                    <label className="text-xs font-bold text-[var(--muted)] space-y-1">
+                      <span>Centre x</span>
+                      <SignedNumberInput aria-label="Rotation centre x" step="any" value={centreX} onChange={value => { setCentreX(value); setFeedback(null); }} containerClassName="rounded-lg" className="px-2 py-2 text-center text-sm text-[var(--text)]" />
                     </label>
-                    <label className="text-xs font-bold text-[var(--muted)]">Centre y
-                      <input type="number" value={centreY} onChange={event => { setCentreY(event.target.value); setFeedback(null); }} className="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text)]" />
+                    <label className="text-xs font-bold text-[var(--muted)] space-y-1">
+                      <span>Centre y</span>
+                      <SignedNumberInput aria-label="Rotation centre y" step="any" value={centreY} onChange={value => { setCentreY(value); setFeedback(null); }} containerClassName="rounded-lg" className="px-2 py-2 text-center text-sm text-[var(--text)]" />
                     </label>
                   </div>
                   <label htmlFor="paper-2010-angle" className="mt-3 block text-xs font-bold text-[var(--muted)]">Angle</label>
@@ -606,11 +615,13 @@ export const PastPapersPage: React.FC = () => {
                   <span aria-hidden="true" className="text-3xl leading-none">]</span>
                 </p>
                 <div className="mt-4 grid grid-cols-2 gap-3">
-                  <label className="text-xs font-bold text-[var(--muted)]">Image x-coordinate
-                    <input type="number" value={centreX} onChange={event => { setCentreX(event.target.value); setFeedback(null); }} className="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text)]" />
+                  <label className="text-xs font-bold text-[var(--muted)] space-y-1">
+                    <span>Image x-coordinate</span>
+                    <SignedNumberInput aria-label="Image x-coordinate" step="any" value={centreX} onChange={value => { setCentreX(value); setFeedback(null); }} containerClassName="rounded-lg" className="px-2 py-2 text-center text-sm text-[var(--text)]" />
                   </label>
-                  <label className="text-xs font-bold text-[var(--muted)]">Image y-coordinate
-                    <input type="number" value={centreY} onChange={event => { setCentreY(event.target.value); setFeedback(null); }} className="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text)]" />
+                  <label className="text-xs font-bold text-[var(--muted)] space-y-1">
+                    <span>Image y-coordinate</span>
+                    <SignedNumberInput aria-label="Image y-coordinate" step="any" value={centreY} onChange={value => { setCentreY(value); setFeedback(null); }} containerClassName="rounded-lg" className="px-2 py-2 text-center text-sm text-[var(--text)]" />
                   </label>
                 </div>
               </div>

@@ -7,6 +7,7 @@ import React, { useState } from 'react';
 import { InteractiveCoordinateGrid } from '../math/InteractiveCoordinateGrid';
 import { MathText } from '../math/MathText';
 import { useCelebration } from '../common/CelebrationContext';
+import { SignedNumberInput } from '../common/SignedNumberInput';
 import { CheckCircle2, AlertCircle, RefreshCw, Send, FileText, HelpCircle } from 'lucide-react';
 
 const shapeLabelChoices = ['ABC', 'PQR', 'XYZ', 'KLM', 'NOP', 'RST', 'UVW', 'DEF'];
@@ -283,12 +284,12 @@ export const DescribeFullyBuilder: React.FC = () => {
                 <span className="mb-2 block text-xs font-semibold text-[var(--muted)]">Translation vector (x above y)</span>
                 <div className="inline-flex items-center gap-2" role="group" aria-label="Translation vector">
                   <span aria-hidden="true" className="text-4xl leading-none text-[var(--muted)]">[</span>
-                  <div className="flex flex-col gap-1">
+                  <div className="flex flex-col gap-1 w-24">
                     <label className="sr-only" htmlFor="answer-vector-x">Top value: horizontal movement</label>
-                    <input id="answer-vector-x" type="text" inputMode="decimal" disabled={submitted} value={ansVecXDraft} onChange={e => setAnsVecXDraft(e.target.value)} aria-label="Top value: horizontal movement" className="w-20 rounded-lg border border-[var(--border)] bg-[var(--surface-hover)] px-2 py-2 text-center font-mono font-bold text-[var(--text)]" />
+                    <SignedNumberInput id="answer-vector-x" step="any" disabled={submitted} value={ansVecXDraft} onChange={setAnsVecXDraft} aria-label="Top value: horizontal movement" containerClassName="rounded-lg bg-[var(--surface-hover)]" className="px-2 py-2 text-center font-mono font-bold text-[var(--text)]" />
                     <span aria-hidden="true" className="border-t border-[var(--muted)] opacity-60" />
                     <label className="sr-only" htmlFor="answer-vector-y">Bottom value: vertical movement</label>
-                    <input id="answer-vector-y" type="text" inputMode="decimal" disabled={submitted} value={ansVecYDraft} onChange={e => setAnsVecYDraft(e.target.value)} aria-label="Bottom value: vertical movement" className="w-20 rounded-lg border border-[var(--border)] bg-[var(--surface-hover)] px-2 py-2 text-center font-mono font-bold text-[var(--text)]" />
+                    <SignedNumberInput id="answer-vector-y" step="any" disabled={submitted} value={ansVecYDraft} onChange={setAnsVecYDraft} aria-label="Bottom value: vertical movement" containerClassName="rounded-lg bg-[var(--surface-hover)]" className="px-2 py-2 text-center font-mono font-bold text-[var(--text)]" />
                   </div>
                   <span aria-hidden="true" className="text-4xl leading-none text-[var(--muted)]">]</span>
                 </div>
@@ -319,8 +320,8 @@ export const DescribeFullyBuilder: React.FC = () => {
                 <div>
                   <label className="text-xs text-[var(--muted)] font-semibold mb-1 block">Centre of rotation (x, y)</label>
                   <div className="grid grid-cols-2 gap-2">
-                    <input type="text" inputMode="decimal" disabled={submitted} value={ansCentreX} onChange={e => setAnsCentreX(e.target.value)} aria-label="Rotation centre x value" placeholder="x" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-hover)] p-2.5 text-center font-bold text-[var(--text)]" />
-                    <input type="text" inputMode="decimal" disabled={submitted} value={ansCentreY} onChange={e => setAnsCentreY(e.target.value)} aria-label="Rotation centre y value" placeholder="y" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-hover)] p-2.5 text-center font-bold text-[var(--text)]" />
+                    <SignedNumberInput step="any" disabled={submitted} value={ansCentreX} onChange={setAnsCentreX} aria-label="Rotation centre x value" placeholder="x" containerClassName="bg-[var(--surface-hover)]" className="p-2.5 text-center font-bold text-[var(--text)]" />
+                    <SignedNumberInput step="any" disabled={submitted} value={ansCentreY} onChange={setAnsCentreY} aria-label="Rotation centre y value" placeholder="y" containerClassName="bg-[var(--surface-hover)]" className="p-2.5 text-center font-bold text-[var(--text)]" />
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
@@ -350,13 +351,13 @@ export const DescribeFullyBuilder: React.FC = () => {
                 <div>
                   <label className="text-xs text-[var(--muted)] font-semibold mb-1 block">Centre of enlargement (x, y)</label>
                   <div className="grid grid-cols-2 gap-2">
-                    <input type="text" inputMode="decimal" disabled={submitted} value={ansEnlargementCentreX} onChange={e => setAnsEnlargementCentreX(e.target.value)} aria-label="Enlargement centre x value" placeholder="x" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-hover)] p-2.5 text-center font-bold text-[var(--text)]" />
-                    <input type="text" inputMode="decimal" disabled={submitted} value={ansEnlargementCentreY} onChange={e => setAnsEnlargementCentreY(e.target.value)} aria-label="Enlargement centre y value" placeholder="y" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-hover)] p-2.5 text-center font-bold text-[var(--text)]" />
+                    <SignedNumberInput step="any" disabled={submitted} value={ansEnlargementCentreX} onChange={setAnsEnlargementCentreX} aria-label="Enlargement centre x value" placeholder="x" containerClassName="bg-[var(--surface-hover)]" className="p-2.5 text-center font-bold text-[var(--text)]" />
+                    <SignedNumberInput step="any" disabled={submitted} value={ansEnlargementCentreY} onChange={setAnsEnlargementCentreY} aria-label="Enlargement centre y value" placeholder="y" containerClassName="bg-[var(--surface-hover)]" className="p-2.5 text-center font-bold text-[var(--text)]" />
                   </div>
                 </div>
                 <div>
                   <label className="text-xs text-[var(--muted)] font-semibold mb-1 block">Scale factor (k)</label>
-                  <input type="number" step="0.5" disabled={submitted} value={ansScaleFactor} onChange={e => setAnsScaleFactor(e.target.value)} className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-hover)] p-2.5 text-center text-xs font-bold text-[var(--text)]" />
+                  <SignedNumberInput step={0.5} disabled={submitted} value={ansScaleFactor} onChange={setAnsScaleFactor} aria-label="Scale factor (k)" containerClassName="bg-[var(--surface-hover)]" className="p-2.5 text-center text-xs font-bold text-[var(--text)]" />
                 </div>
               </div>
             )}

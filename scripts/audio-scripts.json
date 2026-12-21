@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "extractedAt": "2026-12-20T18:23:20.757Z",
+  "extractedAt": "2026-12-21T03:49:23.980Z",
   "clipCount": 179,
-  "totalWords": 6237,
-  "estMinutesPerVoice": 43,
+  "totalWords": 6544,
+  "estMinutesPerVoice": 45.1,
   "clips": [
     {
       "id": "settings-voice-preview",
@@ -1068,112 +1068,112 @@
       "textHash": "92a5487ff5aa584f"
     },
     {
-      "id": "rot-ex-90acw-step-0",
+      "id": "rot-ex-angles-step-0",
       "lessonId": "rot-core",
       "kind": "step",
-      "path": "rot-core/rot-ex-90acw-step-0.mp3",
-      "rawText": "Step 1. Locate Object $T$ & Centre. Green triangle $T$ sits in Quadrant I, and our centre is the origin $(0, 0)$.",
-      "spokenText": "Step 1. Locate Object T and Centre. Green triangle T sits in Quadrant I, and our centre is the origin 0, 0.",
-      "textHash": "d3236b65c84dd740"
+      "path": "rot-core/rot-ex-angles-step-0.mp3",
+      "rawText": "Step 1. Start With Point $A(2, 4)$. Pick one corner with unequal coordinates, $A(2, 4)$, on triangle $T$ so we can clearly see when $x$ and $y$ swap. Our centre is the origin $(0, 0)$.. A(2, 4)",
+      "spokenText": "Step 1. Start With Point A, at coordinates 2, 4. Pick one corner with unequal coordinates, A, at coordinates 2, 4, on triangle T so we can clearly see when x and y swap. Our centre is the origin 0, 0. A, at coordinates 2, 4",
+      "textHash": "1167dd292b0035ad"
     },
     {
-      "id": "rot-ex-90acw-step-1",
+      "id": "rot-ex-angles-step-1",
       "lessonId": "rot-core",
       "kind": "step",
-      "path": "rot-core/rot-ex-90acw-step-1.mp3",
-      "rawText": "Step 2. Draw Radius Arm to $A$. Join the centre $(0, 0)$ to corner $A(1, 1)$. This arm stays the exact same length as it swings.",
-      "spokenText": "Step 2. Draw Radius Arm to A. Join the centre 0, 0 to corner A, at coordinates 1, 1. This arm stays the exact same length as it swings.",
-      "textHash": "cd9d2e34564945c8"
+      "path": "rot-core/rot-ex-angles-step-1.mp3",
+      "rawText": "Step 2. Join $A$ to the Centre $(0, 0)$. Connecting $A$ to $(0, 0)$ forms a radius arm. As it turns, the distance from $(0, 0)$ stays constant, so every image point lands on this exact same circle.. OA = \\text{constant radius}",
+      "spokenText": "Step 2. Join A, to the Centre 0, 0. Connecting A, to 0, 0 forms a radius arm. As it turns, the distance from 0, 0 stays constant, so every image point lands on this exact same circle. O A, equals, constant radius",
+      "textHash": "38e69473ee85f8e0"
     },
     {
-      "id": "rot-ex-90acw-step-2",
+      "id": "rot-ex-angles-step-2",
       "lessonId": "rot-core",
       "kind": "step",
-      "path": "rot-core/rot-ex-90acw-step-2.mp3",
-      "rawText": "Step 3. Turn $90^\\circ$ Anticlockwise. Sweep the triangle $90^\\circ$ anticlockwise (same as $270^\\circ$ clockwise). Corner $A(1, 1)$ swings to $A'(-1, 1)$.. (x, y) \\longrightarrow (-y, x)",
-      "spokenText": "Step 3. Turn ninety degrees Anticlockwise. Sweep the triangle ninety degrees anticlockwise (same as two hundred and seventy degrees clockwise). Corner A, at coordinates 1, 1 swings to A-prime at coordinates negative 1, 1. x, y maps to -y, x",
-      "textHash": "4cc1eab3a92a6b9f"
+      "path": "rot-core/rot-ex-angles-step-2.mp3",
+      "rawText": "Step 3. Turn $90^\\circ$ ACW ($270^\\circ$ CW). Sweeping the arm a quarter turn anticlockwise makes a **$90^\\circ$ angle at $(0, 0)$** and moves $A(2, 4)$ to $A_1(-4, 2)$. Notice $x$ and $y$ swapped and the new $x$ turned negative.. (x, y) \\longrightarrow (-y, x)",
+      "spokenText": "Step 3. Turn ninety degrees anticlockwise (two hundred and seventy degrees clockwise). Sweeping the arm a quarter turn anticlockwise makes a ninety degrees angle at 0, 0 and moves A, at coordinates 2, 4 to A sub 1 of negative 4, 2. Notice x and y swapped and the new x turned negative. x, y maps to -y, x",
+      "textHash": "a3a902807850de36"
     },
     {
-      "id": "rot-ex-90acw-step-3",
+      "id": "rot-ex-angles-step-3",
       "lessonId": "rot-core",
       "kind": "step",
-      "path": "rot-core/rot-ex-90acw-step-3.mp3",
-      "rawText": "Step 4. Write Full Description. Always include all three details: angle, direction, and centre.. \\text{Rotation of } 90^\\circ \\text{ ACW about } (0, 0)",
-      "spokenText": "Step 4. Write Full Description. Always include all three details: angle, direction, and centre. Rotation of 90^ anticlockwise about 0, 0",
-      "textHash": "eab9ade53d0cc9aa"
+      "path": "rot-core/rot-ex-angles-step-3.mp3",
+      "rawText": "Step 4. Continue to $180^\\circ$ (Half Turn). Turning another quarter turn gives a straight line through $(0, 0)$. Point $A(2, 4)$ lands at $A_2(-2, -4)$: both signs simply flip with no swap.. (x, y) \\longrightarrow (-x, -y)",
+      "spokenText": "Step 4. Continue to one hundred and eighty degrees (Half Turn). Turning another quarter turn gives a straight line through 0, 0. Point A, at coordinates 2, 4 lands at A sub 2 of negative 2, negative 4: both signs simply flip with no swap. x, y maps to -x, -y",
+      "textHash": "78da21e8d675301b"
     },
     {
-      "id": "rot-ex-90cw-step-0",
+      "id": "rot-ex-angles-step-4",
       "lessonId": "rot-core",
       "kind": "step",
-      "path": "rot-core/rot-ex-90cw-step-0.mp3",
-      "rawText": "Step 1. Locate Object $T$. Start in Quadrant I with $A(1, 1)$, $B(4, 1)$, $C(1, 3)$.",
-      "spokenText": "Step 1. Locate Object T. Start in Quadrant I with A, at coordinates 1, 1, B at coordinates 4, 1, C at coordinates 1, 3.",
-      "textHash": "71d1be20e03225d8"
+      "path": "rot-core/rot-ex-angles-step-4.mp3",
+      "rawText": "Step 5. Continue to $270^\\circ$ ACW ($90^\\circ$ CW). A three-quarter turn anticlockwise equals a quarter turn clockwise from $A$. It forms a **$90^\\circ$ CW angle** and moves $A(2, 4)$ to $A_3(4, -2)$: swap $x$ and $y$, then negate the new $y$.. (x, y) \\longrightarrow (y, -x)",
+      "spokenText": "Step 5. Continue to two hundred and seventy degrees anticlockwise (ninety degrees clockwise). A three-quarter turn anticlockwise, equals, a quarter turn clockwise from A. It forms a ninety degrees clockwise angle and moves A, at coordinates 2, 4 to A sub 3 of 4, negative 2: swap x and y, then negate the new y. x, y maps to y, -x",
+      "textHash": "6415f3eea3f121b1"
     },
     {
-      "id": "rot-ex-90cw-step-1",
+      "id": "rot-ex-angles-step-5",
       "lessonId": "rot-core",
       "kind": "step",
-      "path": "rot-core/rot-ex-90cw-step-1.mp3",
-      "rawText": "Step 2. Connect Centre to $A$. Draw the radius arm from $(0, 0)$ to $A$.",
-      "spokenText": "Step 2. Connect Centre to A. Draw the radius arm from 0, 0 to A.",
-      "textHash": "23f05cbc1c6a2754"
+      "path": "rot-core/rot-ex-angles-step-5.mp3",
+      "rawText": "Step 6. Compare All Three Rotations & Rules. Every vertex stays the exact same distance from $(0, 0)$, forming matching triangles $T_1$, $T_2$, and $T_3$ in each quadrant. Identify the turn requested, use centre $(0, 0)$, and apply the matching coordinate rule.. (-4, 2),\\; (-2, -4),\\; (4, -2)",
+      "spokenText": "Step 6. Compare All Three Rotations and Rules. Every vertex stays the exact same distance from 0, 0, forming matching triangles T sub 1, T sub 2, and T sub 3 in each quadrant. Identify the turn requested, use centre 0, 0, and apply the matching coordinate rule. the point with coordinates negative 4, 2, the point with coordinates negative 2, negative 4, the point with coordinates 4, negative 2",
+      "textHash": "e8559f3b6d031308"
     },
     {
-      "id": "rot-ex-90cw-step-2",
+      "id": "rot-ex-rules-step-0",
       "lessonId": "rot-core",
       "kind": "step",
-      "path": "rot-core/rot-ex-90cw-step-2.mp3",
-      "rawText": "Step 3. Turn $90^\\circ$ Clockwise. Swing $90^\\circ$ clockwise (same as $270^\\circ$ anticlockwise) into Quadrant IV.. (x, y) \\longrightarrow (y, -x)",
-      "spokenText": "Step 3. Turn ninety degrees Clockwise. Swing ninety degrees clockwise (same as two hundred and seventy degrees anticlockwise into Quadrant IV. x, y maps to y, -x",
-      "textHash": "8c10d2624f327a84"
+      "path": "rot-core/rot-ex-rules-step-0.mp3",
+      "rawText": "Step 1. Interpret the Question & Choose the Rule. The question asks for a **$90^\\circ$ anticlockwise** rotation about the origin $(0, 0)$. From the angles walkthrough, pick the exact rule $(x, y) \\to (-y, x)$.. (x, y) \\longrightarrow (-y, x)",
+      "spokenText": "Step 1. Interpret the Question and Choose the Rule. The question asks for a ninety degrees anticlockwise rotation about the origin 0, 0. From the angles walkthrough, pick the exact rule x, y maps to negative y, x. x, y maps to -y, x",
+      "textHash": "2af69b4873433c45"
     },
     {
-      "id": "rot-ex-90cw-step-3",
+      "id": "rot-ex-rules-step-1",
       "lessonId": "rot-core",
       "kind": "step",
-      "path": "rot-core/rot-ex-90cw-step-3.mp3",
-      "rawText": "Step 4. Full Description. Name the rotation, shapes, angle, direction, and centre:. \\text{Rotation of } 90^\\circ \\text{ CW about } (0, 0)",
-      "spokenText": "Step 4. Full Description. Name the rotation, shapes, angle, direction, and centre:. Rotation of 90^ clockwise about 0, 0",
-      "textHash": "677b90232a98ba60"
+      "path": "rot-core/rot-ex-rules-step-1.mp3",
+      "rawText": "Step 2. Map Corner $A(2, 4)$. Swap $2$ and $4$, then negate the first number: $A(2, 4)$ maps straight to **$A'(-4, 2)$**. Plot that point on the grid.. A(2, 4) \\longrightarrow A'(-4, 2)",
+      "spokenText": "Step 2. Map Corner A, at coordinates 2, 4. Swap 2 and 4, then negate the first number: A, at coordinates 2, 4 maps straight to A-prime at coordinates negative 4, 2. Plot that point on the grid. A 2, 4 maps to A-prime negative 4, 2",
+      "textHash": "b0d712f4e14f7b3f"
     },
     {
-      "id": "rot-ex-180-step-0",
+      "id": "rot-ex-rules-step-2",
       "lessonId": "rot-core",
       "kind": "step",
-      "path": "rot-core/rot-ex-180-step-0.mp3",
-      "rawText": "Step 1. Start with Object $T$. Object $T$ sits in Quadrant I.",
-      "spokenText": "Step 1. Start with Object T. Object T sits in Quadrant I.",
-      "textHash": "c833ff8d2684bdf4"
+      "path": "rot-core/rot-ex-rules-step-2.mp3",
+      "rawText": "Step 3. Map Corner $B(4, 1)$. Apply the same rule to $B(4, 1)$: swap $4$ and $1$ and negate the first number to plot **$B'(-1, 4)$**.. B(4, 1) \\longrightarrow B'(-1, 4)",
+      "spokenText": "Step 3. Map Corner B at coordinates 4, 1. Apply the same rule to B at coordinates 4, 1: swap 4 and 1 and negate the first number to plot B prime at coordinates negative 1, 4. B 4, 1 maps to B prime negative 1, 4",
+      "textHash": "77ae17ae33066ea0"
     },
     {
-      "id": "rot-ex-180-step-1",
+      "id": "rot-ex-rules-step-3",
       "lessonId": "rot-core",
       "kind": "step",
-      "path": "rot-core/rot-ex-180-step-1.mp3",
-      "rawText": "Step 2. Draw Arm from $(0, 0)$. The radius arm connects the centre to $A(1, 1)$.",
-      "spokenText": "Step 2. Draw Arm from 0, 0. The radius arm connects the centre to A, at coordinates 1, 1.",
-      "textHash": "d31fb8f9446cea1f"
+      "path": "rot-core/rot-ex-rules-step-3.mp3",
+      "rawText": "Step 4. Map Corner $C(1, 2)$. Apply the same rule to $C(1, 2)$: swap $1$ and $2$ and negate the first number to plot **$C'(-2, 1)$**.. C(1, 2) \\longrightarrow C'(-2, 1)",
+      "spokenText": "Step 4. Map Corner C at coordinates 1, 2. Apply the same rule to C at coordinates 1, 2: swap 1 and 2 and negate the first number to plot C prime at coordinates negative 2, 1. C 1, 2 maps to C prime negative 2, 1",
+      "textHash": "cf2e4958b5300c82"
     },
     {
-      "id": "rot-ex-180-step-2",
+      "id": "rot-ex-rules-step-4",
       "lessonId": "rot-core",
       "kind": "step",
-      "path": "rot-core/rot-ex-180-step-2.mp3",
-      "rawText": "Step 3. Swing $180^\\circ$. Negate both coordinates to land in Quadrant III: $A'(-1, -1)$, $B'(-4, -1)$, $C'(-1, -3)$.. (x, y) \\longrightarrow (-x, -y)",
-      "spokenText": "Step 3. Swing one hundred and eighty degrees. Negate both coordinates to land in Quadrant III: A-prime at coordinates negative 1, negative 1, B prime at coordinates negative 4, negative 1, C prime at coordinates negative 1, negative 3. x, y maps to -x, -y",
-      "textHash": "5562b85ad9000077"
+      "path": "rot-core/rot-ex-rules-step-4.mp3",
+      "rawText": "Step 5. Connect $A'B'C'$ to Form $T'$. Use a ruler to join $A'$, $B'$, and $C'$. Your image triangle $T'$ is exact and congruent to $T$, with zero guesswork.. \\triangle T' = A'(-4, 2),\\; B'(-1, 4),\\; C'(-2, 1)",
+      "spokenText": "Step 5. Connect A-prime B prime C prime to Form T prime. Use a ruler to join A-prime, B prime, and C prime. Your image triangle T prime is exact and congruent to T, with zero guesswork. triangle T prime, equals, A-prime negative 4, 2, B prime negative 1, 4, C prime negative 2, 1",
+      "textHash": "90810a7da3e9d58e"
     },
     {
-      "id": "rot-ex-180-step-3",
+      "id": "rot-ex-rules-step-5",
       "lessonId": "rot-core",
       "kind": "step",
-      "path": "rot-core/rot-ex-180-step-3.mp3",
-      "rawText": "Step 4. Full Description. Direction is optional for $180^\\circ$ because clockwise and anticlockwise give the same shape!. \\text{Rotation of } 180^\\circ \\text{ about } (0, 0)",
-      "spokenText": "Step 4. Full Description. Direction is optional for one hundred and eighty degrees because clockwise and anticlockwise give the same shape!. Rotation of 180^ about 0, 0",
-      "textHash": "a2315a4f45d9a50b"
+      "path": "rot-core/rot-ex-rules-step-5.mp3",
+      "rawText": "Step 6. Quick Check & Full Description. Joining $OA$ and $OA'$ confirms a clean **$90^\\circ$ angle at $(0, 0)$**. Write the complete description: rotation, angle, direction, and centre.. \\text{Rotation of } 90^\\circ \\text{ ACW about } (0, 0)",
+      "spokenText": "Step 6. Quick Check and Full Description. Joining O A, and O A-prime confirms a clean ninety degrees angle at 0, 0. Write the complete description: rotation, angle, direction, and centre. Rotation of 90^ anticlockwise about 0, 0",
+      "textHash": "022b00c032839236"
     },
     {
       "id": "rot-centres-notes",

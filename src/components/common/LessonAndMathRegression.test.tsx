@@ -121,4 +121,41 @@ describe('Lesson, Math Formatting, Speech, and Progress Regression Tests', () =>
     expect(katexTexts.every(t => !t?.includes('Translationby'))).toBe(true);
     expect(katexTexts.every(t => !t?.includes('Reflectionin'))).toBe(true);
   });
+
+  it('renders bold markdown wrapping inline LaTeX without literal ** markers', () => {
+    const { container } = render(
+      <RichMathText text={'Cut at a **$90^\\circ$ right angle**; centre is **$(1, 1)$**; **$x$-axis is $y = 0$**.'} />
+    );
+    expect(container.textContent).not.toContain('**');
+    const strongs = Array.from(container.querySelectorAll('strong'));
+    expect(strongs.length).toBe(3);
+    expect(strongs[0].querySelector('.katex')).not.toBeNull();
+    expect(strongs[1].querySelector('.katex')).not.toBeNull();
+    expect(strongs[2].querySelectorAll('.katex').length).toBe(2);
+  });
+
+  it('allows typing negative numbers and toggling sign in SignedNumberInput', async () => {
+    const { SignedNumberInput } = await import('./SignedNumberInput');
+    const handleChange = vi.fn();
+    render(
+      <SignedNumberInput
+        aria-label="Centre x value"
+        value=""
+        onChange={handleChange}
+      />
+    );
+    const input = screen.getByRole('textbox', { name: 'Centre x value' });
+    expect(input).toHaveAttribute('type', 'text');
+    expect(input).toHaveAttribute('inputmode', 'text');
+
+    fireEvent.click(screen.getByRole('button', { name: /Toggle positive or negative sign/i }));
+    expect(handleChange).toHaveBeenLastCalledWith('-');
+
+    fireEvent.change(input, { target: { value: '−3.5' } });
+    expect(handleChange).toHaveBeenLastCalledWith('-3.5');
+    expect(input).toHaveValue('-3.5');
+
+    fireEvent.click(screen.getByRole('button', { name: /Toggle positive or negative sign/i }));
+    expect(handleChange).toHaveBeenLastCalledWith('3.5');
+  });
 });

@@ -8,6 +8,7 @@ import { CheckCircle2, RefreshCw, Target } from 'lucide-react';
 import { Point } from '../../engine/mathEngine';
 import { InteractiveCoordinateGrid } from './InteractiveCoordinateGrid';
 import { useCelebration } from '../common/CelebrationContext';
+import { SignedNumberInput } from '../common/SignedNumberInput';
 
 interface PlotChallenge {
   label: string;
@@ -103,26 +104,26 @@ export const InteractivePointPlotLab: React.FC = () => {
             <div className="grid grid-cols-2 gap-3">
               <label className="text-xs font-bold text-[var(--muted)] space-y-1">
                 <span>x-coordinate</span>
-                <input
-                  type="number"
+                <SignedNumberInput
+                  aria-label="x-coordinate"
                   min={-6}
                   max={6}
                   step={1}
                   value={inputX}
-                  onChange={e => setInputX(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] font-mono text-sm"
+                  onChange={setInputX}
+                  className="px-3 py-2 text-[var(--text)] font-mono text-sm text-center"
                 />
               </label>
               <label className="text-xs font-bold text-[var(--muted)] space-y-1">
                 <span>y-coordinate</span>
-                <input
-                  type="number"
+                <SignedNumberInput
+                  aria-label="y-coordinate"
                   min={-6}
                   max={6}
                   step={1}
                   value={inputY}
-                  onChange={e => setInputY(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] font-mono text-sm"
+                  onChange={setInputY}
+                  className="px-3 py-2 text-[var(--text)] font-mono text-sm text-center"
                 />
               </label>
             </div>

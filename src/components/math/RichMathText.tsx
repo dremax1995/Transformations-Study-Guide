@@ -58,20 +58,16 @@ const renderPlainSegment = (segment: string, formatBarePairs: boolean, keyPrefix
   return <>{pieces}</>;
 };
 
-const renderBoldAndVectors = (segment: string, formatBarePairs: boolean, keyPrefix: string): React.ReactNode => {
-  const boldParts = segment.split(/(\*\*[^*]+\*\*)/g);
-  return boldParts.map((bp, bIdx) => {
-    if (bp.startsWith('**') && bp.endsWith('**') && bp.length >= 5) {
-      const inner = bp.slice(2, -2);
-      return (
-        <strong key={`${keyPrefix}-b-${bIdx}`} className="font-black text-[var(--text)]">
-          {renderPlainSegment(inner, formatBarePairs, `${keyPrefix}-bi-${bIdx}`)}
-        </strong>
-      );
+const renderMathAndVectors = (segment: string, formatBarePairs: boolean, keyPrefix: string): React.ReactNode => {
+  const parts = segment.split(/(\$[^$]+\$)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('$') && part.endsWith('$') && part.length >= 2) {
+      const math = part.slice(1, -1);
+      return <MathText key={`${keyPrefix}-m-${idx}`} math={math} />;
     }
     return (
-      <React.Fragment key={`${keyPrefix}-p-${bIdx}`}>
-        {renderPlainSegment(bp, formatBarePairs, `${keyPrefix}-pi-${bIdx}`)}
+      <React.Fragment key={`${keyPrefix}-t-${idx}`}>
+        {renderPlainSegment(part, formatBarePairs, `${keyPrefix}-p-${idx}`)}
       </React.Fragment>
     );
   });
@@ -84,15 +80,19 @@ export const RichMathText: React.FC<RichMathTextProps> = React.memo(({
 }) => {
   if (!text) return null;
 
-  const parts = text.split(/(\$[^$]+\$)/g);
-  const content = parts.map((part, idx) => {
-    if (part.startsWith('$') && part.endsWith('$') && part.length >= 2) {
-      const math = part.slice(1, -1);
-      return <MathText key={`m-${idx}`} math={math} />;
+  const boldParts = text.split(/(\*\*(?:(?!\*\*).)+\*\*)/g);
+  const content = boldParts.map((bp, bIdx) => {
+    if (bp.startsWith('**') && bp.endsWith('**') && bp.length >= 5) {
+      const inner = bp.slice(2, -2);
+      return (
+        <strong key={`b-${bIdx}`} className="font-black text-[var(--text)]">
+          {renderMathAndVectors(inner, formatBarePairs, `bi-${bIdx}`)}
+        </strong>
+      );
     }
     return (
-      <React.Fragment key={`t-${idx}`}>
-        {renderBoldAndVectors(part, formatBarePairs, `s${idx}`)}
+      <React.Fragment key={`n-${bIdx}`}>
+        {renderMathAndVectors(bp, formatBarePairs, `ni-${bIdx}`)}
       </React.Fragment>
     );
   });

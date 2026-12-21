@@ -8,6 +8,7 @@ import { CheckCircle2, Compass, RotateCcw } from 'lucide-react';
 import { Point, rotatePoint } from '../../engine/mathEngine';
 import { useTheme } from '../../context/ThemeContext';
 import { useCelebration } from '../common/CelebrationContext';
+import { SignedNumberInput } from '../common/SignedNumberInput';
 
 // Deliberately different centre and triangle from the walkthrough (which uses centre (1, 1) and 90° ACW)
 const CENTRE: Point = { x: -1, y: 1 };
@@ -276,26 +277,26 @@ export const InteractiveBisectorLab: React.FC = () => {
             <div className="grid grid-cols-2 gap-3">
               <label className="text-xs font-bold text-[var(--muted)] space-y-1">
                 <span>h (x-value)</span>
-                <input
-                  type="number"
+                <SignedNumberInput
+                  aria-label="Centre x value (h)"
                   value={guessX}
-                  onChange={e => setGuessX(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] font-mono text-sm"
+                  onChange={setGuessX}
+                  className="px-3 py-2 text-[var(--text)] font-mono text-sm text-center"
                 />
               </label>
               <label className="text-xs font-bold text-[var(--muted)] space-y-1">
                 <span>k (y-value)</span>
-                <input
-                  type="number"
+                <SignedNumberInput
+                  aria-label="Centre y value (k)"
                   value={guessY}
-                  onChange={e => setGuessY(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] font-mono text-sm"
+                  onChange={setGuessY}
+                  className="px-3 py-2 text-[var(--text)] font-mono text-sm text-center"
                 />
               </label>
             </div>
             <button
               type="button"
-              disabled={guessX.trim() === '' || guessY.trim() === ''}
+              disabled={guessX.trim() === '' || guessY.trim() === '' || guessX.trim() === '-' || guessY.trim() === '-' || !Number.isFinite(Number(guessX)) || !Number.isFinite(Number(guessY))}
               onClick={() => checkCentre(Number(guessX), Number(guessY))}
               className="w-full py-2.5 rounded-xl border border-[var(--primary)] text-[var(--primary)] bg-[var(--primary)]/10 text-xs font-black hover:bg-[var(--primary)]/20 transition-colors disabled:opacity-45 cursor-pointer"
             >

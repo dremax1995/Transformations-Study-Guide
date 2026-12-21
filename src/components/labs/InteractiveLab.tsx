@@ -6,6 +6,7 @@
 import React, { useState } from 'react';
 import { Polygon, applyPipeline, TransformationStep, Point } from '../../engine/mathEngine';
 import { InteractiveCoordinateGrid } from '../math/InteractiveCoordinateGrid';
+import { SignedNumberInput } from '../common/SignedNumberInput';
 import { 
   RotateCcw, Undo2, Magnet, Pencil, Trash2,
   Move, FlipHorizontal, RotateCw, Maximize, Check, 
@@ -434,12 +435,12 @@ export const InteractiveLab: React.FC = () => {
                   <span className="text-xs font-bold text-[var(--muted)]">Translation vector</span>
                   <div className="flex items-center gap-2" role="group" aria-label="Translation vector">
                     <span aria-hidden="true" className="text-4xl leading-none text-[var(--muted)]">[</span>
-                    <div className="flex flex-col gap-1">
+                    <div className="flex flex-col gap-1 w-24">
                       <label className="sr-only" htmlFor="translation-vector-x">Top value: horizontal x movement</label>
-                      <input id="translation-vector-x" type="text" inputMode="decimal" value={vecXDraft} onChange={e => { const value = e.target.value; setVecXDraft(value); if (value !== '' && value !== '-' && Number.isFinite(Number(value))) setVecX(Number(value)); }} onBlur={() => { if (vecXDraft === '' || vecXDraft === '-') setVecXDraft(String(vecX)); }} aria-label="Horizontal x value of translation vector" className="w-20 rounded-lg border border-[var(--border)] bg-[var(--surface-hover)] px-2 py-1.5 text-center font-mono font-bold text-[var(--text)]" />
+                      <SignedNumberInput id="translation-vector-x" step="any" value={vecXDraft} onChange={value => { setVecXDraft(value); if (value !== '' && value !== '-' && Number.isFinite(Number(value))) setVecX(Number(value)); }} aria-label="Horizontal x value of translation vector" containerClassName="rounded-lg bg-[var(--surface-hover)]" className="px-2 py-1.5 text-center font-mono font-bold text-[var(--text)]" />
                       <span aria-hidden="true" className="border-t border-[var(--muted)] opacity-60" />
                       <label className="sr-only" htmlFor="translation-vector-y">Bottom value: vertical y movement</label>
-                      <input id="translation-vector-y" type="text" inputMode="decimal" value={vecYDraft} onChange={e => { const value = e.target.value; setVecYDraft(value); if (value !== '' && value !== '-' && Number.isFinite(Number(value))) setVecY(Number(value)); }} onBlur={() => { if (vecYDraft === '' || vecYDraft === '-') setVecYDraft(String(vecY)); }} aria-label="Vertical y value of translation vector" className="w-20 rounded-lg border border-[var(--border)] bg-[var(--surface-hover)] px-2 py-1.5 text-center font-mono font-bold text-[var(--text)]" />
+                      <SignedNumberInput id="translation-vector-y" step="any" value={vecYDraft} onChange={value => { setVecYDraft(value); if (value !== '' && value !== '-' && Number.isFinite(Number(value))) setVecY(Number(value)); }} aria-label="Vertical y value of translation vector" containerClassName="rounded-lg bg-[var(--surface-hover)]" className="px-2 py-1.5 text-center font-mono font-bold text-[var(--text)]" />
                     </div>
                     <span aria-hidden="true" className="text-4xl leading-none text-[var(--muted)]">]</span>
                   </div>
@@ -528,20 +529,22 @@ export const InteractiveLab: React.FC = () => {
                   <div className="grid grid-cols-2 gap-3 text-xs">
                     <div>
                       <span className="text-[var(--muted)] block mb-1">Centre X:</span>
-                      <input
-                        type="number"
+                      <SignedNumberInput
+                        aria-label="Rotation centre X"
                         value={rotCentre.x}
-                        onChange={e => setRotCentre({ ...rotCentre, x: Number(e.target.value) })}
-                        className="w-full p-2 rounded-xl border border-[var(--border)] bg-[var(--surface-hover)] text-center font-bold"
+                        onChange={val => { if (val !== '' && val !== '-' && Number.isFinite(Number(val))) setRotCentre({ ...rotCentre, x: Number(val) }); }}
+                        containerClassName="bg-[var(--surface-hover)]"
+                        className="p-2 text-center font-bold text-[var(--text)]"
                       />
                     </div>
                     <div>
                       <span className="text-[var(--muted)] block mb-1">Centre Y:</span>
-                      <input
-                        type="number"
+                      <SignedNumberInput
+                        aria-label="Rotation centre Y"
                         value={rotCentre.y}
-                        onChange={e => setRotCentre({ ...rotCentre, y: Number(e.target.value) })}
-                        className="w-full p-2 rounded-xl border border-[var(--border)] bg-[var(--surface-hover)] text-center font-bold"
+                        onChange={val => { if (val !== '' && val !== '-' && Number.isFinite(Number(val))) setRotCentre({ ...rotCentre, y: Number(val) }); }}
+                        containerClassName="bg-[var(--surface-hover)]"
+                        className="p-2 text-center font-bold text-[var(--text)]"
                       />
                     </div>
                   </div>
@@ -578,20 +581,22 @@ export const InteractiveLab: React.FC = () => {
                   <div className="grid grid-cols-2 gap-3 text-xs">
                     <div>
                       <span className="text-[var(--muted)] block mb-1">Centre X:</span>
-                      <input
-                        type="number"
+                      <SignedNumberInput
+                        aria-label="Enlargement centre X"
                         value={enlCentre.x}
-                        onChange={e => setEnlCentre({ ...enlCentre, x: Number(e.target.value) })}
-                        className="w-full p-2 rounded-xl border border-[var(--border)] bg-[var(--surface-hover)] text-center font-bold"
+                        onChange={val => { if (val !== '' && val !== '-' && Number.isFinite(Number(val))) setEnlCentre({ ...enlCentre, x: Number(val) }); }}
+                        containerClassName="bg-[var(--surface-hover)]"
+                        className="p-2 text-center font-bold text-[var(--text)]"
                       />
                     </div>
                     <div>
                       <span className="text-[var(--muted)] block mb-1">Centre Y:</span>
-                      <input
-                        type="number"
+                      <SignedNumberInput
+                        aria-label="Enlargement centre Y"
                         value={enlCentre.y}
-                        onChange={e => setEnlCentre({ ...enlCentre, y: Number(e.target.value) })}
-                        className="w-full p-2 rounded-xl border border-[var(--border)] bg-[var(--surface-hover)] text-center font-bold"
+                        onChange={val => { if (val !== '' && val !== '-' && Number.isFinite(Number(val))) setEnlCentre({ ...enlCentre, y: Number(val) }); }}
+                        containerClassName="bg-[var(--surface-hover)]"
+                        className="p-2 text-center font-bold text-[var(--text)]"
                       />
                     </div>
                   </div>

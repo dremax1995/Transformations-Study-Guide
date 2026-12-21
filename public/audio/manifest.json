@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-20T18:44:27.763Z",
+  "generatedAt": "2026-12-21T03:50:45.721Z",
   "engine": "onnx-community/Kokoro-82M-v1.0-ONNX",
   "engineLicence": "Apache-2.0",
   "format": "audio/mpeg (mono 24000 Hz, 32k MP3)",
@@ -714,77 +714,77 @@
       "path": "rot-core/rot-core-quiz.mp3",
       "textHash": "92a5487ff5aa584f"
     },
-    "rot-ex-90acw-step-0": {
+    "rot-ex-angles-step-0": {
       "lessonId": "rot-core",
       "kind": "step",
-      "path": "rot-core/rot-ex-90acw-step-0.mp3",
-      "textHash": "d3236b65c84dd740"
+      "path": "rot-core/rot-ex-angles-step-0.mp3",
+      "textHash": "1167dd292b0035ad"
     },
-    "rot-ex-90acw-step-1": {
+    "rot-ex-angles-step-1": {
       "lessonId": "rot-core",
       "kind": "step",
-      "path": "rot-core/rot-ex-90acw-step-1.mp3",
-      "textHash": "cd9d2e34564945c8"
+      "path": "rot-core/rot-ex-angles-step-1.mp3",
+      "textHash": "38e69473ee85f8e0"
     },
-    "rot-ex-90acw-step-2": {
+    "rot-ex-angles-step-2": {
       "lessonId": "rot-core",
       "kind": "step",
-      "path": "rot-core/rot-ex-90acw-step-2.mp3",
-      "textHash": "4cc1eab3a92a6b9f"
+      "path": "rot-core/rot-ex-angles-step-2.mp3",
+      "textHash": "a3a902807850de36"
     },
-    "rot-ex-90acw-step-3": {
+    "rot-ex-angles-step-3": {
       "lessonId": "rot-core",
       "kind": "step",
-      "path": "rot-core/rot-ex-90acw-step-3.mp3",
-      "textHash": "eab9ade53d0cc9aa"
+      "path": "rot-core/rot-ex-angles-step-3.mp3",
+      "textHash": "78da21e8d675301b"
     },
-    "rot-ex-90cw-step-0": {
+    "rot-ex-angles-step-4": {
       "lessonId": "rot-core",
       "kind": "step",
-      "path": "rot-core/rot-ex-90cw-step-0.mp3",
-      "textHash": "71d1be20e03225d8"
+      "path": "rot-core/rot-ex-angles-step-4.mp3",
+      "textHash": "6415f3eea3f121b1"
     },
-    "rot-ex-90cw-step-1": {
+    "rot-ex-angles-step-5": {
       "lessonId": "rot-core",
       "kind": "step",
-      "path": "rot-core/rot-ex-90cw-step-1.mp3",
-      "textHash": "23f05cbc1c6a2754"
+      "path": "rot-core/rot-ex-angles-step-5.mp3",
+      "textHash": "e8559f3b6d031308"
     },
-    "rot-ex-90cw-step-2": {
+    "rot-ex-rules-step-0": {
       "lessonId": "rot-core",
       "kind": "step",
-      "path": "rot-core/rot-ex-90cw-step-2.mp3",
-      "textHash": "8c10d2624f327a84"
+      "path": "rot-core/rot-ex-rules-step-0.mp3",
+      "textHash": "2af69b4873433c45"
     },
-    "rot-ex-90cw-step-3": {
+    "rot-ex-rules-step-1": {
       "lessonId": "rot-core",
       "kind": "step",
-      "path": "rot-core/rot-ex-90cw-step-3.mp3",
-      "textHash": "677b90232a98ba60"
+      "path": "rot-core/rot-ex-rules-step-1.mp3",
+      "textHash": "b0d712f4e14f7b3f"
     },
-    "rot-ex-180-step-0": {
+    "rot-ex-rules-step-2": {
       "lessonId": "rot-core",
       "kind": "step",
-      "path": "rot-core/rot-ex-180-step-0.mp3",
-      "textHash": "c833ff8d2684bdf4"
+      "path": "rot-core/rot-ex-rules-step-2.mp3",
+      "textHash": "77ae17ae33066ea0"
     },
-    "rot-ex-180-step-1": {
+    "rot-ex-rules-step-3": {
       "lessonId": "rot-core",
       "kind": "step",
-      "path": "rot-core/rot-ex-180-step-1.mp3",
-      "textHash": "d31fb8f9446cea1f"
+      "path": "rot-core/rot-ex-rules-step-3.mp3",
+      "textHash": "cf2e4958b5300c82"
     },
-    "rot-ex-180-step-2": {
+    "rot-ex-rules-step-4": {
       "lessonId": "rot-core",
       "kind": "step",
-      "path": "rot-core/rot-ex-180-step-2.mp3",
-      "textHash": "5562b85ad9000077"
+      "path": "rot-core/rot-ex-rules-step-4.mp3",
+      "textHash": "90810a7da3e9d58e"
     },
-    "rot-ex-180-step-3": {
+    "rot-ex-rules-step-5": {
       "lessonId": "rot-core",
       "kind": "step",
-      "path": "rot-core/rot-ex-180-step-3.mp3",
-      "textHash": "a2315a4f45d9a50b"
+      "path": "rot-core/rot-ex-rules-step-5.mp3",
+      "textHash": "022b00c032839236"
     },
     "rot-centres-notes": {
       "lessonId": "rot-centres",
@@ -1089,8 +1089,8 @@
       "complete": true,
       "clipCount": 179,
       "expectedClipCount": 179,
-      "totalBytes": 10549815,
-      "totalDurationSec": 2616.3,
+      "totalBytes": 10997271,
+      "totalDurationSec": 2728.1,
       "files": [
         {
           "id": "settings-voice-preview",
@@ -2155,112 +2155,112 @@
           "durationSec": 14.88
         },
         {
-          "id": "rot-ex-90acw-step-0",
+          "id": "rot-ex-angles-step-0",
           "lessonId": "rot-core",
-          "path": "rot-core/rot-ex-90acw-step-0.mp3",
-          "bytes": 38157,
-          "sha256": "d83f2b066ff8dade182d071ec427b46f973f9d23196ad764b67878f5d6557bb3",
-          "textHash": "d3236b65c84dd740",
-          "durationSec": 9.43
+          "path": "rot-core/rot-ex-angles-step-0.mp3",
+          "bytes": 72621,
+          "sha256": "cf17dbbb480db73733c1c532cb82fa1a643fb031b7bd51ff8ec828e4c1d0cdf4",
+          "textHash": "1167dd292b0035ad",
+          "durationSec": 18.02
         },
         {
-          "id": "rot-ex-90acw-step-1",
+          "id": "rot-ex-angles-step-1",
           "lessonId": "rot-core",
-          "path": "rot-core/rot-ex-90acw-step-1.mp3",
-          "bytes": 46413,
-          "sha256": "1c501a6848f5a11f7a7abe80841f069dd0f4741be9720b01d3c4bddf8bea6c48",
-          "textHash": "cd9d2e34564945c8",
-          "durationSec": 11.47
+          "path": "rot-core/rot-ex-angles-step-1.mp3",
+          "bytes": 70029,
+          "sha256": "afdf7b88c9d75a3decbd1d4ae315d558bfd39a7f2d6f1907629cc7a1b9197f84",
+          "textHash": "38e69473ee85f8e0",
+          "durationSec": 17.4
         },
         {
-          "id": "rot-ex-90acw-step-2",
+          "id": "rot-ex-angles-step-2",
           "lessonId": "rot-core",
-          "path": "rot-core/rot-ex-90acw-step-2.mp3",
-          "bytes": 73293,
-          "sha256": "5a7819a2ea9cbcd3527803bdcd865bdf26d6bad4f2c8bd3bc414782a15ed2320",
-          "textHash": "4cc1eab3a92a6b9f",
-          "durationSec": 18.2
+          "path": "rot-core/rot-ex-angles-step-2.mp3",
+          "bytes": 94221,
+          "sha256": "516a283528786958d577bcdff7f5568d79581b0a3c645382891514f1d7c950f1",
+          "textHash": "a3a902807850de36",
+          "durationSec": 23.45
         },
         {
-          "id": "rot-ex-90acw-step-3",
+          "id": "rot-ex-angles-step-3",
           "lessonId": "rot-core",
-          "path": "rot-core/rot-ex-90acw-step-3.mp3",
-          "bytes": 44013,
-          "sha256": "dc54a9e4bfa92d52c998de66563161f2c88c4e25481d41ac3e6a721ca93223a5",
-          "textHash": "eab9ade53d0cc9aa",
-          "durationSec": 10.88
+          "path": "rot-core/rot-ex-angles-step-3.mp3",
+          "bytes": 75405,
+          "sha256": "0469e6e160de5c1f5efb97ce1224c2873f98effecea6daa88006103e107bd0ae",
+          "textHash": "78da21e8d675301b",
+          "durationSec": 18.73
         },
         {
-          "id": "rot-ex-90cw-step-0",
+          "id": "rot-ex-angles-step-4",
           "lessonId": "rot-core",
-          "path": "rot-core/rot-ex-90cw-step-0.mp3",
-          "bytes": 42477,
-          "sha256": "554e1098c357f3a40e18054e6ee502a51d613f28ff8535c3d8586214172ba6ad",
-          "textHash": "71d1be20e03225d8",
-          "durationSec": 10.5
+          "path": "rot-core/rot-ex-angles-step-4.mp3",
+          "bytes": 102093,
+          "sha256": "06a4cb7d6a726abaec1195fb65b0fd9694d83baef1c5da089222b5dcc46e3fc7",
+          "textHash": "6415f3eea3f121b1",
+          "durationSec": 25.39
         },
         {
-          "id": "rot-ex-90cw-step-1",
+          "id": "rot-ex-angles-step-5",
           "lessonId": "rot-core",
-          "path": "rot-core/rot-ex-90cw-step-1.mp3",
-          "bytes": 22797,
-          "sha256": "b5689ece7c576281c53b2d32d704d8375b4e6ece358aaf7e4d8a45b229612b4b",
-          "textHash": "23f05cbc1c6a2754",
-          "durationSec": 5.58
+          "path": "rot-core/rot-ex-angles-step-5.mp3",
+          "bytes": 126093,
+          "sha256": "badb5d59ebef4dab14de57fbcef541e3bb29101d35cdbc15a820b27abc4f9488",
+          "textHash": "e8559f3b6d031308",
+          "durationSec": 31.39
         },
         {
-          "id": "rot-ex-90cw-step-2",
+          "id": "rot-ex-rules-step-0",
           "lessonId": "rot-core",
-          "path": "rot-core/rot-ex-90cw-step-2.mp3",
-          "bytes": 50541,
-          "sha256": "e753255a18e368788d055df010e49ad10c0dd5892349668cb737f0cc1705720e",
-          "textHash": "8c10d2624f327a84",
-          "durationSec": 12.53
+          "path": "rot-core/rot-ex-rules-step-0.mp3",
+          "bytes": 71373,
+          "sha256": "39f1b1c31bf01029a02d0fbe9343413222ab8036bf7ebc64c71ab08e47e18d1e",
+          "textHash": "2af69b4873433c45",
+          "durationSec": 17.73
         },
         {
-          "id": "rot-ex-90cw-step-3",
+          "id": "rot-ex-rules-step-1",
           "lessonId": "rot-core",
-          "path": "rot-core/rot-ex-90cw-step-3.mp3",
-          "bytes": 40269,
-          "sha256": "8fbbf6bb25f02a7b16228c2278f6ce7c0aa332bc2d45fe07f699fea2b333f68b",
-          "textHash": "677b90232a98ba60",
-          "durationSec": 9.95
+          "path": "rot-core/rot-ex-rules-step-1.mp3",
+          "bytes": 70221,
+          "sha256": "74884df73f371f899b6bb41696a3fe1df0850f03139e4bd04b0aca5f453c6b0c",
+          "textHash": "b0d712f4e14f7b3f",
+          "durationSec": 17.43
         },
         {
-          "id": "rot-ex-180-step-0",
+          "id": "rot-ex-rules-step-2",
           "lessonId": "rot-core",
-          "path": "rot-core/rot-ex-180-step-0.mp3",
-          "bytes": 20877,
-          "sha256": "e197e8dcd4a009df5d4d7dae02a76c780f83ecb7f07c3fb40b42acf59ac7162c",
-          "textHash": "c833ff8d2684bdf4",
-          "durationSec": 5.1
+          "path": "rot-core/rot-ex-rules-step-2.mp3",
+          "bytes": 69069,
+          "sha256": "a9983fe970e3b65318a0cee486a5384c04434ab25c60fd5be4b715d0ba9c649f",
+          "textHash": "77ae17ae33066ea0",
+          "durationSec": 17.15
         },
         {
-          "id": "rot-ex-180-step-1",
+          "id": "rot-ex-rules-step-3",
           "lessonId": "rot-core",
-          "path": "rot-core/rot-ex-180-step-1.mp3",
-          "bytes": 31629,
-          "sha256": "185952323d47d59d0dc835b227ef790afeb40916567c387328bdb093b44cbccc",
-          "textHash": "d31fb8f9446cea1f",
-          "durationSec": 7.8
+          "path": "rot-core/rot-ex-rules-step-3.mp3",
+          "bytes": 70221,
+          "sha256": "b83d534bb289ccd1943480e0c170ae4fa23a403a18dddde7ca842bf3fc4ff213",
+          "textHash": "cf2e4958b5300c82",
+          "durationSec": 17.43
         },
         {
-          "id": "rot-ex-180-step-2",
+          "id": "rot-ex-rules-step-4",
           "lessonId": "rot-core",
-          "path": "rot-core/rot-ex-180-step-2.mp3",
-          "bytes": 77805,
-          "sha256": "30b3648f6b0df6fbe6b795b787449aebb4d282f73f3bf2c7cd391826ff829b24",
-          "textHash": "5562b85ad9000077",
-          "durationSec": 19.32
+          "path": "rot-core/rot-ex-rules-step-4.mp3",
+          "bytes": 94125,
+          "sha256": "609839535be07d6a8f6f566ff699d0ead01e6401c3ac3914b15f3494a520e9ba",
+          "textHash": "90810a7da3e9d58e",
+          "durationSec": 23.42
         },
         {
-          "id": "rot-ex-180-step-3",
+          "id": "rot-ex-rules-step-5",
           "lessonId": "rot-core",
-          "path": "rot-core/rot-ex-180-step-3.mp3",
-          "bytes": 52557,
-          "sha256": "45f62b54a1873f70c1e47cef2c69bc698a944efa7134be739b1edafa3a06f0c5",
-          "textHash": "a2315a4f45d9a50b",
-          "durationSec": 13.03
+          "path": "rot-core/rot-ex-rules-step-5.mp3",
+          "bytes": 72813,
+          "sha256": "32fd55c364d712a9935f6eddedabebb9231345ab48bd52c9588d0925a261927a",
+          "textHash": "022b00c032839236",
+          "durationSec": 18.07
         },
         {
           "id": "rot-centres-notes",
@@ -2712,8 +2712,8 @@
       "complete": true,
       "clipCount": 179,
       "expectedClipCount": 179,
-      "totalBytes": 10249623,
-      "totalDurationSec": 2541.1,
+      "totalBytes": 10666551,
+      "totalDurationSec": 2645.3,
       "files": [
         {
           "id": "settings-voice-preview",
@@ -3778,112 +3778,112 @@
           "durationSec": 14.4
         },
         {
-          "id": "rot-ex-90acw-step-0",
+          "id": "rot-ex-angles-step-0",
           "lessonId": "rot-core",
-          "path": "rot-core/rot-ex-90acw-step-0.mp3",
-          "bytes": 37677,
-          "sha256": "2cc2ddbd87a45c37d8a87afd6c31d7e25b4ec6042cd210dad307a2b40ae951ad",
-          "textHash": "d3236b65c84dd740",
-          "durationSec": 9.3
+          "path": "rot-core/rot-ex-angles-step-0.mp3",
+          "bytes": 66957,
+          "sha256": "f533f07feb74522874b2bf4cd3ca4de94a274bdab651998b8506a45ce5c86c3e",
+          "textHash": "1167dd292b0035ad",
+          "durationSec": 16.63
         },
         {
-          "id": "rot-ex-90acw-step-1",
+          "id": "rot-ex-angles-step-1",
           "lessonId": "rot-core",
-          "path": "rot-core/rot-ex-90acw-step-1.mp3",
-          "bytes": 45837,
-          "sha256": "8aa4e6ddd1ad1f5f0b1100dcb5f48d66756af7ffb23dd4873690d3d33bc66326",
-          "textHash": "cd9d2e34564945c8",
-          "durationSec": 11.35
+          "path": "rot-core/rot-ex-angles-step-1.mp3",
+          "bytes": 67821,
+          "sha256": "a1c2ac643156e3ddaef9bc8e07ebf2d23df68e962789cae977bc2554c046696b",
+          "textHash": "38e69473ee85f8e0",
+          "durationSec": 16.82
         },
         {
-          "id": "rot-ex-90acw-step-2",
+          "id": "rot-ex-angles-step-2",
           "lessonId": "rot-core",
-          "path": "rot-core/rot-ex-90acw-step-2.mp3",
-          "bytes": 69357,
-          "sha256": "892e0bf92e62d9f706a70f5083a6bb4b96cd547a9913d2c6d69301c7eaf43b97",
-          "textHash": "4cc1eab3a92a6b9f",
-          "durationSec": 17.23
+          "path": "rot-core/rot-ex-angles-step-2.mp3",
+          "bytes": 90957,
+          "sha256": "b2f58f81960f57cd308798bfbc070e6e144a905f4623364445265926f48fa730",
+          "textHash": "a3a902807850de36",
+          "durationSec": 22.62
         },
         {
-          "id": "rot-ex-90acw-step-3",
+          "id": "rot-ex-angles-step-3",
           "lessonId": "rot-core",
-          "path": "rot-core/rot-ex-90acw-step-3.mp3",
-          "bytes": 44781,
-          "sha256": "1b59a3c48dcdbb94b36383009e5a2e48ae8746a1d92a5b84f4fc1e6fc418ef3e",
-          "textHash": "eab9ade53d0cc9aa",
-          "durationSec": 11.07
+          "path": "rot-core/rot-ex-angles-step-3.mp3",
+          "bytes": 66573,
+          "sha256": "5ed4e2a35b202fdfc1e6af52e4b9c4fb3899030523d4fccd438e798b2e046041",
+          "textHash": "78da21e8d675301b",
+          "durationSec": 16.52
         },
         {
-          "id": "rot-ex-90cw-step-0",
+          "id": "rot-ex-angles-step-4",
           "lessonId": "rot-core",
-          "path": "rot-core/rot-ex-90cw-step-0.mp3",
-          "bytes": 41229,
-          "sha256": "a1c62a4135f588b99104de3978a51a15edb4e5f72525d197212f6861756f1fe5",
-          "textHash": "71d1be20e03225d8",
-          "durationSec": 10.2
+          "path": "rot-core/rot-ex-angles-step-4.mp3",
+          "bytes": 100269,
+          "sha256": "8a80cb65b7936fe145ef1a60005e56a75e2dfce19671caf737bf59e6bf10ce72",
+          "textHash": "6415f3eea3f121b1",
+          "durationSec": 24.95
         },
         {
-          "id": "rot-ex-90cw-step-1",
+          "id": "rot-ex-angles-step-5",
           "lessonId": "rot-core",
-          "path": "rot-core/rot-ex-90cw-step-1.mp3",
-          "bytes": 22221,
-          "sha256": "1fb1e1ab7482a141c1b9d02c2ae3de1f059a6678b7f9e0536c82c9354ff645b5",
-          "textHash": "23f05cbc1c6a2754",
-          "durationSec": 5.42
+          "path": "rot-core/rot-ex-angles-step-5.mp3",
+          "bytes": 120237,
+          "sha256": "eee6444879d5bf1eaa612706feee078d3c436539a84ddce8a058eb1f7b1b2fce",
+          "textHash": "e8559f3b6d031308",
+          "durationSec": 29.95
         },
         {
-          "id": "rot-ex-90cw-step-2",
+          "id": "rot-ex-rules-step-0",
           "lessonId": "rot-core",
-          "path": "rot-core/rot-ex-90cw-step-2.mp3",
-          "bytes": 49581,
-          "sha256": "7d6729fe3a42a5282fd39c981ffb14abf374e5bdeaf918514f73d5edd79d0575",
-          "textHash": "8c10d2624f327a84",
-          "durationSec": 12.28
+          "path": "rot-core/rot-ex-rules-step-0.mp3",
+          "bytes": 66669,
+          "sha256": "4a9a563b229ff97ad8c488ec43c02e49aa715ff3c53526d07fe3b55b86f0710c",
+          "textHash": "2af69b4873433c45",
+          "durationSec": 16.55
         },
         {
-          "id": "rot-ex-90cw-step-3",
+          "id": "rot-ex-rules-step-1",
           "lessonId": "rot-core",
-          "path": "rot-core/rot-ex-90cw-step-3.mp3",
-          "bytes": 39597,
-          "sha256": "1633ecb299f3a352839e2b5c62bd6d90b4592ba1b18a47fb1977ec3c247874df",
-          "textHash": "677b90232a98ba60",
-          "durationSec": 9.78
+          "path": "rot-core/rot-ex-rules-step-1.mp3",
+          "bytes": 65133,
+          "sha256": "c56351bd89e32fc7fed9f27ff71b280f5b8eada6406dbcaafda40a92fe7ed8fc",
+          "textHash": "b0d712f4e14f7b3f",
+          "durationSec": 16.18
         },
         {
-          "id": "rot-ex-180-step-0",
+          "id": "rot-ex-rules-step-2",
           "lessonId": "rot-core",
-          "path": "rot-core/rot-ex-180-step-0.mp3",
-          "bytes": 20973,
-          "sha256": "3bf4a46da6e912c78ab8062c6b31a4f2d41a8d8f4533d9f23365d221e703412e",
-          "textHash": "c833ff8d2684bdf4",
-          "durationSec": 5.13
+          "path": "rot-core/rot-ex-rules-step-2.mp3",
+          "bytes": 64653,
+          "sha256": "32546b25f678eb5b10a126fa6ef6100a8ad92e8a9cd4c08bb639715af8418033",
+          "textHash": "77ae17ae33066ea0",
+          "durationSec": 16.05
         },
         {
-          "id": "rot-ex-180-step-1",
+          "id": "rot-ex-rules-step-3",
           "lessonId": "rot-core",
-          "path": "rot-core/rot-ex-180-step-1.mp3",
-          "bytes": 31629,
-          "sha256": "433fe3949a65162edde77525b98d141284a7f7738173046f07908e2a6ec2b01f",
-          "textHash": "d31fb8f9446cea1f",
-          "durationSec": 7.8
+          "path": "rot-core/rot-ex-rules-step-3.mp3",
+          "bytes": 65901,
+          "sha256": "422888eb1f741e8be6e640ec104c2ff3c52ed9fa11975f94181db87b16919517",
+          "textHash": "cf2e4958b5300c82",
+          "durationSec": 16.35
         },
         {
-          "id": "rot-ex-180-step-2",
+          "id": "rot-ex-rules-step-4",
           "lessonId": "rot-core",
-          "path": "rot-core/rot-ex-180-step-2.mp3",
-          "bytes": 67629,
-          "sha256": "b8a625d869cfe8449f61f696432f4f10e5849fd2fb5d7fd115c51c1662b7152e",
-          "textHash": "5562b85ad9000077",
-          "durationSec": 16.8
+          "path": "rot-core/rot-ex-rules-step-4.mp3",
+          "bytes": 94989,
+          "sha256": "79a46b46904ad8c81a99aa3b09fcc6b1d2182fe1e958d456dd77718c1cd024da",
+          "textHash": "90810a7da3e9d58e",
+          "durationSec": 23.62
         },
         {
-          "id": "rot-ex-180-step-3",
+          "id": "rot-ex-rules-step-5",
           "lessonId": "rot-core",
-          "path": "rot-core/rot-ex-180-step-3.mp3",
-          "bytes": 51405,
-          "sha256": "f1054c5cf11408efd2e1d24822ebc5b9dc0a7794d0a03d4f943691a5cc3bb30d",
-          "textHash": "a2315a4f45d9a50b",
-          "durationSec": 12.72
+          "path": "rot-core/rot-ex-rules-step-5.mp3",
+          "bytes": 68685,
+          "sha256": "d49b8bf3bd4e2d1bd07f2459a4d12ff4b0d514d7aba8e73d591959bcc1d29942",
+          "textHash": "022b00c032839236",
+          "durationSec": 17.05
         },
         {
           "id": "rot-centres-notes",

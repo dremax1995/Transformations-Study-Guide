@@ -9,6 +9,7 @@ import { useCelebration } from '../common/CelebrationContext';
 import { MathText } from '../math/MathText';
 import { RichMathText } from '../math/RichMathText';
 import { InteractiveCoordinateGrid } from '../math/InteractiveCoordinateGrid';
+import { SignedNumberInput } from '../common/SignedNumberInput';
 import {
   ASSESSMENT_BANK,
   ASSESSMENT_TOPICS,
@@ -394,22 +395,24 @@ export const FinalAssessment: React.FC = () => {
                 <span className="text-xs font-bold text-[var(--muted)]">Column vector:</span>
                 <div className="inline-flex items-center gap-2">
                   <span aria-hidden="true" className="text-4xl leading-none text-[var(--muted)]">(</span>
-                  <div className="flex flex-col gap-1.5">
-                    <input
-                      type="number"
+                  <div className="flex flex-col gap-1.5 w-24">
+                    <SignedNumberInput
+                      step="any"
                       aria-label="Horizontal x component"
                       placeholder="x"
                       value={currentAns.vecX ?? ''}
-                      onChange={e => updateAnswer(currentQ.id, { vecX: e.target.value })}
-                      className="w-20 p-2 rounded-xl border border-[var(--border)] bg-[var(--surface-hover)] text-center font-mono font-bold text-[var(--text)]"
+                      onChange={value => updateAnswer(currentQ.id, { vecX: value })}
+                      containerClassName="bg-[var(--surface-hover)]"
+                      className="p-2 text-center font-mono font-bold text-[var(--text)]"
                     />
-                    <input
-                      type="number"
+                    <SignedNumberInput
+                      step="any"
                       aria-label="Vertical y component"
                       placeholder="y"
                       value={currentAns.vecY ?? ''}
-                      onChange={e => updateAnswer(currentQ.id, { vecY: e.target.value })}
-                      className="w-20 p-2 rounded-xl border border-[var(--border)] bg-[var(--surface-hover)] text-center font-mono font-bold text-[var(--text)]"
+                      onChange={value => updateAnswer(currentQ.id, { vecY: value })}
+                      containerClassName="bg-[var(--surface-hover)]"
+                      className="p-2 text-center font-mono font-bold text-[var(--text)]"
                     />
                   </div>
                   <span aria-hidden="true" className="text-4xl leading-none text-[var(--muted)]">)</span>
@@ -418,42 +421,49 @@ export const FinalAssessment: React.FC = () => {
             )}
 
             {currentQ.format === 'coord' && (
-              <div className="flex items-center gap-2 text-sm font-bold">
+              <div className="flex flex-wrap items-center gap-2 text-sm font-bold">
                 <span className="text-xs text-[var(--muted)] mr-1">Coordinates:</span>
                 <span>(</span>
-                <input
-                  type="number"
-                  step="any"
-                  aria-label="x coordinate"
-                  placeholder="x"
-                  value={currentAns.coordX ?? ''}
-                  onChange={e => updateAnswer(currentQ.id, { coordX: e.target.value })}
-                  className="w-20 p-2 rounded-xl border border-[var(--border)] bg-[var(--surface-hover)] text-center font-mono font-bold text-[var(--text)]"
-                />
+                <div className="w-24">
+                  <SignedNumberInput
+                    step="any"
+                    aria-label="x coordinate"
+                    placeholder="x"
+                    value={currentAns.coordX ?? ''}
+                    onChange={value => updateAnswer(currentQ.id, { coordX: value })}
+                    containerClassName="bg-[var(--surface-hover)]"
+                    className="p-2 text-center font-mono font-bold text-[var(--text)]"
+                  />
+                </div>
                 <span>,</span>
-                <input
-                  type="number"
-                  step="any"
-                  aria-label="y coordinate"
-                  placeholder="y"
-                  value={currentAns.coordY ?? ''}
-                  onChange={e => updateAnswer(currentQ.id, { coordY: e.target.value })}
-                  className="w-20 p-2 rounded-xl border border-[var(--border)] bg-[var(--surface-hover)] text-center font-mono font-bold text-[var(--text)]"
-                />
+                <div className="w-24">
+                  <SignedNumberInput
+                    step="any"
+                    aria-label="y coordinate"
+                    placeholder="y"
+                    value={currentAns.coordY ?? ''}
+                    onChange={value => updateAnswer(currentQ.id, { coordY: value })}
+                    containerClassName="bg-[var(--surface-hover)]"
+                    className="p-2 text-center font-mono font-bold text-[var(--text)]"
+                  />
+                </div>
                 <span>)</span>
               </div>
             )}
 
             {currentQ.format === 'number' && (
-              <div className="flex items-center gap-2 text-sm font-bold">
+              <div className="flex flex-wrap items-center gap-2 text-sm font-bold">
                 <span>{currentQ.numberLabel ?? 'Answer ='}</span>
-                <input
-                  type="number"
-                  step="any"
-                  value={currentAns.numVal ?? ''}
-                  onChange={e => updateAnswer(currentQ.id, { numVal: e.target.value })}
-                  className="w-24 p-2 rounded-xl border border-[var(--border)] bg-[var(--surface-hover)] text-center font-mono font-bold text-[var(--text)]"
-                />
+                <div className="w-28">
+                  <SignedNumberInput
+                    step="any"
+                    aria-label={currentQ.numberLabel ?? 'Numeric answer'}
+                    value={currentAns.numVal ?? ''}
+                    onChange={value => updateAnswer(currentQ.id, { numVal: value })}
+                    containerClassName="bg-[var(--surface-hover)]"
+                    className="p-2 text-center font-mono font-bold text-[var(--text)]"
+                  />
+                </div>
                 {currentQ.numberUnit && <span className="text-[var(--muted)]">{currentQ.numberUnit}</span>}
               </div>
             )}
